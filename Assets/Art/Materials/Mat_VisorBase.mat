@@ -29,10 +29,10 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _EmissionStrength: 2.1
+    - _EmissionStrength: 2.2
     m_Colors:
     - _AtlasOffsetScale: {r: 0.5, g: 0.333333, b: 0, a: 0.666667}
     - _BgColor: {r: 0.04, g: 0.059999965, b: 0.09999997, a: 1}
-    - _Color: {r: 0.15, g: 0.92, b: 1, a: 1}
+    - _Color: {r: 1, g: 0.52, b: 0.14, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

@@ -12,6 +12,7 @@ namespace IronKnuckle.Data
         public PartRarity rarity;
         public RobotBrand brand;
         public Mesh mesh;
+        public Sprite icon;
         public RobotStats baseStats;
         public int buyCostScrap = 100;
         public int upgradeBaseScrap = 80;

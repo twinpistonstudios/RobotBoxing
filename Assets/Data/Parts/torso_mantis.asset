@@ -19,6 +19,7 @@ MonoBehaviour:
   rarity: 2
   brand: 3
   mesh: {fileID: -2432090755550338912, guid: 5b2478164d44ad64aa7fce82c29568e8, type: 3}
+  icon: {fileID: 21300000, guid: 825e720ae158f144f8c9309c72bf7389, type: 3}
   baseStats:
     maxHp: 115
     attack: 11

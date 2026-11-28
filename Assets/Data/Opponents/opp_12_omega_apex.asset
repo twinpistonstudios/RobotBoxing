@@ -20,6 +20,7 @@ MonoBehaviour:
   isBoss: 1
   aiStyle: 3
   aiDifficulty: 1
+  skeletonId: skel_apex_sovereign
   headPartId: head_apex
   torsoPartId: torso_titan
   leftArmPartId: larm_titan

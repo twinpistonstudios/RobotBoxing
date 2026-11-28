@@ -56,14 +56,29 @@ namespace IronKnuckle.Core
 
         public void PlaySFX(string clipName, float volumeScale = 1f, float pitchJitter = 0.06f)
         {
+            PlaySFXWithPitch(clipName, volumeScale, 1f, pitchJitter);
+        }
+
+        public void PlaySFXWithPitch(string clipName, float volumeScale, float basePitch, float pitchJitter = 0.05f)
+        {
             var clip = LoadClip("SFX/" + clipName);
             if (clip == null || sfxPool.Count == 0) return;
 
             var src = sfxPool[poolIndex];
             poolIndex = (poolIndex + 1) % sfxPool.Count;
-            src.pitch = 1f + Random.Range(-pitchJitter, pitchJitter);
+            src.pitch = Mathf.Clamp(basePitch + Random.Range(-pitchJitter, pitchJitter), 0.5f, 1.8f);
             src.volume = SfxVolume * volumeScale;
             src.PlayOneShot(clip);
+        }
+
+        public void PlayLayeredImpact(bool isHeavy, bool isCrit)
+        {
+            string surfaceClip = isCrit ? "sfx_hit_crit" : (isHeavy ? "sfx_hit_heavy" : "sfx_hit_light");
+            PlaySFXWithPitch(surfaceClip, 1f, 1f, 0.06f);
+            if (isHeavy || isCrit)
+            {
+                PlaySFXWithPitch("sfx_ko_drop", isCrit ? 0.55f : 0.42f, 0.78f, 0.04f);
+            }
         }
 
         private AudioClip LoadClip(string relativePath)

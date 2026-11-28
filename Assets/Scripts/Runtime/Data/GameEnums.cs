@@ -34,7 +34,12 @@ namespace IronKnuckle.Data
         BrushedChrome = 1,
         CarbonFiber = 2,
         HazardIndustrial = 3,
-        NeonCircuit = 4
+        NeonCircuit = 4,
+        BattleScarred = 5,
+        HexStealth = 6,
+        DamascusShogun = 7,
+        MagmaCracked = 8,
+        ChampCarbonGold = 9
     }
 
     public enum PunchType
@@ -81,5 +86,38 @@ namespace IronKnuckle.Data
         Stunned = 3,
         KO = 4,
         Victory = 5
+    }
+
+    public enum ArenaTheme
+    {
+        RustpitCage = 0,
+        GasworksRefinery = 1,
+        RedCanyonConvoy = 2,
+        CitadelThunderdome = 3
+    }
+
+    public enum WeightClass
+    {
+        Light = 0,
+        Medium = 1,
+        Heavy = 2
+    }
+
+    public enum StoryQuestType
+    {
+        TalkToNPC = 0,
+        LootCrates = 1,
+        WinTournament = 2,
+        UpgradePart = 3,
+        ScoreCounters = 4,
+        ReachPilotLevel = 5,
+        ReachPowerRating = 6
+    }
+
+    public enum ArmorZone
+    {
+        Head = 0,
+        Torso = 1,
+        Arms = 2
     }
 }

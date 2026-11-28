@@ -20,7 +20,7 @@ namespace IronKnuckle.Core
 
         public RobotStats ComputePlayerTotalStats()
         {
-            return ComputeStatsForLoadout(
+            var stats = ComputeStatsForLoadout(
                 Save.equippedHeadId,
                 Save.equippedTorsoId,
                 Save.equippedLeftArmId,
@@ -28,16 +28,49 @@ namespace IronKnuckle.Core
                 Save.equippedLegsId,
                 Save.equippedCoreId,
                 0,
-                Save.equippedPassiveId);
+                Save.equippedPassiveId,
+                Save.equippedSkeletonId);
+
+            int bonusLvls = Mathf.Max(0, Save.pilotLevel - 1);
+            if (bonusLvls > 0)
+            {
+                stats.maxHp = Mathf.Round(stats.maxHp * (1f + bonusLvls * 0.02f));
+                stats.attack = Mathf.Round(stats.attack * (1f + bonusLvls * 0.015f));
+            }
+            return stats;
+        }
+
+        public static int GetXpRequiredForNextLevel(int currentLevel)
+        {
+            return 100 + Mathf.Max(0, currentLevel - 1) * 65;
+        }
+
+        public static string GetPilotTitle(int level)
+        {
+            if (level >= 15) return "APEX LEGEND";
+            if (level >= 10) return "TITAN CHALLENGER";
+            if (level >= 6) return "FOUNDRY VETERAN";
+            if (level >= 3) return "STREET CONTENDER";
+            return "SCRAPYARD ROOKIE";
         }
 
         public RobotStats ComputeStatsForLoadout(
             string headId, string torsoId, string lArmId, string rArmId, string legsId, string coreId,
-            int levelOverride = 0, string passiveAbilityId = null)
+            int levelOverride = 0, string passiveAbilityId = null, string skeletonId = null)
         {
             string[] ids = { headId, torsoId, lArmId, rArmId, legsId, coreId };
             var total = new RobotStats();
             var brandCounts = new Dictionary<RobotBrand, int>();
+
+            string resolvedSkelId = !string.IsNullOrEmpty(skeletonId) ? skeletonId : Save.equippedSkeletonId;
+            var skel = Database.GetSkeleton(resolvedSkelId);
+            if (skel != null)
+            {
+                int skelLvl = levelOverride > 0 ? levelOverride : Save.GetPartLevel(skel.id);
+                total += skel.baseStats.ScaledForLevel(skelLvl);
+                if (!brandCounts.ContainsKey(skel.brand)) brandCounts[skel.brand] = 0;
+                brandCounts[skel.brand]++;
+            }
 
             foreach (string id in ids)
             {
@@ -65,10 +98,16 @@ namespace IronKnuckle.Core
             return total;
         }
 
-        public Dictionary<RobotBrand, int> ComputeBrandCounts(string headId, string torsoId, string lArmId, string rArmId, string legsId, string coreId)
+        public Dictionary<RobotBrand, int> ComputeBrandCounts(string headId, string torsoId, string lArmId, string rArmId, string legsId, string coreId, string skeletonId = null)
         {
             string[] ids = { headId, torsoId, lArmId, rArmId, legsId, coreId };
             var counts = new Dictionary<RobotBrand, int>();
+            string resolvedSkelId = !string.IsNullOrEmpty(skeletonId) ? skeletonId : Save.equippedSkeletonId;
+            var skel = Database.GetSkeleton(resolvedSkelId);
+            if (skel != null)
+            {
+                counts[skel.brand] = 1;
+            }
             foreach (string id in ids)
             {
                 var part = Database.GetPart(id);
@@ -122,11 +161,52 @@ namespace IronKnuckle.Core
             return bonus;
         }
 
+        public bool IsSkeletonOwned(string skeletonId) => Save.ownedSkeletonIds != null && Save.ownedSkeletonIds.Contains(skeletonId);
         public bool IsPartOwned(string partId) => Save.ownedPartIds.Contains(partId);
         public bool IsPresetOwned(string presetId) => Save.ownedPresetIds.Contains(presetId);
         public bool IsAbilityOwned(string abilityId) => Save.ownedAbilityIds.Contains(abilityId);
         public bool IsColorOwned(string colorId) => Save.ownedColorIds.Contains(colorId);
         public bool IsFinishOwned(int finishIndex) => Save.ownedFinishIndices != null && Save.ownedFinishIndices.Contains(finishIndex);
+
+        public bool TryBuySkeleton(string skeletonId, bool autoEquip = true)
+        {
+            var skel = Database.GetSkeleton(skeletonId);
+            if (skel == null || skel.id != skeletonId || IsSkeletonOwned(skeletonId)) return false;
+            if (Save.scrapCredits < skel.buyCostScrap) return false;
+
+            Save.scrapCredits -= skel.buyCostScrap;
+            if (Save.ownedSkeletonIds == null) Save.ownedSkeletonIds = new List<string>();
+            Save.ownedSkeletonIds.Add(skeletonId);
+            Save.SetPartLevel(skeletonId, 1);
+            if (autoEquip) Save.equippedSkeletonId = skeletonId;
+            return true;
+        }
+
+        public bool TryEquipSkeleton(string skeletonId)
+        {
+            var skel = Database.GetSkeleton(skeletonId);
+            if (skel == null || skel.id != skeletonId || !IsSkeletonOwned(skeletonId)) return false;
+            Save.equippedSkeletonId = skeletonId;
+            return true;
+        }
+
+        public bool TryUpgradeSkeleton(string skeletonId)
+        {
+            var skel = Database.GetSkeleton(skeletonId);
+            if (skel == null || skel.id != skeletonId || !IsSkeletonOwned(skeletonId)) return false;
+            int currentLvl = Save.GetPartLevel(skeletonId);
+            if (currentLvl >= MaxPartLevel) return false;
+
+            int scrapCost = skel.GetUpgradeScrapCost(currentLvl);
+            int shardCost = skel.GetUpgradeShardsCost(currentLvl);
+            if (Save.scrapCredits < scrapCost || Save.gearShards < shardCost) return false;
+
+            Save.scrapCredits -= scrapCost;
+            Save.gearShards -= shardCost;
+            Save.SetPartLevel(skeletonId, currentLvl + 1);
+            Save.totalUpgradesPerformed++;
+            return true;
+        }
 
         public bool TryBuyPart(string partId, bool autoEquip = true)
         {
@@ -163,6 +243,33 @@ namespace IronKnuckle.Core
             Save.scrapCredits -= scrapCost;
             Save.gearShards -= shardCost;
             Save.SetPartLevel(partId, currentLvl + 1);
+            Save.totalUpgradesPerformed++;
+            return true;
+        }
+
+        public static WeightClass GetWeightClass(RobotStats stats)
+        {
+            float massScore = stats.maxHp + stats.defense * 3.2f;
+            if (massScore >= 520f) return WeightClass.Heavy;
+            if (massScore >= 360f) return WeightClass.Medium;
+            return WeightClass.Light;
+        }
+
+        public bool TrySalvagePart(string partId, out int scrapOut, out int shardsOut)
+        {
+            scrapOut = 0;
+            shardsOut = 0;
+            var part = Database.GetPart(partId);
+            if (part == null || !IsPartOwned(partId)) return false;
+            if (Save.GetEquippedPartId(part.slot) == partId) return false;
+            if (part.buyCostScrap == 0) return false; // Protect starter parts
+
+            int lvl = Save.GetPartLevel(partId);
+            scrapOut = Mathf.Max(65, Mathf.RoundToInt(part.buyCostScrap * 0.45f) + (lvl - 1) * 45);
+            shardsOut = 2 + (int)part.rarity * 2 + (lvl - 1) * 2;
+            Save.ownedPartIds.Remove(partId);
+            Save.scrapCredits += scrapOut;
+            Save.gearShards += shardsOut;
             return true;
         }
 
@@ -185,6 +292,13 @@ namespace IronKnuckle.Core
                 }
             }
 
+            if (!string.IsNullOrEmpty(preset.skeletonId) && !IsSkeletonOwned(preset.skeletonId))
+            {
+                if (Save.ownedSkeletonIds == null) Save.ownedSkeletonIds = new List<string>();
+                Save.ownedSkeletonIds.Add(preset.skeletonId);
+                Save.SetPartLevel(preset.skeletonId, 1);
+            }
+
             if (!string.IsNullOrEmpty(preset.defaultColorSchemeId) && !IsColorOwned(preset.defaultColorSchemeId))
             {
                 Save.ownedColorIds.Add(preset.defaultColorSchemeId);
@@ -198,6 +312,11 @@ namespace IronKnuckle.Core
         {
             var preset = Database.GetPreset(presetId);
             if (preset == null || !IsPresetOwned(presetId)) return false;
+
+            if (!string.IsNullOrEmpty(preset.skeletonId) && IsSkeletonOwned(preset.skeletonId))
+            {
+                Save.equippedSkeletonId = preset.skeletonId;
+            }
 
             foreach (PartSlot slot in Enum.GetValues(typeof(PartSlot)))
             {
@@ -262,6 +381,7 @@ namespace IronKnuckle.Core
                 Save.savedLoadouts.Add(new CustomLoadoutSlot { slotName = $"BUILD {Save.savedLoadouts.Count + 1}" });
             }
             var s = Save.savedLoadouts[slotIndex];
+            s.skeletonId = Save.equippedSkeletonId;
             s.headId = Save.equippedHeadId;
             s.torsoId = Save.equippedTorsoId;
             s.leftArmId = Save.equippedLeftArmId;
@@ -277,6 +397,7 @@ namespace IronKnuckle.Core
         {
             if (Save.savedLoadouts == null || slotIndex < 0 || slotIndex >= Save.savedLoadouts.Count) return false;
             var s = Save.savedLoadouts[slotIndex];
+            if (!string.IsNullOrEmpty(s.skeletonId) && IsSkeletonOwned(s.skeletonId)) Save.equippedSkeletonId = s.skeletonId;
             if (IsPartOwned(s.headId)) Save.equippedHeadId = s.headId;
             if (IsPartOwned(s.torsoId)) Save.equippedTorsoId = s.torsoId;
             if (IsPartOwned(s.leftArmId)) Save.equippedLeftArmId = s.leftArmId;
@@ -291,6 +412,16 @@ namespace IronKnuckle.Core
 
         public void AutoEquipBestOwnedBuild()
         {
+            RobotSkeletonData bestSkel = null;
+            int bestSkelPwr = -1;
+            foreach (var sk in Database.skeletons)
+            {
+                if (sk == null || !IsSkeletonOwned(sk.id)) continue;
+                int pwr = sk.baseStats.ScaledForLevel(Save.GetPartLevel(sk.id)).ComputePowerRating();
+                if (pwr > bestSkelPwr) { bestSkelPwr = pwr; bestSkel = sk; }
+            }
+            if (bestSkel != null) Save.equippedSkeletonId = bestSkel.id;
+
             foreach (PartSlot slot in Enum.GetValues(typeof(PartSlot)))
             {
                 var candidates = Database.GetPartsBySlot(slot);
@@ -374,26 +505,52 @@ namespace IronKnuckle.Core
             return true;
         }
 
+        public class MatchRewardSummary
+        {
+            public int scrapEarned;
+            public int shardsEarned;
+            public int xpEarned;
+            public bool leveledUp;
+            public int newPilotLevel;
+            public string salvageHeadline;
+        }
+
         public void RecordMatchResult(bool playerWon, bool byKO, int stars, OpponentData opponent, out int scrapEarned, out int shardsEarned)
         {
+            var summary = RecordMatchResultDetailed(playerWon, byKO, stars, opponent, 0, 0);
+            scrapEarned = summary.scrapEarned;
+            shardsEarned = summary.shardsEarned;
+        }
+
+        public MatchRewardSummary RecordMatchResultDetailed(bool playerWon, bool byKO, int stars, OpponentData opponent, int sweetSpotsLanded, int countersLanded)
+        {
+            var summary = new MatchRewardSummary();
             Save.dailyMatchesPlayed++;
+            Save.contractCountersLanded += Mathf.Max(0, countersLanded);
+            Save.totalCountersAllTime += Mathf.Max(0, countersLanded);
+
             if (playerWon)
             {
                 Save.totalWins++;
                 Save.winStreak++;
+                Save.contractWinsScored++;
                 if (byKO)
                 {
                     Save.totalKOs++;
                     Save.dailyKOsScored++;
+                    Save.contractKOsScored++;
                 }
 
                 float streakMult = 1f + Mathf.Min(Save.winStreak - 1, 5) * 0.1f;
                 int baseScrap = opponent != null ? opponent.rewardScrap : 110;
                 int baseShards = opponent != null ? opponent.rewardShards : 6;
                 int koBonus = byKO ? Mathf.RoundToInt(baseScrap * 0.25f) : 0;
+                int skillBonusScrap = sweetSpotsLanded * 10 + countersLanded * 15;
 
-                scrapEarned = Mathf.RoundToInt((baseScrap + koBonus) * streakMult);
-                shardsEarned = baseShards + (byKO ? 2 : 0);
+                summary.scrapEarned = Mathf.RoundToInt((baseScrap + koBonus) * streakMult) + skillBonusScrap;
+                summary.shardsEarned = baseShards + (byKO ? 2 : 0) + (countersLanded >= 2 ? 1 : 0);
+                summary.xpEarned = (opponent != null ? (45 + opponent.leagueIndex * 22) : 38)
+                    + (byKO ? 24 : 0) + sweetSpotsLanded * 6 + countersLanded * 9;
 
                 if (opponent != null)
                 {
@@ -405,12 +562,132 @@ namespace IronKnuckle.Core
             else
             {
                 Save.winStreak = 0;
-                scrapEarned = opponent != null ? Mathf.Max(40, opponent.rewardScrap / 4) : 45;
-                shardsEarned = 2;
+                summary.scrapEarned = (opponent != null ? Mathf.Max(40, opponent.rewardScrap / 4) : 45)
+                    + sweetSpotsLanded * 6 + countersLanded * 8;
+                summary.shardsEarned = 2;
+                summary.xpEarned = 22 + sweetSpotsLanded * 4 + countersLanded * 6;
             }
 
-            Save.scrapCredits += scrapEarned;
-            Save.gearShards += shardsEarned;
+            Save.scrapCredits += summary.scrapEarned;
+            Save.gearShards += summary.shardsEarned;
+
+            // Pilot Rank XP & Level-Up (+2% HP / +1.5% ATK per Pilot Level above 1)
+            int prevLvl = Mathf.Max(1, Save.pilotLevel);
+            Save.pilotLevel = prevLvl;
+            Save.pilotXp += summary.xpEarned;
+            while (Save.pilotXp >= GetXpRequiredForNextLevel(Save.pilotLevel))
+            {
+                Save.pilotXp -= GetXpRequiredForNextLevel(Save.pilotLevel);
+                Save.pilotLevel++;
+            }
+            summary.leveledUp = Save.pilotLevel > prevLvl;
+            summary.newPilotLevel = Save.pilotLevel;
+
+            // Post-Match Salvage Crate: award an unowned Common/Rare part on decisive wins or milestones
+            bool triggerSalvage = playerWon && (byKO || stars >= 3 || (Save.totalWins % 3 == 0));
+            if (triggerSalvage && Database != null && Database.parts != null)
+            {
+                RobotPartData dropCandidate = null;
+                foreach (var p in Database.parts)
+                {
+                    if (p == null || IsPartOwned(p.id)) continue;
+                    if (p.rarity == PartRarity.Common || p.rarity == PartRarity.Rare)
+                    {
+                        dropCandidate = p;
+                        break;
+                    }
+                }
+                if (dropCandidate != null)
+                {
+                    Save.ownedPartIds.Add(dropCandidate.id);
+                    summary.salvageHeadline = $"SALVAGE CRATE UNLOCKED: {dropCandidate.displayName.ToUpperInvariant()} ({dropCandidate.slot})!";
+                }
+                else
+                {
+                    int bonusScrap = 75;
+                    Save.scrapCredits += bonusScrap;
+                    summary.scrapEarned += bonusScrap;
+                    summary.salvageHeadline = "SALVAGE CRATE: +75 DUPLICATE PART SCRAP!";
+                }
+            }
+
+            return summary;
+        }
+
+        private void GetContractTargetAndProgress(int index, out string label, out int progress, out int target, out int rewardScrap, out int rewardShards, out bool claimed)
+        {
+            int tier = Mathf.Max(1, Save.contractTier);
+            switch (index)
+            {
+                case 0:
+                    target = 3 + (tier - 1) * 2;
+                    progress = Mathf.Min(target, Save.contractCountersLanded);
+                    rewardScrap = 160 + (tier - 1) * 60;
+                    rewardShards = 8 + (tier - 1) * 3;
+                    label = $"CONTRACT T{tier}: Land {target} Counters ({progress}/{target}) -> +{rewardScrap} Scrap";
+                    claimed = Save.contract1Claimed;
+                    break;
+                case 1:
+                    target = 2 + (tier - 1);
+                    progress = Mathf.Min(target, Save.contractKOsScored);
+                    rewardScrap = 220 + (tier - 1) * 75;
+                    rewardShards = 12 + (tier - 1) * 4;
+                    label = $"CONTRACT T{tier}: Score {target} K.O.s ({progress}/{target}) -> +{rewardScrap} Scrap";
+                    claimed = Save.contract2Claimed;
+                    break;
+                default:
+                    target = 3 + (tier - 1) * 2;
+                    progress = Mathf.Min(target, Save.contractWinsScored);
+                    rewardScrap = 240 + (tier - 1) * 80;
+                    rewardShards = 14 + (tier - 1) * 4;
+                    label = $"CONTRACT T{tier}: Win {target} Bouts ({progress}/{target}) -> +{rewardScrap} Scrap";
+                    claimed = Save.contract3Claimed;
+                    break;
+            }
+        }
+
+        public string GetContractSummary(int index, out bool claimed)
+        {
+            GetContractTargetAndProgress(index, out string label, out _, out _, out _, out _, out claimed);
+            return claimed ? $"CONTRACT T{Mathf.Max(1, Save.contractTier)}: COMPLETED" : label;
+        }
+
+        public bool CanClaimContract(int index)
+        {
+            GetContractTargetAndProgress(index, out _, out int progress, out int target, out _, out _, out bool claimed);
+            return !claimed && progress >= target;
+        }
+
+        public bool TryClaimContract(int index)
+        {
+            if (!CanClaimContract(index)) return false;
+            GetContractTargetAndProgress(index, out _, out _, out _, out int rewardScrap, out int rewardShards, out _);
+
+            Save.scrapCredits += rewardScrap;
+            Save.gearShards += rewardShards;
+            Save.pilotXp += 35;
+            while (Save.pilotXp >= GetXpRequiredForNextLevel(Save.pilotLevel))
+            {
+                Save.pilotXp -= GetXpRequiredForNextLevel(Save.pilotLevel);
+                Save.pilotLevel++;
+            }
+
+            if (index == 0) Save.contract1Claimed = true;
+            else if (index == 1) Save.contract2Claimed = true;
+            else Save.contract3Claimed = true;
+
+            // Advance to next contract tier once all 3 contracts in current tier are claimed
+            if (Save.contract1Claimed && Save.contract2Claimed && Save.contract3Claimed)
+            {
+                Save.contractTier++;
+                Save.contractCountersLanded = 0;
+                Save.contractKOsScored = 0;
+                Save.contractWinsScored = 0;
+                Save.contract1Claimed = false;
+                Save.contract2Claimed = false;
+                Save.contract3Claimed = false;
+            }
+            return true;
         }
 
         public bool CanClaimDailyMission() => !Save.dailyMissionClaimed && Save.dailyMatchesPlayed >= 3;

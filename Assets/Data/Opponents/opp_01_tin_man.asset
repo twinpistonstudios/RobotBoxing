@@ -20,6 +20,7 @@ MonoBehaviour:
   isBoss: 0
   aiStyle: 0
   aiDifficulty: 0.2
+  skeletonId: skel_scrap_exo
   headPartId: head_crt_retro
   torsoPartId: torso_scrap
   leftArmPartId: larm_riveted

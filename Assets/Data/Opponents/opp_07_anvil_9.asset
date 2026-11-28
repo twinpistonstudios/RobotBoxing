@@ -20,11 +20,12 @@ MonoBehaviour:
   isBoss: 0
   aiStyle: 2
   aiDifficulty: 0.66
+  skeletonId: skel_sumo
   headPartId: head_horned
   torsoPartId: torso_anvil
   leftArmPartId: larm_shield
   rightArmPartId: rarm_piledriver
-  legsPartId: legs_tread
+  legsPartId: legs_centurion
   corePartId: core_pods
   partLevel: 3
   colorSchemeId: color_hazard

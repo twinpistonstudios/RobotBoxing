@@ -20,6 +20,7 @@ MonoBehaviour:
   isBoss: 0
   aiStyle: 3
   aiDifficulty: 0.52
+  skeletonId: skel_shogun
   headPartId: head_samurai
   torsoPartId: torso_shogun
   leftArmPartId: larm_mantis

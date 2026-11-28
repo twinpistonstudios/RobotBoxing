@@ -9,6 +9,9 @@ EditorBuildSettings:
     path: Assets/Scenes/MainMenu.unity
     guid: fbebba94aabb9d644b7a65c9f5d80369
   - enabled: 1
+    path: Assets/Scenes/WastelandHub.unity
+    guid: 127308db72e848e4eafa057666c14342
+  - enabled: 1
     path: Assets/Scenes/Garage.unity
     guid: be17ed749824b614590ca919dd77f189
   - enabled: 1

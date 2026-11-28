@@ -5,14 +5,14 @@ namespace IronKnuckle.UI
 {
     public static class UIThemeHelper
     {
-        public static readonly Color PanelDark = new Color(0.08f, 0.10f, 0.16f, 0.94f);
-        public static readonly Color PanelCard = new Color(0.13f, 0.16f, 0.24f, 0.96f);
-        public static readonly Color PrimaryCyan = new Color(0.15f, 0.78f, 0.98f, 1f);
-        public static readonly Color AccentGold = new Color(0.98f, 0.72f, 0.16f, 1f);
-        public static readonly Color AccentOrange = new Color(0.96f, 0.42f, 0.14f, 1f);
-        public static readonly Color AccentGreen = new Color(0.22f, 0.85f, 0.48f, 1f);
-        public static readonly Color AccentRed = new Color(0.92f, 0.25f, 0.28f, 1f);
-        public static readonly Color MutedSlate = new Color(0.28f, 0.33f, 0.44f, 1f);
+        public static readonly Color PanelDark = new Color(0.09f, 0.067f, 0.055f, 0.94f);
+        public static readonly Color PanelCard = new Color(0.14f, 0.105f, 0.086f, 0.95f);
+        public static readonly Color PrimaryCyan = new Color(0.18f, 0.72f, 0.66f, 1f);
+        public static readonly Color AccentGold = new Color(0.86f, 0.64f, 0.24f, 1f);
+        public static readonly Color AccentOrange = new Color(1.00f, 0.48f, 0.09f, 1f);
+        public static readonly Color AccentGreen = new Color(0.34f, 0.85f, 0.30f, 1f);
+        public static readonly Color AccentRed = new Color(0.88f, 0.20f, 0.18f, 1f);
+        public static readonly Color MutedSlate = new Color(0.24f, 0.20f, 0.17f, 1f);
 
         private static Font cachedFont;
         public static Font DefaultFont
@@ -67,9 +67,17 @@ namespace IronKnuckle.UI
             txt.fontStyle = style;
             txt.color = color ?? Color.white;
             txt.horizontalOverflow = HorizontalWrapMode.Wrap;
-            txt.verticalOverflow = VerticalWrapMode.Overflow;
+            txt.verticalOverflow = VerticalWrapMode.Truncate;
             txt.raycastTarget = false;
             return txt;
+        }
+
+        public static void ConfigureTextBestFit(Text txt, int minSize, int maxSize)
+        {
+            if (txt == null) return;
+            txt.resizeTextForBestFit = true;
+            txt.resizeTextMinSize = minSize;
+            txt.resizeTextMaxSize = maxSize;
         }
 
         public static Button CreateButton(string name, Transform parent, string label, Color bgColor, int fontSize = 24, Sprite sprite = null)
@@ -84,7 +92,8 @@ namespace IronKnuckle.UI
             btn.colors = colors;
 
             var txt = CreateText("Label", img.transform, label, fontSize, TextAnchor.MiddleCenter, Color.white, FontStyle.Bold);
-            StretchFull(txt.rectTransform, 8f);
+            StretchFull(txt.rectTransform, 6f);
+            ConfigureTextBestFit(txt, 11, Mathf.Max(14, fontSize));
             var outline = txt.gameObject.AddComponent<Outline>();
             outline.effectColor = new Color(0.05f, 0.06f, 0.1f, 0.85f);
             outline.effectDistance = new Vector2(1.5f, -1.5f);
@@ -98,6 +107,33 @@ namespace IronKnuckle.UI
             rt.anchorMax = Vector2.one;
             rt.offsetMin = new Vector2(padding, padding);
             rt.offsetMax = new Vector2(-padding, -padding);
+        }
+
+        public static void CreateStatBar(Transform parent, string label, Color fillCol, Sprite barBg, Sprite barFill, out Image fillOut, out Text valOut)
+        {
+            var row = CreateUIObject("Stat_" + label, parent);
+            row.AddComponent<LayoutElement>().preferredHeight = 20f;
+            var hlg = row.AddComponent<HorizontalLayoutGroup>();
+            hlg.spacing = 8f;
+            hlg.childControlWidth = true;
+            hlg.childControlHeight = true;
+            hlg.childForceExpandWidth = false;
+
+            var lbl = CreateText("Lbl", row.transform, label, 13, TextAnchor.MiddleLeft, new Color(0.75f, 0.86f, 0.98f));
+            lbl.gameObject.AddComponent<LayoutElement>().preferredWidth = 52f;
+
+            var track = CreatePanel("Track", row.transform, Color.white, barBg);
+            track.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1f;
+
+            var fill = CreatePanel("Fill", track.transform, fillCol, barFill);
+            StretchFull(fill.rectTransform, 2f);
+            fill.type = Image.Type.Filled;
+            fill.fillMethod = Image.FillMethod.Horizontal;
+            fill.fillAmount = 0.5f;
+            fillOut = fill;
+
+            valOut = CreateText("Val", row.transform, "100", 13, TextAnchor.MiddleRight, Color.white);
+            valOut.gameObject.AddComponent<LayoutElement>().preferredWidth = 44f;
         }
     }
 

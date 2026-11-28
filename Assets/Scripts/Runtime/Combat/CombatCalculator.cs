@@ -12,11 +12,29 @@ namespace IronKnuckle.Combat
         public bool wasDodged;
         public bool wasCrit;
         public bool wasCounter;
+        public bool wasSweetSpot;
         public bool brokeGuard;
+        public string comboFinisherName;
+        public ArmorZone hitZone;
+        public bool crackedArmor;
+        public bool wallSlammed;
     }
 
     public static class CombatCalculator
     {
+        public static ArmorZone GetHitZone(PunchType punch)
+        {
+            switch (punch)
+            {
+                case PunchType.LeftHook:
+                case PunchType.RightHook:
+                case PunchType.Uppercut:
+                    return ArmorZone.Head;
+                default:
+                    return ArmorZone.Torso;
+            }
+        }
+
         public static float GetPunchBaseMultiplier(PunchType punch, CombatAbilityData ability = null)
         {
             if ((punch == PunchType.Special1 || punch == PunchType.Special2) && ability != null)
@@ -47,7 +65,7 @@ namespace IronKnuckle.Combat
                 case PunchType.RightHook: return 16f;
                 case PunchType.Uppercut: return 24f;
                 case PunchType.Special1:
-                case PunchType.Special2: return 0f; // Uses Overdrive gauge
+                case PunchType.Special2: return 0f;
                 default: return 10f;
             }
         }
@@ -59,13 +77,13 @@ namespace IronKnuckle.Combat
             switch (punch)
             {
                 case PunchType.LeftJab: baseTime = 0.16f; break;
-                case PunchType.RightCross: baseTime = 0.24f; break;
+                case PunchType.RightCross: baseTime = 0.22f; break;
                 case PunchType.LeftHook:
-                case PunchType.RightHook: baseTime = 0.34f; break;
-                case PunchType.Uppercut: baseTime = 0.44f; break;
+                case PunchType.RightHook: baseTime = 0.29f; break;
+                case PunchType.Uppercut: baseTime = 0.36f; break;
                 case PunchType.Special1:
-                case PunchType.Special2: baseTime = 0.48f; break;
-                default: baseTime = 0.25f; break;
+                case PunchType.Special2: baseTime = 0.42f; break;
+                default: baseTime = 0.24f; break;
             }
             return baseTime * speedFactor;
         }
@@ -74,8 +92,6 @@ namespace IronKnuckle.Combat
         {
             if (defenderState != FighterState.SlipLeft && defenderState != FighterState.SlipRight)
                 return false;
-
-            // Straight punches & uppercuts can be slipped either way; hooks are best slipped opposite, but generous mobile timing allows slip either side except special AOEs
             if (punch == PunchType.Special2) return false;
             return true;
         }
@@ -91,9 +107,17 @@ namespace IronKnuckle.Combat
             float defenderGuardStability,
             float passiveCounterBonus,
             float critRoll01,
-            CombatAbilityData specialAbility = null)
+            CombatAbilityData specialAbility = null,
+            bool isSweetSpot = false,
+            float comboFinisherMult = 1f,
+            string comboFinisherName = null,
+            float chargeMult = 1f,
+            bool targetZoneCracked = false)
         {
-            var res = new HitResolution();
+            var res = new HitResolution
+            {
+                hitZone = defenderState == FighterState.Guarding ? ArmorZone.Arms : GetHitZone(punch)
+            };
 
             if (CanDodgePunch(punch, defenderState))
             {
@@ -110,20 +134,25 @@ namespace IronKnuckle.Combat
             float punchMult = GetPunchBaseMultiplier(punch, specialAbility);
             float comboMult = 1f + Mathf.Min(attackerCombo, 6) * 0.08f;
             float counterMult = attackerCounterWindow ? (1.65f + passiveCounterBonus) : 1f;
+            float sweetMult = isSweetSpot ? 1.18f : 1f;
+            float finisherMult = Mathf.Max(1f, comboFinisherMult);
+            float charged = Mathf.Clamp(chargeMult, 1f, 1.60f);
+            float armorWeakMult = targetZoneCracked ? 1.15f : 1f;
             bool isCrit = critRoll01 < Mathf.Clamp(attacker.critChance + (attackerCounterWindow ? 0.20f : 0f), 0f, 0.90f);
             float critMult = isCrit ? 1.50f : 1f;
 
-            // Defense mitigation curve
             float defMitigation = 100f / (100f + Mathf.Max(0f, defender.defense) * 1.4f);
-            float raw = Mathf.Max(4f, attacker.attack * punchMult * comboMult * counterMult * critMult * defMitigation);
+            float raw = Mathf.Max(4f, attacker.attack * punchMult * comboMult * counterMult * sweetMult * finisherMult * charged * armorWeakMult * critMult * defMitigation);
 
             res.wasCrit = isCrit;
             res.wasCounter = attackerCounterWindow;
+            res.wasSweetSpot = isSweetSpot;
+            res.comboFinisherName = comboFinisherName;
 
             if (defenderState == FighterState.Guarding)
             {
                 res.wasBlocked = true;
-                float guardBreakMult = 1f + (specialAbility != null ? specialAbility.guardBreakBonus : 0f);
+                float guardBreakMult = (1f + (specialAbility != null ? specialAbility.guardBreakBonus : 0f)) * charged;
                 float guardDmg = (18f + punchMult * 14f) * guardBreakMult;
                 res.guardDamage = guardDmg;
 

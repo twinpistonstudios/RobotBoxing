@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5434e96c847a4e0419ba1442c7858a35, type: 3}
+  m_Name: skel_sumo
+  m_EditorClassIdentifier: IronKnuckle.Runtime::IronKnuckle.Data.RobotSkeletonData
+  id: skel_sumo
+  displayName: Sumo Anchor Frame
+  archetype: Wide Tank
+  description: Ultra-wide stance pelvis maximizing guard stability against heavy hooks.
+  rarity: 1
+  brand: 2
+  pelvisMesh: {fileID: -2432090755550338912, guid: 38e16f7229e40744f943bd262cab0973, type: 3}
+  shoulderMesh: {fileID: -2432090755550338912, guid: df24321f6e1ea5845b47b81e639814c2, type: 3}
+  upperArmMesh: {fileID: -2432090755550338912, guid: 06b9a770101be3541b6c6907ece6452d, type: 3}
+  icon: {fileID: 21300000, guid: 26d08e1eb377f834687a6dd4aafec06e, type: 3}
+  pelvisHeight: 0.83
+  shoulderWidth: 0.56
+  shoulderHeight: 0.64
+  upperArmLength: 0.43
+  legSpacing: 0.28
+  headHeight: 0.84
+  overallScale: 1.05
+  baseStats:
+    maxHp: 82
+    attack: 10
+    speed: 1
+    defense: 16
+    stamina: 12
+    critChance: 0.02
+    overdriveGain: 4
+  buyCostScrap: 290
+  upgradeBaseScrap: 120
+  upgradeBaseShards: 8

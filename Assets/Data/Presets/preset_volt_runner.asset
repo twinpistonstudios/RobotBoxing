@@ -18,6 +18,7 @@ MonoBehaviour:
   archetype: Speed / Overdrive
   buyCostScrap: 620
   isStarter: 0
+  skeletonId: skel_volt_runner
   headPartId: head_cyclops
   torsoPartId: torso_turbine
   leftArmPartId: larm_shock

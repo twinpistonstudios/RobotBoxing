@@ -20,14 +20,15 @@ MonoBehaviour:
   isBoss: 0
   aiStyle: 0
   aiDifficulty: 0.72
-  headPartId: head_arachnid
-  torsoPartId: torso_furnace
-  leftArmPartId: larm_jackhammer
+  skeletonId: skel_furnace
+  headPartId: head_gladiator
+  torsoPartId: torso_v8engine
+  leftArmPartId: larm_drill
   rightArmPartId: rarm_magma
   legsPartId: legs_jetboot
-  corePartId: core_fusion
+  corePartId: core_nitro_tanks
   partLevel: 4
-  colorSchemeId: color_magma
+  colorSchemeId: color_sunset
   specialAbilityId: ability_magma_haymaker
   rewardScrap: 540
   rewardShards: 28

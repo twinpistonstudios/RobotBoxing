@@ -4,28 +4,39 @@ Shader "IronKnuckle/StylizedRobotToon"
     {
         [Header(Base Settings)]
         _BaseMap ("Base Texture", 2D) = "white" {}
-        _BaseColor ("Base Color", Color) = (0.2, 0.55, 0.95, 1)
-        _ShadeTint ("Shadow Tint", Color) = (0.42, 0.48, 0.66, 1)
-        _Steps ("Shading Steps", Range(1, 5)) = 3
+        _BaseColor ("Base Color", Color) = (0.58, 0.34, 0.22, 1)
+        _ShadeTint ("Shadow Tint", Color) = (0.34, 0.25, 0.20, 1)
+        _Steps ("Shading Steps", Range(1, 5)) = 4
 
-        [Header(Normal Map)]
+        [Header(Normal and Surface Mask Maps)]
         _BumpMap ("Normal Map", 2D) = "bump" {}
-        _BumpScale ("Normal Strength", Range(0.0, 2.0)) = 0.85
+        _BumpScale ("Normal Strength", Range(0.0, 2.0)) = 1.35
+        _MaskMap ("Surface Mask (R:AO G:Spec B:Emis A:Wear)", 2D) = "white" {}
+        _AOStrength ("Crevice AO Strength", Range(0.0, 1.0)) = 0.85
+        _EdgeWearBoost ("Edge Wear Highlight", Range(0.0, 1.0)) = 0.55
+
+        [Header(Vertical Value Gradient)]
+        _TopTint ("Vertical Top Tint", Color) = (1.06, 0.98, 0.90, 1)
+        _BottomTint ("Vertical Bottom Tint", Color) = (0.58, 0.42, 0.32, 1)
+        _GradStrength ("Vertical Gradient Strength", Range(0.0, 1.0)) = 0.48
 
         [Header(Stylized Specular and Rim)]
-        _SpecColor ("Specular Color", Color) = (1, 1, 1, 1)
-        _SpecSmoothness ("Specular Threshold", Range(0.45, 0.99)) = 0.86
-        _MetallicSpec ("Specular Boost", Range(0.0, 2.5)) = 0.75
-        _RimColor ("Rim Color", Color) = (0.4, 0.9, 1, 1)
-        _RimPower ("Rim Power", Range(0.5, 8.0)) = 3.0
-        _RimIntensity ("Rim Intensity", Range(0.0, 2.0)) = 0.75
+        _SpecColor ("Specular Color", Color) = (1.0, 0.92, 0.80, 1)
+        _SpecSmoothness ("Specular Threshold", Range(0.45, 0.99)) = 0.82
+        _MetallicSpec ("Specular Boost", Range(0.0, 2.5)) = 0.95
+        _HorizonSheenColor ("Metal Horizon Reflection", Color) = (0.95, 0.56, 0.22, 1)
+        _RimColor ("Rim Color", Color) = (1.0, 0.55, 0.18, 1)
+        _RimSecondaryColor ("Warm Secondary Rim", Color) = (1.0, 0.36, 0.10, 1)
+        _RimPower ("Rim Power", Range(0.5, 8.0)) = 2.8
+        _RimIntensity ("Rim Intensity", Range(0.0, 2.0)) = 0.80
 
         [Header(Emission and Impact Flash)]
         [HDR] _EmissionColor ("Emission Color", Color) = (0, 0, 0, 1)
+        [HDR] _PatternEmissionColor ("Pattern Emission Color", Color) = (0, 0, 0, 1)
         _HitFlash ("Hit Flash", Range(0, 1)) = 0.0
 
         [Header(Outline)]
-        _OutlineColor ("Outline Color", Color) = (0.04, 0.05, 0.08, 1)
+        _OutlineColor ("Outline Color", Color) = (0.04, 0.025, 0.02, 1)
         _OutlineWidth ("Outline Width", Range(0.0, 0.04)) = 0.011
     }
 
@@ -59,17 +70,26 @@ Shader "IronKnuckle/StylizedRobotToon"
             CBUFFER_START(UnityPerMaterial)
                 float4 _BaseMap_ST;
                 float4 _BumpMap_ST;
+                float4 _MaskMap_ST;
                 half4 _BaseColor;
                 half4 _ShadeTint;
                 float _Steps;
                 float _BumpScale;
+                float _AOStrength;
+                float _EdgeWearBoost;
+                half4 _TopTint;
+                half4 _BottomTint;
+                float _GradStrength;
                 half4 _SpecColor;
                 float _SpecSmoothness;
                 float _MetallicSpec;
+                half4 _HorizonSheenColor;
                 half4 _RimColor;
+                half4 _RimSecondaryColor;
                 float _RimPower;
                 float _RimIntensity;
                 half4 _EmissionColor;
+                half4 _PatternEmissionColor;
                 float _HitFlash;
                 half4 _OutlineColor;
                 float _OutlineWidth;
@@ -132,21 +152,32 @@ Shader "IronKnuckle/StylizedRobotToon"
             SAMPLER(sampler_BaseMap);
             TEXTURE2D(_BumpMap);
             SAMPLER(sampler_BumpMap);
+            TEXTURE2D(_MaskMap);
+            SAMPLER(sampler_MaskMap);
 
             CBUFFER_START(UnityPerMaterial)
                 float4 _BaseMap_ST;
                 float4 _BumpMap_ST;
+                float4 _MaskMap_ST;
                 half4 _BaseColor;
                 half4 _ShadeTint;
                 float _Steps;
                 float _BumpScale;
+                float _AOStrength;
+                float _EdgeWearBoost;
+                half4 _TopTint;
+                half4 _BottomTint;
+                float _GradStrength;
                 half4 _SpecColor;
                 float _SpecSmoothness;
                 float _MetallicSpec;
+                half4 _HorizonSheenColor;
                 half4 _RimColor;
+                half4 _RimSecondaryColor;
                 float _RimPower;
                 float _RimIntensity;
                 half4 _EmissionColor;
+                half4 _PatternEmissionColor;
                 float _HitFlash;
                 half4 _OutlineColor;
                 float _OutlineWidth;
@@ -167,6 +198,7 @@ Shader "IronKnuckle/StylizedRobotToon"
                 float3 normalWS    : TEXCOORD1;
                 float4 tangentWS   : TEXCOORD2;
                 float2 uv          : TEXCOORD3;
+                float  localY      : TEXCOORD4;
             };
 
             Varyings vert(Attributes input)
@@ -180,13 +212,32 @@ Shader "IronKnuckle/StylizedRobotToon"
                 real sign = input.tangentOS.w * GetOddNegativeScale();
                 output.tangentWS = float4(normalInput.tangentWS, sign);
                 output.uv = TRANSFORM_TEX(input.uv, _BaseMap);
+                output.localY = input.positionOS.y;
                 return output;
             }
 
             half4 frag(Varyings input) : SV_Target
             {
                 half4 tex = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, input.uv);
+                half4 mask = SAMPLE_TEXTURE2D(_MaskMap, sampler_MaskMap, input.uv);
                 half3 albedo = tex.rgb * _BaseColor.rgb;
+
+                half ao = lerp(1.0, mask.r, _AOStrength);
+                half specMask = mask.g;
+                half emisMask = mask.b;
+                half wear = mask.a;
+
+                // Crevice iron-oxide rust & oil grime accumulation inside recessed joints/seams
+                half rustWeight = saturate((1.0 - mask.r) * 1.45 + (1.0 - specMask) * 0.25);
+                half3 rustColor = half3(0.26, 0.11, 0.05);
+                albedo = lerp(albedo, lerp(albedo * 0.45, rustColor, 0.72), rustWeight * 0.70);
+
+                // Subtle hammered scrap-metal micro-grit so flat surfaces never read like smooth plastic
+                float grit = frac(sin(dot(floor(input.positionWS * 64.0), float3(12.9898, 78.233, 37.719))) * 43758.5453);
+                albedo *= lerp(0.92, 1.07, grit * (1.0 - specMask * 0.55));
+
+                half3 vGrad = lerp(_BottomTint.rgb, _TopTint.rgb, saturate(input.localY * 0.85 + 0.55));
+                albedo *= lerp(half3(1.0, 1.0, 1.0), vGrad, _GradStrength) * ao;
 
                 half4 packedNormal = SAMPLE_TEXTURE2D(_BumpMap, sampler_BumpMap, input.uv);
                 half3 normalTS = UnpackNormalScale(packedNormal, _BumpScale);
@@ -200,32 +251,48 @@ Shader "IronKnuckle/StylizedRobotToon"
                 float4 shadowCoord = TransformWorldToShadowCoord(input.positionWS);
                 Light mainLight = GetMainLight(shadowCoord);
 
-                // Half-Lambert quantized cel-shading
+                // Half-Lambert anti-aliased gritty forged-metal cel ramp
                 float ndotl = dot(N, mainLight.direction) * 0.5 + 0.5;
-                ndotl *= lerp(0.55, 1.0, mainLight.shadowAttenuation);
+                ndotl *= lerp(0.54, 1.0, mainLight.shadowAttenuation);
 
-                float stepsSafe = max(_Steps, 2.0);
-                float band = saturate(floor(ndotl * stepsSafe) / (stepsSafe - 1.0));
+                float stepsSafe = max(_Steps, 3.0);
+                float scaled = ndotl * stepsSafe;
+                float bandIdx = floor(scaled);
+                float edgeAA = smoothstep(0.88, 1.0, frac(scaled));
+                float band = saturate((bandIdx + edgeAA) / (stepsSafe - 1.0));
+
+                // Exposed bare-steel gleam along hammered battle scratches & edges
+                half3 bareSteel = half3(0.76, 0.73, 0.68);
+                albedo = lerp(albedo, bareSteel, saturate(wear * _EdgeWearBoost * 0.48)) + wear * (_EdgeWearBoost * 0.16) * max(band, 0.35);
 
                 half3 shaded = albedo * _ShadeTint.rgb;
                 half3 litColor = lerp(shaded, albedo, band) * mainLight.color;
 
-                // Crisp stylized metallic specular band
+                // Dual-tier metallic specular suppressed in oxidized rust areas + hot desert horizon sheen
                 float3 H = normalize(mainLight.direction + V);
                 float ndoth = saturate(dot(N, H));
-                float specBand = smoothstep(_SpecSmoothness, _SpecSmoothness + 0.03, ndoth) * band;
-                half3 spec = specBand * _SpecColor.rgb * _MetallicSpec;
+                float metalGloss = saturate(specMask * (1.0 - rustWeight * 0.55));
+                float specBand = smoothstep(_SpecSmoothness, _SpecSmoothness + 0.035, ndoth) * band;
+                float softSheen = smoothstep(_SpecSmoothness - 0.22, _SpecSmoothness - 0.05, ndoth) * band * 0.28;
+                float reflY = reflect(-V, N).y;
+                float horizonSheen = smoothstep(-0.08, 0.14, reflY) * (1.0 - smoothstep(0.18, 0.42, reflY)) * metalGloss * 0.34 * saturate(_MetallicSpec * 0.85);
+                half3 spec = (specBand + softSheen) * _SpecColor.rgb * _MetallicSpec * metalGloss + horizonSheen * _HorizonSheenColor.rgb;
 
-                // Lit-side rim light
+                // Warm wasteland rim lighting
                 float rimFactor = 1.0 - saturate(dot(N, V));
-                float rim = pow(rimFactor, _RimPower) * max(band, 0.25);
-                half3 rimCol = rim * _RimColor.rgb * _RimIntensity;
+                float rim = pow(rimFactor, _RimPower) * max(band, 0.32);
+                float warmRimMask = saturate(dot(N, normalize(float3(0.65, -0.20, 0.72))) * 0.5 + 0.5);
+                float warmRim = pow(rimFactor, _RimPower + 0.6) * warmRimMask * 0.68;
+                half3 rimCol = (rim * _RimColor.rgb + warmRim * _RimSecondaryColor.rgb) * _RimIntensity;
 
-                // Ambient fill
-                half3 ambient = SampleSH(N) * albedo * 0.35;
+                // Trilight ambient fill + furnace emission
+                half hemi = saturate(N.y * 0.5 + 0.5);
+                half3 studioFill = lerp(_BottomTint.rgb * 0.16, _TopTint.rgb * 0.24, hemi) * albedo;
+                half3 ambient = SampleSH(N) * albedo * 0.32 + studioFill;
+                half3 patternGlow = _PatternEmissionColor.rgb * emisMask;
 
-                half3 finalRgb = litColor + spec + rimCol + ambient + _EmissionColor.rgb;
-                finalRgb = lerp(finalRgb, half3(1.0, 0.96, 0.85), saturate(_HitFlash));
+                half3 finalRgb = litColor + spec + rimCol + ambient + _EmissionColor.rgb + patternGlow;
+                finalRgb = lerp(finalRgb, half3(1.0, 0.94, 0.80), saturate(_HitFlash));
 
                 return half4(finalRgb, 1.0);
             }

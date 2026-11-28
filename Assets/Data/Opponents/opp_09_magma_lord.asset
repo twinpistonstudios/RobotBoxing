@@ -20,6 +20,7 @@ MonoBehaviour:
   isBoss: 1
   aiStyle: 2
   aiDifficulty: 0.8
+  skeletonId: skel_dreadnought
   headPartId: head_overlord
   torsoPartId: torso_vault
   leftArmPartId: larm_magma

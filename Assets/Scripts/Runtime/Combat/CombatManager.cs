@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using IronKnuckle.Core;
 using IronKnuckle.Data;
 using IronKnuckle.Robot;
@@ -7,6 +8,19 @@ using UnityEngine;
 
 namespace IronKnuckle.Combat
 {
+    public class MatchFightStats
+    {
+        public int punchesThrown;
+        public int punchesLanded;
+        public int maxCombo;
+        public int countersLanded;
+        public int parriesLanded;
+        public int sweetSpotsLanded;
+        public int comboFinishersLanded;
+        public int damageDealt;
+        public string roundScoreSummary = "";
+    }
+
     public class CombatManager : MonoBehaviour
     {
         public Transform playerSpawn;
@@ -17,16 +31,32 @@ namespace IronKnuckle.Combat
         public EnemyAIController enemyAI;
         public CombatVFXManager vfxManager;
         public CombatCameraController cameraController;
+        public ArenaStageController stageController;
         public FightHUD fightHUD;
 
         public int CurrentRound { get; private set; } = 1;
         public float RoundTimer { get; private set; } = 60f;
         public bool MatchActive { get; private set; }
         public bool IsPaused { get; private set; }
+        public float CrowdHype { get; private set; }
+        public bool IsHypeOverload => CrowdHype >= 85f;
 
         private OpponentData activeOpponentData;
         private bool awaitingKnockdownRecovery;
         private int knockdownTapProgress;
+        private int matchSweetSpots;
+        private int matchCounters;
+        private bool wasHypeOverload;
+
+        // Per-round telemetry & Cornerman tactical pit-stop
+        private readonly MatchFightStats fightStats = new MatchFightStats();
+        private readonly List<string> roundScores = new List<string>();
+        private float roundPlayerDmg;
+        private float roundOppDmg;
+        private int roundPlayerKDs;
+        private int roundOppKDs;
+        private int pendingCornerChoice = -1;
+
         private const int KnockdownTapsRequired = 12;
 
         private void Start()
@@ -40,6 +70,7 @@ namespace IronKnuckle.Combat
         {
             var gm = GameManager.Instance;
             if (gm == null || gm.Database == null) return;
+            stageController?.ApplyTheme(gm.SelectedArenaTheme);
             var db = gm.Database;
             var save = gm.SaveData;
 
@@ -51,7 +82,7 @@ namespace IronKnuckle.Combat
                 save.equippedHeadId, save.equippedTorsoId,
                 save.equippedLeftArmId, save.equippedRightArmId,
                 save.equippedLegsId, save.equippedCoreId,
-                save.equippedColorId, save.equippedFinishIndex);
+                save.equippedColorId, save.equippedFinishIndex, save.equippedSkeletonId);
 
             var pStats = gm.Progression.ComputePlayerTotalStats();
             var sp1 = db.GetAbility(save.equippedSpecial1Id);
@@ -59,41 +90,52 @@ namespace IronKnuckle.Combat
             var passive = db.GetAbility(save.equippedPassiveId);
 
             playerFighter.InitializeFighter("IRON CHALLENGER", true, pStats, sp1, sp2, passive);
+            playerFighter.MovementSpeedMultiplier = 1f;
             playerFighter.Opponent = opponentFighter;
 
             // Build Opponent Robot
             var oBuilder = opponentFighter.GetComponent<RobotBuilder>();
-            if (activeOpponentData != null)
+            if (activeOpponentData != null && !gm.IsQuickSparring)
             {
                 oBuilder.ApplyLoadout(db,
                     activeOpponentData.headPartId, activeOpponentData.torsoPartId,
                     activeOpponentData.leftArmPartId, activeOpponentData.rightArmPartId,
                     activeOpponentData.legsPartId, activeOpponentData.corePartId,
-                    activeOpponentData.colorSchemeId);
+                    activeOpponentData.colorSchemeId, 0, activeOpponentData.skeletonId);
 
                 var oStats = gm.Progression.ComputeStatsForLoadout(
                     activeOpponentData.headPartId, activeOpponentData.torsoPartId,
                     activeOpponentData.leftArmPartId, activeOpponentData.rightArmPartId,
                     activeOpponentData.legsPartId, activeOpponentData.corePartId,
-                    activeOpponentData.partLevel);
+                    activeOpponentData.partLevel, null, activeOpponentData.skeletonId);
 
                 var oSpecial = db.GetAbility(activeOpponentData.specialAbilityId);
                 opponentFighter.InitializeFighter(activeOpponentData.fighterName.ToUpperInvariant(), false, oStats, oSpecial, null, null);
-                enemyAI.Configure(activeOpponentData.aiStyle, activeOpponentData.aiDifficulty);
+                enemyAI.Configure(activeOpponentData.aiStyle, activeOpponentData.aiDifficulty, false);
             }
             else
             {
-                opponentFighter.InitializeFighter("SCRAPBOT", false, pStats, null, null, null);
+                var sparStats = pStats;
+                sparStats.maxHp = Mathf.Max(260f, pStats.maxHp);
+                opponentFighter.InitializeFighter("SPARRING BOT", false, sparStats, null, null, null);
+                enemyAI.Configure(AIStyle.OutBoxer, 0.25f, true);
             }
 
             opponentFighter.Opponent = playerFighter;
 
+            playerFighter.OnPunchSwung += HandlePunchSwung;
+            opponentFighter.OnPunchSwung += HandlePunchSwung;
             playerFighter.OnAttackLanded += HandleAttackLanded;
             opponentFighter.OnAttackLanded += HandleAttackLanded;
             playerFighter.OnKnockedDown += HandleFighterKnockedDown;
             opponentFighter.OnKnockedDown += HandleFighterKnockedDown;
             playerFighter.OnOverheated += HandleOverheated;
             opponentFighter.OnOverheated += HandleOverheated;
+            playerFighter.OnFighterDashed += HandleFighterDashed;
+            opponentFighter.OnFighterDashed += HandleFighterDashed;
+            playerFighter.OnWallSlam += HandleWallSlam;
+            opponentFighter.OnWallSlam += HandleWallSlam;
+            if (cameraController != null) cameraController.playerFighter = playerFighter;
 
             if (fightHUD != null)
             {
@@ -108,6 +150,21 @@ namespace IronKnuckle.Combat
             float dt = Time.deltaTime;
             playerFighter.TickCombat(dt);
             opponentFighter.TickCombat(dt);
+
+            vfxManager?.TickFighterDamageWear(playerFighter, 0, dt);
+            vfxManager?.TickFighterDamageWear(opponentFighter, 1, dt);
+
+            // Crowd Hype momentum decay & Hype Overload buff
+            CrowdHype = Mathf.Max(0f, CrowdHype - 3.5f * dt);
+            bool hypeNow = IsHypeOverload;
+            if (hypeNow && !wasHypeOverload)
+            {
+                AudioManager.Instance?.PlaySFX("sfx_crowd_cheer", 0.9f, 0.04f);
+                fightHUD?.ShowBanner("HYPE OVERLOAD! +STAMINA", 1.1f);
+            }
+            wasHypeOverload = hypeNow;
+            playerFighter.HypeStaminaRegenMult = hypeNow ? 1.35f : 1f;
+            playerFighter.HypeOverdriveMult = hypeNow ? 1.20f : 1f;
 
             if (!awaitingKnockdownRecovery)
             {
@@ -143,59 +200,170 @@ namespace IronKnuckle.Combat
             }
         }
 
+        private void HandlePunchSwung(FighterController attacker, PunchType punch)
+        {
+            if (attacker == playerFighter && punch != PunchType.Special1 && punch != PunchType.Special2)
+            {
+                fightStats.punchesThrown++;
+            }
+
+            float pitch = (punch == PunchType.LeftJab || punch == PunchType.RightCross)
+                ? 1.18f
+                : (punch == PunchType.LeftHook || punch == PunchType.RightHook ? 0.95f : 0.80f);
+            AudioManager.Instance?.PlaySFXWithPitch("sfx_whoosh", 0.52f, pitch, 0.05f);
+        }
+
+        private void AddCrowdHype(float delta)
+        {
+            CrowdHype = Mathf.Clamp(CrowdHype + delta, 0f, 100f);
+        }
+
         private void HandleAttackLanded(FighterController attacker, FighterController defender, PunchType punch, HitResolution res)
         {
             Vector3 hitPos = defender.Builder != null && defender.Builder.HeadPivot != null
                 ? defender.Builder.HeadPivot.position + Vector3.up * 0.1f
                 : defender.transform.position + Vector3.up * 1.5f;
 
+            Vector3 punchDir = defender.transform.position - attacker.transform.position;
+            punchDir.y = 0f;
+
             if (res.wasDodged)
             {
+                if (defender == playerFighter)
+                {
+                    matchCounters++;
+                    fightStats.countersLanded++;
+                    AddCrowdHype(10f);
+                    vfxManager?.TriggerHitstop(0.22f, 0.28f);
+                }
                 AudioManager.Instance?.PlaySFX("sfx_dodge");
-                vfxManager?.SpawnFloatingText(hitPos, "SLIP! COUNTER!", new Color(0.25f, 0.95f, 1f), 1.05f);
+                vfxManager?.SpawnShockwaveRing(hitPos, new Color(0.25f, 0.95f, 1f), 1.9f);
+                vfxManager?.SpawnFloatingText(hitPos, "SLIP! COUNTER!", new Color(0.25f, 0.95f, 1f), 1.15f);
                 return;
             }
 
             if (res.wasParried)
             {
+                if (defender == playerFighter)
+                {
+                    matchCounters++;
+                    fightStats.countersLanded++;
+                    fightStats.parriesLanded++;
+                    AddCrowdHype(15f);
+                    vfxManager?.TriggerHitstop(0.24f, 0.25f);
+                }
+                else
+                {
+                    vfxManager?.TriggerHitstop(0.09f, 0.06f);
+                }
                 AudioManager.Instance?.PlaySFX("sfx_parry");
-                vfxManager?.SpawnImpactSparks(hitPos, new Color(0.4f, 0.95f, 1f), 20);
+                vfxManager?.SpawnImpactSparks(hitPos, new Color(0.4f, 0.95f, 1f), 22);
+                vfxManager?.SpawnShockwaveRing(hitPos, new Color(0.3f, 1f, 0.9f), 2.4f);
                 vfxManager?.SpawnFloatingText(hitPos, "PARRY!", new Color(0.3f, 1f, 0.9f), 1.25f);
-                vfxManager?.TriggerHitstop(0.08f, 0.05f);
-                cameraController?.AddTrauma(0.35f, 3f);
+                cameraController?.AddDirectionalKick(-punchDir, 0.38f, 3.2f);
                 return;
+            }
+
+            if (res.crackedArmor)
+            {
+                vfxManager?.SpawnFloatingText(hitPos + Vector3.up * 0.35f, $"{res.hitZone.ToString().ToUpperInvariant()} ARMOR CRACKED!", new Color(1f, 0.52f, 0.14f), 1.05f);
             }
 
             if (res.wasBlocked)
             {
                 AudioManager.Instance?.PlaySFX(res.brokeGuard ? "sfx_hit_heavy" : "sfx_block");
-                vfxManager?.SpawnImpactSparks(hitPos, res.brokeGuard ? new Color(1f, 0.3f, 0.2f) : new Color(0.6f, 0.8f, 1f), 12);
+                if (res.brokeGuard && attacker == playerFighter) AddCrowdHype(12f);
+                vfxManager?.SpawnImpactSparks(hitPos, res.brokeGuard ? new Color(1f, 0.3f, 0.2f) : new Color(0.6f, 0.8f, 1f), res.brokeGuard ? 22 : 12);
+                if (res.brokeGuard) vfxManager?.SpawnShockwaveRing(hitPos, new Color(1f, 0.3f, 0.2f), 2.5f);
                 vfxManager?.SpawnFloatingText(hitPos, res.brokeGuard ? "GUARD BREAK!" : $"BLOCK -{Mathf.RoundToInt(res.finalDamage)}",
                     res.brokeGuard ? new Color(1f, 0.35f, 0.2f) : new Color(0.75f, 0.85f, 1f), res.brokeGuard ? 1.25f : 0.85f);
-                cameraController?.AddTrauma(res.brokeGuard ? 0.5f : 0.16f);
+                cameraController?.AddDirectionalKick(punchDir, res.brokeGuard ? 0.52f : 0.16f, res.brokeGuard ? 3.5f : 0f);
                 return;
             }
 
-            bool isHeavy = res.wasCrit || res.wasCounter || punch == PunchType.Uppercut || punch == PunchType.Special1 || punch == PunchType.Special2;
-            AudioManager.Instance?.PlaySFX(res.wasCrit ? "sfx_hit_crit" : (isHeavy ? "sfx_hit_heavy" : "sfx_hit_light"));
+            bool hasFinisher = !string.IsNullOrEmpty(res.comboFinisherName);
 
-            Color sparkCol = res.wasCrit ? new Color(1f, 0.85f, 0.15f) : (res.wasCounter ? new Color(0.2f, 0.95f, 1f) : new Color(1f, 0.55f, 0.15f));
-            vfxManager?.SpawnImpactSparks(hitPos, sparkCol, isHeavy ? 24 : 14);
-
-            string label = $"-{Mathf.RoundToInt(res.finalDamage)}";
-            if (res.wasCounter) label = $"COUNTER! {label}";
-            else if (res.wasCrit) label = $"CRIT! {label}";
-            vfxManager?.SpawnFloatingText(hitPos, label, sparkCol, isHeavy ? 1.25f : 0.95f);
-
-            if (isHeavy)
+            if (attacker == playerFighter)
             {
-                vfxManager?.TriggerHitstop(res.wasCrit ? 0.085f : 0.055f, 0.08f);
-                cameraController?.AddTrauma(0.55f, 4.5f);
+                fightStats.punchesLanded++;
+                fightStats.maxCombo = Mathf.Max(fightStats.maxCombo, playerFighter.ComboCount);
+                fightStats.damageDealt += Mathf.RoundToInt(res.finalDamage);
+                roundPlayerDmg += res.finalDamage;
+
+                if (res.wasSweetSpot)
+                {
+                    matchSweetSpots++;
+                    fightStats.sweetSpotsLanded++;
+                }
+                if (res.wasCounter)
+                {
+                    matchCounters++;
+                    fightStats.countersLanded++;
+                }
+                if (hasFinisher)
+                {
+                    fightStats.comboFinishersLanded++;
+                }
+
+                AddCrowdHype(7f + (res.wasSweetSpot ? 5f : 0f) + (res.wasCounter ? 8f : 0f) + (hasFinisher ? 14f : 0f));
             }
             else
             {
-                cameraController?.AddTrauma(0.22f, 1.5f);
+                roundOppDmg += res.finalDamage;
+                AddCrowdHype(-10f);
             }
+
+            bool isHeavy = hasFinisher || res.wasCrit || res.wasCounter || punch == PunchType.Uppercut || punch == PunchType.Special1 || punch == PunchType.Special2;
+            AudioManager.Instance?.PlayLayeredImpact(isHeavy, res.wasCrit || hasFinisher);
+
+            Color sparkCol = hasFinisher
+                ? new Color(1f, 0.72f, 0.12f)
+                : (res.wasCrit
+                    ? new Color(1f, 0.85f, 0.15f)
+                    : (res.wasCounter
+                        ? new Color(0.2f, 0.95f, 1f)
+                        : (res.wasSweetSpot ? new Color(1f, 0.92f, 0.32f) : new Color(1f, 0.55f, 0.15f))));
+            vfxManager?.SpawnImpactSparks(hitPos, sparkCol, isHeavy ? 26 : (res.wasSweetSpot ? 20 : 14));
+
+            if (isHeavy || res.wasSweetSpot)
+            {
+                vfxManager?.SpawnShockwaveRing(hitPos, sparkCol, hasFinisher ? 2.8f : (isHeavy ? 2.4f : 1.75f));
+            }
+
+            string label = $"-{Mathf.RoundToInt(res.finalDamage)}";
+            if (hasFinisher) label = $"{res.comboFinisherName} {label}";
+            else if (res.wasCounter) label = $"COUNTER! {label}";
+            else if (res.wasCrit) label = $"CRIT! {label}";
+            else if (res.wasSweetSpot) label = $"SWEET SPOT! {label}";
+            vfxManager?.SpawnFloatingText(hitPos, label, sparkCol, hasFinisher ? 1.38f : (isHeavy ? 1.28f : (res.wasSweetSpot ? 1.12f : 0.95f)));
+
+            if (isHeavy)
+            {
+                vfxManager?.TriggerHitstop(hasFinisher || res.wasCrit ? 0.09f : 0.06f, 0.07f);
+                cameraController?.AddDirectionalKick(punchDir, hasFinisher ? 0.65f : 0.55f, hasFinisher ? 5.2f : 4.5f);
+            }
+            else
+            {
+                if (res.wasSweetSpot) vfxManager?.TriggerHitstop(0.032f, 0.12f);
+                cameraController?.AddDirectionalKick(punchDir, res.wasSweetSpot ? 0.28f : 0.20f, res.wasSweetSpot ? 2.2f : 1.2f);
+            }
+        }
+
+        private void HandleFighterDashed(FighterController fighter)
+        {
+            AudioManager.Instance?.PlaySFXWithPitch("sfx_whoosh", 0.45f, 1.32f, 0.04f);
+            if (fighter != null) vfxManager?.SpawnDustPuff(fighter.transform.position, 1.0f);
+        }
+
+        private void HandleWallSlam(FighterController victim, float dmg)
+        {
+            AudioManager.Instance?.PlayLayeredImpact(true, true);
+            if (victim != null)
+            {
+                vfxManager?.SpawnImpactSparks(victim.transform.position + Vector3.up * 1.2f, new Color(1f, 0.45f, 0.15f), 26);
+                vfxManager?.SpawnFloatingText(victim.transform.position + Vector3.up * 1.85f, $"CAGE WALL SLAM! -{Mathf.RoundToInt(dmg)}", new Color(1f, 0.35f, 0.18f), 1.32f);
+            }
+            cameraController?.AddTrauma(0.65f, 4.5f);
         }
 
         private void HandleOverheated(FighterController fighter)
@@ -208,11 +376,15 @@ namespace IronKnuckle.Combat
         private void HandleFighterKnockedDown(FighterController downedFighter)
         {
             if (!MatchActive) return;
+            if (downedFighter == playerFighter) roundPlayerKDs++;
+            else roundOppKDs++;
+
             AudioManager.Instance?.PlaySFX("sfx_ko_drop");
             cameraController?.AddTrauma(0.8f, 6f);
 
             if (downedFighter.State == FighterState.KO)
             {
+                RecordCompletedRoundScore();
                 StartCoroutine(FinishMatchRoutine(downedFighter != playerFighter, true));
             }
             else
@@ -252,13 +424,13 @@ namespace IronKnuckle.Combat
                 else
                 {
                     downed.ReceiveHit(new HitResolution { finalDamage = 999f }, null);
+                    RecordCompletedRoundScore();
                     StartCoroutine(FinishMatchRoutine(false, true));
                     yield break;
                 }
             }
             else
             {
-                // AI stands back up on 1st knockdown after brief count
                 for (int c = 1; c <= 4; c++)
                 {
                     fightHUD?.ShowBanner($"COUNT: {c}", 0.55f);
@@ -281,21 +453,90 @@ namespace IronKnuckle.Combat
             AudioManager.Instance?.PlaySFX("sfx_ui_click", 0.9f);
         }
 
+        private void RecordCompletedRoundScore()
+        {
+            int pPts = 10;
+            int oPts = 10;
+            if (roundPlayerDmg > roundOppDmg + 12f) oPts = 9;
+            else if (roundOppDmg > roundPlayerDmg + 12f) pPts = 9;
+            else
+            {
+                oPts = roundPlayerDmg >= roundOppDmg ? 9 : 10;
+                pPts = roundOppDmg > roundPlayerDmg ? 9 : 10;
+            }
+            pPts = Mathf.Max(7, pPts - roundPlayerKDs);
+            oPts = Mathf.Max(7, oPts - roundOppKDs);
+            roundScores.Add($"R{CurrentRound}: {pPts}-{oPts}");
+            fightStats.roundScoreSummary = string.Join(" | ", roundScores);
+        }
+
+        private string GetCornermanTip()
+        {
+            string scoreStr = roundScores.Count > 0 ? roundScores[roundScores.Count - 1] : "EVEN";
+            string enemyNote = activeOpponentData != null
+                ? (activeOpponentData.aiStyle == AIStyle.Swarmer
+                    ? "He rushes inside — keep him in SWEET SPOT (1.5-2.2m) and Slip his combos!"
+                    : (activeOpponentData.aiStyle == AIStyle.Slugger
+                        ? "Heavy hooks incoming — HOLD GUARD to Parry, then launch a 1-2-Upper finisher!"
+                        : (activeOpponentData.aiStyle == AIStyle.OutBoxer
+                            ? "Watch his lateral circle — cut off the ring corners with angled steps!"
+                            : "Don't spam Jab-Jab into his guard — mix Hooks & Uppercuts to break poise!")))
+                : "Maintain mid-range Sweet Spot for +18% impact and bonus Overdrive!";
+
+            return $"JUDGES' CARD ({scoreStr})  |  COACH TIP: {enemyNote}";
+        }
+
         private IEnumerator HandleRoundTimeout()
         {
             MatchActive = false;
             playerInput.inputEnabled = false;
             enemyAI.aiEnabled = false;
             AudioManager.Instance?.PlaySFX("sfx_bell_single");
+            RecordCompletedRoundScore();
 
             if (CurrentRound < 3)
             {
-                fightHUD?.ShowBanner($"END OF ROUND {CurrentRound}", 1.4f);
-                yield return new WaitForSeconds(1.5f);
-                CurrentRound++;
-                RoundTimer = 60f;
+                fightHUD?.ShowBanner($"END OF ROUND {CurrentRound}", 1.2f);
+                yield return new WaitForSeconds(1.25f);
+
+                if (playerSpawn != null) playerFighter.transform.position = playerSpawn.position;
+                else playerFighter.transform.position = new Vector3(0f, 0f, -0.75f);
+                if (opponentSpawn != null) opponentFighter.transform.position = opponentSpawn.position;
+                else opponentFighter.transform.position = new Vector3(0f, 0f, 1.15f);
+                playerFighter.MoveInput = Vector2.zero;
+                opponentFighter.MoveInput = Vector2.zero;
                 playerFighter.ResetForNewRound(false);
                 opponentFighter.ResetForNewRound(false);
+                roundPlayerDmg = 0f;
+                roundOppDmg = 0f;
+                roundPlayerKDs = 0;
+                roundOppKDs = 0;
+
+                // Between-Rounds Cornerman Tactical Pit-Stop
+                if (fightHUD != null && fightHUD.cornermanPanel != null)
+                {
+                    pendingCornerChoice = -1;
+                    fightHUD.ShowCornermanPanel(CurrentRound, GetCornermanTip(), idx => pendingCornerChoice = idx);
+                    float waitSec = 7f;
+                    while (waitSec > 0f && pendingCornerChoice < 0)
+                    {
+                        if (!IsPaused) waitSec -= Time.unscaledDeltaTime;
+                        fightHUD.UpdateCornermanTimer(Mathf.CeilToInt(Mathf.Max(0f, waitSec)));
+                        yield return null;
+                    }
+                    fightHUD.HideCornermanPanel();
+                    if (pendingCornerChoice < 0) pendingCornerChoice = 0;
+
+                    if (pendingCornerChoice == 0)
+                        playerFighter.ApplyRoundTactic(0.28f, 15f, 1.0f, 0f);
+                    else if (pendingCornerChoice == 1)
+                        playerFighter.ApplyRoundTactic(0.08f, 45f, 1.0f, 6f);
+                    else
+                        playerFighter.ApplyRoundTactic(0.08f, 15f, 1.15f, 0f);
+                }
+
+                CurrentRound++;
+                RoundTimer = 60f;
                 fightHUD?.ShowBanner($"ROUND {CurrentRound}", 1.0f);
                 yield return new WaitForSeconds(1.0f);
                 AudioManager.Instance?.PlaySFX("sfx_bell_single");
@@ -354,16 +595,44 @@ namespace IronKnuckle.Combat
                 stars = hpPct >= 0.65f ? 3 : (hpPct >= 0.30f ? 2 : 1);
             }
 
-            int scrapEarned = 0;
-            int shardsEarned = 0;
             var gm = GameManager.Instance;
+            ProgressionService.MatchRewardSummary summary = new ProgressionService.MatchRewardSummary();
             if (gm != null)
             {
-                gm.Progression.RecordMatchResult(playerWon, byKO, stars, gm.IsQuickSparring ? null : activeOpponentData, out scrapEarned, out shardsEarned);
+                summary = gm.Progression.RecordMatchResultDetailed(
+                    playerWon,
+                    byKO,
+                    stars,
+                    gm.IsQuickSparring ? null : activeOpponentData,
+                    matchSweetSpots,
+                    matchCounters);
+
+                if (gm.IsTournamentMatch && gm.Tournaments != null)
+                {
+                    gm.Tournaments.RecordTournamentMatchOutcome(
+                        playerWon,
+                        out string droppedPartName,
+                        out int tScrap,
+                        out int tShards,
+                        out bool tDone);
+                    summary.scrapEarned += tScrap;
+                    summary.shardsEarned += tShards;
+                    if (!string.IsNullOrEmpty(droppedPartName))
+                    {
+                        summary.salvageHeadline = tDone
+                            ? $"TOURNAMENT CHAMPION DROP: {droppedPartName.ToUpperInvariant()}!"
+                            : $"BRACKET LOOT DROP: {droppedPartName.ToUpperInvariant()}!";
+                    }
+                    else if (tDone)
+                    {
+                        summary.salvageHeadline = "TOURNAMENT CHAMPIONSHIP WON!";
+                    }
+                }
+
                 gm.PersistSave();
             }
 
-            fightHUD?.ShowResultPanel(playerWon, byKO, stars, scrapEarned, shardsEarned);
+            fightHUD?.ShowResultPanel(playerWon, byKO, stars, summary, fightStats);
         }
 
         public void SetPaused(bool paused)

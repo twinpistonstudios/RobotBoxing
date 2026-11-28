@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: color_cobalt
   m_EditorClassIdentifier: IronKnuckle.Runtime::IronKnuckle.Data.ColorSchemeData
   id: color_cobalt
-  displayName: Cobalt Striker
-  primaryColor: {r: 0.18, g: 0.52, b: 0.94, a: 1}
-  secondaryColor: {r: 0.18, g: 0.22, b: 0.28, a: 1}
-  accentColor: {r: 1, g: 0.62, b: 0.12, a: 1}
-  visorColor: {r: 0.15, g: 0.92, b: 1, a: 1}
+  displayName: Wasteland Iron-Rust
+  primaryColor: {r: 0.56, g: 0.32, b: 0.2, a: 1}
+  secondaryColor: {r: 0.2, g: 0.17, b: 0.15, a: 1}
+  accentColor: {r: 0.96, g: 0.52, b: 0.14, a: 1}
+  visorColor: {r: 1, g: 0.58, b: 0.18, a: 1}
   unlockCostScrap: 0

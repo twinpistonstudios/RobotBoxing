@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5434e96c847a4e0419ba1442c7858a35, type: 3}
+  m_Name: skel_arachnid
+  m_EditorClassIdentifier: IronKnuckle.Runtime::IronKnuckle.Data.RobotSkeletonData
+  id: skel_arachnid
+  displayName: Arachnid Stalker Frame
+  archetype: Crit Predator
+  description: Spiked angular rig built for predatory angles and sharp uppercuts.
+  rarity: 2
+  brand: 4
+  pelvisMesh: {fileID: -2432090755550338912, guid: c432f797e8f34c64fb62b407695bc597, type: 3}
+  shoulderMesh: {fileID: -2432090755550338912, guid: 432a99bc577cb9d47b59f772c12f239c, type: 3}
+  upperArmMesh: {fileID: -2432090755550338912, guid: a4b9efc5153d52043b12eaa16cceeb8a, type: 3}
+  icon: {fileID: 21300000, guid: 896184a2f380b0746a47aeacbf58a936, type: 3}
+  pelvisHeight: 0.91
+  shoulderWidth: 0.48
+  shoulderHeight: 0.69
+  upperArmLength: 0.46
+  legSpacing: 0.21
+  headHeight: 0.86
+  overallScale: 0.99
+  baseStats:
+    maxHp: 58
+    attack: 14
+    speed: 13
+    defense: 8
+    stamina: 20
+    critChance: 0.1
+    overdriveGain: 8
+  buyCostScrap: 530
+  upgradeBaseScrap: 170
+  upgradeBaseShards: 11

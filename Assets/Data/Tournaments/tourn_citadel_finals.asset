@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 42c10d394f801fd4584d63eada913bbc, type: 3}
+  m_Name: tourn_citadel_finals
+  m_EditorClassIdentifier: IronKnuckle.Runtime::IronKnuckle.Data.TournamentData
+  id: tourn_citadel_finals
+  tournamentName: Citadel Thunderdome Finals
+  subtitle: Grand 8-Bot Warlord Championship
+  description: Two bots enter the chained Thunderdome, one champion rolls out.
+  arenaTheme: 3
+  bracketSize: 8
+  isEndless: 0
+  entryFeeScrap: 480
+  minPowerRecommended: 500
+  requiredChapterIndex: 5
+  prizeScrap: 1600
+  prizeShards: 75
+  opponentIds:
+  - opp_07_gladiator
+  - opp_08_turbine
+  - opp_09_shogun
+  - opp_10_phantom
+  - opp_11_aegis_prime
+  - opp_12_omega_apex
+  dropPartIds:
+  - head_arachnid
+  - torso_vault
+  - larm_plasmaclaw
+  - rarm_gravity
+  - legs_jetboot
+  guaranteedChampionPartId: torso_titan

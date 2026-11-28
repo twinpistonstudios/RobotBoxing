@@ -20,11 +20,12 @@ MonoBehaviour:
   isBoss: 0
   aiStyle: 1
   aiDifficulty: 0.28
+  skeletonId: skel_brawler
   headPartId: head_cyclops
   torsoPartId: torso_ribcage
-  leftArmPartId: larm_shock
+  leftArmPartId: larm_knuckleduster
   rightArmPartId: rarm_riveted
-  legsPartId: legs_wheels
+  legsPartId: legs_piston_hopper
   corePartId: core_v8pipes
   partLevel: 1
   colorSchemeId: color_emerald

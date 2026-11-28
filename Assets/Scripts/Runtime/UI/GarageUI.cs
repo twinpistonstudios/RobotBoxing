@@ -20,6 +20,16 @@ namespace IronKnuckle.UI
         public Text shardsText;
         public Text statsSummaryText;
         public Text setBonusText;
+        public Image hpStatBar;
+        public Image atkStatBar;
+        public Image spdStatBar;
+        public Image defStatBar;
+        public Image stmStatBar;
+        public Text hpStatVal;
+        public Text atkStatVal;
+        public Text spdStatVal;
+        public Text defStatVal;
+        public Text stmStatVal;
         public Button backButton;
         public Button gfxButton;
         public Button fightNowButton;
@@ -34,20 +44,31 @@ namespace IronKnuckle.UI
         public Button[] loadoutSlotButtons; // 3 build slots
 
         [Header("Main Category Tabs")]
-        public Button[] categoryTabButtons; // 0=Parts, 1=Robots, 2=Paint & Finish, 3=Skills
+        public Button[] categoryTabButtons; // 0=Parts & Frames, 1=Robots, 2=Paint & Finish, 3=Skills
         public GameObject slotFilterRow;
-        public Button[] slotFilterButtons; // 6 slots
+        public Button[] slotFilterButtons; // 0=FRAME (Skeletons), 1..6=Head..Core
 
-        [Header("Catalog Scroll & Modals")]
+        [Header("Visual Icon Grid & Inspector (Tab 0)")]
+        public ScrollRect gridScrollRect;
+        public Transform gridContainer;
+        public GameObject inspectorBar;
+        public Image inspectorIcon;
+        public Text inspectorTitle;
+        public Text inspectorStats;
+        public Transform inspectorButtonsRow;
+
+        [Header("Vertical Catalog Scroll & Modals (Tabs 1-3)")]
+        public ScrollRect catalogScrollRect;
         public Transform listContainer;
         public GraphicsSettingsUI graphicsModal;
         public Sprite cardSprite;
         public Sprite buttonSprite;
 
         private int activeTab;
+        private bool viewingSkeletons = true;
         private PartSlot activeSlot = PartSlot.Head;
 
-        // Live preview state (lets player inspect ANY locked/unlocked part on the 3D robot!)
+        private string previewSkeletonId;
         private string previewHeadId;
         private string previewTorsoId;
         private string previewLeftArmId;
@@ -91,7 +112,8 @@ namespace IronKnuckle.UI
             fullViewButton?.onClick.AddListener(() =>
             {
                 AudioManager.Instance?.PlaySFX("sfx_ui_click");
-                cameraController?.ToggleFullView(activeSlot);
+                if (viewingSkeletons) cameraController?.FocusOnFullBody();
+                else cameraController?.ToggleFullView(activeSlot);
             });
 
             testPunchButton?.onClick.AddListener(() =>
@@ -136,14 +158,27 @@ namespace IronKnuckle.UI
 
             if (slotFilterButtons != null)
             {
+                bool hasFrameBtn = slotFilterButtons.Length >= 7;
+                viewingSkeletons = hasFrameBtn;
                 for (int i = 0; i < slotFilterButtons.Length; i++)
                 {
-                    PartSlot slot = (PartSlot)i;
+                    int btnIdx = i;
                     slotFilterButtons[i].onClick.AddListener(() =>
                     {
                         AudioManager.Instance?.PlaySFX("sfx_ui_click");
-                        activeSlot = slot;
-                        cameraController?.FocusOnSlot(slot);
+                        if (hasFrameBtn && btnIdx == 0)
+                        {
+                            viewingSkeletons = true;
+                            cameraController?.FocusOnFullBody();
+                        }
+                        else
+                        {
+                            viewingSkeletons = false;
+                            int slotEnum = hasFrameBtn ? btnIdx - 1 : btnIdx;
+                            activeSlot = (PartSlot)Mathf.Clamp(slotEnum, 0, 5);
+                            cameraController?.FocusOnSlot(activeSlot);
+                        }
+                        previewHighlightedItemId = "";
                         RefreshAll();
                     });
                 }
@@ -166,6 +201,7 @@ namespace IronKnuckle.UI
             var gm = GameManager.Instance;
             if (gm == null) return;
             var s = gm.SaveData;
+            previewSkeletonId = s.equippedSkeletonId;
             previewHeadId = s.equippedHeadId;
             previewTorsoId = s.equippedTorsoId;
             previewLeftArmId = s.equippedLeftArmId;
@@ -182,7 +218,8 @@ namespace IronKnuckle.UI
             var gm = GameManager.Instance;
             if (gm == null) return false;
             var s = gm.SaveData;
-            return previewHeadId != s.equippedHeadId || previewTorsoId != s.equippedTorsoId ||
+            return previewSkeletonId != s.equippedSkeletonId ||
+                   previewHeadId != s.equippedHeadId || previewTorsoId != s.equippedTorsoId ||
                    previewLeftArmId != s.equippedLeftArmId || previewRightArmId != s.equippedRightArmId ||
                    previewLegsId != s.equippedLegsId || previewCoreId != s.equippedCoreId ||
                    previewColorId != s.equippedColorId || previewFinishIndex != s.equippedFinishIndex;
@@ -193,7 +230,6 @@ namespace IronKnuckle.UI
             var gm = GameManager.Instance;
             if (gm == null) return;
             AudioManager.Instance?.PlaySFX("sfx_ui_click");
-            // Save current first if switching away, then load target slot
             gm.Progression.SaveCurrentToLoadoutSlot(gm.SaveData.activeLoadoutIndex);
             gm.Progression.LoadFromLoadoutSlot(slotIdx);
             gm.PersistSave();
@@ -206,7 +242,7 @@ namespace IronKnuckle.UI
         {
             activeTab = Mathf.Clamp(tabIndex, 0, 3);
             if (slotFilterRow != null) slotFilterRow.SetActive(activeTab == 0);
-            if (activeTab == 0) cameraController?.FocusOnSlot(activeSlot);
+            if (activeTab == 0 && !viewingSkeletons) cameraController?.FocusOnSlot(activeSlot);
             else cameraController?.FocusOnFullBody();
             RefreshAll();
         }
@@ -226,7 +262,7 @@ namespace IronKnuckle.UI
 
             var equippedStats = gm.Progression.ComputePlayerTotalStats();
             var previewStats = gm.Progression.ComputeStatsForLoadout(
-                previewHeadId, previewTorsoId, previewLeftArmId, previewRightArmId, previewLegsId, previewCoreId, 0, save.equippedPassiveId);
+                previewHeadId, previewTorsoId, previewLeftArmId, previewRightArmId, previewLegsId, previewCoreId, 0, save.equippedPassiveId, previewSkeletonId);
 
             bool isPrev = IsPreviewingDifferentBuild();
             if (previewBanner != null) previewBanner.SetActive(isPrev);
@@ -244,15 +280,19 @@ namespace IronKnuckle.UI
             {
                 int pwrDiff = previewStats.ComputePowerRating() - equippedStats.ComputePowerRating();
                 string pwrTag = isPrev ? $" ({FormatDelta(pwrDiff)})" : "";
-                statsSummaryText.text =
-                    $"POWER: {previewStats.ComputePowerRating()}{pwrTag}\n" +
-                    $"HP: {Mathf.RoundToInt(previewStats.maxHp)}   ATK: {Mathf.RoundToInt(previewStats.attack)}   SPD: {Mathf.RoundToInt(previewStats.speed)}\n" +
-                    $"DEF: {Mathf.RoundToInt(previewStats.defense)}   STM: {Mathf.RoundToInt(previewStats.stamina)}   CRIT: {Mathf.RoundToInt(previewStats.critChance * 100f)}%";
+                string wtClass = ProgressionService.GetWeightClass(previewStats).ToString().ToUpperInvariant();
+                statsSummaryText.text = $"POWER: {previewStats.ComputePowerRating()}{pwrTag}   |   [{wtClass} RIG]   |   CRIT {Mathf.RoundToInt(previewStats.critChance * 100f)}%";
             }
+
+            UpdateStatBar(hpStatBar, hpStatVal, previewStats.maxHp, 620f);
+            UpdateStatBar(atkStatBar, atkStatVal, previewStats.attack, 130f);
+            UpdateStatBar(spdStatBar, spdStatVal, previewStats.speed, 80f);
+            UpdateStatBar(defStatBar, defStatVal, previewStats.defense, 85f);
+            UpdateStatBar(stmStatBar, stmStatVal, previewStats.stamina, 200f);
 
             if (setBonusText != null)
             {
-                var counts = gm.Progression.ComputeBrandCounts(previewHeadId, previewTorsoId, previewLeftArmId, previewRightArmId, previewLegsId, previewCoreId);
+                var counts = gm.Progression.ComputeBrandCounts(previewHeadId, previewTorsoId, previewLeftArmId, previewRightArmId, previewLegsId, previewCoreId, previewSkeletonId);
                 string activeSynergies = "";
                 foreach (var kv in counts)
                 {
@@ -263,14 +303,13 @@ namespace IronKnuckle.UI
                 }
                 if (string.IsNullOrEmpty(activeSynergies))
                 {
-                    // Show closest brand progress
                     RobotBrand topBrand = RobotBrand.Scrapworks;
                     int topCount = 0;
                     foreach (var kv in counts)
                     {
                         if (kv.Value > topCount) { topCount = kv.Value; topBrand = kv.Key; }
                     }
-                    activeSynergies = $"SET SYNERGY: {GameDatabase.GetBrandDisplayName(topBrand)} {topCount}/3 (Equip 3 same-brand parts for bonus!)";
+                    activeSynergies = $"SET SYNERGY: {GameDatabase.GetBrandDisplayName(topBrand)} {topCount}/3 (Equip 3 same-brand parts/frame for bonus!)";
                 }
                 setBonusText.text = activeSynergies.TrimEnd('\n');
             }
@@ -285,6 +324,12 @@ namespace IronKnuckle.UI
             }
         }
 
+        private static void UpdateStatBar(Image bar, Text valTxt, float value, float maxNorm)
+        {
+            if (bar != null) bar.fillAmount = Mathf.Clamp01(value / Mathf.Max(1f, maxNorm));
+            if (valTxt != null) valTxt.text = Mathf.RoundToInt(value).ToString();
+        }
+
         private void RefreshPreviewRobot(PartSlot? sparkSlot)
         {
             var gm = GameManager.Instance;
@@ -294,7 +339,7 @@ namespace IronKnuckle.UI
                 previewHeadId, previewTorsoId,
                 previewLeftArmId, previewRightArmId,
                 previewLegsId, previewCoreId,
-                previewColorId, previewFinishIndex);
+                previewColorId, previewFinishIndex, previewSkeletonId);
 
             if (previewVisuals == null) previewVisuals = previewRobot.GetComponent<RobotVisualController>();
             previewVisuals?.Initialize(true);
@@ -314,32 +359,384 @@ namespace IronKnuckle.UI
             }
             if (slotFilterButtons != null)
             {
+                bool hasFrameBtn = slotFilterButtons.Length >= 7;
                 for (int i = 0; i < slotFilterButtons.Length; i++)
                 {
                     var img = slotFilterButtons[i].GetComponent<Image>();
-                    if (img != null) img.color = (i == (int)activeSlot) ? UIThemeHelper.AccentGold : UIThemeHelper.MutedSlate;
+                    bool isSelected = hasFrameBtn
+                        ? (i == 0 ? viewingSkeletons : (!viewingSkeletons && (i - 1) == (int)activeSlot))
+                        : (!viewingSkeletons && i == (int)activeSlot);
+                    if (img != null) img.color = isSelected ? UIThemeHelper.AccentGold : UIThemeHelper.MutedSlate;
                 }
             }
         }
 
         private void RebuildCatalogList()
         {
-            if (listContainer == null) return;
-            for (int i = listContainer.childCount - 1; i >= 0; i--)
-            {
-                Destroy(listContainer.GetChild(i).gameObject);
-            }
-
             var gm = GameManager.Instance;
             if (gm == null || gm.Database == null) return;
 
+            bool useGrid = (activeTab == 0 && gridContainer != null && gridScrollRect != null);
+
+            if (gridScrollRect != null) gridScrollRect.gameObject.SetActive(useGrid);
+            if (inspectorBar != null) inspectorBar.SetActive(useGrid);
+            if (catalogScrollRect != null) catalogScrollRect.gameObject.SetActive(!useGrid);
+
+            if (useGrid)
+            {
+                for (int i = gridContainer.childCount - 1; i >= 0; i--)
+                    Destroy(gridContainer.GetChild(i).gameObject);
+
+                if (viewingSkeletons) BuildSkeletonsVisualGrid(gm);
+                else BuildPartsVisualGrid(gm);
+
+                gridScrollRect.verticalNormalizedPosition = 1f;
+                return;
+            }
+
+            if (listContainer == null) return;
+            for (int i = listContainer.childCount - 1; i >= 0; i--)
+                Destroy(listContainer.GetChild(i).gameObject);
+
             switch (activeTab)
             {
-                case 0: BuildPartsList(gm); break;
+                case 0:
+                    if (viewingSkeletons) BuildSkeletonsList(gm);
+                    else BuildPartsList(gm);
+                    break;
                 case 1: BuildPresetsList(gm); break;
                 case 2: BuildPaintAndFinishList(gm); break;
                 case 3: BuildSkillsList(gm); break;
             }
+
+            if (catalogScrollRect != null) catalogScrollRect.verticalNormalizedPosition = 1f;
+        }
+
+        // ======================================================================
+        // VISUAL 3D ICON GRID + PINNED INSPECTOR (TAB 0)
+        // ======================================================================
+        private Button CreateVisualGridTile(string objName, Sprite icon, string displayName, string badge, Color borderCol, bool isSelected, Action onClick)
+        {
+            var tileImg = UIThemeHelper.CreatePanel(objName, gridContainer, new Color(0.10f, 0.14f, 0.22f, 0.98f), cardSprite);
+            var outline = tileImg.gameObject.AddComponent<Outline>();
+            outline.effectColor = isSelected ? UIThemeHelper.PrimaryCyan : new Color(borderCol.r, borderCol.g, borderCol.b, 0.85f);
+            outline.effectDistance = isSelected ? new Vector2(3.5f, -3.5f) : new Vector2(2f, -2f);
+
+            var btn = tileImg.gameObject.AddComponent<Button>();
+            btn.onClick.AddListener(() => onClick?.Invoke());
+
+            if (icon != null)
+            {
+                var icGo = UIThemeHelper.CreateUIObject("Icon", tileImg.transform);
+                var icRt = icGo.GetComponent<RectTransform>();
+                icRt.anchorMin = new Vector2(0.04f, 0.04f);
+                icRt.anchorMax = new Vector2(0.96f, 0.96f);
+                icRt.offsetMin = Vector2.zero;
+                icRt.offsetMax = Vector2.zero;
+                var ic = icGo.AddComponent<Image>();
+                ic.sprite = icon;
+                ic.preserveAspect = true;
+                ic.raycastTarget = false;
+            }
+
+            // Corner status / price badge (top-right)
+            var badgeBg = UIThemeHelper.CreatePanel("Badge", tileImg.transform, new Color(0.04f, 0.07f, 0.13f, 0.88f), cardSprite);
+            var bRt = badgeBg.rectTransform;
+            bRt.anchorMin = new Vector2(0.46f, 0.78f);
+            bRt.anchorMax = new Vector2(0.96f, 0.95f);
+            bRt.offsetMin = Vector2.zero;
+            bRt.offsetMax = Vector2.zero;
+            badgeBg.raycastTarget = false;
+            var bTxt = UIThemeHelper.CreateText("Txt", badgeBg.transform, badge, 13, TextAnchor.MiddleCenter, isSelected ? UIThemeHelper.PrimaryCyan : borderCol);
+            UIThemeHelper.ConfigureTextBestFit(bTxt, 9, 13);
+            UIThemeHelper.StretchFull(bTxt.rectTransform, 3f);
+
+            // Overlaid part name across the bottom of the visual!
+            var nameBanner = UIThemeHelper.CreatePanel("NameOverlay", tileImg.transform, new Color(0.03f, 0.05f, 0.10f, 0.84f), null);
+            var nRt = nameBanner.rectTransform;
+            nRt.anchorMin = new Vector2(0.02f, 0.02f);
+            nRt.anchorMax = new Vector2(0.98f, 0.26f);
+            nRt.offsetMin = Vector2.zero;
+            nRt.offsetMax = Vector2.zero;
+            nameBanner.raycastTarget = false;
+            var nTxt = UIThemeHelper.CreateText("Name", nameBanner.transform, displayName, 16, TextAnchor.MiddleCenter, Color.white);
+            UIThemeHelper.ConfigureTextBestFit(nTxt, 10, 16);
+            UIThemeHelper.StretchFull(nTxt.rectTransform, 4f);
+
+            return btn;
+        }
+
+        private void ClearInspectorButtons()
+        {
+            if (inspectorButtonsRow == null) return;
+            for (int i = inspectorButtonsRow.childCount - 1; i >= 0; i--)
+                Destroy(inspectorButtonsRow.GetChild(i).gameObject);
+        }
+
+        private void BuildSkeletonsVisualGrid(GameManager gm)
+        {
+            string activeId = !string.IsNullOrEmpty(previewHighlightedItemId) ? previewHighlightedItemId : previewSkeletonId;
+            RobotSkeletonData selected = gm.Database.GetSkeleton(activeId);
+
+            foreach (var skel in gm.Database.skeletons)
+            {
+                if (skel == null) continue;
+                bool owned = gm.Progression.IsSkeletonOwned(skel.id);
+                bool eq = gm.SaveData.equippedSkeletonId == skel.id;
+                bool isSel = (selected != null && selected.id == skel.id);
+                int lvl = gm.SaveData.GetPartLevel(skel.id);
+                string badge = eq ? "★ EQ" : (owned ? $"LV.{lvl}" : $"{skel.buyCostScrap}S");
+                Color col = UIThemeHelper.GetRarityColor(skel.rarity);
+
+                CreateVisualGridTile("Tile_" + skel.id, skel.icon, skel.displayName, badge, col, isSel, () => PreviewSingleSkeleton(skel));
+            }
+
+            if (selected != null) PopulateSkeletonInspector(gm, selected);
+        }
+
+        private void BuildPartsVisualGrid(GameManager gm)
+        {
+            List<RobotPartData> parts = gm.Database.GetPartsBySlot(activeSlot);
+            string slotPreviewId = GetPreviewPartIdForSlot(activeSlot);
+            string activeId = !string.IsNullOrEmpty(previewHighlightedItemId) ? previewHighlightedItemId : slotPreviewId;
+            RobotPartData selected = gm.Database.GetPart(activeId);
+            if (selected == null && parts.Count > 0) selected = parts[0];
+
+            string eqId = gm.SaveData.GetEquippedPartId(activeSlot);
+            foreach (var part in parts)
+            {
+                if (part == null) continue;
+                bool owned = gm.Progression.IsPartOwned(part.id);
+                bool eq = eqId == part.id;
+                bool isSel = (selected != null && selected.id == part.id);
+                int lvl = gm.SaveData.GetPartLevel(part.id);
+                string badge = eq ? "★ EQ" : (owned ? $"LV.{lvl}" : $"{part.buyCostScrap}S");
+                Color col = UIThemeHelper.GetRarityColor(part.rarity);
+
+                CreateVisualGridTile("Tile_" + part.id, part.icon, part.displayName, badge, col, isSel, () => PreviewSinglePart(part));
+            }
+
+            if (selected != null) PopulatePartInspector(gm, selected);
+        }
+
+        private void PopulateSkeletonInspector(GameManager gm, RobotSkeletonData skel)
+        {
+            bool owned = gm.Progression.IsSkeletonOwned(skel.id);
+            bool equipped = gm.SaveData.equippedSkeletonId == skel.id;
+            int lvl = gm.SaveData.GetPartLevel(skel.id);
+
+            var eqSkel = gm.Database.GetSkeleton(gm.SaveData.equippedSkeletonId);
+            var eqStats = eqSkel != null ? eqSkel.baseStats.ScaledForLevel(gm.SaveData.GetPartLevel(eqSkel.id)) : new RobotStats();
+            var pStats = skel.baseStats.ScaledForLevel(lvl);
+
+            if (inspectorIcon != null) { inspectorIcon.sprite = skel.icon; inspectorIcon.preserveAspect = true; }
+            if (inspectorTitle != null)
+            {
+                inspectorTitle.color = UIThemeHelper.GetRarityColor(skel.rarity);
+                inspectorTitle.text = $"{skel.displayName}  [{GameDatabase.GetBrandDisplayName(skel.brand)} | {skel.archetype} | {(owned ? $"Lv.{lvl}" : skel.rarity.ToString().ToUpperInvariant())}]" + (equipped ? " ★ EQUIPPED" : "");
+            }
+            if (inspectorStats != null)
+            {
+                inspectorStats.text = $"{skel.description}\nSCALE {skel.overallScale:0.00}x  |  HP {Mathf.RoundToInt(pStats.maxHp)} ({FormatDelta(pStats.maxHp - eqStats.maxHp)})  |  ATK {Mathf.RoundToInt(pStats.attack)} ({FormatDelta(pStats.attack - eqStats.attack)})  |  SPD {Mathf.RoundToInt(pStats.speed)} ({FormatDelta(pStats.speed - eqStats.speed)})";
+            }
+
+            ClearInspectorButtons();
+            if (inspectorButtonsRow == null) return;
+
+            if (!owned)
+            {
+                bool canAfford = gm.SaveData.scrapCredits >= skel.buyCostScrap;
+                var buyBtn = UIThemeHelper.CreateButton("Buy", inspectorButtonsRow, $"BUY & EQUIP ({skel.buyCostScrap} SCRAP)",
+                    canAfford ? UIThemeHelper.AccentGreen : UIThemeHelper.MutedSlate, 18, buttonSprite);
+                buyBtn.interactable = canAfford;
+                buyBtn.onClick.AddListener(() =>
+                {
+                    if (gm.Progression.TryBuySkeleton(skel.id, true))
+                    {
+                        gm.Progression.SaveCurrentToLoadoutSlot(gm.SaveData.activeLoadoutIndex);
+                        gm.PersistSave();
+                        AudioManager.Instance?.PlaySFX("sfx_upgrade");
+                        SyncPreviewToEquipped();
+                        RefreshPreviewRobot(PartSlot.Torso);
+                        RefreshAll();
+                    }
+                });
+            }
+            else
+            {
+                if (!equipped)
+                {
+                    var eqBtn = UIThemeHelper.CreateButton("Equip", inspectorButtonsRow, "EQUIP FRAME", UIThemeHelper.PrimaryCyan, 18, buttonSprite);
+                    eqBtn.onClick.AddListener(() =>
+                    {
+                        if (gm.Progression.TryEquipSkeleton(skel.id))
+                        {
+                            gm.Progression.SaveCurrentToLoadoutSlot(gm.SaveData.activeLoadoutIndex);
+                            gm.PersistSave();
+                            AudioManager.Instance?.PlaySFX("sfx_ui_click");
+                            SyncPreviewToEquipped();
+                            RefreshPreviewRobot(PartSlot.Torso);
+                            RefreshAll();
+                        }
+                    });
+                }
+
+                if (lvl < ProgressionService.MaxPartLevel)
+                {
+                    int sc = skel.GetUpgradeScrapCost(lvl);
+                    int sh = skel.GetUpgradeShardsCost(lvl);
+                    bool canUp = gm.SaveData.scrapCredits >= sc && gm.SaveData.gearShards >= sh;
+                    var upBtn = UIThemeHelper.CreateButton("Upgrade", inspectorButtonsRow, $"UPGRADE ({sc}S / {sh}G)",
+                        canUp ? UIThemeHelper.AccentGold : UIThemeHelper.MutedSlate, 18, buttonSprite);
+                    upBtn.interactable = canUp;
+                    upBtn.onClick.AddListener(() =>
+                    {
+                        if (gm.Progression.TryUpgradeSkeleton(skel.id))
+                        {
+                            gm.PersistSave();
+                            AudioManager.Instance?.PlaySFX("sfx_upgrade");
+                            RefreshPreviewRobot(PartSlot.Torso);
+                            RefreshAll();
+                        }
+                    });
+                }
+                else
+                {
+                    var maxBtn = UIThemeHelper.CreateButton("Max", inspectorButtonsRow, "MAX LV.5", UIThemeHelper.MutedSlate, 18, buttonSprite);
+                    maxBtn.interactable = false;
+                }
+            }
+        }
+
+        private void PopulatePartInspector(GameManager gm, RobotPartData part)
+        {
+            bool owned = gm.Progression.IsPartOwned(part.id);
+            string eqId = gm.SaveData.GetEquippedPartId(activeSlot);
+            bool equipped = eqId == part.id;
+            int lvl = gm.SaveData.GetPartLevel(part.id);
+
+            var eqPart = gm.Database.GetPart(eqId);
+            var eqStats = eqPart != null ? eqPart.baseStats.ScaledForLevel(gm.SaveData.GetPartLevel(eqId)) : new RobotStats();
+            var pStats = part.baseStats.ScaledForLevel(lvl);
+
+            if (inspectorIcon != null) { inspectorIcon.sprite = part.icon; inspectorIcon.preserveAspect = true; }
+            if (inspectorTitle != null)
+            {
+                inspectorTitle.color = UIThemeHelper.GetRarityColor(part.rarity);
+                inspectorTitle.text = $"{part.displayName}  [{GameDatabase.GetBrandDisplayName(part.brand)} | {(owned ? $"Lv.{lvl}" : part.rarity.ToString().ToUpperInvariant())}]" + (equipped ? " ★ EQUIPPED" : "");
+            }
+            if (inspectorStats != null)
+            {
+                inspectorStats.text = $"{part.description}\nHP {Mathf.RoundToInt(pStats.maxHp)} ({FormatDelta(pStats.maxHp - eqStats.maxHp)})  |  ATK {Mathf.RoundToInt(pStats.attack)} ({FormatDelta(pStats.attack - eqStats.attack)})  |  SPD {Mathf.RoundToInt(pStats.speed)} ({FormatDelta(pStats.speed - eqStats.speed)})  |  DEF {Mathf.RoundToInt(pStats.defense)} ({FormatDelta(pStats.defense - eqStats.defense)})";
+            }
+
+            ClearInspectorButtons();
+            if (inspectorButtonsRow == null) return;
+
+            if (!owned)
+            {
+                bool canAfford = gm.SaveData.scrapCredits >= part.buyCostScrap;
+                var buyBtn = UIThemeHelper.CreateButton("Buy", inspectorButtonsRow, $"BUY & EQUIP ({part.buyCostScrap} SCRAP)",
+                    canAfford ? UIThemeHelper.AccentGreen : UIThemeHelper.MutedSlate, 18, buttonSprite);
+                buyBtn.interactable = canAfford;
+                buyBtn.onClick.AddListener(() =>
+                {
+                    if (gm.Progression.TryBuyPart(part.id, true))
+                    {
+                        gm.Progression.SaveCurrentToLoadoutSlot(gm.SaveData.activeLoadoutIndex);
+                        gm.PersistSave();
+                        AudioManager.Instance?.PlaySFX("sfx_upgrade");
+                        SyncPreviewToEquipped();
+                        RefreshPreviewRobot(part.slot);
+                        RefreshAll();
+                    }
+                });
+            }
+            else
+            {
+                if (!equipped)
+                {
+                    var eqBtn = UIThemeHelper.CreateButton("Equip", inspectorButtonsRow, "EQUIP PART", UIThemeHelper.PrimaryCyan, 18, buttonSprite);
+                    eqBtn.onClick.AddListener(() =>
+                    {
+                        if (gm.Progression.TryEquipPart(part.id))
+                        {
+                            gm.Progression.SaveCurrentToLoadoutSlot(gm.SaveData.activeLoadoutIndex);
+                            gm.PersistSave();
+                            AudioManager.Instance?.PlaySFX("sfx_ui_click");
+                            SyncPreviewToEquipped();
+                            RefreshPreviewRobot(part.slot);
+                            RefreshAll();
+                        }
+                    });
+                }
+
+                if (lvl < ProgressionService.MaxPartLevel)
+                {
+                    int sc = part.GetUpgradeScrapCost(lvl);
+                    int sh = part.GetUpgradeShardsCost(lvl);
+                    bool canUp = gm.SaveData.scrapCredits >= sc && gm.SaveData.gearShards >= sh;
+                    var upBtn = UIThemeHelper.CreateButton("Upgrade", inspectorButtonsRow, $"UPGRADE ({sc}S / {sh}G)",
+                        canUp ? UIThemeHelper.AccentGold : UIThemeHelper.MutedSlate, 18, buttonSprite);
+                    upBtn.interactable = canUp;
+                    upBtn.onClick.AddListener(() =>
+                    {
+                        if (gm.Progression.TryUpgradePart(part.id))
+                        {
+                            gm.PersistSave();
+                            AudioManager.Instance?.PlaySFX("sfx_upgrade");
+                            RefreshPreviewRobot(part.slot);
+                            RefreshAll();
+                        }
+                    });
+                }
+                else
+                {
+                    var maxBtn = UIThemeHelper.CreateButton("Max", inspectorButtonsRow, "MAX LV.5", UIThemeHelper.MutedSlate, 18, buttonSprite);
+                    maxBtn.interactable = false;
+                }
+
+                if (!equipped && part.buyCostScrap > 0)
+                {
+                    int refund = Mathf.Max(65, Mathf.RoundToInt(part.buyCostScrap * 0.45f) + (lvl - 1) * 45);
+                    var salvBtn = UIThemeHelper.CreateButton("Salvage", inspectorButtonsRow, $"SALVAGE (+{refund}S)", UIThemeHelper.AccentRed, 16, buttonSprite);
+                    salvBtn.onClick.AddListener(() =>
+                    {
+                        if (gm.Progression.TrySalvagePart(part.id, out _, out _))
+                        {
+                            gm.PersistSave();
+                            AudioManager.Instance?.PlaySFX("sfx_ui_click");
+                            if (eqPart != null) PreviewSinglePart(eqPart);
+                            RefreshAll();
+                        }
+                    });
+                }
+            }
+        }
+
+        private string GetPreviewPartIdForSlot(PartSlot slot)
+        {
+            switch (slot)
+            {
+                case PartSlot.Head: return previewHeadId;
+                case PartSlot.Torso: return previewTorsoId;
+                case PartSlot.LeftArm: return previewLeftArmId;
+                case PartSlot.RightArm: return previewRightArmId;
+                case PartSlot.Legs: return previewLegsId;
+                case PartSlot.Core: return previewCoreId;
+                default: return previewHeadId;
+            }
+        }
+
+        private void PreviewSingleSkeleton(RobotSkeletonData skel)
+        {
+            if (skel == null) return;
+            previewSkeletonId = skel.id;
+            previewHighlightedItemId = skel.id;
+            AudioManager.Instance?.PlaySFX("sfx_ui_click");
+            RefreshPreviewRobot(PartSlot.Torso);
+            RefreshHeader();
+            RebuildCatalogList();
         }
 
         private void PreviewSinglePart(RobotPartData part)
@@ -361,112 +758,26 @@ namespace IronKnuckle.UI
             RebuildCatalogList();
         }
 
+        // Legacy fallback vertical list builders (used only if gridContainer is absent)
+        private void BuildSkeletonsList(GameManager gm)
+        {
+            foreach (var skel in gm.Database.skeletons)
+            {
+                if (skel == null) continue;
+                var card = CreateCardRoot("Skel_" + skel.id, UIThemeHelper.GetRarityColor(skel.rarity), 188f);
+                AddCardHeader(card.transform, skel.displayName, UIThemeHelper.GetRarityColor(skel.rarity));
+                AddCardBody(card.transform, skel.description);
+            }
+        }
+
         private void BuildPartsList(GameManager gm)
         {
-            List<RobotPartData> parts = gm.Database.GetPartsBySlot(activeSlot);
-            string equippedId = gm.SaveData.GetEquippedPartId(activeSlot);
-            var equippedPart = gm.Database.GetPart(equippedId);
-            var eqStats = equippedPart != null
-                ? equippedPart.baseStats.ScaledForLevel(gm.SaveData.GetPartLevel(equippedId))
-                : new RobotStats();
-
-            foreach (var part in parts)
+            foreach (var part in gm.Database.GetPartsBySlot(activeSlot))
             {
-                bool owned = gm.Progression.IsPartOwned(part.id);
-                bool equipped = equippedId == part.id;
-                bool previewing = previewHighlightedItemId == part.id;
-                int lvl = gm.SaveData.GetPartLevel(part.id);
-                var pStats = part.baseStats.ScaledForLevel(lvl);
-
-                Color border = previewing ? UIThemeHelper.PrimaryCyan : UIThemeHelper.GetRarityColor(part.rarity);
-                var card = CreateCardRoot("Part_" + part.id, border, 184f);
-
-                // Make card itself clickable to preview part live on the 3D robot!
-                var cardBtn = card.gameObject.AddComponent<Button>();
-                cardBtn.transition = Selectable.Transition.None;
-                cardBtn.onClick.AddListener(() => PreviewSinglePart(part));
-
-                string brandTag = GameDatabase.GetBrandDisplayName(part.brand);
-                string lvlTag = owned ? $"Lv.{lvl}/{ProgressionService.MaxPartLevel}" : part.rarity.ToString().ToUpperInvariant();
-                string title = $"{part.displayName}  [{brandTag} | {lvlTag}]" + (equipped ? "  ★ EQUIPPED" : (previewing ? "  👁 PREVIEWING" : ""));
-                AddCardHeader(card.transform, title, UIThemeHelper.GetRarityColor(part.rarity));
-
-                string deltaInfo =
-                    $"HP {Mathf.RoundToInt(pStats.maxHp)} ({FormatDelta(pStats.maxHp - eqStats.maxHp)})  |  " +
-                    $"ATK {Mathf.RoundToInt(pStats.attack)} ({FormatDelta(pStats.attack - eqStats.attack)})  |  " +
-                    $"SPD {Mathf.RoundToInt(pStats.speed)} ({FormatDelta(pStats.speed - eqStats.speed)})  |  " +
-                    $"DEF {Mathf.RoundToInt(pStats.defense)} ({FormatDelta(pStats.defense - eqStats.defense)})";
-                AddCardBody(card.transform, $"{part.description}\n{deltaInfo}");
-
-                var btnRow = AddCardButtonRow(card.transform);
-
-                var prevBtn = UIThemeHelper.CreateButton("Preview", btnRow.transform, previewing ? "VIEWING ★" : "PREVIEW 3D",
-                    previewing ? UIThemeHelper.PrimaryCyan : UIThemeHelper.MutedSlate, 18, buttonSprite);
-                prevBtn.onClick.AddListener(() => PreviewSinglePart(part));
-
-                if (!owned)
-                {
-                    bool canAfford = gm.SaveData.scrapCredits >= part.buyCostScrap;
-                    var buyBtn = UIThemeHelper.CreateButton("Buy", btnRow.transform, $"BUY ({part.buyCostScrap} SCRAP)",
-                        canAfford ? UIThemeHelper.AccentGreen : UIThemeHelper.MutedSlate, 19, buttonSprite);
-                    buyBtn.interactable = canAfford;
-                    buyBtn.onClick.AddListener(() =>
-                    {
-                        if (gm.Progression.TryBuyPart(part.id, true))
-                        {
-                            gm.Progression.SaveCurrentToLoadoutSlot(gm.SaveData.activeLoadoutIndex);
-                            gm.PersistSave();
-                            AudioManager.Instance?.PlaySFX("sfx_upgrade");
-                            SyncPreviewToEquipped();
-                            RefreshPreviewRobot(part.slot);
-                            RefreshAll();
-                        }
-                    });
-                }
-                else
-                {
-                    if (!equipped)
-                    {
-                        var eqBtn = UIThemeHelper.CreateButton("Equip", btnRow.transform, "EQUIP", UIThemeHelper.PrimaryCyan, 19, buttonSprite);
-                        eqBtn.onClick.AddListener(() =>
-                        {
-                            if (gm.Progression.TryEquipPart(part.id))
-                            {
-                                gm.Progression.SaveCurrentToLoadoutSlot(gm.SaveData.activeLoadoutIndex);
-                                gm.PersistSave();
-                                AudioManager.Instance?.PlaySFX("sfx_ui_click");
-                                SyncPreviewToEquipped();
-                                RefreshPreviewRobot(part.slot);
-                                RefreshAll();
-                            }
-                        });
-                    }
-
-                    if (lvl < ProgressionService.MaxPartLevel)
-                    {
-                        int sc = part.GetUpgradeScrapCost(lvl);
-                        int sh = part.GetUpgradeShardsCost(lvl);
-                        bool canUp = gm.SaveData.scrapCredits >= sc && gm.SaveData.gearShards >= sh;
-                        var upBtn = UIThemeHelper.CreateButton("Upgrade", btnRow.transform, $"UPGRADE ({sc}S / {sh}G)",
-                            canUp ? UIThemeHelper.AccentGold : UIThemeHelper.MutedSlate, 18, buttonSprite);
-                        upBtn.interactable = canUp;
-                        upBtn.onClick.AddListener(() =>
-                        {
-                            if (gm.Progression.TryUpgradePart(part.id))
-                            {
-                                gm.PersistSave();
-                                AudioManager.Instance?.PlaySFX("sfx_upgrade");
-                                RefreshPreviewRobot(part.slot);
-                                RefreshAll();
-                            }
-                        });
-                    }
-                    else
-                    {
-                        var maxBtn = UIThemeHelper.CreateButton("Max", btnRow.transform, "MAX LV.5", UIThemeHelper.MutedSlate, 18, buttonSprite);
-                        maxBtn.interactable = false;
-                    }
-                }
+                if (part == null) continue;
+                var card = CreateCardRoot("Part_" + part.id, UIThemeHelper.GetRarityColor(part.rarity), 184f);
+                AddCardHeader(card.transform, part.displayName, UIThemeHelper.GetRarityColor(part.rarity));
+                AddCardBody(card.transform, part.description);
             }
         }
 
@@ -476,7 +787,7 @@ namespace IronKnuckle.UI
             {
                 bool owned = gm.Progression.IsPresetOwned(preset.id);
                 var pStats = gm.Progression.ComputeStatsForLoadout(
-                    preset.headPartId, preset.torsoPartId, preset.leftArmPartId, preset.rightArmPartId, preset.legsPartId, preset.corePartId, 1);
+                    preset.headPartId, preset.torsoPartId, preset.leftArmPartId, preset.rightArmPartId, preset.legsPartId, preset.corePartId, 1, null, preset.skeletonId);
 
                 var card = CreateCardRoot("Preset_" + preset.id, UIThemeHelper.AccentGold, 184f);
                 AddCardHeader(card.transform, $"{preset.displayName}  ({preset.archetype}) — PWR {pStats.ComputePowerRating()}", UIThemeHelper.AccentGold);
@@ -487,6 +798,7 @@ namespace IronKnuckle.UI
                 prevBtn.onClick.AddListener(() =>
                 {
                     AudioManager.Instance?.PlaySFX("sfx_ui_click");
+                    if (!string.IsNullOrEmpty(preset.skeletonId)) previewSkeletonId = preset.skeletonId;
                     previewHeadId = preset.headPartId;
                     previewTorsoId = preset.torsoPartId;
                     previewLeftArmId = preset.leftArmPartId;
@@ -538,7 +850,6 @@ namespace IronKnuckle.UI
 
         private void BuildPaintAndFinishList(GameManager gm)
         {
-            // Surface Finishes Section
             var fHdr = UIThemeHelper.CreateText("FinHdr", listContainer, "SURFACE FINISHES (TAP TO PREVIEW)", 22, TextAnchor.MiddleLeft, UIThemeHelper.PrimaryCyan);
             fHdr.gameObject.AddComponent<LayoutElement>().preferredHeight = 36f;
 
@@ -739,14 +1050,16 @@ namespace IronKnuckle.UI
         {
             var card = UIThemeHelper.CreatePanel(cardName, listContainer, UIThemeHelper.PanelCard, cardSprite);
             var le = card.gameObject.AddComponent<LayoutElement>();
-            le.preferredHeight = height;
-            le.minHeight = height;
+            le.preferredHeight = height + 14f;
+            le.minHeight = height + 14f;
 
             var vlg = card.gameObject.AddComponent<VerticalLayoutGroup>();
             vlg.padding = new RectOffset(16, 16, 10, 10);
             vlg.spacing = 6f;
             vlg.childControlWidth = true;
-            vlg.childControlHeight = false;
+            vlg.childControlHeight = true;
+            vlg.childForceExpandWidth = true;
+            vlg.childForceExpandHeight = false;
 
             var outline = card.gameObject.AddComponent<Outline>();
             outline.effectColor = new Color(borderTint.r, borderTint.g, borderTint.b, 0.78f);
@@ -757,23 +1070,33 @@ namespace IronKnuckle.UI
         private void AddCardHeader(Transform parent, string title, Color col)
         {
             var t = UIThemeHelper.CreateText("Title", parent, title, 21, TextAnchor.MiddleLeft, col);
-            t.gameObject.AddComponent<LayoutElement>().preferredHeight = 30f;
+            UIThemeHelper.ConfigureTextBestFit(t, 14, 21);
+            var le = t.gameObject.AddComponent<LayoutElement>();
+            le.minHeight = 30f;
+            le.preferredHeight = 34f;
         }
 
         private void AddCardBody(Transform parent, string body)
         {
             var t = UIThemeHelper.CreateText("Body", parent, body, 16, TextAnchor.UpperLeft, new Color(0.84f, 0.88f, 0.96f), FontStyle.Normal);
-            t.gameObject.AddComponent<LayoutElement>().preferredHeight = 52f;
+            UIThemeHelper.ConfigureTextBestFit(t, 12, 16);
+            var le = t.gameObject.AddComponent<LayoutElement>();
+            le.minHeight = 52f;
+            le.preferredHeight = 62f;
         }
 
         private GameObject AddCardButtonRow(Transform parent)
         {
             var row = UIThemeHelper.CreateUIObject("Buttons", parent);
-            row.AddComponent<LayoutElement>().preferredHeight = 48f;
+            var le = row.AddComponent<LayoutElement>();
+            le.minHeight = 46f;
+            le.preferredHeight = 50f;
             var hlg = row.AddComponent<HorizontalLayoutGroup>();
             hlg.spacing = 10f;
             hlg.childControlWidth = true;
             hlg.childControlHeight = true;
+            hlg.childForceExpandWidth = true;
+            hlg.childForceExpandHeight = true;
             return row;
         }
 

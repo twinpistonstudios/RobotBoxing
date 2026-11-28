@@ -22,9 +22,16 @@ namespace IronKnuckle.Robot
         public VisorFaceController VisorController { get; private set; }
         public TrailRenderer LeftGloveTrail { get; private set; }
         public TrailRenderer RightGloveTrail { get; private set; }
+        public float BasePelvisHeight { get; private set; } = 0.88f;
+        public float BaseRigScale { get; private set; } = 1.0f;
 
         private readonly List<Renderer> partRenderers = new List<Renderer>();
 
+        private MeshFilter pelvisFilter;
+        private MeshFilter leftShoulderPadFilter;
+        private MeshFilter rightShoulderPadFilter;
+        private MeshFilter leftUpperArmFilter;
+        private MeshFilter rightUpperArmFilter;
         private MeshFilter headFilter;
         private MeshFilter torsoFilter;
         private MeshFilter leftGloveFilter;
@@ -37,6 +44,7 @@ namespace IronKnuckle.Robot
         private Material primaryMat;
         private Material gunmetalMat;
         private Material emissiveMat;
+        private Material trimMat;
         private Material visorMat;
 
         private ParticleSystem swapSparkPs;
@@ -45,27 +53,41 @@ namespace IronKnuckle.Robot
         private static readonly int HitFlashId = Shader.PropertyToID("_HitFlash");
         private static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
         private static readonly int BaseMapId = Shader.PropertyToID("_BaseMap");
+        private static readonly int BumpMapId = Shader.PropertyToID("_BumpMap");
+        private static readonly int MaskMapId = Shader.PropertyToID("_MaskMap");
         private static readonly int RimColorId = Shader.PropertyToID("_RimColor");
         private static readonly int EmissionColorId = Shader.PropertyToID("_EmissionColor");
+        private static readonly int PatternEmissionColorId = Shader.PropertyToID("_PatternEmissionColor");
         private static readonly int SpecSmoothnessId = Shader.PropertyToID("_SpecSmoothness");
         private static readonly int MetallicSpecId = Shader.PropertyToID("_MetallicSpec");
+        private static readonly int EdgeWearBoostId = Shader.PropertyToID("_EdgeWearBoost");
         private MaterialPropertyBlock flashMpb;
 
         public void EnsureSkeleton(GameDatabase db)
         {
-            if (isBuilt) return;
+            if (isBuilt && PelvisPivot != null) return;
             isBuilt = true;
+
+            partRenderers.Clear();
+            for (int i = transform.childCount - 1; i >= 0; i--)
+            {
+                var child = transform.GetChild(i).gameObject;
+                child.SetActive(false);
+                if (Application.isPlaying) Destroy(child);
+                else DestroyImmediate(child);
+            }
 
             Shader fallback = Shader.Find("Universal Render Pipeline/Lit") ?? Shader.Find("Standard");
             primaryMat = db != null && db.robotBaseMaterial != null ? new Material(db.robotBaseMaterial) : new Material(fallback);
             gunmetalMat = db != null && db.gunmetalBaseMaterial != null ? new Material(db.gunmetalBaseMaterial) : new Material(primaryMat);
             emissiveMat = db != null && db.emissiveBaseMaterial != null ? new Material(db.emissiveBaseMaterial) : new Material(primaryMat);
+            trimMat = db != null && db.trimBaseMaterial != null ? new Material(db.trimBaseMaterial) : new Material(primaryMat);
             visorMat = db != null && db.visorBaseMaterial != null
                 ? new Material(db.visorBaseMaterial)
                 : new Material(Shader.Find("Universal Render Pipeline/Unlit") ?? fallback);
 
             PelvisPivot = CreateNode("Pelvis", transform, new Vector3(0f, 0.88f, 0f));
-            AddMeshPart("PelvisMesh", PelvisPivot, db?.pelvisMesh, Vector3.zero, Vector3.one);
+            pelvisFilter = AddMeshPart("PelvisMesh", PelvisPivot, db?.pelvisMesh, Vector3.zero, Vector3.one);
 
             LeftLegPivot = CreateNode("LeftLeg", PelvisPivot, new Vector3(-0.22f, -0.04f, 0f));
             leftLegFilter = AddMeshPart("LeftLegMesh", LeftLegPivot, null, Vector3.zero, Vector3.one);
@@ -88,16 +110,16 @@ namespace IronKnuckle.Robot
             if (VisorController == null) VisorController = gameObject.AddComponent<VisorFaceController>();
 
             LeftShoulderPivot = CreateNode("LeftShoulder", TorsoPivot, new Vector3(-0.49f, 0.66f, 0f));
-            AddMeshPart("LShoulderPad", LeftShoulderPivot, db?.shoulderPadMesh, Vector3.zero, Vector3.one);
-            AddMeshPart("LUpperArm", LeftShoulderPivot, db?.upperArmMesh, Vector3.zero, Vector3.one);
+            leftShoulderPadFilter = AddMeshPart("LShoulderPad", LeftShoulderPivot, db?.shoulderPadMesh, Vector3.zero, Vector3.one);
+            leftUpperArmFilter = AddMeshPart("LUpperArm", LeftShoulderPivot, db?.upperArmMesh, Vector3.zero, Vector3.one);
             LeftElbowPivot = CreateNode("LeftElbow", LeftShoulderPivot, new Vector3(0f, -0.44f, 0f));
             leftGloveFilter = AddMeshPart("LeftGloveMesh", LeftElbowPivot, null, Vector3.zero, Vector3.one);
             LeftGloveTip = CreateNode("LeftGloveTip", LeftElbowPivot, new Vector3(0f, 0f, 0.46f));
             LeftGloveTrail = CreateGloveTrail(LeftGloveTip);
 
             RightShoulderPivot = CreateNode("RightShoulder", TorsoPivot, new Vector3(0.49f, 0.66f, 0f));
-            AddMeshPart("RShoulderPad", RightShoulderPivot, db?.shoulderPadMesh, Vector3.zero, Vector3.one);
-            AddMeshPart("RUpperArm", RightShoulderPivot, db?.upperArmMesh, Vector3.zero, Vector3.one);
+            rightShoulderPadFilter = AddMeshPart("RShoulderPad", RightShoulderPivot, db?.shoulderPadMesh, Vector3.zero, new Vector3(-1f, 1f, 1f));
+            rightUpperArmFilter = AddMeshPart("RUpperArm", RightShoulderPivot, db?.upperArmMesh, Vector3.zero, new Vector3(-1f, 1f, 1f));
             RightElbowPivot = CreateNode("RightElbow", RightShoulderPivot, new Vector3(0f, -0.44f, 0f));
             rightGloveFilter = AddMeshPart("RightGloveMesh", RightElbowPivot, null, Vector3.zero, new Vector3(-1f, 1f, 1f));
             RightGloveTip = CreateNode("RightGloveTip", RightElbowPivot, new Vector3(0f, 0f, 0.46f));
@@ -113,11 +135,13 @@ namespace IronKnuckle.Robot
             string legsId,
             string coreId,
             string colorSchemeId,
-            int finishIndex = 0)
+            int finishIndex = 0,
+            string skeletonId = null)
         {
             if (db == null) return;
             EnsureSkeleton(db);
 
+            ApplySkeleton(db.GetSkeleton(skeletonId));
             ApplyPart(db.GetPart(headId), headFilter, Vector3.one);
             ApplyPart(db.GetPart(torsoId), torsoFilter, Vector3.one);
             ApplyPart(db.GetPart(leftArmId), leftGloveFilter, Vector3.one);
@@ -129,6 +153,39 @@ namespace IronKnuckle.Robot
             var scheme = db.GetColorScheme(colorSchemeId);
             ApplyColorScheme(scheme);
             ApplySurfaceFinish(db, finishIndex, scheme);
+        }
+
+        public void ApplySkeleton(RobotSkeletonData skel)
+        {
+            if (skel == null) return;
+
+            ApplySkeletonMesh(skel.pelvisMesh, pelvisFilter, Vector3.one);
+            ApplySkeletonMesh(skel.shoulderMesh, leftShoulderPadFilter, Vector3.one);
+            ApplySkeletonMesh(skel.shoulderMesh, rightShoulderPadFilter, new Vector3(-1f, 1f, 1f));
+            ApplySkeletonMesh(skel.upperArmMesh, leftUpperArmFilter, Vector3.one);
+            ApplySkeletonMesh(skel.upperArmMesh, rightUpperArmFilter, new Vector3(-1f, 1f, 1f));
+
+            BasePelvisHeight = skel.pelvisHeight > 0.1f ? skel.pelvisHeight : 0.88f;
+            BaseRigScale = skel.overallScale > 0.1f ? skel.overallScale : 1.0f;
+
+            if (PelvisPivot != null) PelvisPivot.localPosition = new Vector3(0f, BasePelvisHeight, 0f);
+            if (LeftLegPivot != null) LeftLegPivot.localPosition = new Vector3(-skel.legSpacing, -0.04f, 0f);
+            if (RightLegPivot != null) RightLegPivot.localPosition = new Vector3(skel.legSpacing, -0.04f, 0f);
+            if (HeadPivot != null) HeadPivot.localPosition = new Vector3(0f, skel.headHeight, 0f);
+            if (LeftShoulderPivot != null) LeftShoulderPivot.localPosition = new Vector3(-skel.shoulderWidth, skel.shoulderHeight, 0f);
+            if (RightShoulderPivot != null) RightShoulderPivot.localPosition = new Vector3(skel.shoulderWidth, skel.shoulderHeight, 0f);
+            if (LeftElbowPivot != null) LeftElbowPivot.localPosition = new Vector3(0f, -skel.upperArmLength, 0f);
+            if (RightElbowPivot != null) RightElbowPivot.localPosition = new Vector3(0f, -skel.upperArmLength, 0f);
+
+            transform.localScale = Vector3.one * BaseRigScale;
+        }
+
+        private void ApplySkeletonMesh(Mesh mesh, MeshFilter filter, Vector3 mirror)
+        {
+            if (filter == null || mesh == null) return;
+            filter.sharedMesh = mesh;
+            filter.transform.localScale = mirror;
+            BindSubmeshMaterials(filter.GetComponent<MeshRenderer>(), mesh);
         }
 
         public void ApplyColorScheme(ColorSchemeData scheme)
@@ -150,6 +207,13 @@ namespace IronKnuckle.Robot
                 emissiveMat.SetColor(RimColorId, Color.white);
                 emissiveMat.SetColor(EmissionColorId, scheme.accentColor * 1.45f);
             }
+            if (trimMat != null)
+            {
+                trimMat.SetColor(BaseColorId, Color.Lerp(scheme.accentColor, Color.white, 0.16f));
+                trimMat.SetColor(RimColorId, scheme.visorColor);
+                trimMat.SetFloat(MetallicSpecId, 1.35f);
+                trimMat.SetFloat(SpecSmoothnessId, 0.78f);
+            }
 
             if (VisorController != null)
             {
@@ -164,35 +228,66 @@ namespace IronKnuckle.Robot
         {
             if (db == null || primaryMat == null) return;
             var tex = db.GetFinishTexture(finishIndex);
+            var norm = db.GetFinishNormalMap(finishIndex);
+            var mask = db.GetFinishMaskMap(finishIndex);
             if (tex != null) primaryMat.SetTexture(BaseMapId, tex);
+            if (norm != null) primaryMat.SetTexture(BumpMapId, norm);
+            if (mask != null) primaryMat.SetTexture(MaskMapId, mask);
 
-            switch ((SurfaceFinish)Mathf.Clamp(finishIndex, 0, 4))
+            Color glow = scheme != null ? scheme.visorColor : new Color(0.2f, 0.9f, 1f);
+            primaryMat.SetColor(EmissionColorId, Color.black);
+            primaryMat.SetColor(PatternEmissionColorId, Color.black);
+            primaryMat.SetFloat(EdgeWearBoostId, 0.52f);
+
+            switch ((SurfaceFinish)Mathf.Clamp(finishIndex, 0, 9))
             {
                 case SurfaceFinish.BrushedChrome:
-                    primaryMat.SetFloat(MetallicSpecId, 1.85f);
-                    primaryMat.SetFloat(SpecSmoothnessId, 0.78f);
-                    primaryMat.SetColor(EmissionColorId, Color.black);
+                    primaryMat.SetFloat(MetallicSpecId, 1.95f);
+                    primaryMat.SetFloat(SpecSmoothnessId, 0.76f);
+                    primaryMat.SetFloat(EdgeWearBoostId, 0.42f);
                     break;
                 case SurfaceFinish.CarbonFiber:
-                    primaryMat.SetFloat(MetallicSpecId, 1.15f);
-                    primaryMat.SetFloat(SpecSmoothnessId, 0.88f);
-                    primaryMat.SetColor(EmissionColorId, Color.black);
+                    primaryMat.SetFloat(MetallicSpecId, 1.25f);
+                    primaryMat.SetFloat(SpecSmoothnessId, 0.87f);
                     break;
                 case SurfaceFinish.HazardIndustrial:
-                    primaryMat.SetFloat(MetallicSpecId, 0.65f);
+                    primaryMat.SetFloat(MetallicSpecId, 0.70f);
                     primaryMat.SetFloat(SpecSmoothnessId, 0.86f);
-                    primaryMat.SetColor(EmissionColorId, Color.black);
+                    primaryMat.SetFloat(EdgeWearBoostId, 0.38f);
                     break;
                 case SurfaceFinish.NeonCircuit:
-                    primaryMat.SetFloat(MetallicSpecId, 1.1f);
+                    primaryMat.SetFloat(MetallicSpecId, 1.15f);
                     primaryMat.SetFloat(SpecSmoothnessId, 0.84f);
-                    Color glow = scheme != null ? scheme.visorColor : new Color(0.2f, 0.9f, 1f);
-                    primaryMat.SetColor(EmissionColorId, glow * 0.25f);
+                    primaryMat.SetColor(PatternEmissionColorId, glow * 1.45f);
+                    break;
+                case SurfaceFinish.BattleScarred:
+                    primaryMat.SetFloat(MetallicSpecId, 1.40f);
+                    primaryMat.SetFloat(SpecSmoothnessId, 0.82f);
+                    primaryMat.SetFloat(EdgeWearBoostId, 0.70f);
+                    break;
+                case SurfaceFinish.HexStealth:
+                    primaryMat.SetFloat(MetallicSpecId, 1.35f);
+                    primaryMat.SetFloat(SpecSmoothnessId, 0.84f);
+                    break;
+                case SurfaceFinish.DamascusShogun:
+                    primaryMat.SetFloat(MetallicSpecId, 1.65f);
+                    primaryMat.SetFloat(SpecSmoothnessId, 0.80f);
+                    primaryMat.SetFloat(EdgeWearBoostId, 0.35f);
+                    break;
+                case SurfaceFinish.MagmaCracked:
+                    primaryMat.SetFloat(MetallicSpecId, 0.75f);
+                    primaryMat.SetFloat(SpecSmoothnessId, 0.88f);
+                    primaryMat.SetColor(PatternEmissionColorId, new Color(1.0f, 0.36f, 0.06f) * 2.1f);
+                    break;
+                case SurfaceFinish.ChampCarbonGold:
+                    primaryMat.SetFloat(MetallicSpecId, 1.80f);
+                    primaryMat.SetFloat(SpecSmoothnessId, 0.78f);
+                    primaryMat.SetFloat(EdgeWearBoostId, 0.45f);
+                    primaryMat.SetColor(PatternEmissionColorId, new Color(1.0f, 0.78f, 0.22f) * 0.95f);
                     break;
                 default:
-                    primaryMat.SetFloat(MetallicSpecId, 0.80f);
+                    primaryMat.SetFloat(MetallicSpecId, 0.85f);
                     primaryMat.SetFloat(SpecSmoothnessId, 0.86f);
-                    primaryMat.SetColor(EmissionColorId, Color.black);
                     break;
             }
         }
@@ -212,7 +307,7 @@ namespace IronKnuckle.Robot
                 main.startLifetime = new ParticleSystem.MinMaxCurve(0.22f, 0.42f);
                 main.startSpeed = new ParticleSystem.MinMaxCurve(2.2f, 5.2f);
                 main.startSize = new ParticleSystem.MinMaxCurve(0.05f, 0.11f);
-                main.startColor = new Color(0.35f, 0.95f, 1f);
+                main.startColor = new Color(1.0f, 0.58f, 0.14f);
                 main.gravityModifier = 0.8f;
                 var em = swapSparkPs.emission;
                 em.rateOverTime = 0;
@@ -276,7 +371,11 @@ namespace IronKnuckle.Robot
         private void BindSubmeshMaterials(MeshRenderer mr, Mesh mesh)
         {
             if (mr == null) return;
-            if (mesh != null && mesh.subMeshCount >= 3)
+            if (mesh != null && mesh.subMeshCount >= 4)
+            {
+                mr.sharedMaterials = new[] { primaryMat, gunmetalMat, emissiveMat, trimMat };
+            }
+            else if (mesh != null && mesh.subMeshCount == 3)
             {
                 mr.sharedMaterials = new[] { primaryMat, gunmetalMat, emissiveMat };
             }

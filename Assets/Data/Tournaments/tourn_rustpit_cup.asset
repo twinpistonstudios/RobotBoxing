@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 42c10d394f801fd4584d63eada913bbc, type: 3}
+  m_Name: tourn_rustpit_cup
+  m_EditorClassIdentifier: IronKnuckle.Runtime::IronKnuckle.Data.TournamentData
+  id: tourn_rustpit_cup
+  tournamentName: Rustpit Rookie Cup
+  subtitle: 2-Round Desert Cage Qualifier
+  description: Scrapyard brawl where fresh rigs earn battle-tested steel drops.
+  arenaTheme: 0
+  bracketSize: 4
+  isEndless: 0
+  entryFeeScrap: 0
+  minPowerRecommended: 210
+  requiredChapterIndex: 1
+  prizeScrap: 360
+  prizeShards: 18
+  opponentIds:
+  - opp_01_rusty
+  - opp_02_volt
+  - opp_03_anvil
+  dropPartIds:
+  - head_crt_retro
+  - larm_wreckball
+  - rarm_buzzguard
+  - legs_wheels
+  guaranteedChampionPartId: core_v8pipes

@@ -6,11 +6,13 @@ namespace IronKnuckle.Data
     [CreateAssetMenu(menuName = "IronKnuckle/Game Database", fileName = "GameDatabase")]
     public class GameDatabase : ScriptableObject
     {
+        public List<RobotSkeletonData> skeletons = new List<RobotSkeletonData>();
         public List<RobotPartData> parts = new List<RobotPartData>();
         public List<RobotPresetData> presets = new List<RobotPresetData>();
         public List<CombatAbilityData> abilities = new List<CombatAbilityData>();
         public List<ColorSchemeData> colorSchemes = new List<ColorSchemeData>();
         public List<OpponentData> opponents = new List<OpponentData>();
+        public List<TournamentData> tournaments = new List<TournamentData>();
 
         [Header("Shared Robot Meshes & Materials")]
         public Mesh visorScreenMesh;
@@ -20,18 +22,21 @@ namespace IronKnuckle.Data
         public Material robotBaseMaterial;
         public Material gunmetalBaseMaterial;
         public Material emissiveBaseMaterial;
+        public Material trimBaseMaterial;
         public Material visorBaseMaterial;
 
-        [Header("Surface Finishes & Normal Map")]
+        [Header("Surface Finishes, Normal & Mask Maps")]
         public Texture2D armorNormalMap;
-        public Texture2D[] surfaceFinishTextures = new Texture2D[5];
+        public Texture2D[] surfaceFinishTextures = new Texture2D[10];
+        public Texture2D[] surfaceFinishNormalMaps = new Texture2D[10];
+        public Texture2D[] surfaceFinishMaskMaps = new Texture2D[10];
 
         public static readonly string[] LeagueNames =
         {
-            "Scrapyard Underground",
-            "Neon Street Circuit",
-            "Titan Foundry",
-            "Apex World Championship"
+            "Rustpit Scrap Cage",
+            "Gasworks Oil Refinery",
+            "Red Canyon Convoy",
+            "Citadel Thunderdome"
         };
 
         public static readonly string[] FinishNames =
@@ -40,10 +45,15 @@ namespace IronKnuckle.Data
             "Brushed Chrome",
             "Carbon Fiber",
             "Hazard Industrial",
-            "Neon Circuit"
+            "Neon Circuit",
+            "Battle-Scarred Steel",
+            "Hex Stealth",
+            "Damascus Shogun",
+            "Magma Cracked",
+            "Champion Gold-Quilt"
         };
 
-        public static readonly int[] FinishCosts = { 0, 140, 200, 180, 280 };
+        public static readonly int[] FinishCosts = { 0, 140, 200, 180, 280, 240, 310, 340, 420, 560 };
 
         public static string GetBrandDisplayName(RobotBrand brand)
         {
@@ -80,6 +90,32 @@ namespace IronKnuckle.Data
             if (surfaceFinishTextures == null || surfaceFinishTextures.Length == 0) return null;
             int idx = Mathf.Clamp(index, 0, surfaceFinishTextures.Length - 1);
             return surfaceFinishTextures[idx];
+        }
+
+        public Texture2D GetFinishNormalMap(int index)
+        {
+            if (surfaceFinishNormalMaps == null || surfaceFinishNormalMaps.Length == 0) return armorNormalMap;
+            int idx = Mathf.Clamp(index, 0, surfaceFinishNormalMaps.Length - 1);
+            return surfaceFinishNormalMaps[idx] != null ? surfaceFinishNormalMaps[idx] : armorNormalMap;
+        }
+
+        public Texture2D GetFinishMaskMap(int index)
+        {
+            if (surfaceFinishMaskMaps == null || surfaceFinishMaskMaps.Length == 0) return null;
+            int idx = Mathf.Clamp(index, 0, surfaceFinishMaskMaps.Length - 1);
+            return surfaceFinishMaskMaps[idx];
+        }
+
+        public RobotSkeletonData GetSkeleton(string id)
+        {
+            if (!string.IsNullOrEmpty(id))
+            {
+                for (int i = 0; i < skeletons.Count; i++)
+                {
+                    if (skeletons[i] != null && skeletons[i].id == id) return skeletons[i];
+                }
+            }
+            return skeletons.Count > 0 ? skeletons[0] : null;
         }
 
         public RobotPartData GetPart(string id)
@@ -126,6 +162,16 @@ namespace IronKnuckle.Data
                 if (colorSchemes[i] != null && colorSchemes[i].id == id) return colorSchemes[i];
             }
             return colorSchemes.Count > 0 ? colorSchemes[0] : null;
+        }
+
+        public TournamentData GetTournament(string id)
+        {
+            if (tournaments == null) return null;
+            for (int i = 0; i < tournaments.Count; i++)
+            {
+                if (tournaments[i] != null && tournaments[i].id == id) return tournaments[i];
+            }
+            return null;
         }
 
         public OpponentData GetOpponent(string id)

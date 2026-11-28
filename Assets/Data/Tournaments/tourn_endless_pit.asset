@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 42c10d394f801fd4584d63eada913bbc, type: 3}
+  m_Name: tourn_endless_pit
+  m_EditorClassIdentifier: IronKnuckle.Runtime::IronKnuckle.Data.TournamentData
+  id: tourn_endless_pit
+  tournamentName: Wasteland Endless Pit
+  subtitle: Endless Survival Gauntlet
+  description: Consecutive knockout bouts with escalating scrap and guaranteed part drops every 2 wins.
+  arenaTheme: 3
+  bracketSize: 4
+  isEndless: 1
+  entryFeeScrap: 150
+  minPowerRecommended: 290
+  requiredChapterIndex: 2
+  prizeScrap: 420
+  prizeShards: 22
+  opponentIds:
+  - opp_04_sparky
+  - opp_06_mantis
+  - opp_08_turbine
+  - opp_10_phantom
+  - opp_12_omega_apex
+  dropPartIds:
+  - head_tesla
+  - torso_cyber_monk
+  - larm_shield
+  - rarm_mantis
+  - legs_quantum
+  - core_halo
+  guaranteedChampionPartId: core_angelwings

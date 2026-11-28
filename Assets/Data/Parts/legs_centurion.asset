@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3e875e127b9d7b4cad6815e43cc0eed, type: 3}
+  m_Name: legs_centurion
+  m_EditorClassIdentifier: IronKnuckle.Runtime::IronKnuckle.Data.RobotPartData
+  id: legs_centurion
+  displayName: Centurion Greaves
+  description: Segmented gladiator leg plates balancing mobility and armor.
+  slot: 4
+  rarity: 2
+  brand: 2
+  mesh: {fileID: -2432090755550338912, guid: 77ef45cc55199314cbcd9d28bec87279, type: 3}
+  icon: {fileID: 21300000, guid: 02508f24f9223a64198e9603d126bbef, type: 3}
+  baseStats:
+    maxHp: 62
+    attack: 7
+    speed: 9
+    defense: 13
+    stamina: 21
+    critChance: 0.04
+    overdriveGain: 5
+  buyCostScrap: 340
+  upgradeBaseScrap: 135
+  upgradeBaseShards: 9
+  meshScale: {x: 1, y: 1, z: 1}

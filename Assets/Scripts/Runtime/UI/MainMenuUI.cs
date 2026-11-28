@@ -14,14 +14,21 @@ namespace IronKnuckle.UI
         public Text scrapText;
         public Text shardsText;
         public Text powerText;
+        public Text pilotRankText;
         public Text recordText;
 
-        [Header("Daily Mission")]
+        [Header("Story Banner & Bounties")]
+        public Text storyObjectiveText;
         public Text dailyMissionText;
         public Button claimDailyButton;
         public Text claimDailyLabel;
+        public Text[] contractTexts;
+        public Button[] contractButtons;
 
         [Header("Main Buttons")]
+        public Button wastelandHubButton;
+        public Button tournamentsButton;
+        public Button storyButton;
         public Button careerButton;
         public Button quickSparButton;
         public Button workshopButton;
@@ -30,6 +37,8 @@ namespace IronKnuckle.UI
 
         [Header("Modals")]
         public LeagueSelectUI leagueSelectModal;
+        public TournamentUI tournamentModal;
+        public StoryDialogueUI storyModal;
         public GraphicsSettingsUI settingsModal;
 
         public static int RequestedGarageTabOnOpen = -1;
@@ -38,6 +47,24 @@ namespace IronKnuckle.UI
         {
             AudioManager.Instance?.PlayBGM("bgm_menu");
             RefreshShowcaseAndHeader();
+
+            wastelandHubButton?.onClick.AddListener(() =>
+            {
+                AudioManager.Instance?.PlaySFX("sfx_ui_click");
+                GameManager.Instance?.LoadWastelandHub();
+            });
+
+            tournamentsButton?.onClick.AddListener(() =>
+            {
+                AudioManager.Instance?.PlaySFX("sfx_ui_click");
+                tournamentModal?.Open();
+            });
+
+            storyButton?.onClick.AddListener(() =>
+            {
+                AudioManager.Instance?.PlaySFX("sfx_ui_click");
+                storyModal?.OpenStoryOverview(RefreshShowcaseAndHeader);
+            });
 
             careerButton?.onClick.AddListener(() =>
             {
@@ -66,6 +93,15 @@ namespace IronKnuckle.UI
             });
 
             claimDailyButton?.onClick.AddListener(OnClaimDaily);
+            if (contractButtons != null)
+            {
+                for (int i = 0; i < contractButtons.Length; i++)
+                {
+                    int idx = i;
+                    contractButtons[i]?.onClick.AddListener(() => OnClaimContract(idx));
+                }
+            }
+
             settingsButton?.onClick.AddListener(() =>
             {
                 AudioManager.Instance?.PlaySFX("sfx_ui_click");
@@ -78,6 +114,8 @@ namespace IronKnuckle.UI
                 settingsModal.gameObject.SetActive(false);
             }
             if (leagueSelectModal != null) leagueSelectModal.gameObject.SetActive(false);
+            if (tournamentModal != null) tournamentModal.gameObject.SetActive(false);
+            if (storyModal != null) storyModal.gameObject.SetActive(false);
         }
 
         public void RefreshShowcaseAndHeader()
@@ -92,7 +130,7 @@ namespace IronKnuckle.UI
                     save.equippedHeadId, save.equippedTorsoId,
                     save.equippedLeftArmId, save.equippedRightArmId,
                     save.equippedLegsId, save.equippedCoreId,
-                    save.equippedColorId, save.equippedFinishIndex);
+                    save.equippedColorId, save.equippedFinishIndex, save.equippedSkeletonId);
                 var vis = showcaseRobot.GetComponent<RobotVisualController>();
                 vis?.Initialize(true);
             }
@@ -100,10 +138,31 @@ namespace IronKnuckle.UI
             var stats = gm.Progression.ComputePlayerTotalStats();
             if (scrapText != null) scrapText.text = save.scrapCredits.ToString();
             if (shardsText != null) shardsText.text = save.gearShards.ToString();
-            if (powerText != null) powerText.text = $"PWR {stats.ComputePowerRating()}";
+            if (powerText != null) powerText.text = $"PWR {stats.ComputePowerRating()} [{ProgressionService.GetWeightClass(stats).ToString().ToUpperInvariant()}]";
+            if (pilotRankText != null)
+            {
+                int req = ProgressionService.GetXpRequiredForNextLevel(save.pilotLevel);
+                pilotRankText.text = $"LV.{save.pilotLevel} {ProgressionService.GetPilotTitle(save.pilotLevel)}  |  XP {save.pilotXp}/{req}";
+            }
             if (recordText != null) recordText.text = $"WINS: {save.totalWins}  |  K.O.: {save.totalKOs}  |  STREAK: {save.winStreak}";
 
+            if (storyObjectiveText != null && gm.Story != null)
+            {
+                var q = gm.Story.GetCurrentQuest();
+                if (q != null)
+                {
+                    gm.Story.GetQuestProgress(q, out int cur, out int tgt);
+                    string flag = cur >= tgt ? " [READY!]" : "";
+                    storyObjectiveText.text = $"{q.chapterTitle}: {q.objectiveText} ({cur}/{tgt}){flag}";
+                }
+                else
+                {
+                    storyObjectiveText.text = "CAMPAIGN CLEARED — RULE THE THUNDERDOME!";
+                }
+            }
+
             RefreshDailyMission();
+            RefreshContracts();
         }
 
         private void RefreshDailyMission()
@@ -131,6 +190,28 @@ namespace IronKnuckle.UI
             }
         }
 
+        private void RefreshContracts()
+        {
+            var gm = GameManager.Instance;
+            if (gm == null || contractTexts == null || contractButtons == null) return;
+            for (int i = 0; i < contractTexts.Length && i < contractButtons.Length; i++)
+            {
+                if (contractTexts[i] != null)
+                    contractTexts[i].text = gm.Progression.GetContractSummary(i, out bool claimed);
+                bool can = gm.Progression.CanClaimContract(i);
+                var btn = contractButtons[i];
+                if (btn != null)
+                {
+                    btn.interactable = can;
+                    var img = btn.GetComponent<Image>();
+                    var lbl = btn.GetComponentInChildren<Text>();
+                    gm.Progression.GetContractSummary(i, out bool isClaimed);
+                    if (lbl != null) lbl.text = isClaimed ? "DONE" : (can ? "CLAIM!" : "ACTIVE");
+                    if (img != null) img.color = can ? UIThemeHelper.AccentGreen : (isClaimed ? UIThemeHelper.MutedSlate : UIThemeHelper.PrimaryCyan);
+                }
+            }
+        }
+
         private void OnClaimDaily()
         {
             var gm = GameManager.Instance;
@@ -143,5 +224,16 @@ namespace IronKnuckle.UI
             }
         }
 
+        private void OnClaimContract(int idx)
+        {
+            var gm = GameManager.Instance;
+            if (gm == null) return;
+            if (gm.Progression.TryClaimContract(idx))
+            {
+                gm.PersistSave();
+                AudioManager.Instance?.PlaySFX("sfx_upgrade");
+                RefreshShowcaseAndHeader();
+            }
+        }
     }
 }

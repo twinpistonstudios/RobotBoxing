@@ -14,6 +14,7 @@ namespace IronKnuckle.Data
     public class CustomLoadoutSlot
     {
         public string slotName = "BUILD 1";
+        public string skeletonId = "skel_brawler";
         public string headId = "head_classic";
         public string torsoId = "torso_scrap";
         public string leftArmId = "larm_riveted";
@@ -30,6 +31,7 @@ namespace IronKnuckle.Data
         public int scrapCredits = 350;
         public int gearShards = 15;
 
+        public List<string> ownedSkeletonIds = new List<string>();
         public List<string> ownedPartIds = new List<string>();
         public List<StringIntPair> partLevels = new List<StringIntPair>();
         public List<string> ownedPresetIds = new List<string>();
@@ -37,6 +39,7 @@ namespace IronKnuckle.Data
         public List<string> ownedColorIds = new List<string>();
         public List<int> ownedFinishIndices = new List<int> { 0 };
 
+        public string equippedSkeletonId = "skel_brawler";
         public string equippedHeadId = "head_classic";
         public string equippedTorsoId = "torso_scrap";
         public string equippedLeftArmId = "larm_riveted";
@@ -63,6 +66,37 @@ namespace IronKnuckle.Data
         public int dailyKOsScored;
         public bool dailyMissionClaimed;
         public bool tutorialCompleted;
+
+        // Pilot Rank & Retention Contracts
+        public int pilotLevel = 1;
+        public int pilotXp = 0;
+        public int contractTier = 1;
+        public int contractCountersLanded = 0;
+        public int contractKOsScored = 0;
+        public int contractWinsScored = 0;
+        public bool contract1Claimed;
+        public bool contract2Claimed;
+        public bool contract3Claimed;
+
+        // Open-World, Tournaments & Story Campaign
+        public string activeTournamentId = "";
+        public int activeTournamentRound = 0;
+        public List<string> activeTournamentSeedOpponentIds = new List<string>();
+        public List<string> completedTournamentIds = new List<string>();
+        public int endlessCurrentStreak = 0;
+        public int endlessBestStreak = 0;
+
+        public int currentStoryQuestIndex = 0;
+        public List<string> storyCompletedQuestIds = new List<string>();
+        public List<string> talkedNpcIds = new List<string>();
+        public List<string> lootedCrateIds = new List<string>();
+        public int totalCratesLooted = 0;
+        public int totalCountersAllTime = 0;
+        public int totalUpgradesPerformed = 0;
+
+        public bool hasSavedHubPos = false;
+        public float lastHubPosX = 0f;
+        public float lastHubPosZ = 0f;
 
         public float sfxVolume = 0.85f;
         public float bgmVolume = 0.55f;

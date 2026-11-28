@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 42c10d394f801fd4584d63eada913bbc, type: 3}
+  m_Name: tourn_gasworks_brawl
+  m_EditorClassIdentifier: IronKnuckle.Runtime::IronKnuckle.Data.TournamentData
+  id: tourn_gasworks_brawl
+  tournamentName: Gasworks Oil Brawl
+  subtitle: 2-Round Refinery Elimination
+  description: Fight across slick oil grates lined with roaring diesel stacks.
+  arenaTheme: 1
+  bracketSize: 4
+  isEndless: 0
+  entryFeeScrap: 120
+  minPowerRecommended: 270
+  requiredChapterIndex: 2
+  prizeScrap: 540
+  prizeShards: 26
+  opponentIds:
+  - opp_03_anvil
+  - opp_04_sparky
+  - opp_05_dozer
+  - opp_06_mantis
+  dropPartIds:
+  - head_cage
+  - torso_dozer
+  - larm_knuckleduster
+  - rarm_shock
+  - legs_sumo
+  guaranteedChampionPartId: core_drumbattery

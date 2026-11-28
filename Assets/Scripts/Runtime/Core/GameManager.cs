@@ -11,9 +11,14 @@ namespace IronKnuckle.Core
         public GameDatabase Database { get; private set; }
         public PlayerSaveData SaveData { get; private set; }
         public ProgressionService Progression { get; private set; }
+        public TournamentService Tournaments { get; private set; }
+        public StoryService Story { get; private set; }
 
         public string SelectedOpponentId { get; set; }
         public bool IsQuickSparring { get; set; }
+        public bool IsTournamentMatch { get; set; }
+        public bool IsEndlessMatch { get; set; }
+        public ArenaTheme SelectedArenaTheme { get; set; } = ArenaTheme.RustpitCage;
         public int QuickSparDifficultyLevel { get; set; } = 1;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
@@ -49,10 +54,17 @@ namespace IronKnuckle.Core
 
             Database = Resources.Load<GameDatabase>("GameDatabase");
             SaveData = SaveSystem.Load();
-            Progression = new ProgressionService(Database, SaveData);
+            RebuildServices();
 
             AudioManager.Instance?.SetVolumes(SaveData.sfxVolume, SaveData.bgmVolume);
             GraphicsSettingsManager.Instance?.ApplySettings(SaveData);
+        }
+
+        private void RebuildServices()
+        {
+            Progression = new ProgressionService(Database, SaveData);
+            Tournaments = new TournamentService(Database, SaveData);
+            Story = new StoryService(Database, SaveData, Progression);
         }
 
         public void PersistSave()
@@ -63,7 +75,7 @@ namespace IronKnuckle.Core
         public void ResetSaveData()
         {
             SaveData = SaveSystem.CreateDefaultSave();
-            Progression = new ProgressionService(Database, SaveData);
+            RebuildServices();
             PersistSave();
         }
 
@@ -73,26 +85,56 @@ namespace IronKnuckle.Core
             SceneManager.LoadScene("MainMenu");
         }
 
+        public void LoadWastelandHub()
+        {
+            Time.timeScale = 1f;
+            SceneManager.LoadScene("WastelandHub");
+        }
+
         public void LoadGarage()
         {
             Time.timeScale = 1f;
             SceneManager.LoadScene("Garage");
         }
 
-        public void StartCareerMatch(string opponentId)
+        public void StartCareerMatch(string opponentId, ArenaTheme theme = ArenaTheme.RustpitCage)
         {
             SelectedOpponentId = opponentId;
             IsQuickSparring = false;
+            IsTournamentMatch = false;
+            IsEndlessMatch = false;
+            var opp = Database != null ? Database.GetOpponent(opponentId) : null;
+            SelectedArenaTheme = opp != null ? (ArenaTheme)Mathf.Clamp(opp.leagueIndex, 0, 3) : theme;
             Time.timeScale = 1f;
             SceneManager.LoadScene("Arena");
         }
 
-        public void StartQuickSparring()
+        public void StartQuickSparring(ArenaTheme theme = ArenaTheme.RustpitCage)
         {
             IsQuickSparring = true;
+            IsTournamentMatch = false;
+            IsEndlessMatch = false;
             SelectedOpponentId = "";
+            SelectedArenaTheme = theme;
             Time.timeScale = 1f;
             SceneManager.LoadScene("Arena");
+        }
+
+        public bool StartTournamentNextMatch()
+        {
+            if (Tournaments == null || !Tournaments.HasActiveBracket) return false;
+            var t = Tournaments.GetActiveTournament();
+            var opp = Tournaments.GetCurrentBracketOpponent();
+            if (t == null || opp == null) return false;
+
+            SelectedOpponentId = opp.id;
+            IsQuickSparring = false;
+            IsTournamentMatch = true;
+            IsEndlessMatch = t.isEndless;
+            SelectedArenaTheme = t.arenaTheme;
+            Time.timeScale = 1f;
+            SceneManager.LoadScene("Arena");
+            return true;
         }
 
         public OpponentData GetActiveOpponent()
@@ -104,7 +146,6 @@ namespace IronKnuckle.Core
                 if (opp != null) return opp;
             }
 
-            // Pick a sparring opponent matched to player's completed progress
             if (Database.opponents.Count > 0)
             {
                 int idx = Mathf.Clamp(SaveData.completedOpponentIds.Count, 0, Database.opponents.Count - 1);

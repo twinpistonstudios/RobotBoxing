@@ -17,6 +17,7 @@ namespace IronKnuckle.Core
             {
                 scrapCredits = 350,
                 gearShards = 15,
+                equippedSkeletonId = "skel_brawler",
                 equippedHeadId = "head_classic",
                 equippedTorsoId = "torso_scrap",
                 equippedLeftArmId = "larm_riveted",
@@ -40,6 +41,9 @@ namespace IronKnuckle.Core
                 data.ownedPartIds.Add(p);
                 data.SetPartLevel(p, 1);
             }
+
+            data.ownedSkeletonIds.Add("skel_brawler");
+            data.SetPartLevel("skel_brawler", 1);
 
             data.ownedPresetIds.Add("preset_rusty_jab");
             data.ownedAbilityIds.Add("ability_rocket_upper");
@@ -86,10 +90,25 @@ namespace IronKnuckle.Core
                 {
                     return CreateDefaultSave();
                 }
+                if (loaded.ownedSkeletonIds == null || loaded.ownedSkeletonIds.Count == 0)
+                {
+                    loaded.ownedSkeletonIds = new System.Collections.Generic.List<string> { "skel_brawler" };
+                }
+                if (string.IsNullOrEmpty(loaded.equippedSkeletonId))
+                {
+                    loaded.equippedSkeletonId = "skel_brawler";
+                }
                 if (loaded.ownedFinishIndices == null || loaded.ownedFinishIndices.Count == 0)
                 {
                     loaded.ownedFinishIndices = new System.Collections.Generic.List<int> { 0 };
                 }
+                if (loaded.pilotLevel < 1) loaded.pilotLevel = 1;
+                if (loaded.contractTier < 1) loaded.contractTier = 1;
+                if (loaded.activeTournamentSeedOpponentIds == null) loaded.activeTournamentSeedOpponentIds = new System.Collections.Generic.List<string>();
+                if (loaded.completedTournamentIds == null) loaded.completedTournamentIds = new System.Collections.Generic.List<string>();
+                if (loaded.storyCompletedQuestIds == null) loaded.storyCompletedQuestIds = new System.Collections.Generic.List<string>();
+                if (loaded.talkedNpcIds == null) loaded.talkedNpcIds = new System.Collections.Generic.List<string>();
+                if (loaded.lootedCrateIds == null) loaded.lootedCrateIds = new System.Collections.Generic.List<string>();
                 if (loaded.savedLoadouts == null || loaded.savedLoadouts.Count < 3)
                 {
                     loaded.savedLoadouts = new System.Collections.Generic.List<CustomLoadoutSlot>();

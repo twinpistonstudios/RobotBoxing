@@ -20,14 +20,15 @@ MonoBehaviour:
   isBoss: 0
   aiStyle: 3
   aiDifficulty: 0.85
+  skeletonId: skel_valkyrie
   headPartId: head_valkyrie
-  torsoPartId: torso_mantis
+  torsoPartId: torso_cyber_monk
   leftArmPartId: larm_mantis
   rightArmPartId: rarm_mantis
   legsPartId: legs_reverse
   corePartId: core_halo
   partLevel: 4
-  colorSchemeId: color_phantom
+  colorSchemeId: color_stealth
   specialAbilityId: ability_hydraulic_flurry
   rewardScrap: 780
   rewardShards: 38

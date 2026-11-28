@@ -18,6 +18,7 @@ MonoBehaviour:
   archetype: Counter Striker
   buyCostScrap: 1350
   isStarter: 0
+  skeletonId: skel_mantis
   headPartId: head_samurai
   torsoPartId: torso_mantis
   leftArmPartId: larm_mantis

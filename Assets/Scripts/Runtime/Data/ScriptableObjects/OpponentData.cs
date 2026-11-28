@@ -15,6 +15,7 @@ namespace IronKnuckle.Data
         [Range(0.1f, 1.0f)] public float aiDifficulty = 0.3f;
 
         [Header("Loadout")]
+        public string skeletonId = "skel_brawler";
         public string headPartId;
         public string torsoPartId;
         public string leftArmPartId;
