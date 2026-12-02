@@ -59,6 +59,15 @@ namespace IronKnuckle.UI
             resetSaveButton?.onClick.AddListener(() =>
             {
                 AudioManager.Instance?.PlaySFX("sfx_ui_click");
+                // Two-tap confirmation so progress is never wiped by a stray tap.
+                if (Time.unscaledTime > resetConfirmUntil)
+                {
+                    resetConfirmUntil = Time.unscaledTime + 3f;
+                    SetResetLabel("TAP AGAIN TO CONFIRM");
+                    return;
+                }
+                resetConfirmUntil = Time.unscaledTime + 1.5f;
+                SetResetLabel("PROGRESS RESET");
                 GameManager.Instance?.ResetSaveData();
                 onSaveReset?.Invoke();
                 RefreshUI();
@@ -69,6 +78,27 @@ namespace IronKnuckle.UI
                 AudioManager.Instance?.PlaySFX("sfx_ui_click");
                 gameObject.SetActive(false);
             });
+        }
+
+        private float resetConfirmUntil;
+        private string resetDefaultLabel;
+
+        private void SetResetLabel(string label)
+        {
+            if (resetSaveButton == null) return;
+            var t = resetSaveButton.GetComponentInChildren<Text>();
+            if (t == null) return;
+            if (resetDefaultLabel == null) resetDefaultLabel = t.text;
+            t.text = label;
+        }
+
+        private void LateUpdate()
+        {
+            if (resetConfirmUntil > 0f && Time.unscaledTime > resetConfirmUntil)
+            {
+                resetConfirmUntil = 0f;
+                if (resetDefaultLabel != null) SetResetLabel(resetDefaultLabel);
+            }
         }
 
         public void Open()
@@ -106,7 +136,7 @@ namespace IronKnuckle.UI
 
             StyleToggle(postFxToggleBtn, "POST-FX", s.postProcessingEnabled);
             StyleToggle(bloomToggleBtn, "BLOOM", s.bloomEnabled);
-            StyleToggle(outlinesToggleBtn, "OUTLINES", s.outlinesEnabled);
+            StyleToggle(outlinesToggleBtn, "REALISTIC", s.realisticRobots);
             StyleToggle(shadowsToggleBtn, "SHADOWS", s.shadowsEnabled);
             StyleToggle(fpsCounterToggleBtn, "FPS HUD", s.showFpsCounter);
 
@@ -145,7 +175,7 @@ namespace IronKnuckle.UI
         {
             var gm = GameManager.Instance;
             if (gm == null) return;
-            gm.SaveData.renderScale = Mathf.Clamp(val, 0.55f, 1.0f);
+            gm.SaveData.renderScale = Mathf.Clamp(val, GraphicsSettingsManager.MinRenderScale, GraphicsSettingsManager.MaxRenderScale);
             ApplyAndSave();
         }
 
@@ -159,7 +189,7 @@ namespace IronKnuckle.UI
             {
                 case "postfx": s.postProcessingEnabled = !s.postProcessingEnabled; break;
                 case "bloom": s.bloomEnabled = !s.bloomEnabled; break;
-                case "outlines": s.outlinesEnabled = !s.outlinesEnabled; break;
+                case "outlines": s.realisticRobots = !s.realisticRobots; s.outlinesEnabled = !s.realisticRobots; break;
                 case "shadows": s.shadowsEnabled = !s.shadowsEnabled; break;
                 case "fps": s.showFpsCounter = !s.showFpsCounter; break;
             }

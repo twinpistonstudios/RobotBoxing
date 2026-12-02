@@ -70,6 +70,49 @@ namespace IronKnuckle.Combat
             return baseTime * speedFactor;
         }
 
+        /// <summary>
+        /// Maximum root-to-root distance (metres) at which a punch connects.
+        /// Straights reach furthest, hooks and uppercuts need the fighters to be close.
+        /// </summary>
+        public static float GetPunchReach(PunchType punch)
+        {
+            switch (punch)
+            {
+                case PunchType.LeftJab: return 1.85f;
+                case PunchType.RightCross: return 1.90f;
+                case PunchType.LeftHook:
+                case PunchType.RightHook: return 1.65f;
+                case PunchType.Uppercut: return 1.50f;
+                case PunchType.Special1:
+                case PunchType.Special2: return 2.05f;
+                default: return 1.7f;
+            }
+        }
+
+        /// <summary>How far (metres) a clean hit pushes the defender back.</summary>
+        public static float GetKnockbackDistance(PunchType punch, bool blocked, bool crit)
+        {
+            float d;
+            switch (punch)
+            {
+                case PunchType.LeftJab: d = 0.10f; break;
+                case PunchType.RightCross: d = 0.18f; break;
+                case PunchType.LeftHook:
+                case PunchType.RightHook: d = 0.22f; break;
+                case PunchType.Uppercut: d = 0.30f; break;
+                default: d = 0.45f; break;
+            }
+            if (blocked) d *= 0.55f;
+            if (crit) d *= 1.35f;
+            return d;
+        }
+
+        /// <summary>Walking speed in metres per second, derived from the robot's SPD stat.</summary>
+        public static float GetMoveSpeed(float speedStat)
+        {
+            return Mathf.Clamp(1.55f + speedStat * 0.013f, 1.35f, 3.1f);
+        }
+
         public static bool CanDodgePunch(PunchType punch, FighterState defenderState)
         {
             if (defenderState != FighterState.SlipLeft && defenderState != FighterState.SlipRight)

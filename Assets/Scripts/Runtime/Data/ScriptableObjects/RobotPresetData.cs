@@ -11,6 +11,7 @@ namespace IronKnuckle.Data
         public string archetype;
         public int buyCostScrap = 350;
         public bool isStarter;
+        public string skeletonId = "skel_brawler";
         public string headPartId;
         public string torsoPartId;
         public string leftArmPartId;

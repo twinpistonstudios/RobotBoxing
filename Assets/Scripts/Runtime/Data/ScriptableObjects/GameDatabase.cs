@@ -6,6 +6,7 @@ namespace IronKnuckle.Data
     [CreateAssetMenu(menuName = "IronKnuckle/Game Database", fileName = "GameDatabase")]
     public class GameDatabase : ScriptableObject
     {
+        public List<RobotSkeletonData> skeletons = new List<RobotSkeletonData>();
         public List<RobotPartData> parts = new List<RobotPartData>();
         public List<RobotPresetData> presets = new List<RobotPresetData>();
         public List<CombatAbilityData> abilities = new List<CombatAbilityData>();
@@ -20,11 +21,14 @@ namespace IronKnuckle.Data
         public Material robotBaseMaterial;
         public Material gunmetalBaseMaterial;
         public Material emissiveBaseMaterial;
+        public Material trimBaseMaterial;
         public Material visorBaseMaterial;
 
         [Header("Surface Finishes & Normal Map")]
         public Texture2D armorNormalMap;
-        public Texture2D[] surfaceFinishTextures = new Texture2D[5];
+        public Texture2D[] surfaceFinishTextures = new Texture2D[10];
+        public Texture2D[] surfaceFinishNormalMaps = new Texture2D[10];
+        public Texture2D[] surfaceFinishMaskMaps = new Texture2D[10];
 
         public static readonly string[] LeagueNames =
         {
@@ -40,10 +44,15 @@ namespace IronKnuckle.Data
             "Brushed Chrome",
             "Carbon Fiber",
             "Hazard Industrial",
-            "Neon Circuit"
+            "Neon Circuit",
+            "Battle-Scarred Steel",
+            "Hex Stealth",
+            "Damascus Shogun",
+            "Magma Cracked",
+            "Champion Gold-Quilt"
         };
 
-        public static readonly int[] FinishCosts = { 0, 140, 200, 180, 280 };
+        public static readonly int[] FinishCosts = { 0, 140, 200, 180, 280, 240, 310, 340, 420, 560 };
 
         public static string GetBrandDisplayName(RobotBrand brand)
         {
@@ -80,6 +89,29 @@ namespace IronKnuckle.Data
             if (surfaceFinishTextures == null || surfaceFinishTextures.Length == 0) return null;
             int idx = Mathf.Clamp(index, 0, surfaceFinishTextures.Length - 1);
             return surfaceFinishTextures[idx];
+        }
+
+        public Texture2D GetFinishNormalMap(int index)
+        {
+            if (surfaceFinishNormalMaps == null || surfaceFinishNormalMaps.Length == 0) return armorNormalMap;
+            var map = surfaceFinishNormalMaps[Mathf.Clamp(index, 0, surfaceFinishNormalMaps.Length - 1)];
+            return map != null ? map : armorNormalMap;
+        }
+
+        public Texture2D GetFinishMaskMap(int index)
+        {
+            if (surfaceFinishMaskMaps == null || surfaceFinishMaskMaps.Length == 0) return null;
+            return surfaceFinishMaskMaps[Mathf.Clamp(index, 0, surfaceFinishMaskMaps.Length - 1)];
+        }
+
+        /// <summary>Unknown or empty ids fall back to the first (starter) frame.</summary>
+        public RobotSkeletonData GetSkeleton(string id)
+        {
+            for (int i = 0; i < skeletons.Count; i++)
+            {
+                if (skeletons[i] != null && skeletons[i].id == id) return skeletons[i];
+            }
+            return skeletons.Count > 0 ? skeletons[0] : null;
         }
 
         public RobotPartData GetPart(string id)

@@ -18,6 +18,7 @@ MonoBehaviour:
   archetype: Heavy Tank
   buyCostScrap: 850
   isStarter: 0
+  skeletonId: skel_gorilla
   headPartId: head_horned
   torsoPartId: torso_anvil
   leftArmPartId: larm_piledriver

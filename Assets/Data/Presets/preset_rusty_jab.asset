@@ -18,6 +18,7 @@ MonoBehaviour:
   archetype: All-Rounder
   buyCostScrap: 0
   isStarter: 1
+  skeletonId: skel_brawler
   headPartId: head_classic
   torsoPartId: torso_scrap
   leftArmPartId: larm_riveted

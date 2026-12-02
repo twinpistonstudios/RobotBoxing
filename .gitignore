@@ -39,3 +39,11 @@ crashlytics-build.properties
 # OS files
 Thumbs.db
 .DS_Store
+
+# Build/test logs
+/*.log
+/test-results.xml
+
+# Python tooling
+/.venv/
+__pycache__/

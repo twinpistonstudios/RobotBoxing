@@ -56,6 +56,7 @@ namespace IronKnuckle.UI
         private string previewCoreId;
         private string previewColorId;
         private int previewFinishIndex;
+        private string previewSkeletonId;
         private string previewHighlightedItemId;
 
         private void Start()
@@ -174,6 +175,7 @@ namespace IronKnuckle.UI
             previewCoreId = s.equippedCoreId;
             previewColorId = s.equippedColorId;
             previewFinishIndex = s.equippedFinishIndex;
+            previewSkeletonId = s.equippedSkeletonId;
             previewHighlightedItemId = "";
         }
 
@@ -185,7 +187,7 @@ namespace IronKnuckle.UI
             return previewHeadId != s.equippedHeadId || previewTorsoId != s.equippedTorsoId ||
                    previewLeftArmId != s.equippedLeftArmId || previewRightArmId != s.equippedRightArmId ||
                    previewLegsId != s.equippedLegsId || previewCoreId != s.equippedCoreId ||
-                   previewColorId != s.equippedColorId || previewFinishIndex != s.equippedFinishIndex;
+                   previewColorId != s.equippedColorId || previewFinishIndex != s.equippedFinishIndex || previewSkeletonId != s.equippedSkeletonId;
         }
 
         private void OnSelectBuildSlot(int slotIdx)
@@ -258,7 +260,7 @@ namespace IronKnuckle.UI
                 {
                     if (kv.Value >= 3)
                     {
-                        activeSynergies += $"★ {GameDatabase.GetBrandSetSummary(kv.Key, kv.Value)}\n";
+                        activeSynergies += $"* {GameDatabase.GetBrandSetSummary(kv.Key, kv.Value)}\n";
                     }
                 }
                 if (string.IsNullOrEmpty(activeSynergies))
@@ -294,7 +296,7 @@ namespace IronKnuckle.UI
                 previewHeadId, previewTorsoId,
                 previewLeftArmId, previewRightArmId,
                 previewLegsId, previewCoreId,
-                previewColorId, previewFinishIndex);
+                previewColorId, previewFinishIndex, previewSkeletonId);
 
             if (previewVisuals == null) previewVisuals = previewRobot.GetComponent<RobotVisualController>();
             previewVisuals?.Initialize(true);
@@ -388,7 +390,7 @@ namespace IronKnuckle.UI
 
                 string brandTag = GameDatabase.GetBrandDisplayName(part.brand);
                 string lvlTag = owned ? $"Lv.{lvl}/{ProgressionService.MaxPartLevel}" : part.rarity.ToString().ToUpperInvariant();
-                string title = $"{part.displayName}  [{brandTag} | {lvlTag}]" + (equipped ? "  ★ EQUIPPED" : (previewing ? "  👁 PREVIEWING" : ""));
+                string title = $"{part.displayName}  [{brandTag} | {lvlTag}]" + (equipped ? "  * EQUIPPED" : (previewing ? "  > PREVIEWING" : ""));
                 AddCardHeader(card.transform, title, UIThemeHelper.GetRarityColor(part.rarity));
 
                 string deltaInfo =
@@ -400,7 +402,7 @@ namespace IronKnuckle.UI
 
                 var btnRow = AddCardButtonRow(card.transform);
 
-                var prevBtn = UIThemeHelper.CreateButton("Preview", btnRow.transform, previewing ? "VIEWING ★" : "PREVIEW 3D",
+                var prevBtn = UIThemeHelper.CreateButton("Preview", btnRow.transform, previewing ? "VIEWING *" : "PREVIEW 3D",
                     previewing ? UIThemeHelper.PrimaryCyan : UIThemeHelper.MutedSlate, 18, buttonSprite);
                 prevBtn.onClick.AddListener(() => PreviewSinglePart(part));
 
@@ -479,7 +481,7 @@ namespace IronKnuckle.UI
                     preset.headPartId, preset.torsoPartId, preset.leftArmPartId, preset.rightArmPartId, preset.legsPartId, preset.corePartId, 1);
 
                 var card = CreateCardRoot("Preset_" + preset.id, UIThemeHelper.AccentGold, 184f);
-                AddCardHeader(card.transform, $"{preset.displayName}  ({preset.archetype}) — PWR {pStats.ComputePowerRating()}", UIThemeHelper.AccentGold);
+                AddCardHeader(card.transform, $"{preset.displayName}  ({preset.archetype}) - PWR {pStats.ComputePowerRating()}", UIThemeHelper.AccentGold);
                 AddCardBody(card.transform, $"{preset.tagline}\nHP {Mathf.RoundToInt(pStats.maxHp)} | ATK {Mathf.RoundToInt(pStats.attack)} | SPD {Mathf.RoundToInt(pStats.speed)} | DEF {Mathf.RoundToInt(pStats.defense)}");
 
                 var btnRow = AddCardButtonRow(card.transform);
@@ -494,6 +496,7 @@ namespace IronKnuckle.UI
                     previewLegsId = preset.legsPartId;
                     previewCoreId = preset.corePartId;
                     previewColorId = preset.defaultColorSchemeId;
+                    previewSkeletonId = preset.skeletonId;
                     RefreshPreviewRobot(PartSlot.Torso);
                     RefreshHeader();
                 });
@@ -550,7 +553,7 @@ namespace IronKnuckle.UI
                 int cost = GameDatabase.FinishCosts[finIdx];
 
                 var card = CreateCardRoot("Finish_" + finIdx, UIThemeHelper.PrimaryCyan, 124f);
-                AddCardHeader(card.transform, $"{GameDatabase.FinishNames[finIdx]}" + (eq ? "  ★ ACTIVE" : ""), UIThemeHelper.PrimaryCyan);
+                AddCardHeader(card.transform, $"{GameDatabase.FinishNames[finIdx]}" + (eq ? "  * ACTIVE" : ""), UIThemeHelper.PrimaryCyan);
                 var btnRow = AddCardButtonRow(card.transform);
 
                 var prevBtn = UIThemeHelper.CreateButton("PreviewFin", btnRow.transform, "PREVIEW", UIThemeHelper.MutedSlate, 18, buttonSprite);
@@ -606,7 +609,7 @@ namespace IronKnuckle.UI
                 bool equipped = gm.SaveData.equippedColorId == scheme.id;
                 var card = CreateCardRoot("Color_" + scheme.id, scheme.primaryColor, 128f);
 
-                AddCardHeader(card.transform, scheme.displayName + (equipped ? "  ★ ACTIVE" : ""), scheme.visorColor);
+                AddCardHeader(card.transform, scheme.displayName + (equipped ? "  * ACTIVE" : ""), scheme.visorColor);
                 var btnRow = AddCardButtonRow(card.transform);
 
                 var sw = UIThemeHelper.CreatePanel("Swatch", btnRow.transform, scheme.primaryColor, cardSprite);
@@ -669,9 +672,9 @@ namespace IronKnuckle.UI
                 bool eqP = gm.SaveData.equippedPassiveId == ab.id;
 
                 string badge = ab.isPassive ? "[PASSIVE MOD]" : $"[SPECIAL | {Mathf.RoundToInt(ab.overdriveCost)} OD]";
-                if (eq1) badge += "  ★ SLOT 1";
-                if (eq2) badge += "  ★ SLOT 2";
-                if (eqP) badge += "  ★ ACTIVE MOD";
+                if (eq1) badge += "  * SLOT 1";
+                if (eq2) badge += "  * SLOT 2";
+                if (eqP) badge += "  * ACTIVE MOD";
 
                 var card = CreateCardRoot("Skill_" + ab.id, ab.accentColor, 166f);
                 AddCardHeader(card.transform, $"{ab.displayName}  {badge}", ab.isPassive ? UIThemeHelper.AccentGreen : UIThemeHelper.AccentOrange);
@@ -710,7 +713,7 @@ namespace IronKnuckle.UI
                 }
                 else
                 {
-                    var s1Btn = UIThemeHelper.CreateButton("Slot1", btnRow.transform, eq1 ? "SLOT 1 ★" : "SET SLOT 1",
+                    var s1Btn = UIThemeHelper.CreateButton("Slot1", btnRow.transform, eq1 ? "SLOT 1 *" : "SET SLOT 1",
                         eq1 ? UIThemeHelper.MutedSlate : UIThemeHelper.PrimaryCyan, 19, buttonSprite);
                     s1Btn.interactable = !eq1;
                     s1Btn.onClick.AddListener(() =>
@@ -721,7 +724,7 @@ namespace IronKnuckle.UI
                         RefreshAll();
                     });
 
-                    var s2Btn = UIThemeHelper.CreateButton("Slot2", btnRow.transform, eq2 ? "SLOT 2 ★" : "SET SLOT 2",
+                    var s2Btn = UIThemeHelper.CreateButton("Slot2", btnRow.transform, eq2 ? "SLOT 2 *" : "SET SLOT 2",
                         eq2 ? UIThemeHelper.MutedSlate : UIThemeHelper.AccentOrange, 19, buttonSprite);
                     s2Btn.interactable = !eq2;
                     s2Btn.onClick.AddListener(() =>
@@ -746,7 +749,8 @@ namespace IronKnuckle.UI
             vlg.padding = new RectOffset(16, 16, 10, 10);
             vlg.spacing = 6f;
             vlg.childControlWidth = true;
-            vlg.childControlHeight = false;
+            vlg.childControlHeight = true;
+            vlg.childForceExpandHeight = false;
 
             var outline = card.gameObject.AddComponent<Outline>();
             outline.effectColor = new Color(borderTint.r, borderTint.g, borderTint.b, 0.78f);

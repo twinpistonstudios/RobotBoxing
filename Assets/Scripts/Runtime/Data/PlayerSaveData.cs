@@ -22,6 +22,7 @@ namespace IronKnuckle.Data
         public string coreId = "core_battery";
         public string colorId = "color_cobalt";
         public int finishIndex = 0;
+        public string skeletonId = "skel_brawler";
     }
 
     [Serializable]
@@ -45,6 +46,7 @@ namespace IronKnuckle.Data
         public string equippedCoreId = "core_battery";
         public string equippedColorId = "color_cobalt";
         public int equippedFinishIndex = 0;
+        public string equippedSkeletonId = "skel_brawler";
 
         public List<CustomLoadoutSlot> savedLoadouts = new List<CustomLoadoutSlot>();
         public int activeLoadoutIndex = 0;
@@ -62,6 +64,7 @@ namespace IronKnuckle.Data
         public int dailyMatchesPlayed;
         public int dailyKOsScored;
         public bool dailyMissionClaimed;
+        public string lastDailyDate = "";
         public bool tutorialCompleted;
 
         public float sfxVolume = 0.85f;
@@ -72,10 +75,15 @@ namespace IronKnuckle.Data
         public float renderScale = 1.0f;
         public bool postProcessingEnabled = true;
         public bool bloomEnabled = true;
-        public bool outlinesEnabled = true;
+        public bool outlinesEnabled = false;
         public bool shadowsEnabled = true;
         public int targetFps = 60;
         public bool showFpsCounter = false;
+        public int graphicsDefaultsVersion;
+        public bool realisticRobots = true;
+        public int cameraMode;            // 0 = over the shoulder, 1 = ringside broadcast
+        public int preferredArena = -1;   // -1 = pick by league
+        public string playerName = "";
 
         public string GetEquippedPartId(PartSlot slot)
         {

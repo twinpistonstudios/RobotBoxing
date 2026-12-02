@@ -16,8 +16,9 @@ MonoBehaviour:
   displayName: Magma Forge
   tagline: PyroCore thermal powerhouse with endless stamina.
   archetype: Power Slugger
-  buyCostScrap: 1750
+  buyCostScrap: 1950
   isStarter: 0
+  skeletonId: skel_furnace
   headPartId: head_arachnid
   torsoPartId: torso_furnace
   leftArmPartId: larm_magma

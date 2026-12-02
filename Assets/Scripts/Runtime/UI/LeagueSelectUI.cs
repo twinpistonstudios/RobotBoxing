@@ -99,7 +99,8 @@ namespace IronKnuckle.UI
             vlg.padding = new RectOffset(18, 18, 18, 18);
             vlg.spacing = 10f;
             vlg.childControlWidth = true;
-            vlg.childControlHeight = false;
+            vlg.childControlHeight = true;
+            vlg.childForceExpandHeight = false;
 
             string tag = opp.isBoss ? "LEAGUE CHAMPION BOSS" : $"MATCH {opp.matchIndex + 1}";
             var tagTxt = UIThemeHelper.CreateText("Tag", cardImg.transform, tag, 18, TextAnchor.MiddleCenter,
@@ -126,8 +127,10 @@ namespace IronKnuckle.UI
             var hlg = starRow.AddComponent<HorizontalLayoutGroup>();
             hlg.childAlignment = TextAnchor.MiddleCenter;
             hlg.spacing = 12f;
-            hlg.childControlWidth = false;
-            hlg.childControlHeight = false;
+            hlg.childControlWidth = true;
+            hlg.childForceExpandWidth = false;
+            hlg.childControlHeight = true;
+            hlg.childForceExpandHeight = false;
             for (int s = 1; s <= 3; s++)
             {
                 var st = UIThemeHelper.CreatePanel("Star_" + s, starRow.transform, Color.white, s <= stars ? starFilled : starEmpty);

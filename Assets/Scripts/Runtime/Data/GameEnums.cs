@@ -34,7 +34,12 @@ namespace IronKnuckle.Data
         BrushedChrome = 1,
         CarbonFiber = 2,
         HazardIndustrial = 3,
-        NeonCircuit = 4
+        NeonCircuit = 4,
+        BattleScarred = 5,
+        HexStealth = 6,
+        DamascusShogun = 7,
+        MagmaCracked = 8,
+        ChampCarbonGold = 9
     }
 
     public enum PunchType
@@ -81,5 +86,56 @@ namespace IronKnuckle.Data
         Stunned = 3,
         KO = 4,
         Victory = 5
+    }
+
+    /// <summary>Fight venues. Each one is its own scene (see ArenaCatalog).</summary>
+    public enum ArenaType
+    {
+        SteelDome = 0,   // championship stadium
+        RustBarn = 1,    // wooden rodeo barn, crowd at the fence
+        ScrapPit = 2     // underground cage in a scrapyard warehouse
+    }
+
+    public static class ArenaCatalog
+    {
+        public const int Count = 3;
+
+        public static string SceneName(ArenaType a)
+        {
+            switch (a)
+            {
+                case ArenaType.RustBarn: return "Arena_Barn";
+                case ArenaType.ScrapPit: return "Arena_Pit";
+                default: return "Arena";
+            }
+        }
+
+        public static string DisplayName(ArenaType a)
+        {
+            switch (a)
+            {
+                case ArenaType.RustBarn: return "RUST BARN";
+                case ArenaType.ScrapPit: return "SCRAP PIT";
+                default: return "STEEL DOME";
+            }
+        }
+
+        public static string Description(ArenaType a)
+        {
+            switch (a)
+            {
+                case ArenaType.RustBarn: return "Country rodeo barn. Log fence ring, hay on the dirt, neon over the bar and a rowdy crowd at the rails.";
+                case ArenaType.ScrapPit: return "Illegal underground cage fight in a scrapyard warehouse. Chain-link, steam and fans hanging off the catwalks.";
+                default: return "The championship stadium. Thousands in the stands, a hanging video cube and broadcast lights.";
+            }
+        }
+
+        /// <summary>Career venues climb from the street to the big show.</summary>
+        public static ArenaType ForLeague(int leagueIndex)
+        {
+            if (leagueIndex <= 0) return ArenaType.ScrapPit;
+            if (leagueIndex == 1) return ArenaType.RustBarn;
+            return ArenaType.SteelDome;
+        }
     }
 }

@@ -85,6 +85,8 @@ namespace IronKnuckle.Editor
                 PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARMv7;
             }
 
+            // Online versus uses UDP sockets.
+            PlayerSettings.Android.forceInternetPermission = true;
             PlayerSettings.defaultInterfaceOrientation = UIOrientation.AutoRotation;
             PlayerSettings.allowedAutorotateToLandscapeLeft = true;
             PlayerSettings.allowedAutorotateToLandscapeRight = true;
@@ -95,7 +97,9 @@ namespace IronKnuckle.Editor
             {
                 "Assets/Scenes/MainMenu.unity",
                 "Assets/Scenes/Garage.unity",
-                "Assets/Scenes/Arena.unity"
+                "Assets/Scenes/Arena.unity",
+                "Assets/Scenes/Arena_Barn.unity",
+                "Assets/Scenes/Arena_Pit.unity"
             };
 
             var opts = new BuildPlayerOptions

@@ -16,6 +16,9 @@ namespace IronKnuckle.Combat
         private Font runtimeFont;
         private Coroutine hitstopRoutine;
 
+        /// <summary>Set by CombatManager so hit-stop never un-freezes a paused game.</summary>
+        public System.Func<bool> isPausedQuery;
+
         private void Awake()
         {
             runtimeFont = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
@@ -30,6 +33,8 @@ namespace IronKnuckle.Combat
             var go = new GameObject(goName);
             go.transform.SetParent(transform, false);
             var ps = go.AddComponent<ParticleSystem>();
+            // A freshly added system starts playing; duration can only be set while stopped.
+            ps.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
             var main = ps.main;
             main.playOnAwake = false;
             main.duration = 0.35f;
@@ -49,8 +54,10 @@ namespace IronKnuckle.Combat
             shape.radius = 0.12f;
 
             var rend = go.GetComponent<ParticleSystemRenderer>();
-            var shader = Shader.Find("Universal Render Pipeline/Particles/Unlit") ?? Shader.Find("Sprites/Default");
-            rend.material = new Material(shader);
+            var shader = Shader.Find("Sprites/Default") ?? Shader.Find("Universal Render Pipeline/Particles/Unlit");
+            var mat = new Material(shader);
+            if (sparkSprite != null) mat.mainTexture = sparkSprite.texture;
+            rend.material = mat;
             return ps;
         }
 
@@ -119,15 +126,26 @@ namespace IronKnuckle.Combat
 
         public void TriggerHitstop(float duration, float timeScale = 0.08f)
         {
+            if (isPausedQuery != null && isPausedQuery()) return;
             if (hitstopRoutine != null) StopCoroutine(hitstopRoutine);
             hitstopRoutine = StartCoroutine(HitstopCoroutine(duration, timeScale));
+        }
+
+        public void CancelHitstop()
+        {
+            if (hitstopRoutine != null)
+            {
+                StopCoroutine(hitstopRoutine);
+                hitstopRoutine = null;
+            }
         }
 
         private IEnumerator HitstopCoroutine(float duration, float scale)
         {
             Time.timeScale = scale;
             yield return new WaitForSecondsRealtime(duration);
-            if (Time.timeScale < 0.95f) Time.timeScale = 1f;
+            bool paused = isPausedQuery != null && isPausedQuery();
+            if (!paused) Time.timeScale = 1f;
             hitstopRoutine = null;
         }
     }

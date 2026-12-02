@@ -20,14 +20,15 @@ MonoBehaviour:
   isBoss: 0
   aiStyle: 1
   aiDifficulty: 0.92
-  headPartId: head_apex
+  skeletonId: skel_arachnid
+  headPartId: head_pharaoh
   torsoPartId: torso_exo
   leftArmPartId: larm_gravity
   rightArmPartId: rarm_titan
   legsPartId: legs_quantum
   corePartId: core_quantum
   partLevel: 5
-  colorSchemeId: color_crimson
+  colorSchemeId: color_pharaoh
   specialAbilityId: ability_guard_crusher
   rewardScrap: 940
   rewardShards: 46

@@ -212,6 +212,7 @@ namespace IronKnuckle.Core
             {
                 Save.equippedColorId = preset.defaultColorSchemeId;
             }
+            Save.equippedSkeletonId = preset.skeletonId;
             return true;
         }
 
@@ -270,6 +271,7 @@ namespace IronKnuckle.Core
             s.coreId = Save.equippedCoreId;
             s.colorId = Save.equippedColorId;
             s.finishIndex = Save.equippedFinishIndex;
+            s.skeletonId = Save.equippedSkeletonId;
             Save.activeLoadoutIndex = slotIndex;
         }
 
@@ -285,6 +287,7 @@ namespace IronKnuckle.Core
             if (IsPartOwned(s.coreId)) Save.equippedCoreId = s.coreId;
             if (IsColorOwned(s.colorId)) Save.equippedColorId = s.colorId;
             if (IsFinishOwned(s.finishIndex)) Save.equippedFinishIndex = s.finishIndex;
+            if (!string.IsNullOrEmpty(s.skeletonId)) Save.equippedSkeletonId = s.skeletonId;
             Save.activeLoadoutIndex = slotIndex;
             return true;
         }
@@ -376,6 +379,7 @@ namespace IronKnuckle.Core
 
         public void RecordMatchResult(bool playerWon, bool byKO, int stars, OpponentData opponent, out int scrapEarned, out int shardsEarned)
         {
+            RefreshDailyMission();
             Save.dailyMatchesPlayed++;
             if (playerWon)
             {
@@ -411,6 +415,18 @@ namespace IronKnuckle.Core
 
             Save.scrapCredits += scrapEarned;
             Save.gearShards += shardsEarned;
+        }
+
+        /// <summary>Resets the daily mission counters when the calendar day changes. Returns true if a reset happened.</summary>
+        public bool RefreshDailyMission(System.DateTime? nowOverride = null)
+        {
+            string today = (nowOverride ?? System.DateTime.Now).ToString("yyyy-MM-dd");
+            if (Save.lastDailyDate == today) return false;
+            Save.lastDailyDate = today;
+            Save.dailyMatchesPlayed = 0;
+            Save.dailyKOsScored = 0;
+            Save.dailyMissionClaimed = false;
+            return true;
         }
 
         public bool CanClaimDailyMission() => !Save.dailyMissionClaimed && Save.dailyMatchesPlayed >= 3;

@@ -53,7 +53,13 @@ namespace IronKnuckle.Editor
             var volProfile = CreateOrUpdateVolumeProfile();
             BuildMainMenuScene(db, volProfile);
             BuildGarageScene(db, volProfile);
-            BuildArenaScene(db, volProfile);
+            ArenaKit.EnsureFolders();
+            ArenaKit.ResetCache();
+            ArenaKit.ResetMeshes();
+            ArenaKit.ConfigureEnvTextures();
+            BuildArenaScene(db, volProfile, ArenaType.SteelDome);
+            BuildArenaScene(db, volProfile, ArenaType.RustBarn);
+            BuildArenaScene(db, volProfile, ArenaType.ScrapPit);
             ConfigureProjectSettings();
             AssetDatabase.SaveAssets();
         }
@@ -66,6 +72,7 @@ namespace IronKnuckle.Editor
                 "Assets/Settings",
                 DataRoot,
                 DataRoot + "/Parts",
+                DataRoot + "/Skeletons",
                 DataRoot + "/Presets",
                 DataRoot + "/Abilities",
                 DataRoot + "/Colors",
@@ -129,6 +136,24 @@ namespace IronKnuckle.Editor
             {
                 vImp.wrapMode = TextureWrapMode.Clamp;
                 vImp.SaveAndReimport();
+            }
+
+            // Surface textures: keep full resolution, trilinear + 16x aniso, high-quality compression.
+            foreach (string guid in AssetDatabase.FindAssets("t:Texture2D", new[] { "Assets/Art/Textures" }))
+            {
+                string path = AssetDatabase.GUIDToAssetPath(guid);
+                var imp = AssetImporter.GetAtPath(path) as TextureImporter;
+                if (imp == null) continue;
+                int maxSize = path.EndsWith("ring_canvas.png") ? 4096 : 2048;
+                if (imp.maxTextureSize == maxSize && imp.anisoLevel == 16 && imp.filterMode == FilterMode.Trilinear &&
+                    imp.textureCompression == TextureImporterCompression.CompressedHQ && imp.mipmapEnabled)
+                    continue;
+                imp.maxTextureSize = maxSize;
+                imp.anisoLevel = 16;
+                imp.filterMode = FilterMode.Trilinear;
+                imp.mipmapEnabled = true;
+                imp.textureCompression = TextureImporterCompression.CompressedHQ;
+                imp.SaveAndReimport();
             }
         }
 
@@ -209,48 +234,85 @@ namespace IronKnuckle.Editor
 
             var armorTex = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Art/Textures/armor_stylized_albedo.png");
             var armorNorm = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Art/Textures/armor_stylized_normal.png");
-            var finishChrome = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Art/Textures/finish_chrome.png");
-            var finishCarbon = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Art/Textures/finish_carbon.png");
-            var finishHazard = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Art/Textures/finish_hazard.png");
-            var finishCircuit = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Art/Textures/finish_circuit.png");
+            string[] finishSlugs = { "matte", "chrome", "carbon", "hazard", "circuit", "scarred", "hex", "shogun", "magma", "champ" };
+            var finishAlbedos = new Texture2D[finishSlugs.Length];
+            var finishNormals = new Texture2D[finishSlugs.Length];
+            var finishMasks = new Texture2D[finishSlugs.Length];
+            for (int f = 0; f < finishSlugs.Length; f++)
+            {
+                finishAlbedos[f] = AssetDatabase.LoadAssetAtPath<Texture2D>($"Assets/Art/Textures/finish_{finishSlugs[f]}_albedo.png");
+                finishNormals[f] = AssetDatabase.LoadAssetAtPath<Texture2D>($"Assets/Art/Textures/finish_{finishSlugs[f]}_normal.png");
+                finishMasks[f] = AssetDatabase.LoadAssetAtPath<Texture2D>($"Assets/Art/Textures/finish_{finishSlugs[f]}_mask.png");
+            }
 
             var hazardTex = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Art/Textures/hazard_stripes.png");
             var ringTex = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Art/Textures/ring_canvas.png");
             var garageFloorTex = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Art/Textures/garage_floor_grid.png");
             var visorTex = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Art/Textures/visor_faces_atlas.png");
 
-            var matRobot = CreateOrUpdateMaterial("Mat_RobotBase.mat", toonShader, m =>
+            Shader scrapShader = Shader.Find("IronKnuckle/ScrapRobot") ?? toonShader;
+            var gunmetalTex = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Art/Textures/finish_gunmetal_albedo.png");
+            var gunmetalNorm = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Art/Textures/finish_gunmetal_normal.png");
+            var gunmetalMask = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Art/Textures/finish_gunmetal_mask.png");
+
+            var matRobot = CreateOrUpdateMaterial("Mat_RobotBase.mat", scrapShader, m =>
             {
-                m.SetTexture("_BaseMap", armorTex);
-                m.SetTexture("_BumpMap", armorNorm);
-                m.SetFloat("_BumpScale", 0.9f);
-                m.SetColor("_BaseColor", new Color(0.22f, 0.56f, 0.96f, 1f));
-                m.SetColor("_ShadeTint", new Color(0.42f, 0.48f, 0.66f, 1f));
-                m.SetFloat("_Steps", 3f);
-                m.SetFloat("_MetallicSpec", 0.85f);
+                m.SetTexture("_BaseMap", finishAlbedos[0] ?? armorTex);
+                m.SetTexture("_BumpMap", finishNormals[0] ?? armorNorm);
+                m.SetTexture("_MaskMap", finishMasks[0]);
+                m.SetFloat("_BumpScale", 1.35f);
+                m.SetFloat("_AOStrength", 0.85f);
+                m.SetFloat("_EdgeWearBoost", 0.55f);
+                m.SetColor("_BaseColor", new Color(0.56f, 0.32f, 0.20f, 1f));
+                m.SetColor("_ShadeTint", new Color(0.34f, 0.24f, 0.19f, 1f));
+                m.SetFloat("_Steps", 4f);
+                m.SetFloat("_MetallicSpec", 1.05f);
+                m.SetColor("_HorizonSheenColor", new Color(0.96f, 0.58f, 0.22f, 1f));
+                m.SetColor("_RimSecondaryColor", new Color(1.0f, 0.42f, 0.12f, 1f));
                 m.SetFloat("_OutlineWidth", 0.011f);
             });
 
-            var matGunmetal = CreateOrUpdateMaterial("Mat_GunmetalBase.mat", toonShader, m =>
+            var matGunmetal = CreateOrUpdateMaterial("Mat_GunmetalBase.mat", scrapShader, m =>
             {
-                m.SetTexture("_BaseMap", finishChrome);
-                m.SetTexture("_BumpMap", armorNorm);
-                m.SetFloat("_BumpScale", 0.7f);
-                m.SetColor("_BaseColor", new Color(0.20f, 0.23f, 0.30f, 1f));
-                m.SetColor("_ShadeTint", new Color(0.35f, 0.38f, 0.48f, 1f));
-                m.SetFloat("_Steps", 3f);
-                m.SetFloat("_MetallicSpec", 1.55f);
+                m.SetTexture("_BaseMap", gunmetalTex ?? finishAlbedos[1]);
+                m.SetTexture("_BumpMap", gunmetalNorm ?? armorNorm);
+                m.SetTexture("_MaskMap", gunmetalMask ?? finishMasks[1]);
+                m.SetFloat("_BumpScale", 1.25f);
+                m.SetFloat("_AOStrength", 0.88f);
+                m.SetFloat("_EdgeWearBoost", 0.52f);
+                m.SetColor("_BaseColor", new Color(0.24f, 0.21f, 0.19f, 1f));
+                m.SetColor("_ShadeTint", new Color(0.28f, 0.20f, 0.16f, 1f));
+                m.SetFloat("_Steps", 4f);
+                m.SetFloat("_MetallicSpec", 1.45f);
                 m.SetFloat("_SpecSmoothness", 0.78f);
+                m.SetColor("_HorizonSheenColor", new Color(0.92f, 0.54f, 0.22f, 1f));
                 m.SetFloat("_OutlineWidth", 0.009f);
             });
 
-            var matEmissive = CreateOrUpdateMaterial("Mat_EmissiveBase.mat", toonShader, m =>
+            var matEmissive = CreateOrUpdateMaterial("Mat_EmissiveBase.mat", scrapShader, m =>
             {
                 m.SetTexture("_BaseMap", armorTex);
-                m.SetColor("_BaseColor", new Color(1f, 0.65f, 0.15f, 1f));
-                m.SetColor("_EmissionColor", new Color(1.4f, 0.8f, 0.2f, 1f));
+                m.SetColor("_BaseColor", new Color(1f, 0.48f, 0.10f, 1f));
+                m.SetColor("_EmissionColor", new Color(1.65f, 0.65f, 0.12f, 1f));
                 m.SetFloat("_Steps", 2f);
                 m.SetFloat("_OutlineWidth", 0.007f);
+            });
+
+            var matTrim = CreateOrUpdateMaterial("Mat_TrimBase.mat", scrapShader, m =>
+            {
+                m.SetTexture("_BaseMap", finishAlbedos[1] ?? armorTex);
+                m.SetTexture("_BumpMap", finishNormals[1] ?? armorNorm);
+                m.SetTexture("_MaskMap", finishMasks[1]);
+                m.SetFloat("_BumpScale", 1.15f);
+                m.SetFloat("_AOStrength", 0.80f);
+                m.SetFloat("_EdgeWearBoost", 0.60f);
+                m.SetColor("_BaseColor", new Color(0.84f, 0.60f, 0.24f, 1f));
+                m.SetColor("_ShadeTint", new Color(0.36f, 0.26f, 0.18f, 1f));
+                m.SetFloat("_Steps", 4f);
+                m.SetFloat("_MetallicSpec", 1.65f);
+                m.SetFloat("_SpecSmoothness", 0.76f);
+                m.SetColor("_HorizonSheenColor", new Color(1.0f, 0.72f, 0.32f, 1f));
+                m.SetFloat("_OutlineWidth", 0.008f);
             });
 
             var matVisor = CreateOrUpdateMaterial("Mat_VisorBase.mat", visorShader, m =>
@@ -314,8 +376,12 @@ namespace IronKnuckle.Editor
             db.emissiveBaseMaterial = matEmissive;
             db.visorBaseMaterial = matVisor;
             db.armorNormalMap = armorNorm;
-            db.surfaceFinishTextures = new[] { armorTex, finishChrome, finishCarbon, finishHazard, finishCircuit };
+            db.surfaceFinishTextures = finishAlbedos;
+            db.surfaceFinishNormalMaps = finishNormals;
+            db.surfaceFinishMaskMaps = finishMasks;
+            db.trimBaseMaterial = matTrim;
 
+            db.skeletons = CreateAllSkeletons();
             db.parts = CreateAllParts();
             db.presets = CreateAllPresets();
             db.abilities = CreateAllAbilities();
@@ -335,6 +401,69 @@ namespace IronKnuckle.Editor
                 AssetDatabase.CreateAsset(obj, assetPath);
             }
             return obj;
+        }
+
+        private static List<RobotSkeletonData> CreateAllSkeletons()
+        {
+            var list = new List<RobotSkeletonData>();
+            void AddSkel(string id, string name, string arch, string desc, PartRarity rarity, RobotBrand brand, string slug,
+                float pelY, float shW, float shH, float armLen, float legSp, float headH, float scale,
+                float hp, float atk, float spd, float def, float stm, float crit, float od, int cost, int upS, int upG)
+            {
+                var s = CreateOrLoadSO<RobotSkeletonData>($"{DataRoot}/Skeletons/{id}.asset");
+                s.id = id;
+                s.displayName = name;
+                s.archetype = arch;
+                s.description = desc;
+                s.rarity = rarity;
+                s.brand = brand;
+                s.pelvisMesh = LoadMesh($"Assets/Art/Models/Parts/skel_{slug}_pelvis.obj");
+                s.shoulderMesh = LoadMesh($"Assets/Art/Models/Parts/skel_{slug}_shoulder.obj");
+                s.upperArmMesh = LoadMesh($"Assets/Art/Models/Parts/skel_{slug}_upperarm.obj");
+                s.pelvisHeight = pelY;
+                s.shoulderWidth = shW;
+                s.shoulderHeight = shH;
+                s.upperArmLength = armLen;
+                s.legSpacing = legSp;
+                s.headHeight = headH;
+                s.overallScale = scale;
+                s.baseStats = new RobotStats
+                {
+                    maxHp = hp, attack = atk, speed = spd, defense = def, stamina = stm, critChance = crit, overdriveGain = od
+                };
+                s.buyCostScrap = cost;
+                s.upgradeBaseScrap = upS;
+                s.upgradeBaseShards = upG;
+                EditorUtility.SetDirty(s);
+                list.Add(s);
+            }
+
+            AddSkel("skel_brawler", "Brawler Mk-I", "Balanced Frame", "Classic championship boxing chassis with balanced reach and stance.", PartRarity.Common, RobotBrand.Scrapworks, "brawler",
+                0.88f, 0.49f, 0.66f, 0.44f, 0.22f, 0.86f, 1.00f, 40, 6, 6, 6, 10, 0.02f, 4, 0, 80, 5);
+            AddSkel("skel_scrap_exo", "Scrap Exo-Rig", "Light Industrial", "Exposed tubular roll-cage rig built for scrappy street brawls.", PartRarity.Common, RobotBrand.Scrapworks, "scrap_exo",
+                0.86f, 0.47f, 0.64f, 0.43f, 0.21f, 0.84f, 0.98f, 46, 8, 8, 5, 14, 0.03f, 5, 140, 85, 5);
+            AddSkel("skel_volt_runner", "Volt Featherweight", "Speed Frame", "Narrow athletic frame with capacitor shoulder coils and rapid pivots.", PartRarity.Rare, RobotBrand.VoltTech, "volt_runner",
+                0.90f, 0.44f, 0.65f, 0.42f, 0.19f, 0.85f, 0.95f, 42, 8, 15, 5, 18, 0.05f, 11, 210, 100, 6);
+            AddSkel("skel_gorilla", "Gorilla Heavy Frame", "Long-Reach Bruiser", "Broad ape-like shoulder span with long crushing hydraulic arms.", PartRarity.Rare, RobotBrand.TitanForge, "gorilla",
+                0.85f, 0.57f, 0.68f, 0.50f, 0.25f, 0.85f, 1.04f, 68, 13, 3, 12, 12, 0.03f, 4, 260, 115, 7);
+            AddSkel("skel_sumo", "Sumo Anchor Frame", "Wide Tank", "Ultra-wide stance pelvis maximizing guard stability against heavy hooks.", PartRarity.Rare, RobotBrand.TitanForge, "sumo",
+                0.83f, 0.56f, 0.64f, 0.43f, 0.28f, 0.84f, 1.05f, 82, 10, 1, 16, 12, 0.02f, 4, 290, 120, 8);
+            AddSkel("skel_mantis", "Mantis Striker Frame", "Agile Out-Boxer", "Razor-slim frame engineered for lightning slips and counter combos.", PartRarity.Epic, RobotBrand.MantisLabs, "mantis",
+                0.92f, 0.43f, 0.66f, 0.44f, 0.18f, 0.87f, 0.94f, 48, 11, 18, 6, 20, 0.08f, 7, 380, 140, 9);
+            AddSkel("skel_shogun", "Shogun Ronin Frame", "Balanced Duelist", "Layered samurai pauldrons housing twin kinetic stabilizers.", PartRarity.Epic, RobotBrand.VoltTech, "shogun",
+                0.89f, 0.51f, 0.68f, 0.45f, 0.22f, 0.87f, 1.01f, 62, 13, 11, 11, 18, 0.06f, 9, 440, 150, 10);
+            AddSkel("skel_furnace", "Furnace Piston Frame", "Thermal Powerhouse", "Pressurized heavy chassis venting superheated steam during combos.", PartRarity.Epic, RobotBrand.PyroCore, "furnace",
+                0.88f, 0.54f, 0.67f, 0.46f, 0.24f, 0.86f, 1.03f, 72, 15, 6, 12, 24, 0.05f, 8, 490, 160, 10);
+            AddSkel("skel_arachnid", "Arachnid Stalker Frame", "Crit Predator", "Spiked angular rig built for predatory angles and sharp uppercuts.", PartRarity.Epic, RobotBrand.PyroCore, "arachnid",
+                0.91f, 0.48f, 0.69f, 0.46f, 0.21f, 0.86f, 0.99f, 58, 14, 13, 8, 20, 0.10f, 8, 530, 170, 11);
+            AddSkel("skel_valkyrie", "Valkyrie Aero Frame", "Aerial Featherweight", "Wing-flared high-mobility chassis dominating ring footwork.", PartRarity.Epic, RobotBrand.MantisLabs, "valkyrie",
+                0.92f, 0.46f, 0.67f, 0.44f, 0.20f, 0.87f, 0.97f, 56, 12, 19, 8, 22, 0.09f, 9, 570, 175, 12);
+            AddSkel("skel_dreadnought", "Dreadnought Colossus", "Siege Juggernaut", "Towering heavy fortress skeleton dwarfing lighter contenders.", PartRarity.Legendary, RobotBrand.TitanForge, "dreadnought",
+                0.90f, 0.60f, 0.70f, 0.48f, 0.27f, 0.88f, 1.10f, 112, 17, 3, 20, 18, 0.04f, 6, 740, 200, 14);
+            AddSkel("skel_apex_sovereign", "Apex Sovereign Frame", "World Champion", "Supreme championship titanium endoskeleton tuning every stat.", PartRarity.Legendary, RobotBrand.ApexCorp, "apex_sovereign",
+                0.91f, 0.54f, 0.69f, 0.46f, 0.23f, 0.88f, 1.06f, 95, 19, 15, 16, 26, 0.10f, 13, 880, 220, 15);
+
+            return list;
         }
 
         private static List<RobotPartData> CreateAllParts()
@@ -363,13 +492,15 @@ namespace IronKnuckle.Editor
                 list.Add(p);
             }
 
-            // 12 HEADS
+            // 14 HEADS
             AddPart("head_classic", "Scrap Visor", "Reliable starter boxing helmet with reinforced jaw.", PartSlot.Head, PartRarity.Common, RobotBrand.Scrapworks, "head_classic.obj", 30, 3, 4, 4, 5, 0.03f, 2, 0, 70, 4);
             AddPart("head_crt_retro", "Retro CRT-Box", "Vintage arcade monitor chassis with crisp target tracking.", PartSlot.Head, PartRarity.Common, RobotBrand.Scrapworks, "head_crt_retro.obj", 36, 4, 3, 5, 6, 0.05f, 3, 110, 75, 4);
             AddPart("head_cage", "Iron Cage Mask", "Welded steel bar-grill built to absorb uppercuts.", PartSlot.Head, PartRarity.Common, RobotBrand.TitanForge, "head_cage.obj", 44, 4, 2, 7, 5, 0.02f, 2, 130, 80, 5);
             AddPart("head_cyclops", "Cyclops Optic", "Heavy targeting dome boosting critical precision.", PartSlot.Head, PartRarity.Rare, RobotBrand.VoltTech, "head_cyclops.obj", 42, 6, 4, 6, 6, 0.08f, 4, 160, 95, 6);
             AddPart("head_horned", "Bullhorn Helm", "Aggressive twin-horn chassis built for brawlers.", PartSlot.Head, PartRarity.Rare, RobotBrand.TitanForge, "head_horned.obj", 55, 8, 2, 7, 6, 0.05f, 3, 220, 110, 7);
             AddPart("head_mohawk", "Spark Mohawk", "Rebellious street circuit crest with overclocked audio-sensors.", PartSlot.Head, PartRarity.Rare, RobotBrand.PyroCore, "head_mohawk.obj", 44, 9, 7, 4, 7, 0.07f, 4, 240, 115, 7);
+            AddPart("head_pharaoh", "Pharaoh Nemes", "Regal gold-crested sensor hood balancing guard & Overdrive.", PartSlot.Head, PartRarity.Rare, RobotBrand.VoltTech, "head_pharaoh.obj", 52, 8, 6, 8, 8, 0.07f, 6, 280, 125, 8);
+            AddPart("head_gladiator", "Arena Gladiator", "Plumed bronze championship helm built for fierce exchanges.", PartSlot.Head, PartRarity.Epic, RobotBrand.PyroCore, "head_gladiator.obj", 62, 10, 7, 8, 9, 0.09f, 5, 350, 140, 9);
             AddPart("head_samurai", "Ronin Crest", "Aerodynamic battle helm with rapid reflex sensors.", PartSlot.Head, PartRarity.Epic, RobotBrand.MantisLabs, "head_samurai.obj", 48, 7, 11, 5, 8, 0.09f, 5, 340, 135, 9);
             AddPart("head_valkyrie", "Valkyrie Wing", "Winged aero-stabilizer head for lightning slips.", PartSlot.Head, PartRarity.Epic, RobotBrand.MantisLabs, "head_valkyrie.obj", 50, 8, 12, 6, 9, 0.08f, 5, 380, 145, 9);
             AddPart("head_tesla", "Tesla Dome", "Arc-capacitor crown accelerating Overdrive charge.", PartSlot.Head, PartRarity.Epic, RobotBrand.VoltTech, "head_tesla.obj", 54, 8, 6, 6, 9, 0.07f, 11, 410, 150, 10);
@@ -377,21 +508,23 @@ namespace IronKnuckle.Editor
             AddPart("head_overlord", "Dreadnought Helm", "Massive armored siege helm with heavy brow plating.", PartSlot.Head, PartRarity.Legendary, RobotBrand.TitanForge, "head_overlord.obj", 88, 12, 4, 13, 10, 0.06f, 6, 640, 185, 13);
             AddPart("head_apex", "Apex Crown", "Championship-grade command head with top sensors.", PartSlot.Head, PartRarity.Legendary, RobotBrand.ApexCorp, "head_apex.obj", 78, 13, 10, 10, 12, 0.12f, 9, 720, 195, 14);
 
-            // 12 TORSOS
+            // 14 TORSOS
             AddPart("torso_scrap", "Barrel Chassis", "Welded steel drum torso for balanced rookie brawls.", PartSlot.Torso, PartRarity.Common, RobotBrand.Scrapworks, "torso_scrap.obj", 85, 5, 3, 8, 12, 0.01f, 2, 0, 80, 5);
             AddPart("torso_ribcage", "Piston Ribcage", "Open-frame pneumatic torso with lightweight ribs.", PartSlot.Torso, PartRarity.Common, RobotBrand.Scrapworks, "torso_ribcage.obj", 80, 7, 6, 6, 15, 0.03f, 3, 130, 85, 5);
+            AddPart("torso_v8engine", "V8 Supercharger", "Roaring twin-bank V8 engine block pumping raw punch torque.", PartSlot.Torso, PartRarity.Rare, RobotBrand.Scrapworks, "torso_v8engine.obj", 118, 12, 6, 9, 19, 0.04f, 5, 220, 110, 7);
             AddPart("torso_aero", "Aero Frame", "Sleek V-tapered frame built for dodging and speed.", PartSlot.Torso, PartRarity.Rare, RobotBrand.MantisLabs, "torso_aero.obj", 95, 7, 11, 7, 16, 0.03f, 4, 210, 105, 7);
             AddPart("torso_dozer", "Bulldozer Hull", "Broad street-sweeper chest plate with ramming bumper.", PartSlot.Torso, PartRarity.Rare, RobotBrand.TitanForge, "torso_dozer.obj", 132, 9, 1, 13, 13, 0.02f, 3, 230, 110, 7);
             AddPart("torso_anvil", "Anvil Plate", "Ultra-dense frontal plating that shrugs off hooks.", PartSlot.Torso, PartRarity.Rare, RobotBrand.TitanForge, "torso_anvil.obj", 145, 6, -2, 16, 12, 0.01f, 3, 260, 115, 7);
             AddPart("torso_turbine", "Twin-Jet Chest", "Dual intake turbines feeding stamina & rush speed.", PartSlot.Torso, PartRarity.Rare, RobotBrand.VoltTech, "torso_turbine.obj", 110, 9, 10, 8, 20, 0.04f, 7, 290, 125, 8);
             AddPart("torso_mantis", "Mantis Shell", "Lightweight kinetic frame tuned for counter combos.", PartSlot.Torso, PartRarity.Epic, RobotBrand.MantisLabs, "torso_mantis.obj", 115, 11, 13, 9, 18, 0.05f, 5, 420, 145, 10);
+            AddPart("torso_cyber_monk", "Halo Monk Shell", "Gyro-balanced collar chassis harmonizing dodge and Overdrive.", PartSlot.Torso, PartRarity.Epic, RobotBrand.MantisLabs, "torso_cyber_monk.obj", 130, 11, 12, 11, 22, 0.06f, 9, 450, 150, 10);
             AddPart("torso_shogun", "Shogun Lamellar", "Layered cyber-samurai chest armor with balanced poise.", PartSlot.Torso, PartRarity.Epic, RobotBrand.VoltTech, "torso_shogun.obj", 138, 12, 9, 13, 18, 0.05f, 7, 460, 150, 10);
             AddPart("torso_furnace", "Furnace Boiler", "Pressurized steam core torso with high stamina output.", PartSlot.Torso, PartRarity.Epic, RobotBrand.PyroCore, "torso_furnace.obj", 155, 13, 4, 15, 24, 0.03f, 6, 510, 160, 11);
             AddPart("torso_vault", "Bank Vault Door", "Impervious fortress bulkhead with massive armor HP.", PartSlot.Torso, PartRarity.Legendary, RobotBrand.TitanForge, "torso_vault.obj", 215, 10, -3, 24, 16, 0.02f, 5, 700, 195, 14);
             AddPart("torso_exo", "Quantum Exo", "High-energy field chassis boosting power & agility.", PartSlot.Torso, PartRarity.Legendary, RobotBrand.ApexCorp, "torso_exo.obj", 168, 17, 14, 15, 24, 0.07f, 10, 760, 205, 14);
             AddPart("torso_titan", "Titan Aegis", "Legend-tier reinforced championship armor.", PartSlot.Torso, PartRarity.Legendary, RobotBrand.ApexCorp, "torso_titan.obj", 195, 16, 8, 20, 22, 0.05f, 8, 840, 215, 15);
 
-            // 12 LEFT ARMS & 12 RIGHT ARMS
+            // 14 LEFT ARMS & 14 RIGHT ARMS (28 Items)
             void AddArmPair(string slug, string baseName, string desc, PartRarity rarity, RobotBrand brand, string objFile,
                 float hp, float atkL, float atkR, float spd, float def, float stm, float crit, float od, int cost, int upScrap, int upShards)
             {
@@ -404,9 +537,11 @@ namespace IronKnuckle.Editor
             AddArmPair("riveted", "Riveted", "Standard steel-knuckle boxing glove.", PartRarity.Common, RobotBrand.Scrapworks, "glove_riveted.obj", 18, 10, 12, 5, 3, 6, 0.02f, 2, 0, 75, 4);
             AddArmPair("wreckball", "Wrecking Ball", "Heavy iron sphere fist with raw crushing momentum.", PartRarity.Common, RobotBrand.Scrapworks, "glove_wreckball.obj", 24, 14, 16, 1, 4, 5, 0.03f, 2, 120, 80, 5);
             AddArmPair("buzzguard", "Buzzguard", "Circular armored cuff built for tight parries.", PartRarity.Common, RobotBrand.TitanForge, "glove_buzzguard.obj", 25, 13, 15, 4, 6, 6, 0.03f, 3, 145, 85, 5);
+            AddArmPair("knuckleduster", "Brass Duster", "Quad-ring street brawler fist engineered for heavy counter crits.", PartRarity.Rare, RobotBrand.Scrapworks, "glove_knuckleduster.obj", 24, 16, 18, 6, 4, 7, 0.07f, 4, 175, 95, 6);
             AddArmPair("shock", "Volt Shock", "Electrified knuckle coil that builds Overdrive.", PartRarity.Rare, RobotBrand.VoltTech, "glove_shock.obj", 22, 15, 17, 7, 3, 7, 0.05f, 7, 180, 100, 6);
             AddArmPair("piledriver", "Piledriver", "Heavy hydraulic ram fist for shattering guards.", PartRarity.Rare, RobotBrand.TitanForge, "glove_piledriver.obj", 30, 19, 22, 1, 6, 5, 0.03f, 3, 240, 115, 7);
             AddArmPair("jackhammer", "Jackhammer", "Pneumatic piston fist delivering rapid recoil strikes.", PartRarity.Rare, RobotBrand.PyroCore, "glove_jackhammer.obj", 28, 20, 22, 5, 5, 7, 0.05f, 4, 275, 120, 8);
+            AddArmPair("drill", "Auger Drill", "Rotary piercing cone gauntlet tearing straight through blocks.", PartRarity.Epic, RobotBrand.PyroCore, "glove_drill.obj", 29, 24, 26, 6, 4, 8, 0.08f, 6, 360, 135, 9);
             AddArmPair("mantis", "Mantis Blade", "Razor-fast light fist for lightning jab combos.", PartRarity.Epic, RobotBrand.MantisLabs, "glove_mantis.obj", 24, 17, 19, 13, 3, 9, 0.08f, 5, 370, 140, 9);
             AddArmPair("shield", "Riot Buckler", "Armored forearm buckler maximizing guard defense.", PartRarity.Epic, RobotBrand.TitanForge, "glove_shield.obj", 38, 18, 20, 4, 12, 7, 0.04f, 4, 410, 145, 10);
             AddArmPair("magma", "Magma Piston", "Superheated exhaust fist with explosive impact.", PartRarity.Epic, RobotBrand.PyroCore, "glove_magma.obj", 32, 24, 27, 5, 5, 8, 0.07f, 6, 460, 155, 11);
@@ -414,13 +549,15 @@ namespace IronKnuckle.Editor
             AddArmPair("gravity", "Gravity Orb", "Magnetic singularity fist pulling targets off-balance.", PartRarity.Legendary, RobotBrand.ApexCorp, "glove_gravity.obj", 38, 28, 30, 10, 7, 10, 0.10f, 10, 690, 190, 13);
             AddArmPair("titan", "Titan Mega", "Supreme championship power gauntlet.", PartRarity.Legendary, RobotBrand.ApexCorp, "glove_titan.obj", 42, 30, 33, 9, 8, 10, 0.10f, 8, 760, 200, 14);
 
-            // 12 LEGS
+            // 14 LEGS
             AddPart("legs_spring", "Spring Struts", "Bouncy coil legs for agile rookie footwork.", PartSlot.Legs, PartRarity.Common, RobotBrand.Scrapworks, "leg_spring.obj", 28, 2, 7, 4, 14, 0.01f, 2, 0, 70, 4);
             AddPart("legs_wheels", "Roller Skates", "Motorized wheel boots for quick lateral slips.", PartSlot.Legs, PartRarity.Common, RobotBrand.Scrapworks, "leg_wheels.obj", 30, 3, 11, 3, 16, 0.02f, 3, 115, 75, 5);
             AddPart("legs_sumo", "Sumo Pillars", "Wide heavy stance legs nearly impossible to knock down.", PartSlot.Legs, PartRarity.Common, RobotBrand.TitanForge, "leg_sumo.obj", 52, 4, 1, 11, 12, 0.01f, 2, 140, 85, 5);
+            AddPart("legs_piston_hopper", "Piston Hoppers", "Recurved spring-hydraulic calves engineered for agile dashes.", PartSlot.Legs, PartRarity.Rare, RobotBrand.Scrapworks, "leg_piston_hopper.obj", 38, 5, 13, 5, 18, 0.03f, 4, 175, 95, 6);
             AddPart("legs_hover", "Hover Thrusters", "Micro-thruster calves enabling rapid slips.", PartSlot.Legs, PartRarity.Rare, RobotBrand.VoltTech, "leg_hover.obj", 34, 3, 14, 4, 18, 0.02f, 5, 190, 95, 6);
             AddPart("legs_tread", "Tread Stompers", "Wide armored tank boots anchoring heavy blows.", PartSlot.Legs, PartRarity.Rare, RobotBrand.TitanForge, "leg_tread.obj", 58, 5, 2, 12, 14, 0.01f, 2, 230, 110, 7);
             AddPart("legs_reverse", "Raptor Reverse", "Digitigrade mech joints built for explosive lunges.", PartSlot.Legs, PartRarity.Rare, RobotBrand.MantisLabs, "leg_reverse.obj", 38, 6, 15, 4, 19, 0.04f, 4, 270, 120, 7);
+            AddPart("legs_centurion", "Centurion Greaves", "Segmented gladiator leg plates balancing mobility and armor.", PartSlot.Legs, PartRarity.Epic, RobotBrand.TitanForge, "leg_centurion.obj", 62, 7, 9, 13, 21, 0.04f, 5, 340, 135, 9);
             AddPart("legs_strider", "Aero Striders", "Precision servo legs for lightning-fast evasion.", PartSlot.Legs, PartRarity.Epic, RobotBrand.MantisLabs, "leg_strider.obj", 44, 4, 18, 6, 22, 0.04f, 5, 360, 135, 9);
             AddPart("legs_hakama", "Shogun Hakama", "Armored cyber-skirts concealing reinforced knee servos.", PartSlot.Legs, PartRarity.Epic, RobotBrand.VoltTech, "leg_hakama.obj", 56, 7, 11, 11, 20, 0.04f, 6, 410, 145, 9);
             AddPart("legs_hydraulic", "Hydraulic Pistons", "Pressurized pistons adding drive to every punch.", PartSlot.Legs, PartRarity.Epic, RobotBrand.PyroCore, "leg_hydraulic.obj", 64, 9, 8, 12, 20, 0.03f, 4, 450, 150, 10);
@@ -428,12 +565,14 @@ namespace IronKnuckle.Editor
             AddPart("legs_quantum", "Quantum Struts", "Energy-stabilized combat legs with high Overdrive flow.", PartSlot.Legs, PartRarity.Legendary, RobotBrand.ApexCorp, "leg_quantum.obj", 68, 9, 17, 12, 28, 0.06f, 8, 650, 185, 13);
             AddPart("legs_apex", "Apex Greaves", "Pro-circuit carbon-titanium combat legs.", PartSlot.Legs, PartRarity.Legendary, RobotBrand.ApexCorp, "leg_apex.obj", 78, 11, 15, 15, 26, 0.05f, 7, 720, 195, 14);
 
-            // 12 POWER CORES
+            // 14 POWER CORES
             AddPart("core_battery", "Lead Cell", "Basic backup battery pack.", PartSlot.Core, PartRarity.Common, RobotBrand.Scrapworks, "core_battery.obj", 16, 2, 2, 2, 16, 0.01f, 5, 0, 65, 4);
             AddPart("core_v8pipes", "V8 Exhaust Pack", "Dual roaring exhaust stacks pumping stamina.", PartSlot.Core, PartRarity.Common, RobotBrand.Scrapworks, "core_v8pipes.obj", 20, 5, 3, 2, 22, 0.02f, 6, 115, 75, 5);
+            AddPart("core_drumbattery", "Drum Reactor", "Cylindrical industrial barrel battery with steady surge.", PartSlot.Core, PartRarity.Rare, RobotBrand.TitanForge, "core_drumbattery.obj", 30, 5, 4, 7, 23, 0.02f, 8, 165, 90, 6);
             AddPart("core_volt", "Twin Volt Coils", "Dual capacitor cylinders that rapidly charge specials.", PartSlot.Core, PartRarity.Rare, RobotBrand.VoltTech, "core_volt.obj", 22, 4, 5, 3, 20, 0.03f, 12, 170, 95, 6);
             AddPart("core_flywheel", "Kinetic Flywheel", "Spinning gyro core converting blocks into energy.", PartSlot.Core, PartRarity.Rare, RobotBrand.TitanForge, "core_flywheel.obj", 34, 6, 4, 8, 22, 0.02f, 9, 220, 105, 7);
             AddPart("core_jetpack", "Twin Thruster", "Dual-nozzle boost pack amplifying lunge speed.", PartSlot.Core, PartRarity.Rare, RobotBrand.MantisLabs, "core_jetpack.obj", 24, 6, 12, 3, 24, 0.04f, 9, 260, 115, 7);
+            AddPart("core_nitro_tanks", "Twin Nitro Tanks", "Pressurized boost canisters feeding explosive dash speed.", PartSlot.Core, PartRarity.Epic, RobotBrand.PyroCore, "core_nitro_tanks.obj", 32, 10, 11, 5, 29, 0.05f, 12, 320, 125, 8);
             AddPart("core_teslatower", "Tesla Arc Tower", "High-voltage spire supercharging Special Attacks.", PartSlot.Core, PartRarity.Epic, RobotBrand.VoltTech, "core_teslatower.obj", 28, 7, 6, 4, 24, 0.05f, 17, 340, 130, 9);
             AddPart("core_plasma", "Plasma Heart", "High-output reactor boosting stamina and crit.", PartSlot.Core, PartRarity.Epic, RobotBrand.PyroCore, "core_plasma.obj", 35, 8, 7, 5, 28, 0.06f, 14, 370, 135, 9);
             AddPart("core_pods", "Shoulder Pods", "Twin heavy ordnance packs increasing raw punch power.", PartSlot.Core, PartRarity.Epic, RobotBrand.TitanForge, "core_pods.obj", 44, 13, 3, 9, 22, 0.05f, 10, 420, 145, 10);
@@ -448,7 +587,7 @@ namespace IronKnuckle.Editor
         private static List<RobotPresetData> CreateAllPresets()
         {
             var list = new List<RobotPresetData>();
-            void AddPreset(string id, string name, string tagline, string arch, int cost, bool starter,
+            void AddPreset(string id, string name, string tagline, string arch, int cost, bool starter, string skel,
                 string h, string t, string la, string ra, string l, string c, string col)
             {
                 var p = CreateOrLoadSO<RobotPresetData>($"{DataRoot}/Presets/{id}.asset");
@@ -458,6 +597,7 @@ namespace IronKnuckle.Editor
                 p.archetype = arch;
                 p.buyCostScrap = cost;
                 p.isStarter = starter;
+                p.skeletonId = skel;
                 p.headPartId = h;
                 p.torsoPartId = t;
                 p.leftArmPartId = la;
@@ -470,17 +610,21 @@ namespace IronKnuckle.Editor
             }
 
             AddPreset("preset_rusty_jab", "Rusty Jab", "Scrapworks starter underdog (3pc+ Scrapworks Set).", "All-Rounder", 0, true,
-                "head_classic", "torso_scrap", "larm_riveted", "rarm_riveted", "legs_spring", "core_battery", "color_cobalt");
+                "skel_brawler", "head_classic", "torso_scrap", "larm_riveted", "rarm_riveted", "legs_spring", "core_battery", "color_cobalt");
+            AddPreset("preset_road_hog", "Road Hog V8", "Street-roaring V8 engine chassis with brass knuckles.", "Brawler", 480, false,
+                "skel_scrap_exo", "head_mohawk", "torso_v8engine", "larm_knuckleduster", "rarm_knuckleduster", "legs_piston_hopper", "core_v8pipes", "color_sunset");
             AddPreset("preset_volt_runner", "Volt Runner", "Full Volt-Tech circuit runner with shock knuckles.", "Speed / Overdrive", 620, false,
-                "head_cyclops", "torso_turbine", "larm_shock", "rarm_shock", "legs_hover", "core_volt", "color_neon_cyan");
+                "skel_volt_runner", "head_cyclops", "torso_turbine", "larm_shock", "rarm_shock", "legs_hover", "core_volt", "color_neon_cyan");
             AddPreset("preset_iron_anvil", "Iron Anvil", "TitanForge siege fortress built to shatter guards.", "Heavy Tank", 850, false,
-                "head_horned", "torso_anvil", "larm_piledriver", "rarm_piledriver", "legs_tread", "core_flywheel", "color_hazard");
+                "skel_gorilla", "head_horned", "torso_anvil", "larm_piledriver", "rarm_piledriver", "legs_tread", "core_flywheel", "color_hazard");
             AddPreset("preset_crimson_mantis", "Crimson Mantis", "Mantis Labs duelist with lethal counter crits.", "Counter Striker", 1350, false,
-                "head_samurai", "torso_mantis", "larm_mantis", "rarm_mantis", "legs_strider", "core_jetpack", "color_crimson");
-            AddPreset("preset_magma_forge", "Magma Forge", "PyroCore thermal powerhouse with endless stamina.", "Power Slugger", 1750, false,
-                "head_arachnid", "torso_furnace", "larm_magma", "rarm_magma", "legs_hydraulic", "core_fusion", "color_magma");
+                "skel_mantis", "head_samurai", "torso_mantis", "larm_mantis", "rarm_mantis", "legs_strider", "core_jetpack", "color_crimson");
+            AddPreset("preset_arena_centurion", "Gold Centurion", "Plumed arena veteran built for relentless pressure.", "Gladiator", 1600, false,
+                "skel_shogun", "head_gladiator", "torso_shogun", "larm_drill", "rarm_drill", "legs_centurion", "core_nitro_tanks", "color_pharaoh");
+            AddPreset("preset_magma_forge", "Magma Forge", "PyroCore thermal powerhouse with endless stamina.", "Power Slugger", 1950, false,
+                "skel_furnace", "head_arachnid", "torso_furnace", "larm_magma", "rarm_magma", "legs_hydraulic", "core_fusion", "color_magma");
             AddPreset("preset_apex_titan", "Apex Seraph", "Ultimate Apex Corp champion with Seraphim Wings.", "Apex Champion", 3200, false,
-                "head_apex", "torso_titan", "larm_titan", "rarm_titan", "legs_apex", "core_angelwings", "color_gold");
+                "skel_apex_sovereign", "head_apex", "torso_titan", "larm_titan", "rarm_titan", "legs_apex", "core_angelwings", "color_gold");
 
             return list;
         }
@@ -557,14 +701,18 @@ namespace IronKnuckle.Editor
                 list.Add(c);
             }
 
-            AddColor("color_cobalt", "Cobalt Striker", new Color(0.18f, 0.52f, 0.94f), new Color(0.18f, 0.22f, 0.28f), new Color(1f, 0.62f, 0.12f), new Color(0.15f, 0.92f, 1f), 0);
-            AddColor("color_crimson", "Crimson Viper", new Color(0.86f, 0.16f, 0.22f), new Color(0.16f, 0.16f, 0.20f), new Color(1f, 0.82f, 0.22f), new Color(1f, 0.35f, 0.25f), 0);
-            AddColor("color_hazard", "Hazard Yellow", new Color(0.95f, 0.72f, 0.12f), new Color(0.15f, 0.17f, 0.22f), new Color(0.95f, 0.26f, 0.18f), new Color(1f, 0.88f, 0.25f), 90);
-            AddColor("color_neon_cyan", "Neon Cyber", new Color(0.12f, 0.82f, 0.88f), new Color(0.12f, 0.15f, 0.25f), new Color(0.95f, 0.25f, 0.85f), new Color(0.2f, 1f, 0.95f), 120);
-            AddColor("color_emerald", "Emerald Venom", new Color(0.16f, 0.76f, 0.42f), new Color(0.15f, 0.19f, 0.22f), new Color(0.75f, 1f, 0.25f), new Color(0.35f, 1f, 0.45f), 140);
-            AddColor("color_magma", "Magma Core", new Color(0.24f, 0.16f, 0.18f), new Color(0.12f, 0.10f, 0.12f), new Color(1f, 0.38f, 0.08f), new Color(1f, 0.52f, 0.12f), 180);
-            AddColor("color_phantom", "Phantom White", new Color(0.90f, 0.93f, 0.97f), new Color(0.22f, 0.26f, 0.34f), new Color(0.20f, 0.75f, 1f), new Color(0.25f, 0.90f, 1f), 220);
-            AddColor("color_gold", "Apex Champion Gold", new Color(0.98f, 0.76f, 0.18f), new Color(0.14f, 0.14f, 0.20f), new Color(0.25f, 0.92f, 1f), new Color(1f, 0.92f, 0.45f), 320);
+            AddColor("color_cobalt", "Wasteland Iron-Rust", new Color(0.56f, 0.32f, 0.20f), new Color(0.20f, 0.17f, 0.15f), new Color(0.96f, 0.52f, 0.14f), new Color(1.0f, 0.58f, 0.18f), 0);
+            AddColor("color_crimson", "Blood & Rust", new Color(0.68f, 0.18f, 0.14f), new Color(0.18f, 0.14f, 0.13f), new Color(0.92f, 0.68f, 0.20f), new Color(1.0f, 0.32f, 0.16f), 0);
+            AddColor("color_hazard", "Dozer Hazard Rust", new Color(0.84f, 0.58f, 0.14f), new Color(0.16f, 0.14f, 0.12f), new Color(0.92f, 0.26f, 0.12f), new Color(1.0f, 0.76f, 0.20f), 90);
+            AddColor("color_neon_cyan", "Verdigris Oxide", new Color(0.24f, 0.58f, 0.52f), new Color(0.16f, 0.15f, 0.14f), new Color(0.92f, 0.44f, 0.16f), new Color(0.32f, 0.92f, 0.78f), 120);
+            AddColor("color_emerald", "Acid Sludge Rig", new Color(0.28f, 0.48f, 0.22f), new Color(0.15f, 0.14f, 0.12f), new Color(0.72f, 0.86f, 0.20f), new Color(0.52f, 0.96f, 0.26f), 140);
+            AddColor("color_sunset", "Scorched Fury", new Color(0.82f, 0.34f, 0.14f), new Color(0.20f, 0.14f, 0.12f), new Color(0.96f, 0.72f, 0.20f), new Color(1.0f, 0.55f, 0.15f), 160);
+            AddColor("color_magma", "Furnace Slag", new Color(0.24f, 0.16f, 0.14f), new Color(0.12f, 0.09f, 0.08f), new Color(1.0f, 0.36f, 0.08f), new Color(1.0f, 0.48f, 0.12f), 180);
+            AddColor("color_pharaoh", "Desert Brass-War", new Color(0.72f, 0.52f, 0.22f), new Color(0.18f, 0.14f, 0.12f), new Color(0.92f, 0.34f, 0.14f), new Color(1.0f, 0.82f, 0.32f), 200);
+            AddColor("color_phantom", "Ash & Bone Warpaint", new Color(0.78f, 0.73f, 0.64f), new Color(0.22f, 0.19f, 0.17f), new Color(0.88f, 0.32f, 0.14f), new Color(1.0f, 0.65f, 0.25f), 220);
+            AddColor("color_violet", "Oil-Slick Bruiser", new Color(0.38f, 0.24f, 0.34f), new Color(0.14f, 0.12f, 0.13f), new Color(0.94f, 0.54f, 0.18f), new Color(0.96f, 0.42f, 0.28f), 250);
+            AddColor("color_stealth", "Tar-Black Roadwar", new Color(0.15f, 0.14f, 0.13f), new Color(0.08f, 0.07f, 0.07f), new Color(0.92f, 0.24f, 0.12f), new Color(1.0f, 0.28f, 0.16f), 280);
+            AddColor("color_gold", "Thunderdome Warlord", new Color(0.86f, 0.62f, 0.20f), new Color(0.18f, 0.14f, 0.11f), new Color(1.0f, 0.40f, 0.10f), new Color(1.0f, 0.84f, 0.32f), 320);
 
             return list;
         }
@@ -572,7 +720,7 @@ namespace IronKnuckle.Editor
         private static List<OpponentData> CreateAllOpponents()
         {
             var list = new List<OpponentData>();
-            void AddOpp(string id, string name, string title, int league, int match, bool boss, AIStyle style, float diff,
+            void AddOpp(string id, string name, string title, int league, int match, bool boss, AIStyle style, float diff, string skel,
                 string h, string t, string la, string ra, string l, string c, int lvl, string col, string sp, int sc, int sh, string quote)
             {
                 var o = CreateOrLoadSO<OpponentData>($"{DataRoot}/Opponents/{id}.asset");
@@ -584,6 +732,7 @@ namespace IronKnuckle.Editor
                 o.isBoss = boss;
                 o.aiStyle = style;
                 o.aiDifficulty = diff;
+                o.skeletonId = skel;
                 o.headPartId = h;
                 o.torsoPartId = t;
                 o.leftArmPartId = la;
@@ -600,32 +749,32 @@ namespace IronKnuckle.Editor
                 list.Add(o);
             }
 
-            AddOpp("opp_01_tin_man", "Tin Man", "Rookie Rustbucket", 0, 0, false, AIStyle.Swarmer, 0.20f,
+            AddOpp("opp_01_tin_man", "Tin Man", "Rookie Rustbucket", 0, 0, false, AIStyle.Swarmer, 0.20f, "skel_scrap_exo",
                 "head_crt_retro", "torso_scrap", "larm_riveted", "rarm_riveted", "legs_spring", "core_battery", 1, "color_hazard", "ability_rocket_upper", 130, 7, "Hope your bolts are tightened!");
-            AddOpp("opp_02_sparky", "Sparky", "Garage Welder", 0, 1, false, AIStyle.OutBoxer, 0.28f,
-                "head_cyclops", "torso_ribcage", "larm_shock", "rarm_riveted", "legs_wheels", "core_v8pipes", 1, "color_emerald", "ability_emp_hook", 160, 9, "Catch a face full of static!");
-            AddOpp("opp_03_bulldozer", "Bulldozer", "Scrapyard Boss", 0, 2, true, AIStyle.Slugger, 0.38f,
-                "head_cage", "torso_dozer", "larm_wreckball", "rarm_piledriver", "legs_sumo", "core_flywheel", 2, "color_crimson", "ability_guard_crusher", 240, 14, "Nothing survives the crusher!");
+            AddOpp("opp_02_sparky", "Sparky", "Garage Welder", 0, 1, false, AIStyle.OutBoxer, 0.28f, "skel_brawler",
+                "head_cyclops", "torso_ribcage", "larm_knuckleduster", "rarm_riveted", "legs_piston_hopper", "core_v8pipes", 1, "color_emerald", "ability_emp_hook", 160, 9, "Catch a face full of static!");
+            AddOpp("opp_03_bulldozer", "Bulldozer", "Scrapyard Boss", 0, 2, true, AIStyle.Slugger, 0.38f, "skel_gorilla",
+                "head_cage", "torso_dozer", "larm_wreckball", "rarm_piledriver", "legs_sumo", "core_drumbattery", 2, "color_crimson", "ability_guard_crusher", 240, 14, "Nothing survives the crusher!");
 
-            AddOpp("opp_04_neon_kid", "Neon Kid", "Alley Dash", 1, 0, false, AIStyle.Swarmer, 0.45f,
+            AddOpp("opp_04_neon_kid", "Neon Kid", "Alley Dash", 1, 0, false, AIStyle.Swarmer, 0.45f, "skel_volt_runner",
                 "head_mohawk", "torso_aero", "larm_shock", "rarm_shock", "legs_hover", "core_volt", 2, "color_neon_cyan", "ability_emp_hook", 270, 14, "Too fast for your optics!");
-            AddOpp("opp_05_ronin_x", "Ronin-X", "Cyber Duelist", 1, 1, false, AIStyle.CounterPuncher, 0.52f,
+            AddOpp("opp_05_ronin_x", "Ronin-X", "Cyber Duelist", 1, 1, false, AIStyle.CounterPuncher, 0.52f, "skel_shogun",
                 "head_samurai", "torso_shogun", "larm_mantis", "rarm_shock", "legs_hakama", "core_plasma", 2, "color_phantom", "ability_hydraulic_flurry", 320, 16, "Show me your rhythm.");
-            AddOpp("opp_06_volt_king", "Volt King", "Street Circuit Boss", 1, 2, true, AIStyle.OutBoxer, 0.60f,
+            AddOpp("opp_06_volt_king", "Volt King", "Street Circuit Boss", 1, 2, true, AIStyle.OutBoxer, 0.60f, "skel_volt_runner",
                 "head_tesla", "torso_turbine", "larm_plasmaclaw", "rarm_piledriver", "legs_hover", "core_teslatower", 3, "color_cobalt", "ability_emp_hook", 420, 22, "Feel 10,000 volts in the ring!");
 
-            AddOpp("opp_07_anvil_9", "Anvil-9", "Heavy Forged", 2, 0, false, AIStyle.Slugger, 0.66f,
-                "head_horned", "torso_anvil", "larm_shield", "rarm_piledriver", "legs_tread", "core_pods", 3, "color_hazard", "ability_guard_crusher", 470, 24, "Try blocking this, lightweight!");
-            AddOpp("opp_08_cinder", "Cinder", "Boiler Bruiser", 2, 1, false, AIStyle.Swarmer, 0.72f,
-                "head_arachnid", "torso_furnace", "larm_jackhammer", "rarm_magma", "legs_jetboot", "core_fusion", 4, "color_magma", "ability_magma_haymaker", 540, 28, "The foundry is heating up!");
-            AddOpp("opp_09_magma_lord", "Magma Lord", "Foundry Boss", 2, 2, true, AIStyle.Slugger, 0.80f,
+            AddOpp("opp_07_anvil_9", "Anvil-9", "Heavy Forged", 2, 0, false, AIStyle.Slugger, 0.66f, "skel_sumo",
+                "head_horned", "torso_anvil", "larm_shield", "rarm_piledriver", "legs_centurion", "core_pods", 3, "color_hazard", "ability_guard_crusher", 470, 24, "Try blocking this, lightweight!");
+            AddOpp("opp_08_cinder", "Cinder", "Boiler Bruiser", 2, 1, false, AIStyle.Swarmer, 0.72f, "skel_furnace",
+                "head_gladiator", "torso_v8engine", "larm_drill", "rarm_magma", "legs_jetboot", "core_nitro_tanks", 4, "color_sunset", "ability_magma_haymaker", 540, 28, "The foundry is heating up!");
+            AddOpp("opp_09_magma_lord", "Magma Lord", "Foundry Boss", 2, 2, true, AIStyle.Slugger, 0.80f, "skel_dreadnought",
                 "head_overlord", "torso_vault", "larm_magma", "rarm_magma", "legs_hydraulic", "core_fusion", 4, "color_magma", "ability_magma_haymaker", 700, 35, "Melt in the furnace!");
 
-            AddOpp("opp_10_phantom_0", "Phantom Zero", "Shadow Boxer", 3, 0, false, AIStyle.CounterPuncher, 0.85f,
-                "head_valkyrie", "torso_mantis", "larm_mantis", "rarm_mantis", "legs_reverse", "core_halo", 4, "color_phantom", "ability_hydraulic_flurry", 780, 38, "Every opening is mine.");
-            AddOpp("opp_11_aegis_prime", "Aegis Prime", "Grand Semifinalist", 3, 1, false, AIStyle.OutBoxer, 0.92f,
-                "head_apex", "torso_exo", "larm_gravity", "rarm_titan", "legs_quantum", "core_quantum", 5, "color_crimson", "ability_guard_crusher", 940, 46, "Only perfection reaches the belt.");
-            AddOpp("opp_12_omega_apex", "OMEGA APEX", "Undisputed World Champion", 3, 2, true, AIStyle.CounterPuncher, 1.0f,
+            AddOpp("opp_10_phantom_0", "Phantom Zero", "Shadow Boxer", 3, 0, false, AIStyle.CounterPuncher, 0.85f, "skel_valkyrie",
+                "head_valkyrie", "torso_cyber_monk", "larm_mantis", "rarm_mantis", "legs_reverse", "core_halo", 4, "color_stealth", "ability_hydraulic_flurry", 780, 38, "Every opening is mine.");
+            AddOpp("opp_11_aegis_prime", "Aegis Prime", "Grand Semifinalist", 3, 1, false, AIStyle.OutBoxer, 0.92f, "skel_arachnid",
+                "head_pharaoh", "torso_exo", "larm_gravity", "rarm_titan", "legs_quantum", "core_quantum", 5, "color_pharaoh", "ability_guard_crusher", 940, 46, "Only perfection reaches the belt.");
+            AddOpp("opp_12_omega_apex", "OMEGA APEX", "Undisputed World Champion", 3, 2, true, AIStyle.CounterPuncher, 1.0f, "skel_apex_sovereign",
                 "head_apex", "torso_titan", "larm_titan", "rarm_titan", "legs_apex", "core_angelwings", 5, "color_gold", "ability_quantum_overdrive", 1500, 70, "Step into history — if you can stand!");
 
             return list;
@@ -741,7 +890,8 @@ namespace IronKnuckle.Editor
             vlg.padding = new RectOffset(32, 32, 24, 24);
             vlg.spacing = 14f;
             vlg.childControlWidth = true;
-            vlg.childControlHeight = false;
+            vlg.childControlHeight = true;
+            vlg.childForceExpandHeight = false;
 
             var title = UIThemeHelper.CreateText("Title", modal.transform, "GRAPHICS, DISPLAY & AUDIO", 30, TextAnchor.MiddleCenter, UIThemeHelper.AccentGold);
             title.gameObject.AddComponent<LayoutElement>().preferredHeight = 42f;
@@ -762,7 +912,7 @@ namespace IronKnuckle.Editor
             }
 
             // Render Scale Slider
-            ui.renderScaleSlider = CreateLabeledSlider(modal.transform, "RENDER SCALE: 100%", panelSp, 0.55f, 1.0f, out ui.renderScaleLabel);
+            ui.renderScaleSlider = CreateLabeledSlider(modal.transform, "RENDER SCALE: 100%", panelSp, 0.55f, 2.0f, out ui.renderScaleLabel);
 
             // FPS Cap Row
             var fRow = UIThemeHelper.CreateUIObject("FpsRow", modal.transform);
@@ -797,7 +947,7 @@ namespace IronKnuckle.Editor
             ui.bgmSlider = CreateLabeledSlider(modal.transform, "MUSIC VOLUME", panelSp, 0f, 1f, out _);
 
             var guide = UIThemeHelper.CreateText("Guide", modal.transform,
-                "CONTROLS: Tap L/R = Jab/Cross  |  Swipe Side = Hook  |  Swipe Up = Uppercut  |  Hold Guard / Slip Buttons",
+                "CONTROLS: Joystick / WASD = Move  |  JAB J  CROSS K  HOOK U/O  UPPER I  |  GUARD Space (hold)  |  SLIP Q/E  |  SPECIAL 1/2",
                 17, TextAnchor.MiddleCenter, new Color(0.78f, 0.88f, 1f), FontStyle.Normal);
             guide.gameObject.AddComponent<LayoutElement>().preferredHeight = 38f;
 
@@ -821,7 +971,8 @@ namespace IronKnuckle.Editor
             row.AddComponent<LayoutElement>().preferredHeight = 46f;
             var hlg = row.AddComponent<HorizontalLayoutGroup>();
             hlg.spacing = 16f;
-            hlg.childControlWidth = false;
+            hlg.childControlWidth = true;
+            hlg.childForceExpandWidth = false;
             hlg.childControlHeight = true;
 
             labelOut = UIThemeHelper.CreateText("Lbl", row.transform, label, 20, TextAnchor.MiddleLeft, Color.white);
@@ -892,15 +1043,21 @@ namespace IronKnuckle.Editor
             var topHlg = topBar.gameObject.AddComponent<HorizontalLayoutGroup>();
             topHlg.padding = new RectOffset(24, 24, 12, 12);
             topHlg.spacing = 24f;
-            topHlg.childControlWidth = false;
+            // The layout must control widths, otherwise every LayoutElement.preferredWidth is ignored and the
+            // title collapses into a narrow column ("KNUC / KLE: / BOT ...").
+            topHlg.childControlWidth = true;
+            topHlg.childForceExpandWidth = false;
             topHlg.childControlHeight = true;
             topHlg.childAlignment = TextAnchor.MiddleLeft;
 
             var logoIcon = UIThemeHelper.CreatePanel("Logo", topBar.transform, Color.white, LoadUISprite("ui_logo_badge.png"));
             logoIcon.gameObject.AddComponent<LayoutElement>().preferredWidth = 64f;
 
-            var title = UIThemeHelper.CreateText("GameTitle", topBar.transform, "IRON KNUCKLE: BOT BOXING", 34, TextAnchor.MiddleLeft, UIThemeHelper.AccentGold);
-            title.gameObject.AddComponent<LayoutElement>().preferredWidth = 560f;
+            var title = UIThemeHelper.CreateText("GameTitle", topBar.transform, "IRON KNUCKLE", 40, TextAnchor.MiddleLeft, UIThemeHelper.AccentGold);
+            title.horizontalOverflow = HorizontalWrapMode.Overflow;
+            var titleLe = title.gameObject.AddComponent<LayoutElement>();
+            titleLe.preferredWidth = 420f;
+            titleLe.flexibleWidth = 1f;
 
             menuUI.powerText = UIThemeHelper.CreateText("PowerTxt", topBar.transform, "PWR 240", 26, TextAnchor.MiddleCenter, UIThemeHelper.PrimaryCyan);
             menuUI.powerText.gameObject.AddComponent<LayoutElement>().preferredWidth = 180f;
@@ -915,7 +1072,7 @@ namespace IronKnuckle.Editor
             menuUI.shardsText = UIThemeHelper.CreateText("ShardsTxt", topBar.transform, "15", 28, TextAnchor.MiddleLeft, UIThemeHelper.PrimaryCyan);
             menuUI.shardsText.gameObject.AddComponent<LayoutElement>().preferredWidth = 100f;
 
-            menuUI.settingsButton = UIThemeHelper.CreateButton("SettingsBtn", topBar.transform, "GRAPHICS & AUDIO", UIThemeHelper.MutedSlate, 20, btnSecondary);
+            menuUI.settingsButton = UIThemeHelper.CreateButton("SettingsBtn", topBar.transform, "SETTINGS", UIThemeHelper.MutedSlate, 22, btnSecondary);
             menuUI.settingsButton.gameObject.AddComponent<LayoutElement>().preferredWidth = 230f;
 
             var leftPanel = UIThemeHelper.CreatePanel("LeftMenu", safeGo.transform, new Color(0.08f, 0.11f, 0.18f, 0.88f), panelSp);
@@ -927,39 +1084,46 @@ namespace IronKnuckle.Editor
             lRt.anchoredPosition = new Vector2(36f, 0f);
 
             var lVlg = leftPanel.gameObject.AddComponent<VerticalLayoutGroup>();
-            lVlg.padding = new RectOffset(28, 28, 28, 28);
-            lVlg.spacing = 18f;
+            lVlg.padding = new RectOffset(28, 28, 24, 24);
+            lVlg.spacing = 14f;
             lVlg.childControlWidth = true;
-            lVlg.childControlHeight = false;
+            // heights come from each LayoutElement; without this the last card is pushed out of the panel
+            lVlg.childControlHeight = true;
+            lVlg.childForceExpandHeight = false;
 
             menuUI.recordText = UIThemeHelper.CreateText("Record", leftPanel.transform, "WINS: 0 | K.O.: 0 | STREAK: 0", 22, TextAnchor.MiddleLeft, new Color(0.78f, 0.86f, 0.96f));
             menuUI.recordText.gameObject.AddComponent<LayoutElement>().preferredHeight = 36f;
 
-            menuUI.careerButton = UIThemeHelper.CreateButton("CareerBtn", leftPanel.transform, "CAREER CHAMPIONSHIP", UIThemeHelper.AccentOrange, 30, btnPrimary);
-            menuUI.careerButton.gameObject.AddComponent<LayoutElement>().preferredHeight = 96f;
+            menuUI.careerButton = UIThemeHelper.CreateButton("CareerBtn", leftPanel.transform, "CAREER", UIThemeHelper.AccentOrange, 32, btnPrimary);
+            menuUI.careerButton.gameObject.AddComponent<LayoutElement>().preferredHeight = 88f;
 
-            menuUI.quickSparButton = UIThemeHelper.CreateButton("QuickSparBtn", leftPanel.transform, "QUICK SPARRING MATCH", UIThemeHelper.PrimaryCyan, 27, btnPrimary);
-            menuUI.quickSparButton.gameObject.AddComponent<LayoutElement>().preferredHeight = 84f;
+            menuUI.quickSparButton = UIThemeHelper.CreateButton("QuickSparBtn", leftPanel.transform, "QUICK FIGHT", UIThemeHelper.PrimaryCyan, 28, btnPrimary);
+            menuUI.quickSparButton.gameObject.AddComponent<LayoutElement>().preferredHeight = 76f;
 
-            menuUI.workshopButton = UIThemeHelper.CreateButton("WorkshopBtn", leftPanel.transform, "ROBOT BUILDER & SHOP", UIThemeHelper.AccentGold, 27, btnPrimary);
-            menuUI.workshopButton.gameObject.AddComponent<LayoutElement>().preferredHeight = 84f;
+            menuUI.onlineButton = UIThemeHelper.CreateButton("OnlineBtn", leftPanel.transform, "ONLINE VERSUS", new Color(0.86f, 0.22f, 0.3f), 28, btnPrimary);
+            menuUI.onlineButton.gameObject.AddComponent<LayoutElement>().preferredHeight = 76f;
 
-            menuUI.skillLabButton = UIThemeHelper.CreateButton("SkillLabBtn", leftPanel.transform, "COMBAT SKILL LAB", new Color(0.55f, 0.34f, 0.92f), 26, btnSecondary);
-            menuUI.skillLabButton.gameObject.AddComponent<LayoutElement>().preferredHeight = 76f;
+            menuUI.workshopButton = UIThemeHelper.CreateButton("WorkshopBtn", leftPanel.transform, "GARAGE & UPGRADES", UIThemeHelper.AccentGold, 26, btnPrimary);
+            menuUI.workshopButton.gameObject.AddComponent<LayoutElement>().preferredHeight = 72f;
+
+            menuUI.skillLabButton = UIThemeHelper.CreateButton("SkillLabBtn", leftPanel.transform, "SKILL LAB", new Color(0.55f, 0.34f, 0.92f), 26, btnSecondary);
+            menuUI.skillLabButton.gameObject.AddComponent<LayoutElement>().preferredHeight = 64f;
 
             var dailyCard = UIThemeHelper.CreatePanel("DailyBounty", leftPanel.transform, UIThemeHelper.PanelCard, panelSp);
-            dailyCard.gameObject.AddComponent<LayoutElement>().preferredHeight = 148f;
+            dailyCard.gameObject.AddComponent<LayoutElement>().preferredHeight = 132f;
             var dVlg = dailyCard.gameObject.AddComponent<VerticalLayoutGroup>();
-            dVlg.padding = new RectOffset(16, 16, 12, 12);
-            dVlg.spacing = 10f;
+            dVlg.padding = new RectOffset(16, 16, 10, 10);
+            dVlg.spacing = 8f;
             dVlg.childControlWidth = true;
-            dVlg.childControlHeight = false;
+            dVlg.childControlHeight = true;
+            dVlg.childForceExpandHeight = false;
 
             menuUI.dailyMissionText = UIThemeHelper.CreateText("MissionTxt", dailyCard.transform, "DAILY BOUNTY: Fight 3 Matches (0/3)", 20, TextAnchor.MiddleLeft, Color.white);
-            menuUI.dailyMissionText.gameObject.AddComponent<LayoutElement>().preferredHeight = 52f;
+            menuUI.dailyMissionText.gameObject.AddComponent<LayoutElement>().preferredHeight = 54f;
+            menuUI.dailyMissionText.horizontalOverflow = HorizontalWrapMode.Wrap;
 
             menuUI.claimDailyButton = UIThemeHelper.CreateButton("ClaimBtn", dailyCard.transform, "0/3", UIThemeHelper.AccentGreen, 22, btnSecondary);
-            menuUI.claimDailyButton.gameObject.AddComponent<LayoutElement>().preferredHeight = 52f;
+            menuUI.claimDailyButton.gameObject.AddComponent<LayoutElement>().preferredHeight = 48f;
             menuUI.claimDailyLabel = menuUI.claimDailyButton.GetComponentInChildren<Text>();
 
             BuildLeagueModal(safeGo.transform, menuUI, panelSp, btnPrimary, btnSecondary);
@@ -1019,8 +1183,10 @@ namespace IronKnuckle.Editor
             var chlg = cards.AddComponent<HorizontalLayoutGroup>();
             chlg.spacing = 24f;
             chlg.childAlignment = TextAnchor.MiddleCenter;
-            chlg.childControlWidth = false;
-            chlg.childControlHeight = false;
+            chlg.childControlWidth = true;
+            chlg.childForceExpandWidth = false;
+            chlg.childControlHeight = true;
+            chlg.childForceExpandHeight = false;
             leagueUI.cardsContainer = cards.transform;
 
             modal.gameObject.SetActive(false);
@@ -1081,7 +1247,8 @@ namespace IronKnuckle.Editor
             var tHlg = topBar.gameObject.AddComponent<HorizontalLayoutGroup>();
             tHlg.padding = new RectOffset(16, 16, 10, 10);
             tHlg.spacing = 14f;
-            tHlg.childControlWidth = false;
+            tHlg.childControlWidth = true;
+            tHlg.childForceExpandWidth = false;
             tHlg.childControlHeight = true;
             tHlg.childAlignment = TextAnchor.MiddleLeft;
 
@@ -1159,7 +1326,8 @@ namespace IronKnuckle.Editor
             sVlg.padding = new RectOffset(14, 14, 10, 10);
             sVlg.spacing = 6f;
             sVlg.childControlWidth = true;
-            sVlg.childControlHeight = false;
+            sVlg.childControlHeight = true;
+            sVlg.childForceExpandHeight = false;
 
             garageUI.statsSummaryText = UIThemeHelper.CreateText("StatsText", statsPanel.transform, "POWER: 240", 19, TextAnchor.MiddleCenter, Color.white);
             garageUI.statsSummaryText.gameObject.AddComponent<LayoutElement>().preferredHeight = 96f;
@@ -1179,7 +1347,8 @@ namespace IronKnuckle.Editor
             rVlg.padding = new RectOffset(18, 18, 16, 16);
             rVlg.spacing = 10f;
             rVlg.childControlWidth = true;
-            rVlg.childControlHeight = false;
+            rVlg.childControlHeight = true;
+            rVlg.childForceExpandHeight = false;
 
             var catRow = UIThemeHelper.CreateUIObject("CategoryTabs", rightPanel.transform);
             catRow.AddComponent<LayoutElement>().preferredHeight = 54f;
@@ -1188,7 +1357,7 @@ namespace IronKnuckle.Editor
             cHlg.childControlWidth = true;
             cHlg.childControlHeight = true;
 
-            string[] catNames = { "PARTS (72)", "PRE-MADE BOTS", "PAINT & FINISH", "SKILL LAB" };
+            string[] catNames = { "PARTS (84)", "PRE-MADE BOTS", "PAINT & FINISH", "SKILL LAB" };
             garageUI.categoryTabButtons = new Button[4];
             for (int i = 0; i < 4; i++)
             {
@@ -1233,7 +1402,8 @@ namespace IronKnuckle.Editor
             var contentVlg = content.AddComponent<VerticalLayoutGroup>();
             contentVlg.spacing = 12f;
             contentVlg.childControlWidth = true;
-            contentVlg.childControlHeight = false;
+            contentVlg.childControlHeight = true;
+            contentVlg.childForceExpandHeight = false;
             var fitter = content.AddComponent<ContentSizeFitter>();
             fitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
 
@@ -1248,13 +1418,46 @@ namespace IronKnuckle.Editor
         // ======================================================================
         // SCENE 3: BOXING ARENA (WITH STADIUM TOWERS, BILLBOARDS & VOLUME)
         // ======================================================================
-        private static void BuildArenaScene(GameDatabase db, VolumeProfile volProfile)
+        private static void BuildArenaScene(GameDatabase db, VolumeProfile volProfile, ArenaType arena)
         {
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
-            SetupLightingAndBackdrop(new Color(0.03f, 0.04f, 0.09f, 1f), new Vector3(-1.35f, 2.25f, -3.55f), new Vector3(0f, 1.3f, 0.8f), volProfile);
+            Color bg = arena == ArenaType.RustBarn ? new Color(0.08f, 0.05f, 0.03f, 1f)
+                : arena == ArenaType.ScrapPit ? new Color(0.03f, 0.04f, 0.035f, 1f)
+                : new Color(0.03f, 0.04f, 0.09f, 1f);
+            SetupLightingAndBackdrop(bg, new Vector3(-1.35f, 2.25f, -3.55f), new Vector3(0f, 1.3f, 0.8f), volProfile);
             EnsureEventSystem();
+            Camera.main.farClipPlane = 120f;
 
             var camCtrl = Camera.main.gameObject.AddComponent<CombatCameraController>();
+
+            if (arena != ArenaType.SteelDome)
+            {
+                // Indoor venues: the sun-like key light becomes a dim fill, the venue's own lamps do the work.
+                var key = GameObject.Find("Key Light")?.GetComponent<Light>();
+                if (key != null) { key.intensity = 0.35f; key.color = arena == ArenaType.RustBarn ? new Color(1f, 0.8f, 0.6f) : new Color(0.7f, 0.85f, 1f); key.shadows = LightShadows.None; }
+                var rimL = GameObject.Find("Rim Light")?.GetComponent<Light>();
+                if (rimL != null) rimL.intensity = 0.45f;
+                var fillL = GameObject.Find("Warm Fill Light");
+                if (fillL != null) UnityEngine.Object.DestroyImmediate(fillL);
+
+                var venue = new GameObject(arena == ArenaType.RustBarn ? "RustBarn" : "ScrapPit").transform;
+                var crowdCtl = venue.gameObject.AddComponent<CrowdController>();
+                var ambience = venue.gameObject.AddComponent<ArenaAmbience>();
+                if (arena == ArenaType.RustBarn) ArenaKit.BuildRustBarn(venue, crowdCtl, ambience);
+                else ArenaKit.BuildScrapPit(venue, crowdCtl, ambience);
+            }
+            else
+            {
+                BuildDomeRing();
+            }
+
+            BuildArenaFightersAndHud(camCtrl, arena);
+            string path = ScenesRoot + "/" + ArenaCatalog.SceneName(arena) + ".unity";
+            EditorSceneManager.SaveScene(scene, path);
+        }
+
+        private static void BuildDomeRing()
+        {
 
             SpawnArenaMesh("RingPlatform", "Assets/Art/Models/Arena/ring_platform.obj", MaterialsRoot + "/Mat_RingCanvas.mat",
                 Vector3.zero, Vector3.zero, Vector3.one);
@@ -1278,6 +1481,8 @@ namespace IronKnuckle.Editor
             {
                 SpawnArenaMesh($"Rope_Back_{r}", "Assets/Art/Models/Arena/ring_rope.obj", MaterialsRoot + ropeMats[r],
                     new Vector3(0f, ropeHeights[r], 4.5f), Vector3.zero, Vector3.one);
+                SpawnArenaMesh($"Rope_Front_{r}", "Assets/Art/Models/Arena/ring_rope.obj", MaterialsRoot + ropeMats[r],
+                    new Vector3(0f, ropeHeights[r], -4.5f), Vector3.zero, Vector3.one);
                 SpawnArenaMesh($"Rope_Left_{r}", "Assets/Art/Models/Arena/ring_rope.obj", MaterialsRoot + ropeMats[r],
                     new Vector3(-4.5f, ropeHeights[r], 0f), new Vector3(0f, 90f, 0f), Vector3.one);
                 SpawnArenaMesh($"Rope_Right_{r}", "Assets/Art/Models/Arena/ring_rope.obj", MaterialsRoot + ropeMats[r],
@@ -1293,15 +1498,20 @@ namespace IronKnuckle.Editor
             SpawnArenaMesh("Billboard_Back", "Assets/Art/Models/Arena/arena_billboard.obj", MaterialsRoot + "/Mat_Billboard.mat",
                 new Vector3(0f, 3.8f, 6.2f), Vector3.zero, Vector3.one);
 
+            BuildStadium();
+        }
+
+        private static void BuildArenaFightersAndHud(CombatCameraController camCtrl, ArenaType arena)
+        {
             var pGo = new GameObject("PlayerFighter");
-            pGo.transform.position = new Vector3(0f, 0f, -0.75f);
+            pGo.transform.position = new Vector3(0f, 0f, -1.35f);
             pGo.transform.rotation = Quaternion.identity;
             pGo.AddComponent<RobotBuilder>();
             pGo.AddComponent<RobotVisualController>();
             var playerCtrl = pGo.AddComponent<FighterController>();
 
             var oGo = new GameObject("OpponentFighter");
-            oGo.transform.position = new Vector3(0f, 0f, 1.15f);
+            oGo.transform.position = new Vector3(0f, 0f, 1.35f);
             oGo.transform.rotation = Quaternion.Euler(0f, 180f, 0f);
             oGo.AddComponent<RobotBuilder>();
             oGo.AddComponent<RobotVisualController>();
@@ -1317,7 +1527,9 @@ namespace IronKnuckle.Editor
             var vfxMgr = sysGo.AddComponent<CombatVFXManager>();
 
             inputCtrl.playerFighter = playerCtrl;
+            inputCtrl.viewCamera = Camera.main;
             aiCtrl.aiFighter = oppCtrl;
+            aiCtrl.ringHalfExtent = 3.85f;
 
             combatMgr.playerSpawn = pGo.transform;
             combatMgr.opponentSpawn = oGo.transform;
@@ -1345,8 +1557,293 @@ namespace IronKnuckle.Editor
             combatMgr.fightHUD = hud;
 
             BuildArenaHUDLayout(safeGo.transform, hud);
+            inputCtrl.moveJoystick = hud.moveJoystick;
 
-            EditorSceneManager.SaveScene(scene, ScenesRoot + "/Arena.unity");
+            if (arena != ArenaType.SteelDome)
+            {
+                combatMgr.ringIsRound = true;
+                combatMgr.ringRadius = 3.95f;
+            }
+        }
+
+        // ------------------------------------------------------------------ STADIUM
+        private static Material StadiumMat(string file, Color baseCol, Color emission, float smooth = 0.4f, float metal = 0f)
+        {
+            var lit = Shader.Find("Universal Render Pipeline/Lit") ?? Shader.Find("Standard");
+            return CreateOrUpdateMaterial(file, lit, m =>
+            {
+                m.SetColor("_BaseColor", baseCol);
+                m.SetFloat("_Smoothness", smooth);
+                m.SetFloat("_Metallic", metal);
+                if (emission.maxColorComponent > 0.001f)
+                {
+                    m.EnableKeyword("_EMISSION");
+                    m.SetColor("_EmissionColor", emission);
+                    m.globalIlluminationFlags = MaterialGlobalIlluminationFlags.None;
+                }
+                else
+                {
+                    m.DisableKeyword("_EMISSION");
+                    m.SetColor("_EmissionColor", Color.black);
+                }
+            });
+        }
+
+        private static GameObject Block(string name, Transform parent, Vector3 pos, Vector3 size, Material mat, Vector3? rot = null, bool shadows = false)
+        {
+            var go = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            go.name = name;
+            UnityEngine.Object.DestroyImmediate(go.GetComponent<Collider>());
+            go.transform.SetParent(parent, false);
+            go.transform.localPosition = pos;
+            go.transform.localRotation = Quaternion.Euler(rot ?? Vector3.zero);
+            go.transform.localScale = size;
+            var mr = go.GetComponent<MeshRenderer>();
+            mr.sharedMaterial = mat;
+            mr.shadowCastingMode = shadows ? ShadowCastingMode.On : ShadowCastingMode.Off;
+            return go;
+        }
+
+        /// <summary>
+        /// Builds an original indoor robot-fight stadium around the ring: dark arena floor, tiered stands with a
+        /// combined crowd mesh, overhead lighting rig with spotlights, LED apron strips and a central video cube.
+        /// Everything is generated from primitives so it stays light enough for mobile.
+        /// </summary>
+        private static void BuildStadium()
+        {
+            var root = new GameObject("Stadium").transform;
+
+            var floorMat = StadiumMat("Mat_StadiumFloor.mat", new Color(0.05f, 0.055f, 0.07f), Color.black, 0.65f, 0.2f);
+            var standMat = StadiumMat("Mat_StadiumStands.mat", new Color(0.09f, 0.1f, 0.13f), Color.black, 0.25f);
+            var steelMat = StadiumMat("Mat_StadiumSteel.mat", new Color(0.18f, 0.19f, 0.22f), Color.black, 0.55f, 0.85f);
+            var ledCyan = StadiumMat("Mat_LedCyan.mat", new Color(0.1f, 0.5f, 0.6f), new Color(0.2f, 1.6f, 2.2f));
+            var ledAmber = StadiumMat("Mat_LedAmber.mat", new Color(0.6f, 0.35f, 0.1f), new Color(2.4f, 1.1f, 0.25f));
+            var screenMat = StadiumMat("Mat_VideoScreen.mat", new Color(0.05f, 0.08f, 0.12f), new Color(0.35f, 0.75f, 1.2f));
+            var lampMat = StadiumMat("Mat_SpotLamp.mat", Color.white, new Color(3.5f, 3.3f, 3f));
+            // Crowd palette: team shirts (fans of both corners), neutrals, skin tones, glow sticks.
+            Material[] crowdMats =
+            {
+                StadiumMat("Mat_Crowd_A.mat", new Color(0.13f, 0.12f, 0.14f), Color.black, 0.1f),
+                StadiumMat("Mat_Crowd_B.mat", new Color(0.55f, 0.12f, 0.1f), Color.black, 0.15f),
+                StadiumMat("Mat_Crowd_C.mat", new Color(0.1f, 0.28f, 0.6f), Color.black, 0.15f),
+                StadiumMat("Mat_Crowd_D.mat", new Color(0.78f, 0.78f, 0.8f), Color.black, 0.15f),
+                StadiumMat("Mat_Crowd_E.mat", new Color(0.75f, 0.5f, 0.08f), Color.black, 0.15f),
+                StadiumMat("Mat_Crowd_F.mat", new Color(0.2f, 0.42f, 0.22f), Color.black, 0.15f),
+            };
+            Material[] skinMats =
+            {
+                StadiumMat("Mat_CrowdSkin_A.mat", new Color(0.86f, 0.66f, 0.52f), Color.black, 0.3f),
+                StadiumMat("Mat_CrowdSkin_B.mat", new Color(0.6f, 0.42f, 0.3f), Color.black, 0.3f),
+                StadiumMat("Mat_CrowdSkin_C.mat", new Color(0.34f, 0.23f, 0.17f), Color.black, 0.3f),
+            };
+            var flashMat = StadiumMat("Mat_CameraFlash.mat", Color.white, new Color(8f, 8f, 7.5f));
+
+            // Arena floor and ring apron
+            Block("ArenaFloor", root, new Vector3(0f, -0.62f, 0f), new Vector3(60f, 0.2f, 60f), floorMat);
+            Block("RingSkirt", root, new Vector3(0f, -0.3f, 0f), new Vector3(9.6f, 0.55f, 9.6f), standMat);
+            for (int side = 0; side < 4; side++)
+            {
+                float a = side * 90f;
+                var dir = Quaternion.Euler(0f, a, 0f);
+                Block("ApronLED_" + side, root, dir * new Vector3(0f, -0.12f, 4.82f), new Vector3(9.4f, 0.06f, 0.02f), side % 2 == 0 ? ledCyan : ledAmber, new Vector3(0f, a, 0f));
+                Block("ApronLED_Low_" + side, root, dir * new Vector3(0f, -0.48f, 4.82f), new Vector3(9.4f, 0.03f, 0.02f), ledCyan, new Vector3(0f, a, 0f));
+            }
+
+            // Tiered stands; the seated crowd (faces, hair, glow sticks) comes from ArenaKit.
+            const int rows = 7;
+            for (int side = 0; side < 4; side++)
+            {
+                float a = side * 90f;
+                var dir = Quaternion.Euler(0f, a, 0f);
+                for (int r = 0; r < rows; r++)
+                {
+                    float dist = 8.2f + r * 1.05f;
+                    float y = -0.5f + r * 0.62f;
+                    float width = 2f * dist + 2f;
+                    Block($"Stand_{side}_{r}", root, dir * new Vector3(0f, y, dist), new Vector3(width, 0.62f, 1.05f), standMat, new Vector3(0f, a, 0f));
+                    Block($"StandLip_{side}_{r}", root, dir * new Vector3(0f, y + 0.36f, dist + 0.48f), new Vector3(width, 0.1f, 0.08f), steelMat, new Vector3(0f, a, 0f));
+                }
+                Block("RibbonBoard_" + side, root, dir * new Vector3(0f, -0.05f, 7.62f), new Vector3(16.8f, 0.34f, 0.04f), screenMat, new Vector3(0f, a, 0f));
+                Block("RibbonEdge_" + side, root, dir * new Vector3(0f, 0.14f, 7.62f), new Vector3(16.8f, 0.03f, 0.05f), side % 2 == 0 ? ledAmber : ledCyan, new Vector3(0f, a, 0f));
+            }
+            ArenaKit.ClearCrowdAssets("Dome_");
+            for (int g = 0; g < 3; g++) AssetDatabase.DeleteAsset("Assets/Art/Models/Arena/Generated_Crowd_" + g + ".asset");
+            AssetDatabase.DeleteAsset("Assets/Art/Models/Arena/Crowd/Crowd_0_0.asset");
+            ArenaKit.ClearCrowdAssets("Barn_");
+            ArenaKit.ClearCrowdAssets("Pit");
+            var crowd = root.gameObject.AddComponent<CrowdController>();
+            crowd.specs = ArenaKit.StadiumCrowd(rows);
+            crowd.palette = ArenaKit.MakePalette();
+            crowd.maxFlashes = 60;
+            ArenaKit.DressStadium(root);
+            ArenaKit.Sign("Sign_Dome", root, "sign_dome", new Vector3(0f, 5.6f, 16f), 7f, new Vector3(0f, 180f, 0f), new Color(1f, 0.75f, 0.25f));
+            ArenaKit.AddReflectionProbe(root, new Vector3(0f, 2f, 0f), new Vector3(30f, 12f, 30f));
+
+            // Overhead lighting rig (square truss) with lamps and real spotlights
+            float rigY = 6.2f;
+            for (int side = 0; side < 4; side++)
+            {
+                float a = side * 90f;
+                var dir = Quaternion.Euler(0f, a, 0f);
+                Block("RigBeam_" + side, root, dir * new Vector3(0f, rigY, 3.6f), new Vector3(7.6f, 0.22f, 0.22f), steelMat, new Vector3(0f, a, 0f));
+                Block("RigBeamLow_" + side, root, dir * new Vector3(0f, rigY - 0.45f, 3.6f), new Vector3(7.6f, 0.08f, 0.08f), steelMat, new Vector3(0f, a, 0f));
+                for (int k = -3; k <= 3; k++)
+                {
+                    Block($"RigStrut_{side}_{k}", root, dir * new Vector3(k * 1.15f, rigY - 0.22f, 3.6f), new Vector3(0.05f, 0.45f, 0.05f), steelMat, new Vector3(0f, a, k % 2 == 0 ? 30f : -30f));
+                }
+                Block("RigCable_" + side, root, dir * new Vector3(0f, rigY + 4f, 3.6f), new Vector3(0.03f, 8f, 0.03f), steelMat);
+
+                // two lamp heads per side aimed at the ring
+                for (int k = -1; k <= 1; k += 2)
+                {
+                    Vector3 lampPos = dir * new Vector3(k * 2.4f, rigY - 0.3f, 3.6f);
+                    var lamp = Block($"Lamp_{side}_{k}", root, lampPos, new Vector3(0.32f, 0.32f, 0.12f), lampMat);
+                    lamp.transform.LookAt(new Vector3(0f, 0.9f, 0f));
+                    var lgo = new GameObject($"Spot_{side}_{k}");
+                    lgo.transform.SetParent(root, false);
+                    lgo.transform.position = lampPos;
+                    lgo.transform.LookAt(new Vector3(-lampPos.x * 0.25f, 0f, -lampPos.z * 0.25f));
+                    var l = lgo.AddComponent<Light>();
+                    l.type = LightType.Spot;
+                    l.range = 14f;
+                    l.spotAngle = 52f;
+                    l.innerSpotAngle = 26f;
+                    l.intensity = 9f;
+                    l.color = side % 2 == 0 ? new Color(1f, 0.95f, 0.88f) : new Color(0.85f, 0.93f, 1f);
+                    l.shadows = (side == 0 && k == -1) ? LightShadows.Soft : LightShadows.None; // one shadow caster keeps mobile cheap
+                }
+            }
+
+            // Central video cube hanging above the ring
+            var cube = new GameObject("VideoCube").transform;
+            cube.SetParent(root, false);
+            cube.localPosition = new Vector3(0f, rigY + 1.5f, 0f);
+            Block("CubeFrame", cube, Vector3.zero, new Vector3(2.6f, 1.5f, 2.6f), steelMat);
+            for (int side = 0; side < 4; side++)
+            {
+                float a = side * 90f;
+                Block("Screen_" + side, cube, Quaternion.Euler(0f, a, 0f) * new Vector3(0f, 0f, 1.31f), new Vector3(2.3f, 1.25f, 0.02f), screenMat, new Vector3(0f, a, 0f));
+            }
+            Block("CubeRingTop", cube, new Vector3(0f, 0.8f, 0f), new Vector3(2.7f, 0.08f, 2.7f), ledCyan);
+            Block("CubeRingBottom", cube, new Vector3(0f, -0.8f, 0f), new Vector3(2.7f, 0.08f, 2.7f), ledAmber);
+
+            // Entrance tunnels with glow, behind the stands
+            for (int k = -1; k <= 1; k += 2)
+            {
+                Block("Tunnel_" + k, root, new Vector3(k * 6.5f, 0.6f, -8.2f), new Vector3(2.2f, 2.4f, 0.4f), standMat);
+                Block("TunnelGlow_" + k, root, new Vector3(k * 6.5f, 0.6f, -8.0f), new Vector3(1.6f, 2f, 0.05f), k < 0 ? ledCyan : ledAmber);
+            }
+
+            // Dark atmospheric fog so the stands fade into the arena darkness
+            RenderSettings.fog = true;
+            RenderSettings.fogMode = FogMode.Linear;
+            RenderSettings.fogColor = new Color(0.02f, 0.025f, 0.05f);
+            RenderSettings.fogStartDistance = 9f;
+            RenderSettings.fogEndDistance = 28f;
+            RenderSettings.ambientMode = AmbientMode.Flat;
+            RenderSettings.ambientLight = new Color(0.16f, 0.17f, 0.22f);
+        }
+
+        /// <summary>Low-poly capsule (diameter 1, height 2, like Unity's primitive) for crowd figures.</summary>
+        private static Mesh LowPolyCapsule(int segs, int capRings)
+        {
+            var rings = new List<Vector3>(); // (y, radius, normalY)
+            for (int i = capRings; i >= 1; i--)
+            {
+                float t = Mathf.PI * 0.5f * i / (capRings + 1);
+                rings.Add(new Vector3(-0.5f - 0.5f * Mathf.Sin(t), Mathf.Cos(t), -Mathf.Sin(t)));
+            }
+            rings.Add(new Vector3(-0.5f, 1f, 0f));
+            rings.Add(new Vector3(0.5f, 1f, 0f));
+            for (int i = 1; i <= capRings; i++)
+            {
+                float t = Mathf.PI * 0.5f * i / (capRings + 1);
+                rings.Add(new Vector3(0.5f + 0.5f * Mathf.Sin(t), Mathf.Cos(t), Mathf.Sin(t)));
+            }
+            var verts = new List<Vector3> { new Vector3(0f, -1f, 0f) };
+            var norms = new List<Vector3> { Vector3.down };
+            foreach (var ring in rings)
+            {
+                for (int s = 0; s < segs; s++)
+                {
+                    float ang = Mathf.PI * 2f * s / segs;
+                    var radial = new Vector3(Mathf.Cos(ang), 0f, Mathf.Sin(ang));
+                    verts.Add(radial * ring.y * 0.5f + Vector3.up * ring.x);
+                    norms.Add((radial * ring.y + Vector3.up * ring.z).normalized);
+                }
+            }
+            verts.Add(new Vector3(0f, 1f, 0f));
+            norms.Add(Vector3.up);
+            int top = verts.Count - 1;
+            var tris = new List<int>();
+            for (int s = 0; s < segs; s++) tris.AddRange(new[] { 0, 1 + (s + 1) % segs, 1 + s });
+            for (int r = 0; r < rings.Count - 1; r++)
+            {
+                int a0 = 1 + r * segs, b0 = 1 + (r + 1) * segs;
+                for (int s = 0; s < segs; s++)
+                {
+                    int s1 = (s + 1) % segs;
+                    tris.AddRange(new[] { a0 + s, b0 + s1, b0 + s, a0 + s, a0 + s1, b0 + s1 });
+                }
+            }
+            int last = 1 + (rings.Count - 1) * segs;
+            for (int s = 0; s < segs; s++) tris.AddRange(new[] { top, last + s, last + (s + 1) % segs });
+            var m = new Mesh();
+            m.SetVertices(verts);
+            m.SetNormals(norms);
+            m.SetTriangles(FaceOutward(verts, norms, tris), 0);
+            m.RecalculateBounds();
+            return m;
+        }
+
+        /// <summary>Low-poly UV sphere of diameter 1 (matches Unity's primitive size).</summary>
+        private static Mesh LowPolySphere(int u, int v)
+        {
+            var verts = new List<Vector3>();
+            var norms = new List<Vector3>();
+            for (int i = 0; i <= v; i++)
+            {
+                float phi = Mathf.PI * i / v - Mathf.PI * 0.5f;
+                for (int j = 0; j <= u; j++)
+                {
+                    float th = Mathf.PI * 2f * j / u;
+                    var n = new Vector3(Mathf.Cos(phi) * Mathf.Cos(th), Mathf.Sin(phi), Mathf.Cos(phi) * Mathf.Sin(th));
+                    verts.Add(n * 0.5f);
+                    norms.Add(n);
+                }
+            }
+            var tris = new List<int>();
+            for (int i = 0; i < v; i++)
+            {
+                for (int j = 0; j < u; j++)
+                {
+                    int a0 = i * (u + 1) + j, b0 = a0 + u + 1;
+                    tris.AddRange(new[] { a0, b0 + 1, b0, a0, a0 + 1, b0 + 1 });
+                }
+            }
+            var m = new Mesh();
+            m.SetVertices(verts);
+            m.SetNormals(norms);
+            m.SetTriangles(FaceOutward(verts, norms, tris), 0);
+            m.RecalculateBounds();
+            return m;
+        }
+
+        /// <summary>Unity culls counter-clockwise faces; flips the winding if most triangles face inward.</summary>
+        private static List<int> FaceOutward(List<Vector3> v, List<Vector3> n, List<int> t)
+        {
+            float score = 0f;
+            for (int i = 0; i < t.Count; i += 3)
+            {
+                Vector3 c = Vector3.Cross(v[t[i + 1]] - v[t[i]], v[t[i + 2]] - v[t[i]]);
+                score += Vector3.Dot(c, n[t[i]] + n[t[i + 1]] + n[t[i + 2]]);
+            }
+            // Unity front faces are clockwise from outside, where Cross(b - a, c - a) points outward
+            if (score < 0f)
+            {
+                for (int i = 0; i < t.Count; i += 3) (t[i + 1], t[i + 2]) = (t[i + 2], t[i + 1]);
+            }
+            return t;
         }
 
         private static void BuildArenaHUDLayout(Transform safeRoot, FightHUD hud)
@@ -1397,43 +1894,74 @@ namespace IronKnuckle.Editor
             bOut.effectColor = Color.black;
             bOut.effectDistance = new Vector2(4f, -4f);
 
-            var leftCluster = UIThemeHelper.CreateUIObject("DefenseCluster", safeRoot);
-            SetRect(leftCluster.GetComponent<RectTransform>(), 0.02f, 0.03f, 0.34f, 0.28f);
+            // ---------------- touch controls: movement joystick on the left, combat pad on the right
+            var controls = UIThemeHelper.CreateUIObject("CombatControls", safeRoot);
+            UIThemeHelper.StretchFull(controls.GetComponent<RectTransform>());
+            hud.combatControlsRoot = controls;
 
-            hud.slipLeftButton = UIThemeHelper.CreateButton("SlipL", leftCluster.transform, "SLIP L", UIThemeHelper.PanelCard, 22, btnSecondary);
-            SetRect(hud.slipLeftButton.GetComponent<RectTransform>(), 0f, 0f, 0.31f, 0.62f);
+            var joyZone = UIThemeHelper.CreatePanel("JoystickZone", controls.transform, new Color(1f, 1f, 1f, 0.001f));
+            SetRect(joyZone.rectTransform, 0f, 0f, 0.42f, 0.58f);
+            var joyBase = UIThemeHelper.CreatePanel("JoystickBase", joyZone.transform, new Color(0.08f, 0.12f, 0.2f, 0.55f), panelSp);
+            joyBase.rectTransform.anchorMin = joyBase.rectTransform.anchorMax = new Vector2(0.38f, 0.42f);
+            joyBase.rectTransform.sizeDelta = new Vector2(250f, 250f);
+            joyBase.raycastTarget = false;
+            var joyRing = joyBase.gameObject.AddComponent<Outline>();
+            joyRing.effectColor = new Color(0.15f, 0.78f, 0.98f, 0.7f);
+            joyRing.effectDistance = new Vector2(3f, -3f);
+            var joyKnob = UIThemeHelper.CreatePanel("JoystickKnob", joyBase.transform, new Color(0.15f, 0.78f, 0.98f, 0.9f), btnPrimary);
+            joyKnob.rectTransform.anchorMin = joyKnob.rectTransform.anchorMax = new Vector2(0.5f, 0.5f);
+            joyKnob.rectTransform.sizeDelta = new Vector2(110f, 110f);
+            joyKnob.raycastTarget = false;
+            var moveLbl = UIThemeHelper.CreateText("MoveLabel", joyBase.transform, "MOVE", 18, TextAnchor.LowerCenter, new Color(1f, 1f, 1f, 0.55f));
+            SetRect(moveLbl.rectTransform, 0f, -0.22f, 1f, -0.02f);
+            moveLbl.raycastTarget = false;
+            var joystick = joyZone.gameObject.AddComponent<VirtualJoystick>();
+            joystick.baseRect = joyBase.rectTransform;
+            joystick.knobRect = joyKnob.rectTransform;
+            joystick.radius = 105f;
+            joystick.floating = true;
+            hud.moveJoystick = joystick;
 
-            var guardBtn = UIThemeHelper.CreateButton("GuardHold", leftCluster.transform, "HOLD\nGUARD", UIThemeHelper.PrimaryCyan, 22, btnPrimary);
-            SetRect(guardBtn.GetComponent<RectTransform>(), 0.34f, 0f, 0.66f, 0.76f);
-            hud.guardHoldTrigger = guardBtn.gameObject.AddComponent<EventTrigger>();
+            var pad = UIThemeHelper.CreateUIObject("CombatPad", controls.transform);
+            SetRect(pad.GetComponent<RectTransform>(), 0.55f, 0.03f, 0.985f, 0.47f);
 
-            hud.slipRightButton = UIThemeHelper.CreateButton("SlipR", leftCluster.transform, "SLIP R", UIThemeHelper.PanelCard, 22, btnSecondary);
-            SetRect(hud.slipRightButton.GetComponent<RectTransform>(), 0.69f, 0f, 1f, 0.62f);
-
-            var rightCluster = UIThemeHelper.CreateUIObject("OffenseCluster", safeRoot);
-            SetRect(rightCluster.GetComponent<RectTransform>(), 0.62f, 0.03f, 0.98f, 0.31f);
-
-            hud.special1Button = UIThemeHelper.CreateButton("Special1", rightCluster.transform, "SPECIAL 1", UIThemeHelper.AccentOrange, 20, btnPrimary);
-            SetRect(hud.special1Button.GetComponent<RectTransform>(), 0f, 0.60f, 0.48f, 1f);
+            // top row: specials
+            hud.special1Button = UIThemeHelper.CreateButton("Special1", pad.transform, "SPECIAL 1", UIThemeHelper.AccentOrange, 18, btnPrimary);
+            SetRect(hud.special1Button.GetComponent<RectTransform>(), 0.30f, 0.80f, 0.64f, 1f);
             hud.special1Label = hud.special1Button.GetComponentInChildren<Text>();
-
-            hud.special2Button = UIThemeHelper.CreateButton("Special2", rightCluster.transform, "SPECIAL 2", new Color(0.68f, 0.28f, 0.95f), 20, btnPrimary);
-            SetRect(hud.special2Button.GetComponent<RectTransform>(), 0.52f, 0.60f, 1f, 1f);
+            hud.special2Button = UIThemeHelper.CreateButton("Special2", pad.transform, "SPECIAL 2", new Color(0.68f, 0.28f, 0.95f), 18, btnPrimary);
+            SetRect(hud.special2Button.GetComponent<RectTransform>(), 0.66f, 0.80f, 1f, 1f);
             hud.special2Label = hud.special2Button.GetComponentInChildren<Text>();
 
-            hud.jabButton = UIThemeHelper.CreateButton("JabBtn", rightCluster.transform, "JAB", UIThemeHelper.AccentGold, 24, btnPrimary);
-            SetRect(hud.jabButton.GetComponent<RectTransform>(), 0f, 0f, 0.31f, 0.54f);
+            // middle row: defence
+            var guardBtn = UIThemeHelper.CreateButton("GuardHold", pad.transform, "GUARD\n(hold)", UIThemeHelper.PrimaryCyan, 22, btnPrimary);
+            SetRect(guardBtn.GetComponent<RectTransform>(), 0f, 0.40f, 0.36f, 0.76f);
+            Destroy_ButtonClickOnly(guardBtn);
+            hud.guardHoldTrigger = guardBtn.gameObject.AddComponent<EventTrigger>();
+            hud.slipLeftButton = UIThemeHelper.CreateButton("SlipL", pad.transform, "< SLIP", UIThemeHelper.PanelCard, 20, btnSecondary);
+            SetRect(hud.slipLeftButton.GetComponent<RectTransform>(), 0.38f, 0.40f, 0.62f, 0.76f);
+            hud.dodgeButton = UIThemeHelper.CreateButton("Dodge", pad.transform, "DODGE", UIThemeHelper.MutedSlate, 20, btnSecondary);
+            SetRect(hud.dodgeButton.GetComponent<RectTransform>(), 0.64f, 0.58f, 1f, 0.76f);
+            hud.slipRightButton = UIThemeHelper.CreateButton("SlipR", pad.transform, "SLIP >", UIThemeHelper.PanelCard, 20, btnSecondary);
+            SetRect(hud.slipRightButton.GetComponent<RectTransform>(), 0.64f, 0.40f, 1f, 0.56f);
 
-            hud.hookButton = UIThemeHelper.CreateButton("HookBtn", rightCluster.transform, "HOOK", UIThemeHelper.AccentOrange, 24, btnPrimary);
-            SetRect(hud.hookButton.GetComponent<RectTransform>(), 0.345f, 0f, 0.655f, 0.54f);
+            // bottom row: punches
+            hud.jabButton = UIThemeHelper.CreateButton("JabBtn", pad.transform, "JAB", UIThemeHelper.AccentGold, 24, btnPrimary);
+            SetRect(hud.jabButton.GetComponent<RectTransform>(), 0f, 0f, 0.235f, 0.36f);
+            hud.crossButton = UIThemeHelper.CreateButton("CrossBtn", pad.transform, "CROSS", new Color(0.95f, 0.6f, 0.15f), 22, btnPrimary);
+            SetRect(hud.crossButton.GetComponent<RectTransform>(), 0.255f, 0f, 0.49f, 0.36f);
+            hud.hookButton = UIThemeHelper.CreateButton("HookBtn", pad.transform, "HOOK", UIThemeHelper.AccentOrange, 22, btnPrimary);
+            SetRect(hud.hookButton.GetComponent<RectTransform>(), 0.51f, 0f, 0.745f, 0.36f);
+            hud.uppercutButton = UIThemeHelper.CreateButton("UpperBtn", pad.transform, "UPPER", UIThemeHelper.AccentRed, 22, btnPrimary);
+            SetRect(hud.uppercutButton.GetComponent<RectTransform>(), 0.765f, 0f, 1f, 0.36f);
 
-            hud.uppercutButton = UIThemeHelper.CreateButton("UpperBtn", rightCluster.transform, "UPPER", UIThemeHelper.AccentRed, 24, btnPrimary);
-            SetRect(hud.uppercutButton.GetComponent<RectTransform>(), 0.69f, 0f, 1f, 0.54f);
+            hud.opponentTitleText = UIThemeHelper.CreateText("OpponentTitle", topArea.transform, "", 15, TextAnchor.MiddleRight, new Color(1f, 0.8f, 0.55f, 0.85f), FontStyle.Italic);
+            SetRect(hud.opponentTitleText.rectTransform, 0.62f, 0.98f, 1f, 1.18f);
 
             var tutPanel = UIThemeHelper.CreatePanel("TutorialBanner", safeRoot, new Color(0.06f, 0.10f, 0.18f, 0.92f), panelSp);
             SetRect(tutPanel.rectTransform, 0.22f, 0.69f, 0.78f, 0.78f);
             hud.tutorialBanner = tutPanel.gameObject;
-            hud.tutorialHintText = UIThemeHelper.CreateText("Hint", tutPanel.transform, "TIP 1/3: TAP to throw fast Jabs!", 21, TextAnchor.MiddleLeft, Color.white);
+            hud.tutorialHintText = UIThemeHelper.CreateText("Hint", tutPanel.transform, "1/4  Drag the JOYSTICK to move around the ring.", 21, TextAnchor.MiddleLeft, Color.white);
             SetRect(hud.tutorialHintText.rectTransform, 0.03f, 0.08f, 0.80f, 0.92f);
             hud.skipTutorialButton = UIThemeHelper.CreateButton("Skip", tutPanel.transform, "SKIP", UIThemeHelper.MutedSlate, 18, btnSecondary);
             SetRect(hud.skipTutorialButton.GetComponent<RectTransform>(), 0.82f, 0.14f, 0.97f, 0.86f);
@@ -1474,8 +2002,10 @@ namespace IronKnuckle.Editor
             var sHlg = starRow.AddComponent<HorizontalLayoutGroup>();
             sHlg.spacing = 24f;
             sHlg.childAlignment = TextAnchor.MiddleCenter;
-            sHlg.childControlWidth = false;
-            sHlg.childControlHeight = false;
+            sHlg.childControlWidth = true;
+            sHlg.childForceExpandWidth = false;
+            sHlg.childControlHeight = true;
+            sHlg.childForceExpandHeight = false;
             hud.starFilled = LoadUISprite("ui_star_filled.png");
             hud.starEmpty = LoadUISprite("ui_star_empty.png");
             for (int i = 0; i < 3; i++)
@@ -1486,7 +2016,9 @@ namespace IronKnuckle.Editor
             }
 
             hud.resultRewardsText = UIThemeHelper.CreateText("Rewards", resP.transform, "+150 SCRAP | +8 SHARDS", 28, TextAnchor.MiddleCenter, UIThemeHelper.AccentGreen);
-            SetRect(hud.resultRewardsText.rectTransform, 0.05f, 0.32f, 0.95f, 0.48f);
+            SetRect(hud.resultRewardsText.rectTransform, 0.05f, 0.38f, 0.95f, 0.50f);
+            hud.resultSubtitleText = UIThemeHelper.CreateText("Subtitle", resP.transform, "", 19, TextAnchor.MiddleCenter, new Color(0.84f, 0.88f, 0.96f), FontStyle.Normal);
+            SetRect(hud.resultSubtitleText.rectTransform, 0.06f, 0.28f, 0.94f, 0.38f);
 
             var rBtns = UIThemeHelper.CreateUIObject("ResultButtons", resP.transform);
             SetRect(rBtns.GetComponent<RectTransform>(), 0.06f, 0.08f, 0.94f, 0.26f);
@@ -1498,6 +2030,16 @@ namespace IronKnuckle.Editor
             hud.rematchButton = UIThemeHelper.CreateButton("Rematch", rBtns.transform, "REMATCH", UIThemeHelper.AccentOrange, 24, btnPrimary);
             hud.workshopButton = UIThemeHelper.CreateButton("Workshop", rBtns.transform, "WORKSHOP", UIThemeHelper.PrimaryCyan, 24, btnPrimary);
             hud.menuButton = UIThemeHelper.CreateButton("Menu", rBtns.transform, "MAIN MENU", UIThemeHelper.MutedSlate, 24, btnSecondary);
+        }
+
+        /// <summary>Hold-type buttons keep the Button component for press visuals but must not use onClick.</summary>
+        private static void Destroy_ButtonClickOnly(Button b)
+        {
+            if (b == null) return;
+            b.onClick.RemoveAllListeners();
+            var nav = b.navigation;
+            nav.mode = Navigation.Mode.None;
+            b.navigation = nav;
         }
 
         private static void CreateMeterBar(string name, Transform parent, float x0, float y0, float x1, float y1,
@@ -1543,7 +2085,9 @@ namespace IronKnuckle.Editor
             {
                 new EditorBuildSettingsScene(ScenesRoot + "/MainMenu.unity", true),
                 new EditorBuildSettingsScene(ScenesRoot + "/Garage.unity", true),
-                new EditorBuildSettingsScene(ScenesRoot + "/Arena.unity", true)
+                new EditorBuildSettingsScene(ScenesRoot + "/Arena.unity", true),
+                new EditorBuildSettingsScene(ScenesRoot + "/Arena_Barn.unity", true),
+                new EditorBuildSettingsScene(ScenesRoot + "/Arena_Pit.unity", true)
             };
         }
     }

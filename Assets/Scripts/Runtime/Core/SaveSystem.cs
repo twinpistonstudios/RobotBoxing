@@ -67,9 +67,32 @@ namespace IronKnuckle.Core
 
             string json = JsonUtility.ToJson(data, true);
             string tempPath = path + ".tmp";
-            File.WriteAllText(tempPath, json);
-            if (File.Exists(path)) File.Delete(path);
-            File.Move(tempPath, path);
+            try
+            {
+                File.WriteAllText(tempPath, json);
+                if (File.Exists(path))
+                {
+                    // Atomic swap that keeps a backup instead of deleting the old save first.
+                    File.Replace(tempPath, path, path + ".bak", true);
+                }
+                else
+                {
+                    File.Move(tempPath, path);
+                }
+            }
+            catch (System.Exception ex)
+            {
+                Debug.LogWarning($"[SaveSystem] Atomic replace failed ({ex.Message}); writing directly.");
+                try
+                {
+                    File.WriteAllText(path, json);
+                    if (File.Exists(tempPath)) File.Delete(tempPath);
+                }
+                catch (System.Exception inner)
+                {
+                    Debug.LogError($"[SaveSystem] Could not save progress: {inner.Message}");
+                }
+            }
         }
 
         public static PlayerSaveData Load(string pathOverride = null)
@@ -77,14 +100,23 @@ namespace IronKnuckle.Core
             string path = string.IsNullOrEmpty(pathOverride) ? DefaultSavePath : pathOverride;
             if (!File.Exists(path)) return CreateDefaultSave();
 
+            // A damaged save must not wipe progress while the previous one is still on disk.
+            return TryRead(path) ?? TryRead(path + ".bak") ?? CreateDefaultSave();
+        }
+
+        /// <summary>Returns null when the file is missing, empty or unreadable.</summary>
+        private static PlayerSaveData TryRead(string path)
+        {
+            if (!File.Exists(path)) return null;
+
             try
             {
                 string json = File.ReadAllText(path);
-                if (string.IsNullOrWhiteSpace(json)) return CreateDefaultSave();
+                if (string.IsNullOrWhiteSpace(json)) return null;
                 var loaded = JsonUtility.FromJson<PlayerSaveData>(json);
                 if (loaded == null || loaded.ownedPartIds == null || loaded.ownedPartIds.Count == 0)
                 {
-                    return CreateDefaultSave();
+                    return null;
                 }
                 if (loaded.ownedFinishIndices == null || loaded.ownedFinishIndices.Count == 0)
                 {
@@ -99,8 +131,8 @@ namespace IronKnuckle.Core
             }
             catch (Exception e)
             {
-                Debug.LogWarning($"SaveSystem failed to load save file, resetting to defaults: {e.Message}");
-                return CreateDefaultSave();
+                Debug.LogWarning($"[SaveSystem] Could not read '{path}': {e.Message}");
+                return null;
             }
         }
     }

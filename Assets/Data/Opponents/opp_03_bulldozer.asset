@@ -20,12 +20,13 @@ MonoBehaviour:
   isBoss: 1
   aiStyle: 2
   aiDifficulty: 0.38
+  skeletonId: skel_gorilla
   headPartId: head_cage
   torsoPartId: torso_dozer
   leftArmPartId: larm_wreckball
   rightArmPartId: rarm_piledriver
   legsPartId: legs_sumo
-  corePartId: core_flywheel
+  corePartId: core_drumbattery
   partLevel: 2
   colorSchemeId: color_crimson
   specialAbilityId: ability_guard_crusher

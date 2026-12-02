@@ -21,15 +21,15 @@ namespace IronKnuckle.Tests
         }
 
         [Test]
-        public void Database_Contains72MultiSubmeshPartsPresetsAbilitiesColorsAndOpponents()
+        public void Database_ContainsAllMultiSubmeshPartsPresetsAbilitiesColorsAndOpponents()
         {
             var db = LoadDb();
-            Assert.AreEqual(72, db.parts.Count, "Expected 72 modular robot parts (12 per slot)");
-            Assert.AreEqual(6, db.presets.Count, "Expected 6 pre-made robot presets");
+            Assert.AreEqual(84, db.parts.Count, "Expected 84 modular robot parts (14 per slot)");
+            Assert.AreEqual(8, db.presets.Count, "Expected 8 pre-made robot presets");
             Assert.AreEqual(10, db.abilities.Count, "Expected 10 combat abilities (6 active + 4 passive)");
-            Assert.AreEqual(8, db.colorSchemes.Count, "Expected 8 color schemes");
+            Assert.AreEqual(12, db.colorSchemes.Count, "Expected 12 color schemes");
             Assert.AreEqual(12, db.opponents.Count, "Expected 12 career opponents across 4 leagues");
-            Assert.AreEqual(5, db.surfaceFinishTextures.Length, "Expected 5 surface finish textures");
+            Assert.AreEqual(10, db.surfaceFinishTextures.Length, "Expected 10 surface finish textures");
 
             Assert.IsNotNull(db.visorScreenMesh);
             Assert.IsNotNull(db.pelvisMesh);
@@ -147,6 +147,107 @@ namespace IronKnuckle.Tests
         }
 
         [Test]
+        public void Net_FighterStateSurvivesSerialisation()
+        {
+            var st = new NetFighterState
+            {
+                position = new Vector3(1.25f, 0f, -2.5f), yaw = 137f, state = FighterState.StrikeActive, punch = PunchType.Uppercut,
+                progress = 0.4f, duration = 0.14f, hp = 182f, stamina = 55f, guard = 70f, overdrive = 33f,
+                combo = 3, knockdowns = 1, overheated = true, velocity = new Vector3(0.5f, 0f, -0.25f)
+            };
+            var ms = new MemoryStream();
+            st.Write(new BinaryWriter(ms));
+            ms.Position = 0;
+            var back = NetFighterState.Read(new BinaryReader(ms));
+            Assert.AreEqual(st.position, back.position);
+            Assert.AreEqual(st.state, back.state);
+            Assert.AreEqual(st.punch, back.punch);
+            Assert.AreEqual(st.hp, back.hp);
+            Assert.AreEqual(3, back.combo);
+            Assert.IsTrue(back.overheated);
+            Assert.AreEqual(st.velocity, back.velocity);
+        }
+
+        [Test]
+        public void Arenas_AllVenuesAreInTheBuild()
+        {
+            var scenes = new System.Collections.Generic.List<string>();
+            foreach (var sc in UnityEditor.EditorBuildSettings.scenes) scenes.Add(sc.path);
+            foreach (ArenaType a in System.Enum.GetValues(typeof(ArenaType)))
+            {
+                string path = "Assets/Scenes/" + ArenaCatalog.SceneName(a) + ".unity";
+                Assert.IsTrue(File.Exists(path), path + " missing");
+                Assert.Contains(path, scenes, path + " not in build settings");
+            }
+            Assert.AreEqual(ArenaType.ScrapPit, ArenaCatalog.ForLeague(0));
+            Assert.AreEqual(ArenaType.SteelDome, ArenaCatalog.ForLeague(3));
+        }
+
+        [Test]
+        public void Fighter_PunchPressedMidSwingIsBufferedAndThrown()
+        {
+            var go = new GameObject("BufferTestFighter");
+            try
+            {
+                go.AddComponent<IronKnuckle.Robot.RobotBuilder>();
+                go.AddComponent<IronKnuckle.Robot.RobotVisualController>();
+                var f = go.AddComponent<FighterController>();
+                var stats = new RobotStats { maxHp = 200, attack = 40, speed = 30, defense = 20, stamina = 200, critChance = 0f, overdriveGain = 10 };
+                f.InitializeFighter("TEST", true, stats, null, null, null);
+
+                Assert.IsTrue(f.PressPunch(PunchType.LeftJab));
+                Assert.AreEqual(FighterState.Windup, f.State);
+                Assert.IsTrue(f.PressPunch(PunchType.RightCross), "Second press mid-swing must be queued, not dropped");
+
+                // Run the fight clock until the jab finishes; the cross must start on its own.
+                bool crossStarted = false;
+                for (int i = 0; i < 120 && !crossStarted; i++)
+                {
+                    f.TickCombat(1f / 60f);
+                    crossStarted = f.State == FighterState.Windup && f.ActivePunch == PunchType.RightCross;
+                }
+                Assert.IsTrue(crossStarted);
+            }
+            finally
+            {
+                Object.DestroyImmediate(go);
+            }
+        }
+
+        [Test]
+        public void Graphics_DesktopSavesMoveToUltraOnce()
+        {
+            var save = SaveSystem.CreateDefaultSave();
+            Assert.IsTrue(GraphicsSettingsManager.UpgradeGraphicsDefaults(save));
+            Assert.AreEqual(3, save.graphicsQuality);
+            Assert.Greater(save.renderScale, 1f, "Desktop Ultra should supersample");
+
+            // A player who picks another preset afterwards keeps it.
+            GraphicsSettingsManager.ApplyPresetToData(save, 1);
+            Assert.IsFalse(GraphicsSettingsManager.UpgradeGraphicsDefaults(save));
+            Assert.AreEqual(1, save.graphicsQuality);
+        }
+
+        [Test]
+        public void SaveSystem_DamagedSaveFallsBackToBackup()
+        {
+            string tempFile = Path.Combine(Application.temporaryCachePath, "test_ik_save_backup.json");
+            if (File.Exists(tempFile)) File.Delete(tempFile);
+            if (File.Exists(tempFile + ".bak")) File.Delete(tempFile + ".bak");
+
+            var save = SaveSystem.CreateDefaultSave();
+            save.scrapCredits = 1234;
+            SaveSystem.Save(save, tempFile);
+            SaveSystem.Save(save, tempFile); // second write creates the .bak
+            File.WriteAllText(tempFile, "{ not json");
+
+            Assert.AreEqual(1234, SaveSystem.Load(tempFile).scrapCredits);
+
+            File.Delete(tempFile);
+            File.Delete(tempFile + ".bak");
+        }
+
+        [Test]
         public void Scenes_HaveValidCamerasVolumesAndNewInputSystemUIModule()
         {
             string[] scenes =
@@ -210,6 +311,77 @@ namespace IronKnuckle.Tests
             {
                 Object.DestroyImmediate(pGo);
                 Object.DestroyImmediate(oGo);
+            }
+        }
+
+        [Test]
+        public void CombatCalculator_ReachKnockbackAndMoveSpeedAreSane()
+        {
+            Assert.Greater(CombatCalculator.GetPunchReach(PunchType.LeftJab), CombatCalculator.GetPunchReach(PunchType.Uppercut),
+                "Straight punches must reach further than uppercuts");
+            Assert.Greater(CombatCalculator.GetKnockbackDistance(PunchType.Uppercut, false, false),
+                CombatCalculator.GetKnockbackDistance(PunchType.LeftJab, false, false));
+            Assert.Less(CombatCalculator.GetKnockbackDistance(PunchType.RightCross, true, false),
+                CombatCalculator.GetKnockbackDistance(PunchType.RightCross, false, false), "Blocked hits push less");
+            Assert.Greater(CombatCalculator.GetMoveSpeed(60f), CombatCalculator.GetMoveSpeed(10f), "Faster bots must move faster");
+            Assert.LessOrEqual(CombatCalculator.GetMoveSpeed(999f), 3.1f);
+        }
+
+        [Test]
+        public void ProgressionService_DailyMissionResetsOnNewDay()
+        {
+            var db = LoadDb();
+            var save = SaveSystem.CreateDefaultSave();
+            var svc = new ProgressionService(db, save);
+            var day1 = new System.DateTime(2026, 1, 1, 10, 0, 0);
+            svc.RefreshDailyMission(day1);
+            save.dailyMatchesPlayed = 3;
+            Assert.IsTrue(svc.TryClaimDailyMission());
+            Assert.IsFalse(svc.RefreshDailyMission(day1.AddHours(5)), "Same day must not reset");
+            Assert.IsTrue(save.dailyMissionClaimed);
+            Assert.IsTrue(svc.RefreshDailyMission(day1.AddDays(1)), "Next day must reset");
+            Assert.IsFalse(save.dailyMissionClaimed);
+            Assert.AreEqual(0, save.dailyMatchesPlayed);
+        }
+
+        [Test]
+        public void RobotBuilder_RebuildDoesNotDuplicateRig()
+        {
+            var db = LoadDb();
+            var go = new GameObject("RigTest");
+            try
+            {
+                var b = go.AddComponent<IronKnuckle.Robot.RobotBuilder>();
+                b.ApplyLoadout(db, "head_classic", "torso_scrap", "larm_riveted", "rarm_riveted", "legs_spring", "core_battery", "color_cobalt");
+                // Simulate a scene saved with a rig but a fresh (non-serialised) component state.
+                Object.DestroyImmediate(b);
+                b = go.AddComponent<IronKnuckle.Robot.RobotBuilder>();
+                b.ApplyLoadout(db, "head_classic", "torso_scrap", "larm_riveted", "rarm_riveted", "legs_spring", "core_battery", "color_cobalt");
+                int rigs = 0;
+                foreach (Transform child in go.transform) if (child.name == "Rig") rigs++;
+                Assert.AreEqual(1, rigs, "Robot rig must exist exactly once");
+            }
+            finally
+            {
+                Object.DestroyImmediate(go);
+            }
+        }
+
+        [Test]
+        public void Skeletons_EveryPresetAndOpponentHasACompleteRobot()
+        {
+            var db = UnityEngine.Resources.Load<IronKnuckle.Data.GameDatabase>("GameDatabase");
+            Assert.AreEqual(12, db.skeletons.Count);
+            foreach (var s in db.skeletons)
+                Assert.IsTrue(s.pelvisMesh && s.shoulderMesh && s.upperArmMesh, s.id);
+            foreach (var p in db.parts) Assert.IsNotNull(p.mesh, p.id);
+            foreach (var p in db.presets) Assert.AreEqual(p.skeletonId, db.GetSkeleton(p.skeletonId).id, p.id);
+            foreach (var o in db.opponents)
+            {
+                Assert.AreEqual(o.skeletonId, db.GetSkeleton(o.skeletonId).id, o.id);
+                foreach (var id in new[] { o.headPartId, o.torsoPartId, o.leftArmPartId, o.rightArmPartId, o.legsPartId, o.corePartId })
+                    Assert.IsNotNull(db.GetPart(id), o.id + " " + id);
+                Assert.IsNotNull(db.GetAbility(o.specialAbilityId), o.id);
             }
         }
     }

@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: color_phantom
   m_EditorClassIdentifier: IronKnuckle.Runtime::IronKnuckle.Data.ColorSchemeData
   id: color_phantom
-  displayName: Phantom White
-  primaryColor: {r: 0.9, g: 0.93, b: 0.97, a: 1}
-  secondaryColor: {r: 0.22, g: 0.26, b: 0.34, a: 1}
-  accentColor: {r: 0.2, g: 0.75, b: 1, a: 1}
-  visorColor: {r: 0.25, g: 0.9, b: 1, a: 1}
+  displayName: Ash & Bone Warpaint
+  primaryColor: {r: 0.78, g: 0.73, b: 0.64, a: 1}
+  secondaryColor: {r: 0.22, g: 0.19, b: 0.17, a: 1}
+  accentColor: {r: 0.88, g: 0.32, b: 0.14, a: 1}
+  visorColor: {r: 1, g: 0.65, b: 0.25, a: 1}
   unlockCostScrap: 220

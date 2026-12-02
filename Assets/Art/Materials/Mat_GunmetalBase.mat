@@ -8,7 +8,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Mat_GunmetalBase
-  m_Shader: {fileID: 4800000, guid: 8f7d0dbebe0cbe94a87cc837b2fe4c15, type: 3}
+  m_Shader: {fileID: 4800000, guid: 9bde26bf2d705344497045d49e4c2f59, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
@@ -24,29 +24,43 @@ Material:
     serializedVersion: 3
     m_TexEnvs:
     - _BaseMap:
-        m_Texture: {fileID: 2800000, guid: be9f697b933c08e4d8921db83efc46c0, type: 3}
+        m_Texture: {fileID: 2800000, guid: 9c3bf96246772394c97b4e45b9fbba07, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _BumpMap:
-        m_Texture: {fileID: 2800000, guid: 4357969f215cf3a45abad6953f3234ca, type: 3}
+        m_Texture: {fileID: 2800000, guid: 34551d93cf130d642a85874ffc161f31, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MaskMap:
+        m_Texture: {fileID: 2800000, guid: 747f638d8f679174296524f9111091fa, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _BumpScale: 0.7
+    - _AOStrength: 0.88
+    - _BumpScale: 1.25
+    - _EdgeWearBoost: 0.52
+    - _GradStrength: 0.48
     - _HitFlash: 0
-    - _MetallicSpec: 1.55
+    - _Metallic: 0.95
+    - _MetallicSpec: 1.45
     - _OutlineWidth: 0.009
     - _RimIntensity: 0.75
     - _RimPower: 3
+    - _Smoothness: 0.72
     - _SpecSmoothness: 0.78
-    - _Steps: 3
+    - _Steps: 4
     m_Colors:
-    - _BaseColor: {r: 0.2, g: 0.23, b: 0.3, a: 1}
+    - _BaseColor: {r: 0.24, g: 0.21, b: 0.19, a: 1}
+    - _BottomTint: {r: 0.58, g: 0.41999996, b: 0.31999996, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
+    - _HorizonSheenColor: {r: 0.92, g: 0.54, b: 0.22, a: 1}
     - _OutlineColor: {r: 0.04, g: 0.049999982, b: 0.079999976, a: 1}
+    - _PatternEmissionColor: {r: 0, g: 0, b: 0, a: 1}
     - _RimColor: {r: 0.39999998, g: 0.9, b: 1, a: 1}
-    - _ShadeTint: {r: 0.35, g: 0.38, b: 0.48, a: 1}
+    - _RimSecondaryColor: {r: 1, g: 0.35999998, b: 0.09999997, a: 1}
+    - _ShadeTint: {r: 0.28, g: 0.2, b: 0.16, a: 1}
     - _SpecColor: {r: 1, g: 1, b: 1, a: 1}
+    - _TopTint: {r: 1.06, g: 0.97999996, b: 0.9, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5434e96c847a4e0419ba1442c7858a35, type: 3}
+  m_Name: skel_brawler
+  m_EditorClassIdentifier: IronKnuckle.Runtime::IronKnuckle.Data.RobotSkeletonData
+  id: skel_brawler
+  displayName: Brawler Mk-I
+  archetype: Balanced Frame
+  description: Classic championship boxing chassis with balanced reach and stance.
+  rarity: 0
+  brand: 0
+  pelvisMesh: {fileID: -2432090755550338912, guid: a562142997e820c43889f1bab3ee2af9, type: 3}
+  shoulderMesh: {fileID: -2432090755550338912, guid: 91dd0631c0bbfcb42a4d792c6ca3a355, type: 3}
+  upperArmMesh: {fileID: -2432090755550338912, guid: 809bd49cad26959408116af689ffe9d7, type: 3}
+  icon: {fileID: 0}
+  pelvisHeight: 0.88
+  shoulderWidth: 0.49
+  shoulderHeight: 0.66
+  upperArmLength: 0.44
+  legSpacing: 0.22
+  headHeight: 0.86
+  overallScale: 1
+  baseStats:
+    maxHp: 40
+    attack: 6
+    speed: 6
+    defense: 6
+    stamina: 10
+    critChance: 0.02
+    overdriveGain: 4
+  buyCostScrap: 0
+  upgradeBaseScrap: 80
+  upgradeBaseShards: 5

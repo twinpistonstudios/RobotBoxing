@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5434e96c847a4e0419ba1442c7858a35, type: 3}
+  m_Name: skel_mantis
+  m_EditorClassIdentifier: IronKnuckle.Runtime::IronKnuckle.Data.RobotSkeletonData
+  id: skel_mantis
+  displayName: Mantis Striker Frame
+  archetype: Agile Out-Boxer
+  description: Razor-slim frame engineered for lightning slips and counter combos.
+  rarity: 2
+  brand: 3
+  pelvisMesh: {fileID: -2432090755550338912, guid: a7f33e4e61b69a6468bb612d07353cab, type: 3}
+  shoulderMesh: {fileID: -2432090755550338912, guid: 9458398cd1b6c5640acfaed443829073, type: 3}
+  upperArmMesh: {fileID: -2432090755550338912, guid: 94cc81b32822aa14382c51897d8f3197, type: 3}
+  icon: {fileID: 0}
+  pelvisHeight: 0.92
+  shoulderWidth: 0.43
+  shoulderHeight: 0.66
+  upperArmLength: 0.44
+  legSpacing: 0.18
+  headHeight: 0.87
+  overallScale: 0.94
+  baseStats:
+    maxHp: 48
+    attack: 11
+    speed: 18
+    defense: 6
+    stamina: 20
+    critChance: 0.08
+    overdriveGain: 7
+  buyCostScrap: 380
+  upgradeBaseScrap: 140
+  upgradeBaseShards: 9

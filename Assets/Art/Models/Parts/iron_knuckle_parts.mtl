@@ -1,7 +1,9 @@
-# Iron Knuckle Shared Parts Materials
+# Iron Knuckle 4-Channel Mecha Materials
 newmtl Armor
 Kd 0.22 0.56 0.96
 newmtl Gunmetal
 Kd 0.20 0.23 0.30
 newmtl Emissive
 Kd 1.00 0.65 0.15
+newmtl Trim
+Kd 0.95 0.78 0.22

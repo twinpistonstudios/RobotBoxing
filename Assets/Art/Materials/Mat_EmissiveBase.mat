@@ -8,7 +8,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Mat_EmissiveBase
-  m_Shader: {fileID: 4800000, guid: 8f7d0dbebe0cbe94a87cc837b2fe4c15, type: 3}
+  m_Shader: {fileID: 4800000, guid: 9bde26bf2d705344497045d49e4c2f59, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
@@ -31,22 +31,36 @@ Material:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    - _MaskMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
+    - _AOStrength: 0.85
     - _BumpScale: 0.85
+    - _EdgeWearBoost: 0.55
+    - _GradStrength: 0.48
     - _HitFlash: 0
+    - _Metallic: 0.2
     - _MetallicSpec: 0.75
     - _OutlineWidth: 0.007
     - _RimIntensity: 0.75
     - _RimPower: 3
+    - _Smoothness: 0.8
     - _SpecSmoothness: 0.86
     - _Steps: 2
     m_Colors:
-    - _BaseColor: {r: 1, g: 0.65, b: 0.15, a: 1}
-    - _EmissionColor: {r: 1.4, g: 0.8, b: 0.2, a: 1}
+    - _BaseColor: {r: 1, g: 0.48, b: 0.1, a: 1}
+    - _BottomTint: {r: 0.58, g: 0.41999996, b: 0.31999996, a: 1}
+    - _EmissionColor: {r: 1.65, g: 0.65, b: 0.12, a: 1}
+    - _HorizonSheenColor: {r: 0.95, g: 0.56, b: 0.21999997, a: 1}
     - _OutlineColor: {r: 0.04, g: 0.049999982, b: 0.079999976, a: 1}
+    - _PatternEmissionColor: {r: 0, g: 0, b: 0, a: 1}
     - _RimColor: {r: 0.39999998, g: 0.9, b: 1, a: 1}
+    - _RimSecondaryColor: {r: 1, g: 0.35999998, b: 0.09999997, a: 1}
     - _ShadeTint: {r: 0.41999996, g: 0.47999996, b: 0.65999997, a: 1}
     - _SpecColor: {r: 1, g: 1, b: 1, a: 1}
+    - _TopTint: {r: 1.06, g: 0.97999996, b: 0.9, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

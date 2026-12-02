@@ -27,6 +27,10 @@ namespace IronKnuckle.UI
         public Button workshopButton;
         public Button skillLabButton;
         public Button settingsButton;
+        public Button onlineButton;
+
+        private ArenaSelectUI arenaSelect;
+        private OnlineLobbyUI onlineLobby;
 
         [Header("Modals")]
         public LeagueSelectUI leagueSelectModal;
@@ -45,10 +49,21 @@ namespace IronKnuckle.UI
                 leagueSelectModal?.Open();
             });
 
+            // modals live on the safe area so they respect notches
+            Transform modalRoot = transform.Find("SafeArea") ?? transform;
+            arenaSelect = ArenaSelectUI.Create(modalRoot);
+            onlineLobby = OnlineLobbyUI.Create(modalRoot);
+
             quickSparButton?.onClick.AddListener(() =>
             {
                 AudioManager.Instance?.PlaySFX("sfx_ui_click");
-                GameManager.Instance?.StartQuickSparring();
+                arenaSelect.Open();
+            });
+
+            onlineButton?.onClick.AddListener(() =>
+            {
+                AudioManager.Instance?.PlaySFX("sfx_ui_click");
+                onlineLobby.Open();
             });
 
             workshopButton?.onClick.AddListener(() =>
@@ -92,7 +107,7 @@ namespace IronKnuckle.UI
                     save.equippedHeadId, save.equippedTorsoId,
                     save.equippedLeftArmId, save.equippedRightArmId,
                     save.equippedLegsId, save.equippedCoreId,
-                    save.equippedColorId, save.equippedFinishIndex);
+                    save.equippedColorId, save.equippedFinishIndex, save.equippedSkeletonId);
                 var vis = showcaseRobot.GetComponent<RobotVisualController>();
                 vis?.Initialize(true);
             }
@@ -110,6 +125,7 @@ namespace IronKnuckle.UI
         {
             var gm = GameManager.Instance;
             if (gm == null) return;
+            if (gm.Progression != null && gm.Progression.RefreshDailyMission()) gm.PersistSave();
             var save = gm.SaveData;
             int progress = Mathf.Min(3, save.dailyMatchesPlayed);
 

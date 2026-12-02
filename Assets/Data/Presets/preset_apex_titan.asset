@@ -18,6 +18,7 @@ MonoBehaviour:
   archetype: Apex Champion
   buyCostScrap: 3200
   isStarter: 0
+  skeletonId: skel_apex_sovereign
   headPartId: head_apex
   torsoPartId: torso_titan
   leftArmPartId: larm_titan

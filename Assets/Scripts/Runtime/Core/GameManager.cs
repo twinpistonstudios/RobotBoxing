@@ -16,6 +16,13 @@ namespace IronKnuckle.Core
         public bool IsQuickSparring { get; set; }
         public int QuickSparDifficultyLevel { get; set; } = 1;
 
+        /// <summary>Venue of the next fight.</summary>
+        public ArenaType SelectedArena { get; set; } = ArenaType.SteelDome;
+        /// <summary>True while an online versus match is being played (see NetSession).</summary>
+        public bool IsOnlineMatch { get; private set; }
+        /// <summary>AI vs AI exhibition (attract mode / trailer capture): no input, no rewards.</summary>
+        public static bool DemoMode { get; set; }
+
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         private static void EnsureBootstrapped()
         {
@@ -50,6 +57,9 @@ namespace IronKnuckle.Core
             Database = Resources.Load<GameDatabase>("GameDatabase");
             SaveData = SaveSystem.Load();
             Progression = new ProgressionService(Database, SaveData);
+            bool dirty = Progression.RefreshDailyMission();
+            dirty |= GraphicsSettingsManager.UpgradeGraphicsDefaults(SaveData);
+            if (dirty) SaveSystem.Save(SaveData);
 
             AudioManager.Instance?.SetVolumes(SaveData.sfxVolume, SaveData.bgmVolume);
             GraphicsSettingsManager.Instance?.ApplySettings(SaveData);
@@ -70,6 +80,7 @@ namespace IronKnuckle.Core
         public void LoadMainMenu()
         {
             Time.timeScale = 1f;
+            if (IsOnlineMatch) EndOnlineSession();
             SceneManager.LoadScene("MainMenu");
         }
 
@@ -83,16 +94,56 @@ namespace IronKnuckle.Core
         {
             SelectedOpponentId = opponentId;
             IsQuickSparring = false;
-            Time.timeScale = 1f;
-            SceneManager.LoadScene("Arena");
+            IsOnlineMatch = false;
+            var opp = Database != null ? Database.GetOpponent(opponentId) : null;
+            SelectedArena = ArenaCatalog.ForLeague(opp != null ? opp.leagueIndex : 0);
+            LoadArena(SelectedArena);
         }
 
         public void StartQuickSparring()
         {
+            StartQuickSparring(SaveData.preferredArena >= 0 ? (ArenaType)SaveData.preferredArena : ArenaType.SteelDome);
+        }
+
+        public void StartQuickSparring(ArenaType arena)
+        {
             IsQuickSparring = true;
+            IsOnlineMatch = false;
             SelectedOpponentId = "";
+            SelectedArena = arena;
+            SaveData.preferredArena = (int)arena;
+            PersistSave();
+            LoadArena(arena);
+        }
+
+        /// <summary>Called by both peers once the NetSession handshake is done.</summary>
+        public void StartOnlineMatch(ArenaType arena)
+        {
+            IsQuickSparring = true;
+            IsOnlineMatch = true;
+            SelectedOpponentId = "";
+            SelectedArena = arena;
+            LoadArena(arena);
+        }
+
+        /// <summary>Leaves an online match and closes the connection.</summary>
+        public void EndOnlineSession()
+        {
+            IsOnlineMatch = false;
+            if (NetSession.Instance != null) NetSession.Instance.Shutdown();
+        }
+
+        /// <summary>Plays the current venue again (rematch).</summary>
+        public void ReloadArena()
+        {
+            LoadArena(SelectedArena);
+        }
+
+        public void LoadArena(ArenaType arena)
+        {
             Time.timeScale = 1f;
-            SceneManager.LoadScene("Arena");
+            SelectedArena = arena;
+            SceneManager.LoadScene(ArenaCatalog.SceneName(arena));
         }
 
         public OpponentData GetActiveOpponent()
