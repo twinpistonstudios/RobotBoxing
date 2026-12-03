@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3e875e127b9d7b4cad6815e43cc0eed, type: 3}
+  m_Name: head_a03
+  m_EditorClassIdentifier: IronKnuckle.Runtime::IronKnuckle.Data.RobotPartData
+  id: head_a03
+  displayName: A-03 Bastion Brow
+  description: Heavy armored hood built to shrug off overhead hooks.
+  slot: 0
+  rarity: 0
+  brand: 2
+  mesh: {fileID: -2432090755550338912, guid: 8e5ba7b05d24c554b877cd127e260e54, type: 3}
+  icon: {fileID: 21300000, guid: 451300004a2d33a43ba461b729cfcc85, type: 3}
+  baseStats:
+    maxHp: 44
+    attack: 4
+    speed: 3
+    defense: 7
+    stamina: 5
+    critChance: 0.03
+    overdriveGain: 2
+  buyCostScrap: 130
+  upgradeBaseScrap: 80
+  upgradeBaseShards: 5
+  meshScale: {x: 1, y: 1, z: 1}

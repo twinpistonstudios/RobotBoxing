@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d9f952a64bf6e8b4891269eecad1567f, type: 3}
+  m_Name: preset_a02
+  m_EditorClassIdentifier: IronKnuckle.Runtime::IronKnuckle.Data.RobotPresetData
+  id: preset_a02
+  displayName: A-02 Ironbrawl Mk-IV
+  tagline: Heavy chrome-exhaust desert bruiser.
+  archetype: Brawler
+  buyCostScrap: 440
+  isStarter: 0
+  skeletonId: skel_a02
+  headPartId: head_a02
+  torsoPartId: torso_a02
+  leftArmPartId: larm_a02
+  rightArmPartId: rarm_a02
+  legsPartId: legs_a02
+  corePartId: core_a02
+  defaultColorSchemeId: color_cobalt

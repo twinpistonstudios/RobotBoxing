@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3e875e127b9d7b4cad6815e43cc0eed, type: 3}
+  m_Name: larm_a14
+  m_EditorClassIdentifier: IronKnuckle.Runtime::IronKnuckle.Data.RobotPartData
+  id: larm_a14
+  displayName: A-14 Hydraulic Jack-Fist L
+  description: Colossal hydraulic jack-piston gauntlet shattering guards.
+  slot: 2
+  rarity: 3
+  brand: 2
+  mesh: {fileID: -2432090755550338912, guid: 6530749d33daac8449854d75196dff6a, type: 3}
+  icon: {fileID: 21300000, guid: 7a87725b4da85b349b840870a12999d0, type: 3}
+  baseStats:
+    maxHp: 40
+    attack: 28
+    speed: 6
+    defense: 9
+    stamina: 10
+    critChance: 0.09
+    overdriveGain: 8
+  buyCostScrap: 690
+  upgradeBaseScrap: 195
+  upgradeBaseShards: 13
+  meshScale: {x: 1, y: 1, z: 1}

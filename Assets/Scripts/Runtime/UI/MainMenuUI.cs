@@ -39,6 +39,7 @@ namespace IronKnuckle.UI
         public LeagueSelectUI leagueSelectModal;
         public TournamentUI tournamentModal;
         public StoryDialogueUI storyModal;
+        public SkillTreeUI skillTreeModal;
         public GraphicsSettingsUI settingsModal;
 
         public static int RequestedGarageTabOnOpen = -1;
@@ -88,8 +89,15 @@ namespace IronKnuckle.UI
             skillLabButton?.onClick.AddListener(() =>
             {
                 AudioManager.Instance?.PlaySFX("sfx_ui_click");
-                RequestedGarageTabOnOpen = 3;
-                GameManager.Instance?.LoadGarage();
+                if (skillTreeModal != null)
+                {
+                    skillTreeModal.Open(RefreshShowcaseAndHeader, 0);
+                }
+                else
+                {
+                    RequestedGarageTabOnOpen = 3;
+                    GameManager.Instance?.LoadGarage();
+                }
             });
 
             claimDailyButton?.onClick.AddListener(OnClaimDaily);
@@ -116,6 +124,7 @@ namespace IronKnuckle.UI
             if (leagueSelectModal != null) leagueSelectModal.gameObject.SetActive(false);
             if (tournamentModal != null) tournamentModal.gameObject.SetActive(false);
             if (storyModal != null) storyModal.gameObject.SetActive(false);
+            if (skillTreeModal != null) skillTreeModal.gameObject.SetActive(false);
         }
 
         public void RefreshShowcaseAndHeader()

@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3e875e127b9d7b4cad6815e43cc0eed, type: 3}
+  m_Name: larm_a02
+  m_EditorClassIdentifier: IronKnuckle.Runtime::IronKnuckle.Data.RobotPartData
+  id: larm_a02
+  displayName: A-02 Bolted Ironbrawl L
+  description: Heavy bolted steel forearm gauntlet with knuckle plate.
+  slot: 2
+  rarity: 0
+  brand: 0
+  mesh: {fileID: -2432090755550338912, guid: 0a7b6223b6b8a114485acdc137534883, type: 3}
+  icon: {fileID: 21300000, guid: 215a28cc9e726a0418f8221e536fd8f2, type: 3}
+  baseStats:
+    maxHp: 24
+    attack: 14
+    speed: 4
+    defense: 4
+    stamina: 6
+    critChance: 0.03
+    overdriveGain: 3
+  buyCostScrap: 120
+  upgradeBaseScrap: 80
+  upgradeBaseShards: 5
+  meshScale: {x: 1, y: 1, z: 1}

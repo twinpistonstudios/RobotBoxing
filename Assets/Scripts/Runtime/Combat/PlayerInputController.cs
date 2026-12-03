@@ -80,6 +80,7 @@ namespace IronKnuckle.Combat
             else if (kb.iKey.wasReleasedThisFrame && isChargingPunch && chargingType == PunchType.Uppercut) ReleaseCharge();
             else if (kb.qKey.wasPressedThisFrame) TriggerSlipLeft();
             else if (kb.eKey.wasPressedThisFrame) TriggerSlipRight();
+            else if (kb.rKey.wasPressedThisFrame || kb.fKey.wasPressedThisFrame) TriggerPartSignature();
             else if (kb.digit1Key.wasPressedThisFrame) TriggerSpecial1();
             else if (kb.digit2Key.wasPressedThisFrame) TriggerSpecial2();
             else if (kb.leftShiftKey.wasPressedThisFrame) TriggerDash();
@@ -292,6 +293,12 @@ namespace IronKnuckle.Combat
         {
             if (inputEnabled && playerFighter != null && playerFighter.RequestPunch(PunchType.Special2))
                 OnPlayerActionPerformed?.Invoke("SPECIAL");
+        }
+
+        public void TriggerPartSignature()
+        {
+            if (inputEnabled && playerFighter != null && playerFighter.TryUsePartSignature())
+                OnPlayerActionPerformed?.Invoke("SIGNATURE");
         }
     }
 }

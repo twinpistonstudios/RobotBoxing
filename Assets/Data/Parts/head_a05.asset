@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3e875e127b9d7b4cad6815e43cc0eed, type: 3}
+  m_Name: head_a05
+  m_EditorClassIdentifier: IronKnuckle.Runtime::IronKnuckle.Data.RobotPartData
+  id: head_a05
+  displayName: A-05 Muffler Slit
+  description: Wide-panoramic sensor slit tuned for agile dodging.
+  slot: 0
+  rarity: 1
+  brand: 0
+  mesh: {fileID: -2432090755550338912, guid: 372ebaa8ef6f8bb4e806fee9053c2e52, type: 3}
+  icon: {fileID: 21300000, guid: f98241b4fb62ce048acb35edb9562c62, type: 3}
+  baseStats:
+    maxHp: 44
+    attack: 7
+    speed: 8
+    defense: 5
+    stamina: 8
+    critChance: 0.07
+    overdriveGain: 4
+  buyCostScrap: 195
+  upgradeBaseScrap: 100
+  upgradeBaseShards: 6
+  meshScale: {x: 1, y: 1, z: 1}

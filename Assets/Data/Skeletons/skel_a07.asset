@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5434e96c847a4e0419ba1442c7858a35, type: 3}
+  m_Name: skel_a07
+  m_EditorClassIdentifier: IronKnuckle.Runtime::IronKnuckle.Data.RobotSkeletonData
+  id: skel_a07
+  displayName: A-07 Desert Radiator
+  archetype: Thermal Siege
+  description: Heavy twin-tank radiator endoskeleton cooling high-output servos.
+  rarity: 1
+  brand: 4
+  pelvisMesh: {fileID: -2432090755550338912, guid: 999f3a07cecccd24b8eb4c9413e7f126, type: 3}
+  shoulderMesh: {fileID: -2432090755550338912, guid: 5790408db673650408fb1b12ef761a00, type: 3}
+  upperArmMesh: {fileID: -2432090755550338912, guid: 1e17e2e1407ce124d857b88bb6f61cc7, type: 3}
+  icon: {fileID: 21300000, guid: bc89c6d480142184f8aa355794133547, type: 3}
+  pelvisHeight: 0.96
+  shoulderWidth: 0.44
+  shoulderHeight: 0.52
+  upperArmLength: 0.34
+  legSpacing: 0.24
+  headHeight: 0.68
+  overallScale: 1.04
+  baseStats:
+    maxHp: 76
+    attack: 13
+    speed: 5
+    defense: 13
+    stamina: 20
+    critChance: 0.04
+    overdriveGain: 7
+  buyCostScrap: 320
+  upgradeBaseScrap: 125
+  upgradeBaseShards: 8

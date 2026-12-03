@@ -20,13 +20,13 @@ MonoBehaviour:
   isBoss: 0
   aiStyle: 1
   aiDifficulty: 0.92
-  skeletonId: skel_arachnid
-  headPartId: head_pharaoh
-  torsoPartId: torso_exo
-  leftArmPartId: larm_gravity
-  rightArmPartId: rarm_titan
-  legsPartId: legs_quantum
-  corePartId: core_quantum
+  skeletonId: skel_a11
+  headPartId: head_a11
+  torsoPartId: torso_a11
+  leftArmPartId: larm_a11
+  rightArmPartId: rarm_a14
+  legsPartId: legs_a11
+  corePartId: core_a11
   partLevel: 5
   colorSchemeId: color_pharaoh
   specialAbilityId: ability_guard_crusher

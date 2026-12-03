@@ -25,14 +25,14 @@ MonoBehaviour:
   prizeScrap: 540
   prizeShards: 26
   opponentIds:
-  - opp_03_anvil
-  - opp_04_sparky
-  - opp_05_dozer
-  - opp_06_mantis
+  - opp_03_bulldozer
+  - opp_04_neon_kid
+  - opp_05_ronin_x
+  - opp_06_volt_king
   dropPartIds:
-  - head_cage
-  - torso_dozer
-  - larm_knuckleduster
-  - rarm_shock
-  - legs_sumo
-  guaranteedChampionPartId: core_drumbattery
+  - head_a05
+  - torso_a05
+  - larm_a08
+  - rarm_a06
+  - legs_a05
+  guaranteedChampionPartId: core_a09

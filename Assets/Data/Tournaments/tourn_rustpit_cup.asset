@@ -15,7 +15,7 @@ MonoBehaviour:
   id: tourn_rustpit_cup
   tournamentName: Rustpit Rookie Cup
   subtitle: 2-Round Desert Cage Qualifier
-  description: Scrapyard brawl where fresh rigs earn battle-tested steel drops.
+  description: Scrapyard brawl where fresh Seri A rigs earn battle-tested steel drops.
   arenaTheme: 0
   bracketSize: 4
   isEndless: 0
@@ -25,12 +25,12 @@ MonoBehaviour:
   prizeScrap: 360
   prizeShards: 18
   opponentIds:
-  - opp_01_rusty
-  - opp_02_volt
-  - opp_03_anvil
+  - opp_01_tin_man
+  - opp_02_sparky
+  - opp_03_bulldozer
   dropPartIds:
-  - head_crt_retro
-  - larm_wreckball
-  - rarm_buzzguard
-  - legs_wheels
-  guaranteedChampionPartId: core_v8pipes
+  - head_a02
+  - larm_a06
+  - rarm_a03
+  - legs_a04
+  guaranteedChampionPartId: core_a02

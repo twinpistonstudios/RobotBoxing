@@ -32,6 +32,7 @@ namespace IronKnuckle.Combat
         public CombatVFXManager vfxManager;
         public CombatCameraController cameraController;
         public ArenaStageController stageController;
+        public ArenaCrowdController crowdController;
         public FightHUD fightHUD;
 
         public int CurrentRound { get; private set; } = 1;
@@ -90,6 +91,9 @@ namespace IronKnuckle.Combat
             var passive = db.GetAbility(save.equippedPassiveId);
 
             playerFighter.InitializeFighter("IRON CHALLENGER", true, pStats, sp1, sp2, passive);
+            playerFighter.ConfigurePartSignatureAndSkills(
+                gm.Progression.GetActiveEquippedSignature(),
+                gm.Progression.ComputeCombatSkillModifiers());
             playerFighter.MovementSpeedMultiplier = 1f;
             playerFighter.Opponent = opponentFighter;
 
@@ -111,6 +115,11 @@ namespace IronKnuckle.Combat
 
                 var oSpecial = db.GetAbility(activeOpponentData.specialAbilityId);
                 opponentFighter.InitializeFighter(activeOpponentData.fighterName.ToUpperInvariant(), false, oStats, oSpecial, null, null);
+                var oppSig = SeriASignatureCatalog.ResolveBestSignatureForLoadout(
+                    activeOpponentData.headPartId, activeOpponentData.torsoPartId,
+                    activeOpponentData.leftArmPartId, activeOpponentData.rightArmPartId,
+                    activeOpponentData.legsPartId, activeOpponentData.corePartId, null);
+                opponentFighter.ConfigurePartSignatureAndSkills(oppSig, CombatSkillModifiers.Identity);
                 enemyAI.Configure(activeOpponentData.aiStyle, activeOpponentData.aiDifficulty, false);
             }
             else
@@ -118,6 +127,7 @@ namespace IronKnuckle.Combat
                 var sparStats = pStats;
                 sparStats.maxHp = Mathf.Max(260f, pStats.maxHp);
                 opponentFighter.InitializeFighter("SPARRING BOT", false, sparStats, null, null, null);
+                opponentFighter.ConfigurePartSignatureAndSkills(null, CombatSkillModifiers.Identity);
                 enemyAI.Configure(AIStyle.OutBoxer, 0.25f, true);
             }
 
@@ -156,6 +166,7 @@ namespace IronKnuckle.Combat
 
             // Crowd Hype momentum decay & Hype Overload buff
             CrowdHype = Mathf.Max(0f, CrowdHype - 3.5f * dt);
+            crowdController?.SetCrowdHype(CrowdHype / 100f);
             bool hypeNow = IsHypeOverload;
             if (hypeNow && !wasHypeOverload)
             {
@@ -234,11 +245,12 @@ namespace IronKnuckle.Combat
                     matchCounters++;
                     fightStats.countersLanded++;
                     AddCrowdHype(10f);
+                    crowdController?.TriggerExcitement(0.55f);
                     vfxManager?.TriggerHitstop(0.22f, 0.28f);
                 }
                 AudioManager.Instance?.PlaySFX("sfx_dodge");
                 vfxManager?.SpawnShockwaveRing(hitPos, new Color(0.25f, 0.95f, 1f), 1.9f);
-                vfxManager?.SpawnFloatingText(hitPos, "SLIP! COUNTER!", new Color(0.25f, 0.95f, 1f), 1.15f);
+                vfxManager?.SpawnFloatingText(hitPos, "PERFECT SLIP!", new Color(0.25f, 0.95f, 1f), 1.18f);
                 return;
             }
 
@@ -250,6 +262,7 @@ namespace IronKnuckle.Combat
                     fightStats.countersLanded++;
                     fightStats.parriesLanded++;
                     AddCrowdHype(15f);
+                    crowdController?.TriggerExcitement(0.75f);
                     vfxManager?.TriggerHitstop(0.24f, 0.25f);
                 }
                 else
@@ -259,8 +272,8 @@ namespace IronKnuckle.Combat
                 AudioManager.Instance?.PlaySFX("sfx_parry");
                 vfxManager?.SpawnImpactSparks(hitPos, new Color(0.4f, 0.95f, 1f), 22);
                 vfxManager?.SpawnShockwaveRing(hitPos, new Color(0.3f, 1f, 0.9f), 2.4f);
-                vfxManager?.SpawnFloatingText(hitPos, "PARRY!", new Color(0.3f, 1f, 0.9f), 1.25f);
-                cameraController?.AddDirectionalKick(-punchDir, 0.38f, 3.2f);
+                vfxManager?.SpawnFloatingText(hitPos, "IRON PARRY! SHOVE!", new Color(0.3f, 1f, 0.9f), 1.28f);
+                cameraController?.AddDirectionalKick(-punchDir, 0.42f, 3.6f);
                 return;
             }
 
@@ -313,29 +326,37 @@ namespace IronKnuckle.Combat
                 AddCrowdHype(-10f);
             }
 
-            bool isHeavy = hasFinisher || res.wasCrit || res.wasCounter || punch == PunchType.Uppercut || punch == PunchType.Special1 || punch == PunchType.Special2;
-            AudioManager.Instance?.PlayLayeredImpact(isHeavy, res.wasCrit || hasFinisher);
+            bool isSig = punch == PunchType.PartSignature && attacker.EquippedSignature != null;
+            bool isHeavy = hasFinisher || isSig || res.wasCrit || res.wasCounter || punch == PunchType.Uppercut || punch == PunchType.Special1 || punch == PunchType.Special2;
+            AudioManager.Instance?.PlayLayeredImpact(isHeavy, res.wasCrit || hasFinisher || isSig);
 
-            Color sparkCol = hasFinisher
-                ? new Color(1f, 0.72f, 0.12f)
-                : (res.wasCrit
-                    ? new Color(1f, 0.85f, 0.15f)
-                    : (res.wasCounter
-                        ? new Color(0.2f, 0.95f, 1f)
-                        : (res.wasSweetSpot ? new Color(1f, 0.92f, 0.32f) : new Color(1f, 0.55f, 0.15f))));
+            Color sparkCol = isSig
+                ? new Color(0.22f, 0.96f, 1.0f)
+                : (hasFinisher
+                    ? new Color(1f, 0.72f, 0.12f)
+                    : (res.wasCrit
+                        ? new Color(1f, 0.85f, 0.15f)
+                        : (res.wasCounter
+                            ? new Color(0.2f, 0.95f, 1f)
+                            : (res.wasWrongSlipGraze
+                                ? new Color(1f, 0.42f, 0.28f)
+                                : (res.wasSweetSpot ? new Color(1f, 0.92f, 0.32f) : new Color(1f, 0.55f, 0.15f))))));
             vfxManager?.SpawnImpactSparks(hitPos, sparkCol, isHeavy ? 26 : (res.wasSweetSpot ? 20 : 14));
 
             if (isHeavy || res.wasSweetSpot)
             {
-                vfxManager?.SpawnShockwaveRing(hitPos, sparkCol, hasFinisher ? 2.8f : (isHeavy ? 2.4f : 1.75f));
+                vfxManager?.SpawnShockwaveRing(hitPos, sparkCol, hasFinisher || isSig ? 2.9f : (isHeavy ? 2.4f : 1.75f));
+                crowdController?.TriggerExcitement(isSig || hasFinisher ? 0.85f : 0.45f);
             }
 
             string label = $"-{Mathf.RoundToInt(res.finalDamage)}";
-            if (hasFinisher) label = $"{res.comboFinisherName} {label}";
+            if (isSig) label = $"{attacker.EquippedSignature.shortLabel}! {label}";
+            else if (hasFinisher) label = $"{res.comboFinisherName} {label}";
+            else if (res.wasWrongSlipGraze) label = $"GRAZED! {label}";
             else if (res.wasCounter) label = $"COUNTER! {label}";
             else if (res.wasCrit) label = $"CRIT! {label}";
             else if (res.wasSweetSpot) label = $"SWEET SPOT! {label}";
-            vfxManager?.SpawnFloatingText(hitPos, label, sparkCol, hasFinisher ? 1.38f : (isHeavy ? 1.28f : (res.wasSweetSpot ? 1.12f : 0.95f)));
+            vfxManager?.SpawnFloatingText(hitPos, label, sparkCol, (hasFinisher || isSig) ? 1.40f : (isHeavy ? 1.28f : (res.wasSweetSpot ? 1.12f : 0.95f)));
 
             if (isHeavy)
             {
@@ -364,6 +385,7 @@ namespace IronKnuckle.Combat
                 vfxManager?.SpawnFloatingText(victim.transform.position + Vector3.up * 1.85f, $"CAGE WALL SLAM! -{Mathf.RoundToInt(dmg)}", new Color(1f, 0.35f, 0.18f), 1.32f);
             }
             cameraController?.AddTrauma(0.65f, 4.5f);
+            crowdController?.TriggerExcitement(0.75f);
         }
 
         private void HandleOverheated(FighterController fighter)
@@ -566,6 +588,7 @@ namespace IronKnuckle.Combat
             if (byKO)
             {
                 AudioManager.Instance?.PlaySFX("sfx_bell_ko");
+                crowdController?.TriggerExcitement(1.0f);
                 cameraController?.SetKOOrbit(true);
                 vfxManager?.TriggerHitstop(0.20f, 0.15f);
                 fightHUD?.ShowBanner("K.O.!", 1.8f);

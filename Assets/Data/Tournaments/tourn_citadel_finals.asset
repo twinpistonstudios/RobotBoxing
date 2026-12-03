@@ -25,16 +25,16 @@ MonoBehaviour:
   prizeScrap: 1600
   prizeShards: 75
   opponentIds:
-  - opp_07_gladiator
-  - opp_08_turbine
-  - opp_09_shogun
-  - opp_10_phantom
+  - opp_07_anvil_9
+  - opp_08_cinder
+  - opp_09_magma_lord
+  - opp_10_phantom_0
   - opp_11_aegis_prime
   - opp_12_omega_apex
   dropPartIds:
-  - head_arachnid
-  - torso_vault
-  - larm_plasmaclaw
-  - rarm_gravity
-  - legs_jetboot
-  guaranteedChampionPartId: torso_titan
+  - head_a15
+  - torso_a15
+  - larm_a14
+  - rarm_a14
+  - legs_a15
+  guaranteedChampionPartId: torso_a14

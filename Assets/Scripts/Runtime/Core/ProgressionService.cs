@@ -168,6 +168,97 @@ namespace IronKnuckle.Core
         public bool IsColorOwned(string colorId) => Save.ownedColorIds.Contains(colorId);
         public bool IsFinishOwned(int finishIndex) => Save.ownedFinishIndices != null && Save.ownedFinishIndices.Contains(finishIndex);
 
+        public int GetAvailableSkillPoints()
+        {
+            int earned = Mathf.Max(0, Save.pilotLevel - 1) + Mathf.Max(0, Save.bonusSkillPoints);
+            return Mathf.Max(0, earned - Mathf.Max(0, Save.spentSkillPoints));
+        }
+
+        public bool IsSkillUnlocked(string skillId)
+        {
+            return Save.unlockedSkillIds != null && Save.unlockedSkillIds.Contains(skillId);
+        }
+
+        public bool AreSkillPrerequisitesMet(SkillNodeDef node)
+        {
+            if (node == null) return false;
+            return string.IsNullOrEmpty(node.prerequisiteId) || IsSkillUnlocked(node.prerequisiteId);
+        }
+
+        public bool CanUnlockSkillWithPoints(string skillId)
+        {
+            var node = SkillTreeCatalog.Get(skillId);
+            if (node == null || IsSkillUnlocked(skillId)) return false;
+            return AreSkillPrerequisitesMet(node) && GetAvailableSkillPoints() >= node.costSkillPoints;
+        }
+
+        public bool CanUnlockSkillWithScrap(string skillId)
+        {
+            var node = SkillTreeCatalog.Get(skillId);
+            if (node == null || IsSkillUnlocked(skillId)) return false;
+            return AreSkillPrerequisitesMet(node) && Save.scrapCredits >= node.costScrap;
+        }
+
+        public bool TryUnlockSkill(string skillId, bool useScrap)
+        {
+            var node = SkillTreeCatalog.Get(skillId);
+            if (node == null || IsSkillUnlocked(skillId) || !AreSkillPrerequisitesMet(node)) return false;
+            if (useScrap)
+            {
+                if (Save.scrapCredits < node.costScrap) return false;
+                Save.scrapCredits -= node.costScrap;
+            }
+            else
+            {
+                if (GetAvailableSkillPoints() < node.costSkillPoints) return false;
+                Save.spentSkillPoints += node.costSkillPoints;
+            }
+            if (Save.unlockedSkillIds == null) Save.unlockedSkillIds = new List<string>();
+            Save.unlockedSkillIds.Add(skillId);
+            return true;
+        }
+
+        public bool IsSignatureUnlocked(string sigId)
+        {
+            return Save.unlockedSignatureIds != null && Save.unlockedSignatureIds.Contains(sigId);
+        }
+
+        public bool TryUnlockSignature(string sigId, bool useScrap)
+        {
+            var sig = SeriASignatureCatalog.GetById(sigId);
+            if (sig == null || IsSignatureUnlocked(sigId)) return false;
+            if (useScrap)
+            {
+                if (Save.scrapCredits < sig.costScrap) return false;
+                Save.scrapCredits -= sig.costScrap;
+            }
+            else
+            {
+                if (GetAvailableSkillPoints() < sig.costSkillPoints) return false;
+                Save.spentSkillPoints += sig.costSkillPoints;
+            }
+            if (Save.unlockedSignatureIds == null) Save.unlockedSignatureIds = new List<string>();
+            Save.unlockedSignatureIds.Add(sigId);
+            return true;
+        }
+
+        public CombatSkillModifiers ComputeCombatSkillModifiers()
+        {
+            return SkillTreeCatalog.Evaluate(Save.unlockedSkillIds);
+        }
+
+        public PartSignatureDef GetActiveEquippedSignature()
+        {
+            return SeriASignatureCatalog.ResolveBestSignatureForLoadout(
+                Save.equippedHeadId,
+                Save.equippedTorsoId,
+                Save.equippedLeftArmId,
+                Save.equippedRightArmId,
+                Save.equippedLegsId,
+                Save.equippedCoreId,
+                IsSignatureUnlocked);
+        }
+
         public bool TryBuySkeleton(string skeletonId, bool autoEquip = true)
         {
             var skel = Database.GetSkeleton(skeletonId);

@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3e875e127b9d7b4cad6815e43cc0eed, type: 3}
+  m_Name: core_a10
+  m_EditorClassIdentifier: IronKnuckle.Runtime::IronKnuckle.Data.RobotPartData
+  id: core_a10
+  displayName: A-10 Unit-10 Reactor
+  description: Shielded industrial reactor feeding relentless combinations.
+  slot: 5
+  rarity: 2
+  brand: 1
+  mesh: {fileID: -2432090755550338912, guid: adc500e44c3f8834dac0d25ef65da9b7, type: 3}
+  icon: {fileID: 21300000, guid: 662fc0e0317d0f245b239301f9633a96, type: 3}
+  baseStats:
+    maxHp: 40
+    attack: 11
+    speed: 8
+    defense: 8
+    stamina: 29
+    critChance: 0.06
+    overdriveGain: 14
+  buyCostScrap: 460
+  upgradeBaseScrap: 155
+  upgradeBaseShards: 10
+  meshScale: {x: 1, y: 1, z: 1}

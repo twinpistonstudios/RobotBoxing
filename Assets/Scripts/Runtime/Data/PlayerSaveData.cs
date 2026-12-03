@@ -14,14 +14,14 @@ namespace IronKnuckle.Data
     public class CustomLoadoutSlot
     {
         public string slotName = "BUILD 1";
-        public string skeletonId = "skel_brawler";
-        public string headId = "head_classic";
-        public string torsoId = "torso_scrap";
-        public string leftArmId = "larm_riveted";
-        public string rightArmId = "rarm_riveted";
-        public string legsId = "legs_spring";
-        public string coreId = "core_battery";
-        public string colorId = "color_cobalt";
+        public string skeletonId = "skel_a01";
+        public string headId = "head_a01";
+        public string torsoId = "torso_a01";
+        public string leftArmId = "larm_a01";
+        public string rightArmId = "rarm_a01";
+        public string legsId = "legs_a01";
+        public string coreId = "core_a01";
+        public string colorId = "color_wasteland_ochre";
         public int finishIndex = 0;
     }
 
@@ -39,14 +39,14 @@ namespace IronKnuckle.Data
         public List<string> ownedColorIds = new List<string>();
         public List<int> ownedFinishIndices = new List<int> { 0 };
 
-        public string equippedSkeletonId = "skel_brawler";
-        public string equippedHeadId = "head_classic";
-        public string equippedTorsoId = "torso_scrap";
-        public string equippedLeftArmId = "larm_riveted";
-        public string equippedRightArmId = "rarm_riveted";
-        public string equippedLegsId = "legs_spring";
-        public string equippedCoreId = "core_battery";
-        public string equippedColorId = "color_cobalt";
+        public string equippedSkeletonId = "skel_a01";
+        public string equippedHeadId = "head_a01";
+        public string equippedTorsoId = "torso_a01";
+        public string equippedLeftArmId = "larm_a01";
+        public string equippedRightArmId = "rarm_a01";
+        public string equippedLegsId = "legs_a01";
+        public string equippedCoreId = "core_a01";
+        public string equippedColorId = "color_wasteland_ochre";
         public int equippedFinishIndex = 0;
 
         public List<CustomLoadoutSlot> savedLoadouts = new List<CustomLoadoutSlot>();
@@ -55,6 +55,12 @@ namespace IronKnuckle.Data
         public string equippedSpecial1Id = "ability_rocket_upper";
         public string equippedSpecial2Id = "";
         public string equippedPassiveId = "";
+
+        // Pilot & Mech Skill Tree + Seri-A Part Signature Unlocks
+        public List<string> unlockedSkillIds = new List<string>();
+        public List<string> unlockedSignatureIds = new List<string>();
+        public int spentSkillPoints = 0;
+        public int bonusSkillPoints = 1;
 
         public List<string> completedOpponentIds = new List<string>();
         public List<StringIntPair> opponentStars = new List<StringIntPair>();

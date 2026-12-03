@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3e875e127b9d7b4cad6815e43cc0eed, type: 3}
+  m_Name: head_a11
+  m_EditorClassIdentifier: IronKnuckle.Runtime::IronKnuckle.Data.RobotPartData
+  id: head_a11
+  displayName: A-11 Coil Fin Helm
+  description: Twin ear rangefinder fins feeding predictive strike logic.
+  slot: 0
+  rarity: 2
+  brand: 1
+  mesh: {fileID: -2432090755550338912, guid: 1c887a0cd94712947b20cf21cafe2173, type: 3}
+  icon: {fileID: 21300000, guid: cb1a748dcfa188d43beab6d69d33716c, type: 3}
+  baseStats:
+    maxHp: 60
+    attack: 10
+    speed: 10
+    defense: 8
+    stamina: 10
+    critChance: 0.1
+    overdriveGain: 8
+  buyCostScrap: 460
+  upgradeBaseScrap: 160
+  upgradeBaseShards: 10
+  meshScale: {x: 1, y: 1, z: 1}

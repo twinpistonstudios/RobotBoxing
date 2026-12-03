@@ -50,7 +50,43 @@ namespace IronKnuckle.Data
         RightHook = 3,
         Uppercut = 4,
         Special1 = 5,
-        Special2 = 6
+        Special2 = 6,
+        PartSignature = 7
+    }
+
+    public enum HitDirection
+    {
+        Center = 0,
+        FromLeft = 1,
+        FromRight = 2,
+        Uppercut = 3,
+        HookPull = 4
+    }
+
+    public enum SkillBranch
+    {
+        Demolition = 0,
+        IronDefense = 1,
+        ScrapFu = 2
+    }
+
+    public enum SignatureEffectKind
+    {
+        HookPull = 0,
+        GuardShatter = 1,
+        SteamOverclock = 2,
+        BurnCross = 3,
+        HyperArmorRam = 4,
+        ChainHaymaker = 5,
+        SidestepFlurry = 6,
+        ThermalBlast = 7,
+        IronHeadbutt = 8,
+        AirCannon = 9,
+        RisingCut = 10,
+        LeapHook = 11,
+        FortressShield = 12,
+        BucklerParryBash = 13,
+        ApexBarrage = 14
     }
 
     public enum FighterState

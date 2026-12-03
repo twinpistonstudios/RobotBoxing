@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d9f952a64bf6e8b4891269eecad1567f, type: 3}
+  m_Name: preset_a06
+  m_EditorClassIdentifier: IronKnuckle.Runtime::IronKnuckle.Data.RobotPresetData
+  id: preset_a06
+  displayName: A-06 Kanca Hurdaci
+  tagline: Asymmetric forged tow-hook scavenger mech.
+  archetype: Hook Specialist
+  buyCostScrap: 960
+  isStarter: 0
+  skeletonId: skel_a06
+  headPartId: head_a06
+  torsoPartId: torso_a06
+  leftArmPartId: larm_a06
+  rightArmPartId: rarm_a06
+  legsPartId: legs_a06
+  corePartId: core_a06
+  defaultColorSchemeId: color_wasteland_ochre

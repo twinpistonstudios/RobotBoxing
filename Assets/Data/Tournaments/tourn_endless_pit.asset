@@ -25,16 +25,16 @@ MonoBehaviour:
   prizeScrap: 420
   prizeShards: 22
   opponentIds:
-  - opp_04_sparky
-  - opp_06_mantis
-  - opp_08_turbine
-  - opp_10_phantom
+  - opp_04_neon_kid
+  - opp_06_volt_king
+  - opp_08_cinder
+  - opp_10_phantom_0
   - opp_12_omega_apex
   dropPartIds:
-  - head_tesla
-  - torso_cyber_monk
-  - larm_shield
-  - rarm_mantis
-  - legs_quantum
-  - core_halo
-  guaranteedChampionPartId: core_angelwings
+  - head_a13
+  - torso_a07
+  - larm_a15
+  - rarm_a15
+  - legs_a13
+  - core_a15
+  guaranteedChampionPartId: core_a07

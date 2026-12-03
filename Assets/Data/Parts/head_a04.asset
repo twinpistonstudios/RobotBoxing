@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3e875e127b9d7b4cad6815e43cc0eed, type: 3}
+  m_Name: head_a04
+  m_EditorClassIdentifier: IronKnuckle.Runtime::IronKnuckle.Data.RobotPartData
+  id: head_a04
+  displayName: A-04 Ironclad Crest
+  description: Vertical-barred arena visor guarding the optic core.
+  slot: 0
+  rarity: 1
+  brand: 2
+  mesh: {fileID: -2432090755550338912, guid: d80563f97651f92479ca4b11c044d450, type: 3}
+  icon: {fileID: 21300000, guid: 1fb3000a7751fea418f8e11b2b01c7eb, type: 3}
+  baseStats:
+    maxHp: 52
+    attack: 6
+    speed: 4
+    defense: 7
+    stamina: 7
+    critChance: 0.06
+    overdriveGain: 4
+  buyCostScrap: 170
+  upgradeBaseScrap: 95
+  upgradeBaseShards: 6
+  meshScale: {x: 1, y: 1, z: 1}

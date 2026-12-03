@@ -14,22 +14,22 @@ MonoBehaviour:
   m_EditorClassIdentifier: IronKnuckle.Runtime::IronKnuckle.Data.OpponentData
   id: opp_08_cinder
   fighterName: Cinder
-  title: Boiler Bruiser
+  title: Radiator Bruiser
   leagueIndex: 2
   matchIndex: 1
   isBoss: 0
   aiStyle: 0
   aiDifficulty: 0.72
-  skeletonId: skel_furnace
-  headPartId: head_gladiator
-  torsoPartId: torso_v8engine
-  leftArmPartId: larm_drill
-  rightArmPartId: rarm_magma
-  legsPartId: legs_jetboot
-  corePartId: core_nitro_tanks
+  skeletonId: skel_a07
+  headPartId: head_a07
+  torsoPartId: torso_a07
+  leftArmPartId: larm_a07
+  rightArmPartId: rarm_a07
+  legsPartId: legs_a07
+  corePartId: core_a07
   partLevel: 4
   colorSchemeId: color_sunset
   specialAbilityId: ability_magma_haymaker
   rewardScrap: 540
   rewardShards: 28
-  quote: The foundry is heating up!
+  quote: The radiator is boiling over!

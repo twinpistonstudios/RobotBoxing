@@ -14,22 +14,22 @@ MonoBehaviour:
   m_EditorClassIdentifier: IronKnuckle.Runtime::IronKnuckle.Data.OpponentData
   id: opp_12_omega_apex
   fighterName: OMEGA APEX
-  title: Undisputed World Champion
+  title: Undisputed Warlord
   leagueIndex: 3
   matchIndex: 2
   isBoss: 1
   aiStyle: 3
   aiDifficulty: 1
-  skeletonId: skel_apex_sovereign
-  headPartId: head_apex
-  torsoPartId: torso_titan
-  leftArmPartId: larm_titan
-  rightArmPartId: rarm_titan
-  legsPartId: legs_apex
-  corePartId: core_angelwings
+  skeletonId: skel_a15
+  headPartId: head_a15
+  torsoPartId: torso_a14
+  leftArmPartId: larm_a14
+  rightArmPartId: rarm_a15
+  legsPartId: legs_a15
+  corePartId: core_a15
   partLevel: 5
   colorSchemeId: color_gold
   specialAbilityId: ability_quantum_overdrive
   rewardScrap: 1500
   rewardShards: 70
-  quote: "Step into history \u2014 if you can stand!"
+  quote: Two bots enter, one rolls out!

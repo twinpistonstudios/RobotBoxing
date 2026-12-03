@@ -1,9 +1,20 @@
-# Iron Knuckle 4-Channel Mecha Materials
+# Iron Knuckle Seri A - Canonical 4-Submesh Material Library
 newmtl Armor
-Kd 0.22 0.56 0.96
+Kd 0.72 0.41 0.19
+Ks 0.25 0.25 0.25
+Ns 64.0
+
 newmtl Gunmetal
-Kd 0.20 0.23 0.30
+Kd 0.23 0.24 0.25
+Ks 0.35 0.35 0.35
+Ns 48.0
+
 newmtl Emissive
-Kd 1.00 0.65 0.15
+Kd 1.00 0.51 0.10
+Ke 1.00 0.51 0.10
+Ns 96.0
+
 newmtl Trim
-Kd 0.95 0.78 0.22
+Kd 0.81 0.70 0.50
+Ks 0.65 0.65 0.65
+Ns 128.0

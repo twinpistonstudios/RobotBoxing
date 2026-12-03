@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3e875e127b9d7b4cad6815e43cc0eed, type: 3}
+  m_Name: larm_a10
+  m_EditorClassIdentifier: IronKnuckle.Runtime::IronKnuckle.Data.RobotPartData
+  id: larm_a10
+  displayName: A-10 Rotary Chisel L
+  description: Drum-hinged gauntlet built for devastating hooks.
+  slot: 2
+  rarity: 2
+  brand: 1
+  mesh: {fileID: -2432090755550338912, guid: 71ab0fa7eca0df140babbb99cac1fd74, type: 3}
+  icon: {fileID: 21300000, guid: 4571786849b41604e8386f1f21a1bf82, type: 3}
+  baseStats:
+    maxHp: 32
+    attack: 23
+    speed: 7
+    defense: 6
+    stamina: 8
+    critChance: 0.08
+    overdriveGain: 6
+  buyCostScrap: 440
+  upgradeBaseScrap: 150
+  upgradeBaseShards: 10
+  meshScale: {x: 1, y: 1, z: 1}

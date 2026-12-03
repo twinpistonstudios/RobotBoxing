@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5434e96c847a4e0419ba1442c7858a35, type: 3}
+  m_Name: skel_a09
+  m_EditorClassIdentifier: IronKnuckle.Runtime::IronKnuckle.Data.RobotSkeletonData
+  id: skel_a09
+  displayName: A-09 Compressor Rig
+  archetype: Overdrive Frame
+  description: Pressurized twin-cylinder frame feeding rapid combo stamina.
+  rarity: 2
+  brand: 1
+  pelvisMesh: {fileID: -2432090755550338912, guid: 8b7f5e8f378e7bb4eb31504d4d05ac86, type: 3}
+  shoulderMesh: {fileID: -2432090755550338912, guid: 22f381243c485a94589f91d46ec37670, type: 3}
+  upperArmMesh: {fileID: -2432090755550338912, guid: cbac7e9b78d6f6044bb096261d19e91e, type: 3}
+  icon: {fileID: 21300000, guid: 76d08a0dc11caed478ec0858c76e7731, type: 3}
+  pelvisHeight: 0.96
+  shoulderWidth: 0.44
+  shoulderHeight: 0.52
+  upperArmLength: 0.34
+  legSpacing: 0.24
+  headHeight: 0.68
+  overallScale: 0.99
+  baseStats:
+    maxHp: 62
+    attack: 12
+    speed: 13
+    defense: 9
+    stamina: 24
+    critChance: 0.06
+    overdriveGain: 12
+  buyCostScrap: 420
+  upgradeBaseScrap: 145
+  upgradeBaseShards: 9

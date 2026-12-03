@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3e875e127b9d7b4cad6815e43cc0eed, type: 3}
+  m_Name: rarm_a12
+  m_EditorClassIdentifier: IronKnuckle.Runtime::IronKnuckle.Data.RobotPartData
+  id: rarm_a12
+  displayName: A-12 Oil-Drum Crusher R
+  description: Tri-pad welded knuckle block with reinforced cuff.
+  slot: 3
+  rarity: 2
+  brand: 4
+  mesh: {fileID: -2432090755550338912, guid: 52ab7c7422ee28a44911ddeea2cb3f1b, type: 3}
+  icon: {fileID: 21300000, guid: 00275537edc1a74439e08c6176708aad, type: 3}
+  baseStats:
+    maxHp: 35
+    attack: 26
+    speed: 5
+    defense: 8
+    stamina: 9
+    critChance: 0.08
+    overdriveGain: 6
+  buyCostScrap: 530
+  upgradeBaseScrap: 165
+  upgradeBaseShards: 11
+  meshScale: {x: 1, y: 1, z: 1}

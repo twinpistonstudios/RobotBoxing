@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3e875e127b9d7b4cad6815e43cc0eed, type: 3}
+  m_Name: legs_a04
+  m_EditorClassIdentifier: IronKnuckle.Runtime::IronKnuckle.Data.RobotPartData
+  id: legs_a04
+  displayName: A-04 Ironclad Struts
+  description: Achilles-actuator legs driving crisp forward step-ins.
+  slot: 4
+  rarity: 1
+  brand: 2
+  mesh: {fileID: -2432090755550338912, guid: 495c40d87fba1db45a69f9afd3376a7a, type: 3}
+  icon: {fileID: 21300000, guid: 4afa2b06fe8542147a39b009923261f6, type: 3}
+  baseStats:
+    maxHp: 52
+    attack: 5
+    speed: 7
+    defense: 10
+    stamina: 17
+    critChance: 0.03
+    overdriveGain: 4
+  buyCostScrap: 185
+  upgradeBaseScrap: 95
+  upgradeBaseShards: 6
+  meshScale: {x: 1, y: 1, z: 1}

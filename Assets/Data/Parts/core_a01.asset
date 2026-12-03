@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3e875e127b9d7b4cad6815e43cc0eed, type: 3}
+  m_Name: core_a01
+  m_EditorClassIdentifier: IronKnuckle.Runtime::IronKnuckle.Data.RobotPartData
+  id: core_a01
+  displayName: A-01 Dual Stacks
+  description: Starter twin exhaust pipes and rear junction battery.
+  slot: 5
+  rarity: 0
+  brand: 0
+  mesh: {fileID: -2432090755550338912, guid: 7102e3e1d72b915468de82290b193db1, type: 3}
+  icon: {fileID: 21300000, guid: f80fe4870583edb4291f618393cb8e35, type: 3}
+  baseStats:
+    maxHp: 18
+    attack: 3
+    speed: 2
+    defense: 3
+    stamina: 16
+    critChance: 0.01
+    overdriveGain: 5
+  buyCostScrap: 0
+  upgradeBaseScrap: 65
+  upgradeBaseShards: 4
+  meshScale: {x: 1, y: 1, z: 1}

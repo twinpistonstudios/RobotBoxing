@@ -20,13 +20,13 @@ MonoBehaviour:
   isBoss: 0
   aiStyle: 0
   aiDifficulty: 0.45
-  skeletonId: skel_volt_runner
-  headPartId: head_mohawk
-  torsoPartId: torso_aero
-  leftArmPartId: larm_shock
-  rightArmPartId: rarm_shock
-  legsPartId: legs_hover
-  corePartId: core_volt
+  skeletonId: skel_a06
+  headPartId: head_a06
+  torsoPartId: torso_a06
+  leftArmPartId: larm_a06
+  rightArmPartId: rarm_a06
+  legsPartId: legs_a06
+  corePartId: core_a06
   partLevel: 2
   colorSchemeId: color_neon_cyan
   specialAbilityId: ability_emp_hook

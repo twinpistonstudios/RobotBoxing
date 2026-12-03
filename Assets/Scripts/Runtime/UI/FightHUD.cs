@@ -48,6 +48,9 @@ namespace IronKnuckle.UI
         public Text special1Label;
         public Button special2Button;
         public Text special2Label;
+        public Button partSignatureButton;
+        public Text partSignatureLabel;
+        public Image partSignatureCooldownFill;
         public Button pauseButton;
         public Button dashButton;
         public Button lockOnButton;
@@ -105,6 +108,18 @@ namespace IronKnuckle.UI
         private int tutStep;
         private bool tutActive;
 
+        // Zero-GC cached telemetry state (only rebuild strings when integers change)
+        private int cachedHd = -1, cachedTr = -1, cachedAr = -1;
+        private int cachedRound = -1;
+        private int cachedTimer = -1;
+        private int cachedHype = -1;
+        private bool cachedHypeOverload;
+        private int cachedCombo = -1;
+        private int cachedRangeZone = -1;
+        private int cachedRangeTenths = -1;
+        private int cachedLockedOn = -1;
+        private int cachedSigReady = -1;
+
         private void Start()
         {
             if (rebootPanel != null) rebootPanel.SetActive(false);
@@ -158,6 +173,7 @@ namespace IronKnuckle.UI
             });
             special1Button?.onClick.AddListener(() => playerInput?.TriggerSpecial1());
             special2Button?.onClick.AddListener(() => playerInput?.TriggerSpecial2());
+            partSignatureButton?.onClick.AddListener(() => playerInput?.TriggerPartSignature());
 
             if (guardHoldTrigger != null)
             {
@@ -210,17 +226,25 @@ namespace IronKnuckle.UI
 
             if (special1Label != null) special1Label.text = s1 != null ? s1.displayName.ToUpperInvariant() : "NO SPECIAL";
             if (special2Label != null) special2Label.text = s2 != null ? s2.displayName.ToUpperInvariant() : "SLOT 2 EMPTY";
+            if (partSignatureLabel != null)
+            {
+                partSignatureLabel.text = p.EquippedSignature != null
+                    ? p.EquippedSignature.shortLabel.ToUpperInvariant()
+                    : "NO PART SKILL";
+            }
+            cachedHd = cachedTr = cachedAr = cachedRound = cachedTimer = cachedHype = cachedCombo = cachedRangeZone = cachedRangeTenths = cachedLockedOn = cachedSigReady = -1;
         }
 
         private void Update()
         {
             if (player == null || opponent == null) return;
 
+            float dt = Time.deltaTime;
             float pHp = player.CurrentHp / player.MaxHp;
             float oHp = opponent.CurrentHp / opponent.MaxHp;
 
             if (playerHpFill != null) playerHpFill.fillAmount = pHp;
-            if (playerHpTrailFill != null) playerHpTrailFill.fillAmount = Mathf.Lerp(playerHpTrailFill.fillAmount, pHp, Time.deltaTime * 4f);
+            if (playerHpTrailFill != null) playerHpTrailFill.fillAmount = Mathf.Lerp(playerHpTrailFill.fillAmount, pHp, dt * 4f);
             if (playerStaminaFill != null)
             {
                 playerStaminaFill.fillAmount = player.CurrentStamina / player.MaxStamina;
@@ -228,13 +252,31 @@ namespace IronKnuckle.UI
             }
             if (playerOverdriveFill != null) playerOverdriveFill.fillAmount = player.Overdrive / 100f;
             if (playerGuardFill != null) playerGuardFill.fillAmount = player.GuardStability / player.MaxGuardStability;
+
             if (armorIntegrityText != null)
-                armorIntegrityText.text = $"ARMOR  HD:{Mathf.RoundToInt(player.HeadArmor)}%  TR:{Mathf.RoundToInt(player.TorsoArmor)}%  AR:{Mathf.RoundToInt(player.ArmsArmor)}%";
+            {
+                int hd = Mathf.RoundToInt(player.HeadArmor);
+                int tr = Mathf.RoundToInt(player.TorsoArmor);
+                int ar = Mathf.RoundToInt(player.ArmsArmor);
+                if (hd != cachedHd || tr != cachedTr || ar != cachedAr)
+                {
+                    cachedHd = hd; cachedTr = tr; cachedAr = ar;
+                    armorIntegrityText.text = $"ARMOR  HD:{hd}%  TR:{tr}%  AR:{ar}%";
+                }
+            }
+
             if (lockOnLabel != null)
-                lockOnLabel.text = player.IsLockedOn ? "LOCK: ON" : "FREE ROAM";
+            {
+                int lk = player.IsLockedOn ? 1 : 0;
+                if (lk != cachedLockedOn)
+                {
+                    cachedLockedOn = lk;
+                    lockOnLabel.text = lk == 1 ? "LOCK: ON" : "FREE ROAM";
+                }
+            }
 
             if (opponentHpFill != null) opponentHpFill.fillAmount = oHp;
-            if (opponentHpTrailFill != null) opponentHpTrailFill.fillAmount = Mathf.Lerp(opponentHpTrailFill.fillAmount, oHp, Time.deltaTime * 4f);
+            if (opponentHpTrailFill != null) opponentHpTrailFill.fillAmount = Mathf.Lerp(opponentHpTrailFill.fillAmount, oHp, dt * 4f);
             if (opponentStaminaFill != null) opponentStaminaFill.fillAmount = opponent.CurrentStamina / opponent.MaxStamina;
             if (opponentOverdriveFill != null) opponentOverdriveFill.fillAmount = opponent.Overdrive / 100f;
 
@@ -243,52 +285,103 @@ namespace IronKnuckle.UI
             if (special2Button != null)
                 special2Button.interactable = sp2 != null && player.Overdrive >= sp2.overdriveCost;
 
+            if (partSignatureButton != null)
+            {
+                var sig = player.EquippedSignature;
+                bool canSig = player.CanUsePartSignature();
+                partSignatureButton.interactable = canSig;
+                if (partSignatureCooldownFill != null && sig != null && sig.cooldown > 0.1f)
+                {
+                    partSignatureCooldownFill.fillAmount = 1f - Mathf.Clamp01(player.SignatureCooldownRemaining / sig.cooldown);
+                }
+                int sigState = canSig ? 1 : (sig == null ? 0 : 2);
+                if (partSignatureLabel != null && sigState != cachedSigReady)
+                {
+                    cachedSigReady = sigState;
+                    partSignatureLabel.text = sig == null
+                        ? "NO PART SKILL"
+                        : (player.SignatureCooldownRemaining > 0.1f
+                            ? $"{sig.shortLabel} ({Mathf.CeilToInt(player.SignatureCooldownRemaining)}s)"
+                            : $"{sig.shortLabel} [R]");
+                }
+                else if (sig != null && player.SignatureCooldownRemaining > 0.1f && partSignatureLabel != null)
+                {
+                    int sec = Mathf.CeilToInt(player.SignatureCooldownRemaining);
+                    if (sec != cachedSigReady - 10)
+                    {
+                        cachedSigReady = 10 + sec;
+                        partSignatureLabel.text = $"{sig.shortLabel} ({sec}s)";
+                    }
+                }
+            }
+
             if (combatManager != null)
             {
-                if (roundText != null) roundText.text = $"ROUND {combatManager.CurrentRound}/3";
-                if (timerText != null) timerText.text = Mathf.CeilToInt(combatManager.RoundTimer).ToString("00");
+                if (roundText != null && combatManager.CurrentRound != cachedRound)
+                {
+                    cachedRound = combatManager.CurrentRound;
+                    roundText.text = $"ROUND {cachedRound}/3";
+                }
+                if (timerText != null)
+                {
+                    int tSec = Mathf.CeilToInt(combatManager.RoundTimer);
+                    if (tSec != cachedTimer)
+                    {
+                        cachedTimer = tSec;
+                        timerText.text = tSec.ToString("00");
+                    }
+                }
 
+                bool overload = combatManager.IsHypeOverload;
+                int hypeInt = Mathf.RoundToInt(combatManager.CrowdHype);
                 if (crowdHypeFill != null)
                 {
                     crowdHypeFill.fillAmount = combatManager.CrowdHype / 100f;
-                    crowdHypeFill.color = combatManager.IsHypeOverload ? UIThemeHelper.AccentGold : UIThemeHelper.PrimaryCyan;
+                    crowdHypeFill.color = overload ? UIThemeHelper.AccentGold : UIThemeHelper.PrimaryCyan;
                 }
-                if (crowdHypeText != null)
+                if (crowdHypeText != null && (hypeInt != cachedHype || overload != cachedHypeOverload))
                 {
-                    crowdHypeText.text = combatManager.IsHypeOverload
+                    cachedHype = hypeInt;
+                    cachedHypeOverload = overload;
+                    crowdHypeText.text = overload
                         ? "★ HYPE OVERLOAD! (+35% STAM)"
-                        : $"CROWD HYPE {Mathf.RoundToInt(combatManager.CrowdHype)}%";
-                    crowdHypeText.color = combatManager.IsHypeOverload ? UIThemeHelper.AccentGold : Color.white;
+                        : $"CROWD HYPE {hypeInt}%";
+                    crowdHypeText.color = overload ? UIThemeHelper.AccentGold : Color.white;
                 }
             }
 
-            // Live Spacing / Sweet-Spot Range Readout
             if (rangeBadgeText != null)
             {
                 float d = player.DistanceToOpponent;
-                if (d < 1.50f)
+                int tenths = Mathf.RoundToInt(d * 10f);
+                int zone = d < 1.50f ? 0 : (d <= 2.20f ? 1 : (d <= 2.65f ? 2 : 3));
+                if (zone != cachedRangeZone || tenths != cachedRangeTenths)
                 {
-                    rangeBadgeText.text = $"INSIDE POCKET ({d:0.0}m)";
-                    rangeBadgeText.color = UIThemeHelper.AccentOrange;
-                }
-                else if (d <= 2.20f)
-                {
-                    rangeBadgeText.text = $"★ SWEET SPOT +18% ({d:0.0}m)";
-                    rangeBadgeText.color = UIThemeHelper.AccentGold;
-                }
-                else if (d <= 2.65f)
-                {
-                    rangeBadgeText.text = $"STRIKE RANGE ({d:0.0}m)";
-                    rangeBadgeText.color = UIThemeHelper.PrimaryCyan;
-                }
-                else
-                {
-                    rangeBadgeText.text = $"OUT OF RANGE ({d:0.0}m)";
-                    rangeBadgeText.color = new Color(0.65f, 0.72f, 0.82f);
+                    cachedRangeZone = zone;
+                    cachedRangeTenths = tenths;
+                    if (zone == 0)
+                    {
+                        rangeBadgeText.text = $"INSIDE POCKET ({d:0.0}m)";
+                        rangeBadgeText.color = UIThemeHelper.AccentOrange;
+                    }
+                    else if (zone == 1)
+                    {
+                        rangeBadgeText.text = $"★ SWEET SPOT +18% ({d:0.0}m)";
+                        rangeBadgeText.color = UIThemeHelper.AccentGold;
+                    }
+                    else if (zone == 2)
+                    {
+                        rangeBadgeText.text = $"STRIKE RANGE ({d:0.0}m)";
+                        rangeBadgeText.color = UIThemeHelper.PrimaryCyan;
+                    }
+                    else
+                    {
+                        rangeBadgeText.text = $"OUT OF RANGE ({d:0.0}m)";
+                        rangeBadgeText.color = new Color(0.65f, 0.72f, 0.82f);
+                    }
                 }
             }
 
-            // Mobile-friendly Low-HP Danger Vignette Pulse (zero PP volume overhead)
             if (dangerVignette != null)
             {
                 if (pHp < 0.28f && pHp > 0.001f)
@@ -302,10 +395,11 @@ namespace IronKnuckle.UI
                 }
             }
 
-            if (comboText != null)
+            if (comboText != null && player.ComboCount != cachedCombo)
             {
-                comboText.gameObject.SetActive(player.ComboCount >= 2);
-                comboText.text = $"{player.ComboCount}x COMBO!";
+                cachedCombo = player.ComboCount;
+                comboText.gameObject.SetActive(cachedCombo >= 2);
+                if (cachedCombo >= 2) comboText.text = $"{cachedCombo}x COMBO!";
             }
         }
 

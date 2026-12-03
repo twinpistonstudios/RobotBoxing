@@ -9,25 +9,14 @@ OUT_DIR = os.path.join(ROOT, "Assets", "Art", "UI", "PartIcons")
 os.makedirs(OUT_DIR, exist_ok=True)
 
 MAT_PALETTE = {
-    "Armor":    (176, 94, 42),
-    "Gunmetal": (58, 52, 48),
-    "Emissive": (255, 118, 22),
-    "Trim":     (206, 158, 72),
+    "Armor":    (184, 104, 48),
+    "Gunmetal": (58, 60, 64),
+    "Emissive": (255, 130, 26),
+    "Trim":     (206, 178, 128),
 }
 
 SLUGS_SKEL = [
-    ("brawler",       0.49, 0.66, 0.44),
-    ("scrap_exo",     0.47, 0.64, 0.43),
-    ("volt_runner",   0.44, 0.65, 0.42),
-    ("gorilla",       0.57, 0.68, 0.50),
-    ("sumo",          0.56, 0.64, 0.43),
-    ("mantis",        0.43, 0.66, 0.44),
-    ("shogun",        0.51, 0.68, 0.45),
-    ("furnace",       0.54, 0.67, 0.46),
-    ("arachnid",      0.48, 0.69, 0.46),
-    ("valkyrie",      0.46, 0.67, 0.44),
-    ("dreadnought",   0.60, 0.70, 0.48),
-    ("apex_sovereign",0.54, 0.69, 0.46),
+    (f"a{i:02d}", 0.44, 0.52, 0.34) for i in range(1, 16)
 ]
 
 
@@ -79,10 +68,10 @@ def make_backdrop(size=192):
     return bg
 
 
-BACKDROP_CACHE = make_backdrop(192)
+BACKDROP_CACHE = make_backdrop(256)
 
 
-def render_tris(tris, out_path, yaw_deg=32.0, pitch_deg=-16.0, size=192):
+def render_tris(tris, out_path, yaw_deg=32.0, pitch_deg=-16.0, size=256):
     if not tris:
         BACKDROP_CACHE.save(out_path)
         return
@@ -233,32 +222,34 @@ def main():
     t0 = time.time()
     count = 0
 
-    # 1) 12 Composite Robot Skeleton Frame icons
-    for slug, sh_w, sh_h, arm_l in SLUGS_SKEL:
+    # 1) 15 Composite Seri A Robot Skeleton Frame icons
+    for slug, sh_w, sh_h, _arm_l in SLUGS_SKEL:
         pel_tris = load_obj_tris(os.path.join(PARTS_DIR, f"skel_{slug}_pelvis.obj"), offset=(0.0, 0.0, 0.0))
-        lsh_tris = load_obj_tris(os.path.join(PARTS_DIR, f"skel_{slug}_shoulder.obj"), offset=(-sh_w, sh_h, 0.0))
-        rsh_tris = load_obj_tris(os.path.join(PARTS_DIR, f"skel_{slug}_shoulder.obj"), offset=(sh_w, sh_h, 0.0), scale=(-1.0, 1.0, 1.0))
-        lua_tris = load_obj_tris(os.path.join(PARTS_DIR, f"skel_{slug}_upperarm.obj"), offset=(-sh_w, sh_h, 0.0))
-        rua_tris = load_obj_tris(os.path.join(PARTS_DIR, f"skel_{slug}_upperarm.obj"), offset=(sh_w, sh_h, 0.0), scale=(-1.0, 1.0, 1.0))
+        lsh_tris = load_obj_tris(os.path.join(PARTS_DIR, f"skel_{slug}_shoulder.obj"), offset=(sh_w, sh_h, 0.0))
+        rsh_tris = load_obj_tris(os.path.join(PARTS_DIR, f"skel_{slug}_shoulder.obj"), offset=(-sh_w, sh_h, 0.0), scale=(-1.0, 1.0, 1.0))
+        lua_tris = load_obj_tris(os.path.join(PARTS_DIR, f"skel_{slug}_upperarm.obj"), offset=(sh_w, sh_h, 0.0))
+        rua_tris = load_obj_tris(os.path.join(PARTS_DIR, f"skel_{slug}_upperarm.obj"), offset=(-sh_w, sh_h, 0.0), scale=(-1.0, 1.0, 1.0))
         all_tris = pel_tris + lsh_tris + rsh_tris + lua_tris + rua_tris
-        render_tris(all_tris, os.path.join(OUT_DIR, f"icon_skel_{slug}.png"), yaw_deg=154.0, pitch_deg=-12.0)
+        render_tris(all_tris, os.path.join(OUT_DIR, f"icon_skel_{slug}.png"), yaw_deg=152.0, pitch_deg=-12.0)
         count += 1
 
-    # 2) 70 Part meshes (14 Heads, 14 Torsos, 14 Gloves, 14 Legs, 14 Cores)
+    # 2) 90 Modular Seri A Part meshes (15 each: head, torso, larm, rarm, legs, core)
     for fname in sorted(os.listdir(PARTS_DIR)):
         if not fname.endswith(".obj"):
             continue
-        if fname.startswith("skel_") or fname in ("head_visor_screen.obj", "pelvis_hip.obj", "shoulder_pad.obj", "upper_arm.obj"):
+        if fname.startswith("skel_"):
             continue
         stem = fname[:-4]
         if stem.startswith("core_"):
-            yaw, pitch = 32.0, -14.0   # -Z rear 3/4 view for back power cores
-        elif stem.startswith("glove_"):
-            yaw, pitch = 132.0, -16.0 # +Z front-side 3/4 view for fists
-        elif stem.startswith("leg_"):
-            yaw, pitch = 146.0, -12.0 # +Z front 3/4 view
+            yaw, pitch = 32.0, -14.0
+        elif stem.startswith("larm_"):
+            yaw, pitch = 132.0, -14.0
+        elif stem.startswith("rarm_"):
+            yaw, pitch = -132.0, -14.0
+        elif stem.startswith("legs_"):
+            yaw, pitch = 148.0, -12.0
         else:
-            yaw, pitch = 148.0, -14.0 # +Z front 3/4 view for heads & torsos
+            yaw, pitch = 148.0, -14.0
 
         tris = load_obj_tris(os.path.join(PARTS_DIR, fname))
         render_tris(tris, os.path.join(OUT_DIR, f"icon_{stem}.png"), yaw_deg=yaw, pitch_deg=pitch)

@@ -11,9 +11,44 @@ namespace IronKnuckle.Combat
         public Canvas worldPopupCanvas;
         public Sprite sparkSprite;
 
+        private struct ShockwaveEntry
+        {
+            public Transform tr;
+            public Renderer rend;
+            public Color color;
+            public float maxScale;
+            public float elapsed;
+            public bool active;
+        }
+
+        private struct PopupEntry
+        {
+            public RectTransform rt;
+            public Text text;
+            public Vector3 startPos;
+            public Vector3 startScale;
+            public float elapsed;
+            public bool active;
+        }
+
         private readonly List<ParticleSystem> sparkPool = new List<ParticleSystem>();
         private readonly ParticleSystem[] damageSmokes = new ParticleSystem[2];
         private readonly float[] damageSparkTimers = new float[2];
+        private readonly ParticleSystem.Burst[] burstCache = new ParticleSystem.Burst[1];
+
+        private const int ShockwavePoolSize = 8;
+        private readonly ShockwaveEntry[] shockwaves = new ShockwaveEntry[ShockwavePoolSize];
+        private int shockwaveIdx;
+        private Material sharedShockwaveMat;
+        private MaterialPropertyBlock shockwaveMpb;
+        private static readonly int BaseColorPropId = Shader.PropertyToID("_BaseColor");
+
+        private const int PopupPoolSize = 12;
+        private readonly PopupEntry[] popups = new PopupEntry[PopupPoolSize];
+        private int popupIdx;
+
+        private Material sharedSparkMat;
+        private Material sharedSmokeMat;
         private int sparkIdx;
         private Font runtimeFont;
         private Coroutine hitstopRoutine;
@@ -21,13 +56,133 @@ namespace IronKnuckle.Combat
         private void Awake()
         {
             runtimeFont = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            Shader particleShader = Shader.Find("Universal Render Pipeline/Particles/Unlit") ?? Shader.Find("Sprites/Default");
+            sharedSparkMat = new Material(particleShader);
+            sharedSmokeMat = new Material(particleShader);
+
             for (int i = 0; i < 6; i++)
-            {
                 sparkPool.Add(CreateSparkBurst("SparkBurst_" + i));
-            }
             for (int i = 0; i < damageSmokes.Length; i++)
-            {
                 damageSmokes[i] = CreateDamageSmoke("DamageSmoke_" + i);
+
+            InitializeShockwavePool();
+            InitializePopupPool();
+        }
+
+        private void OnDestroy()
+        {
+            if (sharedShockwaveMat != null) Destroy(sharedShockwaveMat);
+            if (sharedSparkMat != null) Destroy(sharedSparkMat);
+            if (sharedSmokeMat != null) Destroy(sharedSmokeMat);
+        }
+
+        private void InitializeShockwavePool()
+        {
+            shockwaveMpb = new MaterialPropertyBlock();
+            var shader = Shader.Find("Universal Render Pipeline/Unlit") ?? Shader.Find("Sprites/Default");
+            sharedShockwaveMat = new Material(shader);
+            sharedShockwaveMat.SetFloat("_Surface", 1f);
+            sharedShockwaveMat.SetInt("_SrcBlend", (int)UnityEngine.Rendering.BlendMode.SrcAlpha);
+            sharedShockwaveMat.SetInt("_DstBlend", (int)UnityEngine.Rendering.BlendMode.One);
+            sharedShockwaveMat.SetInt("_ZWrite", 0);
+            sharedShockwaveMat.renderQueue = 3050;
+            sharedShockwaveMat.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
+
+            for (int i = 0; i < ShockwavePoolSize; i++)
+            {
+                var ring = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+                ring.name = "PooledShockwave_" + i;
+                ring.transform.SetParent(transform, false);
+                var col = ring.GetComponent<Collider>();
+                if (col != null) Destroy(col);
+                var rend = ring.GetComponent<Renderer>();
+                rend.sharedMaterial = sharedShockwaveMat;
+                rend.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+                rend.receiveShadows = false;
+                ring.SetActive(false);
+
+                shockwaves[i] = new ShockwaveEntry
+                {
+                    tr = ring.transform,
+                    rend = rend,
+                    active = false
+                };
+            }
+        }
+
+        private void InitializePopupPool()
+        {
+            if (worldPopupCanvas == null) return;
+            for (int i = 0; i < PopupPoolSize; i++)
+            {
+                var go = new GameObject("PooledPopup_" + i);
+                go.transform.SetParent(worldPopupCanvas.transform, false);
+                var rt = go.AddComponent<RectTransform>();
+                rt.sizeDelta = new Vector2(380f, 92f);
+
+                var txt = go.AddComponent<Text>();
+                txt.font = runtimeFont;
+                txt.fontSize = 38;
+                txt.fontStyle = FontStyle.Bold;
+                txt.alignment = TextAnchor.MiddleCenter;
+                txt.raycastTarget = false;
+
+                var outline = go.AddComponent<Outline>();
+                outline.effectColor = new Color(0.04f, 0.05f, 0.08f, 0.95f);
+                outline.effectDistance = new Vector2(3f, -3f);
+
+                go.SetActive(false);
+                popups[i] = new PopupEntry { rt = rt, text = txt, active = false };
+            }
+        }
+
+        private void Update()
+        {
+            float dt = Time.unscaledDeltaTime;
+
+            for (int i = 0; i < ShockwavePoolSize; i++)
+            {
+                if (!shockwaves[i].active) continue;
+                shockwaves[i].elapsed += dt;
+                float u = Mathf.Clamp01(shockwaves[i].elapsed / 0.24f);
+                if (u >= 1f)
+                {
+                    shockwaves[i].active = false;
+                    if (shockwaves[i].tr != null) shockwaves[i].tr.gameObject.SetActive(false);
+                    continue;
+                }
+                float ease = 1f - (1f - u) * (1f - u);
+                float sc = Mathf.Lerp(0.25f, shockwaves[i].maxScale, ease);
+                shockwaves[i].tr.localScale = new Vector3(sc, 0.012f, sc);
+                if (shockwaves[i].rend != null)
+                {
+                    Color bc = shockwaves[i].color;
+                    shockwaves[i].rend.GetPropertyBlock(shockwaveMpb);
+                    shockwaveMpb.SetColor(BaseColorPropId, new Color(bc.r, bc.g, bc.b, (1f - u) * 0.72f));
+                    shockwaves[i].rend.SetPropertyBlock(shockwaveMpb);
+                }
+            }
+
+            for (int i = 0; i < PopupPoolSize; i++)
+            {
+                if (!popups[i].active) continue;
+                popups[i].elapsed += dt;
+                float u = popups[i].elapsed / 0.72f;
+                if (u >= 1f)
+                {
+                    popups[i].active = false;
+                    if (popups[i].rt != null) popups[i].rt.gameObject.SetActive(false);
+                    continue;
+                }
+                var rt = popups[i].rt;
+                var txt = popups[i].text;
+                if (rt == null || txt == null) continue;
+                rt.position = popups[i].startPos + new Vector3(0f, u * 75f, 0f);
+                float pop = u < 0.2f ? Mathf.Lerp(1.35f, 1.0f, u / 0.2f) : 1.0f;
+                rt.localScale = popups[i].startScale * pop;
+                Color c = txt.color;
+                c.a = u > 0.6f ? Mathf.Lerp(1f, 0f, (u - 0.6f) / 0.4f) : 1f;
+                txt.color = c;
             }
         }
 
@@ -48,15 +203,16 @@ namespace IronKnuckle.Combat
 
             var emission = ps.emission;
             emission.rateOverTime = 0f;
-            emission.SetBursts(new[] { new ParticleSystem.Burst(0f, 16) });
+            burstCache[0] = new ParticleSystem.Burst(0f, 16);
+            emission.SetBursts(burstCache);
 
             var shape = ps.shape;
             shape.shapeType = ParticleSystemShapeType.Sphere;
             shape.radius = 0.12f;
 
             var rend = go.GetComponent<ParticleSystemRenderer>();
-            var shader = Shader.Find("Universal Render Pipeline/Particles/Unlit") ?? Shader.Find("Sprites/Default");
-            rend.material = new Material(shader);
+            rend.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            rend.sharedMaterial = sharedSparkMat;
             return ps;
         }
 
@@ -85,8 +241,7 @@ namespace IronKnuckle.Combat
 
             var rend = go.GetComponent<ParticleSystemRenderer>();
             rend.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
-            var shader = Shader.Find("Universal Render Pipeline/Particles/Unlit") ?? Shader.Find("Sprites/Default");
-            rend.material = new Material(shader);
+            rend.sharedMaterial = sharedSmokeMat;
             return ps;
         }
 
@@ -133,7 +288,8 @@ namespace IronKnuckle.Combat
             var main = ps.main;
             main.startColor = color;
             var emission = ps.emission;
-            emission.SetBursts(new[] { new ParticleSystem.Burst(0f, (short)count) });
+            burstCache[0] = new ParticleSystem.Burst(0f, (short)count);
+            emission.SetBursts(burstCache);
             ps.Play();
         }
 
@@ -148,94 +304,41 @@ namespace IronKnuckle.Combat
             Vector3 screenPos = Camera.main.WorldToScreenPoint(worldPos + Vector3.up * 0.25f);
             if (screenPos.z < 0f) return;
 
-            var go = new GameObject("Popup_" + text);
-            go.transform.SetParent(worldPopupCanvas.transform, false);
-            var rt = go.AddComponent<RectTransform>();
-            rt.position = screenPos;
-            rt.sizeDelta = new Vector2(360f, 90f);
-            rt.localScale = Vector3.one * scale;
+            ref var slot = ref popups[popupIdx];
+            popupIdx = (popupIdx + 1) % PopupPoolSize;
+            if (slot.rt == null || slot.text == null) return;
 
-            var txt = go.AddComponent<Text>();
-            txt.font = runtimeFont;
-            txt.text = text;
-            txt.fontSize = 38;
-            txt.fontStyle = FontStyle.Bold;
-            txt.alignment = TextAnchor.MiddleCenter;
-            txt.color = color;
-            txt.raycastTarget = false;
-
-            var outline = go.AddComponent<Outline>();
-            outline.effectColor = new Color(0.04f, 0.05f, 0.08f, 0.95f);
-            outline.effectDistance = new Vector2(3f, -3f);
-
-            StartCoroutine(AnimatePopup(rt, txt));
-        }
-
-        private IEnumerator AnimatePopup(RectTransform rt, Text txt)
-        {
-            float elapsed = 0f;
-            float dur = 0.72f;
-            Vector3 startPos = rt.position;
-            Vector3 startScale = rt.localScale;
-            while (elapsed < dur && rt != null)
-            {
-                elapsed += Time.unscaledDeltaTime;
-                float u = elapsed / dur;
-                rt.position = startPos + new Vector3(0f, u * 75f, 0f);
-                float pop = u < 0.2f ? Mathf.Lerp(1.35f, 1.0f, u / 0.2f) : 1.0f;
-                rt.localScale = startScale * pop;
-                Color c = txt.color;
-                c.a = u > 0.6f ? Mathf.Lerp(1f, 0f, (u - 0.6f) / 0.4f) : 1f;
-                txt.color = c;
-                yield return null;
-            }
-            if (rt != null) Destroy(rt.gameObject);
+            slot.rt.position = screenPos;
+            slot.rt.localScale = Vector3.one * scale;
+            slot.text.text = text;
+            slot.text.color = color;
+            slot.startPos = screenPos;
+            slot.startScale = Vector3.one * scale;
+            slot.elapsed = 0f;
+            slot.active = true;
+            slot.rt.gameObject.SetActive(true);
         }
 
         public void SpawnShockwaveRing(Vector3 worldPos, Color color, float maxScale = 2.2f)
         {
-            var ring = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
-            ring.name = "ImpactShockwave";
-            var col = ring.GetComponent<Collider>();
-            if (col != null) Destroy(col);
-            ring.transform.position = worldPos;
-            ring.transform.rotation = Quaternion.LookRotation(Camera.main != null ? (Camera.main.transform.position - worldPos).normalized : Vector3.forward) * Quaternion.Euler(90f, 0f, 0f);
-            ring.transform.localScale = new Vector3(0.25f, 0.015f, 0.25f);
+            ref var slot = ref shockwaves[shockwaveIdx];
+            shockwaveIdx = (shockwaveIdx + 1) % ShockwavePoolSize;
+            if (slot.tr == null) return;
 
-            var rend = ring.GetComponent<Renderer>();
-            var shader = Shader.Find("Universal Render Pipeline/Unlit") ?? Shader.Find("Sprites/Default");
-            var mat = new Material(shader);
-            mat.SetFloat("_Surface", 1f);
-            mat.SetInt("_SrcBlend", (int)UnityEngine.Rendering.BlendMode.SrcAlpha);
-            mat.SetInt("_DstBlend", (int)UnityEngine.Rendering.BlendMode.One);
-            mat.SetInt("_ZWrite", 0);
-            mat.renderQueue = 3050;
-            mat.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
-            mat.SetColor("_BaseColor", new Color(color.r, color.g, color.b, 0.72f));
-            rend.sharedMaterial = mat;
-
-            StartCoroutine(AnimateShockwave(ring.transform, mat, color, maxScale));
-        }
-
-        private IEnumerator AnimateShockwave(Transform tr, Material mat, Color baseCol, float maxScale)
-        {
-            float elapsed = 0f;
-            const float dur = 0.24f;
-            while (elapsed < dur && tr != null)
+            slot.tr.position = worldPos;
+            slot.tr.rotation = Quaternion.LookRotation(Camera.main != null ? (Camera.main.transform.position - worldPos).normalized : Vector3.forward) * Quaternion.Euler(90f, 0f, 0f);
+            slot.tr.localScale = new Vector3(0.25f, 0.015f, 0.25f);
+            slot.color = color;
+            slot.maxScale = maxScale;
+            slot.elapsed = 0f;
+            slot.active = true;
+            if (slot.rend != null)
             {
-                elapsed += Time.unscaledDeltaTime;
-                float u = Mathf.Clamp01(elapsed / dur);
-                float ease = 1f - (1f - u) * (1f - u);
-                float sc = Mathf.Lerp(0.25f, maxScale, ease);
-                tr.localScale = new Vector3(sc, 0.012f, sc);
-                if (mat != null)
-                {
-                    mat.SetColor("_BaseColor", new Color(baseCol.r, baseCol.g, baseCol.b, (1f - u) * 0.72f));
-                }
-                yield return null;
+                slot.rend.GetPropertyBlock(shockwaveMpb);
+                shockwaveMpb.SetColor(BaseColorPropId, new Color(color.r, color.g, color.b, 0.72f));
+                slot.rend.SetPropertyBlock(shockwaveMpb);
             }
-            if (mat != null) Destroy(mat);
-            if (tr != null) Destroy(tr.gameObject);
+            slot.tr.gameObject.SetActive(true);
         }
 
         public void TriggerHitstop(float duration, float timeScale = 0.08f)

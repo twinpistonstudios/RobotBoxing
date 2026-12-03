@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3e875e127b9d7b4cad6815e43cc0eed, type: 3}
+  m_Name: core_a13
+  m_EditorClassIdentifier: IronKnuckle.Runtime::IronKnuckle.Data.RobotPartData
+  id: core_a13
+  displayName: A-13 Kinetic Vents
+  description: Featherweight twin dorsal vents maximizing evade recovery.
+  slot: 5
+  rarity: 3
+  brand: 3
+  mesh: {fileID: -2432090755550338912, guid: 350144658571e9f4dafa23b4a3ee9394, type: 3}
+  icon: {fileID: 21300000, guid: 011b0cc3c6fd8914bb47c45fbf927427, type: 3}
+  baseStats:
+    maxHp: 44
+    attack: 10
+    speed: 15
+    defense: 9
+    stamina: 34
+    critChance: 0.08
+    overdriveGain: 15
+  buyCostScrap: 630
+  upgradeBaseScrap: 185
+  upgradeBaseShards: 12
+  meshScale: {x: 1, y: 1, z: 1}

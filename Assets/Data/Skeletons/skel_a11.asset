@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5434e96c847a4e0419ba1442c7858a35, type: 3}
+  m_Name: skel_a11
+  m_EditorClassIdentifier: IronKnuckle.Runtime::IronKnuckle.Data.RobotSkeletonData
+  id: skel_a11
+  displayName: A-11 Coil Suspension
+  archetype: Shock Absorber
+  description: External coil-over suspension frame turning heavy hits into forward drive.
+  rarity: 2
+  brand: 1
+  pelvisMesh: {fileID: -2432090755550338912, guid: 8b31837c7a9880940b9b2b3ce2510468, type: 3}
+  shoulderMesh: {fileID: -2432090755550338912, guid: f4f12ce7fa923ec43973bfb9812e4b75, type: 3}
+  upperArmMesh: {fileID: -2432090755550338912, guid: ddab28b6eee40cd43a53dfc7ae87fdef, type: 3}
+  icon: {fileID: 21300000, guid: 844a860b8a197974fbb9336e5364057b, type: 3}
+  pelvisHeight: 0.96
+  shoulderWidth: 0.44
+  shoulderHeight: 0.52
+  upperArmLength: 0.34
+  legSpacing: 0.24
+  headHeight: 0.68
+  overallScale: 1.03
+  baseStats:
+    maxHp: 78
+    attack: 14
+    speed: 11
+    defense: 14
+    stamina: 22
+    critChance: 0.07
+    overdriveGain: 10
+  buyCostScrap: 510
+  upgradeBaseScrap: 165
+  upgradeBaseShards: 11

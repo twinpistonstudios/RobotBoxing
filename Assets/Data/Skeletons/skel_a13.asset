@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5434e96c847a4e0419ba1442c7858a35, type: 3}
+  m_Name: skel_a13
+  m_EditorClassIdentifier: IronKnuckle.Runtime::IronKnuckle.Data.RobotSkeletonData
+  id: skel_a13
+  displayName: A-13 Cage Mask
+  archetype: Agile Counter
+  description: Compact reinforced skeleton calibrated for lightning slips and parries.
+  rarity: 2
+  brand: 3
+  pelvisMesh: {fileID: -2432090755550338912, guid: 55f4ea31fc2095b4aa7e4ad83c1518af, type: 3}
+  shoulderMesh: {fileID: -2432090755550338912, guid: 4280cdb7445fad646b84b586997554fe, type: 3}
+  upperArmMesh: {fileID: -2432090755550338912, guid: 9c606b78027215a439737b2764c1155a, type: 3}
+  icon: {fileID: 21300000, guid: 699a0e81e3a1dc249852e62e497ef277, type: 3}
+  pelvisHeight: 0.96
+  shoulderWidth: 0.44
+  shoulderHeight: 0.52
+  upperArmLength: 0.34
+  legSpacing: 0.24
+  headHeight: 0.68
+  overallScale: 0.95
+  baseStats:
+    maxHp: 58
+    attack: 13
+    speed: 18
+    defense: 8
+    stamina: 22
+    critChance: 0.09
+    overdriveGain: 9
+  buyCostScrap: 580
+  upgradeBaseScrap: 175
+  upgradeBaseShards: 12

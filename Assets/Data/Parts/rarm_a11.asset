@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3e875e127b9d7b4cad6815e43cc0eed, type: 3}
+  m_Name: rarm_a11
+  m_EditorClassIdentifier: IronKnuckle.Runtime::IronKnuckle.Data.RobotPartData
+  id: rarm_a11
+  displayName: A-11 Coil Knuckle R
+  description: Spring-assisted brawler fist multiplying uppercut snap.
+  slot: 3
+  rarity: 2
+  brand: 1
+  mesh: {fileID: -2432090755550338912, guid: d384ebbeb33be414da38ca208752b1da, type: 3}
+  icon: {fileID: 21300000, guid: 0d5c5b0d6e6df474dba10e2334d69710, type: 3}
+  baseStats:
+    maxHp: 31
+    attack: 25
+    speed: 9
+    defense: 6
+    stamina: 9
+    critChance: 0.089999996
+    overdriveGain: 7
+  buyCostScrap: 490
+  upgradeBaseScrap: 160
+  upgradeBaseShards: 10
+  meshScale: {x: 1, y: 1, z: 1}

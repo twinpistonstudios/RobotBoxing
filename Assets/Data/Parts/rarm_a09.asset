@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3e875e127b9d7b4cad6815e43cc0eed, type: 3}
+  m_Name: rarm_a09
+  m_EditorClassIdentifier: IronKnuckle.Runtime::IronKnuckle.Data.RobotPartData
+  id: rarm_a09
+  displayName: A-09 Pressure Puncher R
+  description: Pneumatic accumulator gauntlet charging rapid Overdrive.
+  slot: 3
+  rarity: 2
+  brand: 1
+  mesh: {fileID: -2432090755550338912, guid: ebc35340344f1de4da95ac689ccdca6a, type: 3}
+  icon: {fileID: 21300000, guid: 0bb62854d42e8f94591118a4a04ac119, type: 3}
+  baseStats:
+    maxHp: 28
+    attack: 22
+    speed: 8
+    defense: 5
+    stamina: 9
+    critChance: 0.08
+    overdriveGain: 9
+  buyCostScrap: 400
+  upgradeBaseScrap: 145
+  upgradeBaseShards: 9
+  meshScale: {x: 1, y: 1, z: 1}

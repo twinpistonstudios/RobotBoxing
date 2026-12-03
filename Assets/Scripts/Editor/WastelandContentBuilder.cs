@@ -56,46 +56,46 @@ namespace IronKnuckle.Editor
             }
 
             AddT("tourn_rustpit_cup", "Rustpit Rookie Cup", "2-Round Desert Cage Qualifier",
-                "Scrapyard brawl where fresh rigs earn battle-tested steel drops.",
+                "Scrapyard brawl where fresh Seri A rigs earn battle-tested steel drops.",
                 ArenaTheme.RustpitCage, 4, false, 0, 210, 1, 360, 18,
-                new[] { "opp_01_rusty", "opp_02_volt", "opp_03_anvil" },
-                new[] { "head_crt_retro", "larm_wreckball", "rarm_buzzguard", "legs_wheels" },
-                "core_v8pipes");
+                new[] { "opp_01_tin_man", "opp_02_sparky", "opp_03_bulldozer" },
+                new[] { "head_a02", "larm_a06", "rarm_a03", "legs_a04" },
+                "core_a02");
 
             AddT("tourn_gasworks_brawl", "Gasworks Oil Brawl", "2-Round Refinery Elimination",
                 "Fight across slick oil grates lined with roaring diesel stacks.",
                 ArenaTheme.GasworksRefinery, 4, false, 120, 270, 2, 540, 26,
-                new[] { "opp_03_anvil", "opp_04_sparky", "opp_05_dozer", "opp_06_mantis" },
-                new[] { "head_cage", "torso_dozer", "larm_knuckleduster", "rarm_shock", "legs_sumo" },
-                "core_drumbattery");
+                new[] { "opp_03_bulldozer", "opp_04_neon_kid", "opp_05_ronin_x", "opp_06_volt_king" },
+                new[] { "head_a05", "torso_a05", "larm_a08", "rarm_a06", "legs_a05" },
+                "core_a09");
 
             AddT("tourn_red_canyon", "Red Canyon Convoy", "3-Round 8-Bot Convoy Knockout",
                 "Survive Quarterfinals, Semifinals, and Finals along the highway of steel.",
                 ArenaTheme.RedCanyonConvoy, 8, false, 200, 340, 3, 780, 36,
-                new[] { "opp_04_sparky", "opp_05_dozer", "opp_06_mantis", "opp_07_gladiator", "opp_08_turbine", "opp_09_shogun" },
-                new[] { "head_mohawk", "torso_aero", "larm_piledriver", "rarm_jackhammer", "legs_tread" },
-                "core_nitro_tanks");
+                new[] { "opp_04_neon_kid", "opp_05_ronin_x", "opp_06_volt_king", "opp_07_anvil_9", "opp_08_cinder", "opp_09_magma_lord" },
+                new[] { "head_a08", "torso_a08", "larm_a10", "rarm_a10", "legs_a11" },
+                "core_a11");
 
             AddT("tourn_foundry_masters", "Iron Foundry Masters", "3-Round Heavy Industrial Cup",
                 "Elite syndicate lieutenants clash under molten foundry cranes.",
                 ArenaTheme.GasworksRefinery, 8, false, 320, 420, 4, 1050, 48,
-                new[] { "opp_06_mantis", "opp_07_gladiator", "opp_08_turbine", "opp_09_shogun", "opp_10_phantom", "opp_11_aegis_prime" },
-                new[] { "head_pharaoh", "torso_shogun", "larm_drill", "rarm_magma", "legs_centurion" },
-                "core_plasma");
+                new[] { "opp_06_volt_king", "opp_07_anvil_9", "opp_08_cinder", "opp_09_magma_lord", "opp_10_phantom_0", "opp_11_aegis_prime" },
+                new[] { "head_a10", "torso_a12", "larm_a11", "rarm_a12", "legs_a12" },
+                "core_a10");
 
             AddT("tourn_citadel_finals", "Citadel Thunderdome Finals", "Grand 8-Bot Warlord Championship",
                 "Two bots enter the chained Thunderdome, one champion rolls out.",
                 ArenaTheme.CitadelThunderdome, 8, false, 480, 500, 5, 1600, 75,
-                new[] { "opp_07_gladiator", "opp_08_turbine", "opp_09_shogun", "opp_10_phantom", "opp_11_aegis_prime", "opp_12_omega_apex" },
-                new[] { "head_arachnid", "torso_vault", "larm_plasmaclaw", "rarm_gravity", "legs_jetboot" },
-                "torso_titan");
+                new[] { "opp_07_anvil_9", "opp_08_cinder", "opp_09_magma_lord", "opp_10_phantom_0", "opp_11_aegis_prime", "opp_12_omega_apex" },
+                new[] { "head_a15", "torso_a15", "larm_a14", "rarm_a14", "legs_a15" },
+                "torso_a14");
 
             AddT("tourn_endless_pit", "Wasteland Endless Pit", "Endless Survival Gauntlet",
                 "Consecutive knockout bouts with escalating scrap and guaranteed part drops every 2 wins.",
                 ArenaTheme.CitadelThunderdome, 4, true, 150, 290, 2, 420, 22,
-                new[] { "opp_04_sparky", "opp_06_mantis", "opp_08_turbine", "opp_10_phantom", "opp_12_omega_apex" },
-                new[] { "head_tesla", "torso_cyber_monk", "larm_shield", "rarm_mantis", "legs_quantum", "core_halo" },
-                "core_angelwings");
+                new[] { "opp_04_neon_kid", "opp_06_volt_king", "opp_08_cinder", "opp_10_phantom_0", "opp_12_omega_apex" },
+                new[] { "head_a13", "torso_a07", "larm_a15", "rarm_a15", "legs_a13", "core_a15" },
+                "core_a07");
 
             return list;
         }
@@ -358,13 +358,19 @@ namespace IronKnuckle.Editor
                 }
                 else if (type == WastelandPointType.StoryNPC)
                 {
-                    var npcBody = GameObject.CreatePrimitive(PrimitiveType.Capsule);
-                    npcBody.name = "NPC_Body";
-                    Object.DestroyImmediate(npcBody.GetComponent<Collider>());
+                    string slug = id == "npc_vex" ? "a06" : (id == "npc_crankjaw" ? "a12" : (id == "npc_valkyrie" ? "a13" : "a15"));
+                    string colId = id == "npc_vex" ? "color_wasteland_ochre" : (id == "npc_crankjaw" ? "color_sunset" : (id == "npc_valkyrie" ? "color_neon_cyan" : "color_crimson"));
+                    var npcBody = new GameObject("NPC_Body");
                     npcBody.transform.SetParent(root.transform, false);
-                    npcBody.transform.localPosition = new Vector3(0f, 1.05f, 0f);
-                    npcBody.transform.localScale = new Vector3(0.85f, 1.05f, 0.85f);
-                    npcBody.GetComponent<Renderer>().sharedMaterial = hazardMat;
+                    npcBody.transform.localPosition = Vector3.zero;
+                    Vector3 toHub = -pos;
+                    toHub.y = 0f;
+                    npcBody.transform.localRotation = toHub.sqrMagnitude > 0.01f ? Quaternion.LookRotation(toHub.normalized) : Quaternion.Euler(0f, 180f, 0f);
+                    npcBody.transform.localScale = Vector3.one;
+                    var rb = npcBody.AddComponent<RobotBuilder>();
+                    var rv = npcBody.AddComponent<RobotVisualController>();
+                    rb.ApplyLoadout(db, $"head_{slug}", $"torso_{slug}", $"larm_{slug}", $"rarm_{slug}", $"legs_{slug}", $"core_{slug}", colId, 5, $"skel_{slug}");
+                    rv.Initialize(true);
                 }
                 else
                 {
@@ -516,6 +522,13 @@ namespace IronKnuckle.Editor
             var joy = joyBg.gameObject.AddComponent<VirtualJoystick>();
             joy.background = joyBg.rectTransform;
             joy.handle = joyHandle.rectTransform;
+            var joyGlow = UIThemeHelper.CreatePanel("DirectionGlow", joyBg.transform, new Color(1f, 0.62f, 0.16f, 0f), LoadUI("ui_joystick_glow.png"));
+            joyGlow.type = Image.Type.Simple;
+            joyGlow.preserveAspect = true;
+            joyGlow.raycastTarget = false;
+            UIThemeHelper.StretchFull(joyGlow.rectTransform, 4f);
+            joyGlow.transform.SetAsFirstSibling();
+            joy.directionGlow = joyGlow;
             joy.maxRadius = 72f;
             pCtrl.joystick = joy;
 

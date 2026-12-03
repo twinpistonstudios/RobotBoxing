@@ -167,6 +167,13 @@ namespace IronKnuckle.Combat
                 return;
             }
 
+            if (!isSparringMode && aiFighter.CanUsePartSignature() && Random.value < 0.36f)
+            {
+                aiFighter.TryUsePartSignature();
+                thinkTimer = Mathf.Lerp(1.55f, 0.95f, difficulty);
+                return;
+            }
+
             if (!isSparringMode && aiFighter.Special1 != null && aiFighter.Overdrive >= aiFighter.Special1.overdriveCost && Random.value < 0.72f)
             {
                 aiFighter.TryStartPunch(PunchType.Special1, Mathf.Lerp(0.62f, 0.42f, difficulty));

@@ -25,16 +25,16 @@ MonoBehaviour:
   prizeScrap: 780
   prizeShards: 36
   opponentIds:
-  - opp_04_sparky
-  - opp_05_dozer
-  - opp_06_mantis
-  - opp_07_gladiator
-  - opp_08_turbine
-  - opp_09_shogun
+  - opp_04_neon_kid
+  - opp_05_ronin_x
+  - opp_06_volt_king
+  - opp_07_anvil_9
+  - opp_08_cinder
+  - opp_09_magma_lord
   dropPartIds:
-  - head_mohawk
-  - torso_aero
-  - larm_piledriver
-  - rarm_jackhammer
-  - legs_tread
-  guaranteedChampionPartId: core_nitro_tanks
+  - head_a08
+  - torso_a08
+  - larm_a10
+  - rarm_a10
+  - legs_a11
+  guaranteedChampionPartId: core_a11

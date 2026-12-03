@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3e875e127b9d7b4cad6815e43cc0eed, type: 3}
+  m_Name: head_a15
+  m_EditorClassIdentifier: IronKnuckle.Runtime::IronKnuckle.Data.RobotPartData
+  id: head_a15
+  displayName: A-15 Storm-Goggles
+  description: Giant twin dust-goggle visor crowning the Thunderdome Warlord.
+  slot: 0
+  rarity: 3
+  brand: 5
+  mesh: {fileID: -2432090755550338912, guid: 4f76ebfa95879554fb556228b11f8b42, type: 3}
+  icon: {fileID: 21300000, guid: 736f8f58e73a6fe4384d0cab34619153, type: 3}
+  baseStats:
+    maxHp: 78
+    attack: 14
+    speed: 11
+    defense: 10
+    stamina: 13
+    critChance: 0.12
+    overdriveGain: 10
+  buyCostScrap: 740
+  upgradeBaseScrap: 200
+  upgradeBaseShards: 14
+  meshScale: {x: 1, y: 1, z: 1}

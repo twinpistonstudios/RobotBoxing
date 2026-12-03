@@ -14,21 +14,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: IronKnuckle.Runtime::IronKnuckle.Data.OpponentData
   id: opp_10_phantom_0
   fighterName: Phantom Zero
-  title: Shadow Boxer
+  title: Chisel Striker
   leagueIndex: 3
   matchIndex: 0
   isBoss: 0
   aiStyle: 3
   aiDifficulty: 0.85
-  skeletonId: skel_valkyrie
-  headPartId: head_valkyrie
-  torsoPartId: torso_cyber_monk
-  leftArmPartId: larm_mantis
-  rightArmPartId: rarm_mantis
-  legsPartId: legs_reverse
-  corePartId: core_halo
+  skeletonId: skel_a10
+  headPartId: head_a10
+  torsoPartId: torso_a10
+  leftArmPartId: larm_a10
+  rightArmPartId: rarm_a10
+  legsPartId: legs_a10
+  corePartId: core_a10
   partLevel: 4
-  colorSchemeId: color_stealth
+  colorSchemeId: color_violet
   specialAbilityId: ability_hydraulic_flurry
   rewardScrap: 780
   rewardShards: 38

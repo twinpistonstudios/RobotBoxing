@@ -20,13 +20,13 @@ MonoBehaviour:
   isBoss: 0
   aiStyle: 0
   aiDifficulty: 0.2
-  skeletonId: skel_scrap_exo
-  headPartId: head_crt_retro
-  torsoPartId: torso_scrap
-  leftArmPartId: larm_riveted
-  rightArmPartId: rarm_riveted
-  legsPartId: legs_spring
-  corePartId: core_battery
+  skeletonId: skel_a02
+  headPartId: head_a02
+  torsoPartId: torso_a02
+  leftArmPartId: larm_a02
+  rightArmPartId: rarm_a02
+  legsPartId: legs_a02
+  corePartId: core_a02
   partLevel: 1
   colorSchemeId: color_hazard
   specialAbilityId: ability_rocket_upper

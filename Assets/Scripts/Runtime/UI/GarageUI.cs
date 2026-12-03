@@ -61,6 +61,7 @@ namespace IronKnuckle.UI
         public ScrollRect catalogScrollRect;
         public Transform listContainer;
         public GraphicsSettingsUI graphicsModal;
+        public SkillTreeUI skillTreeModal;
         public Sprite cardSprite;
         public Sprite buttonSprite;
 
@@ -627,7 +628,11 @@ namespace IronKnuckle.UI
             }
             if (inspectorStats != null)
             {
-                inspectorStats.text = $"{part.description}\nHP {Mathf.RoundToInt(pStats.maxHp)} ({FormatDelta(pStats.maxHp - eqStats.maxHp)})  |  ATK {Mathf.RoundToInt(pStats.attack)} ({FormatDelta(pStats.attack - eqStats.attack)})  |  SPD {Mathf.RoundToInt(pStats.speed)} ({FormatDelta(pStats.speed - eqStats.speed)})  |  DEF {Mathf.RoundToInt(pStats.defense)} ({FormatDelta(pStats.defense - eqStats.defense)})";
+                var sig = SeriASignatureCatalog.GetByPartId(part.id);
+                string sigLine = sig != null
+                    ? $"\nPART SKILL [{(gm.Progression.IsSignatureUnlocked(sig.id) ? "UNLOCKED" : "LOCKED")}]: {sig.displayName} — {sig.description}"
+                    : "";
+                inspectorStats.text = $"{part.description}{sigLine}\nHP {Mathf.RoundToInt(pStats.maxHp)} ({FormatDelta(pStats.maxHp - eqStats.maxHp)})  |  ATK {Mathf.RoundToInt(pStats.attack)} ({FormatDelta(pStats.attack - eqStats.attack)})  |  SPD {Mathf.RoundToInt(pStats.speed)} ({FormatDelta(pStats.speed - eqStats.speed)})  |  DEF {Mathf.RoundToInt(pStats.defense)} ({FormatDelta(pStats.defense - eqStats.defense)})";
             }
 
             ClearInspectorButtons();
@@ -972,6 +977,19 @@ namespace IronKnuckle.UI
 
         private void BuildSkillsList(GameManager gm)
         {
+            if (skillTreeModal != null)
+            {
+                var treeCard = CreateCardRoot("SkillTreeBanner", UIThemeHelper.AccentGold, 118f);
+                AddCardHeader(treeCard.transform, $"PILOT SKILL TREE & SERI-A PART SKILLS  ({gm.Progression.GetAvailableSkillPoints()} SP AVAILABLE)", UIThemeHelper.AccentGold);
+                var btnRowTop = AddCardButtonRow(treeCard.transform);
+                var openTreeBtn = UIThemeHelper.CreateButton("OpenSkillTree", btnRowTop.transform, "OPEN SKILL TREE & PART SIGNATURES (15+15)", UIThemeHelper.PrimaryCyan, 18, buttonSprite);
+                openTreeBtn.onClick.AddListener(() =>
+                {
+                    AudioManager.Instance?.PlaySFX("sfx_ui_click");
+                    skillTreeModal.Open(() => RefreshAll(), 3);
+                });
+            }
+
             foreach (var ab in gm.Database.abilities)
             {
                 bool owned = gm.Progression.IsAbilityOwned(ab.id);

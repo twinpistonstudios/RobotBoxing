@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3e875e127b9d7b4cad6815e43cc0eed, type: 3}
+  m_Name: larm_a11
+  m_EditorClassIdentifier: IronKnuckle.Runtime::IronKnuckle.Data.RobotPartData
+  id: larm_a11
+  displayName: A-11 Coil Knuckle L
+  description: Spring-assisted brawler fist multiplying uppercut snap.
+  slot: 2
+  rarity: 2
+  brand: 1
+  mesh: {fileID: -2432090755550338912, guid: 3fcaffc83cdc5c147a40d3a901347f8d, type: 3}
+  icon: {fileID: 21300000, guid: facf925064b82194c8ea4d0039760df2, type: 3}
+  baseStats:
+    maxHp: 31
+    attack: 23
+    speed: 9
+    defense: 6
+    stamina: 9
+    critChance: 0.08
+    overdriveGain: 7
+  buyCostScrap: 480
+  upgradeBaseScrap: 160
+  upgradeBaseShards: 10
+  meshScale: {x: 1, y: 1, z: 1}

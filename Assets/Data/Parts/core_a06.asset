@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3e875e127b9d7b4cad6815e43cc0eed, type: 3}
+  m_Name: core_a06
+  m_EditorClassIdentifier: IronKnuckle.Runtime::IronKnuckle.Data.RobotPartData
+  id: core_a06
+  displayName: A-06 Dual Canisters
+  description: Twin rugged exhaust canisters for prolonged alley bouts.
+  slot: 5
+  rarity: 1
+  brand: 4
+  mesh: {fileID: -2432090755550338912, guid: 68947318aaa98fd47a272508d086763c, type: 3}
+  icon: {fileID: 21300000, guid: a299e8036980c3f42a230f7c685049fe, type: 3}
+  baseStats:
+    maxHp: 30
+    attack: 8
+    speed: 7
+    defense: 5
+    stamina: 25
+    critChance: 0.04
+    overdriveGain: 9
+  buyCostScrap: 260
+  upgradeBaseScrap: 115
+  upgradeBaseShards: 7
+  meshScale: {x: 1, y: 1, z: 1}

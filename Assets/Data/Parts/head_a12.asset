@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3e875e127b9d7b4cad6815e43cc0eed, type: 3}
+  m_Name: head_a12
+  m_EditorClassIdentifier: IronKnuckle.Runtime::IronKnuckle.Data.RobotPartData
+  id: head_a12
+  displayName: A-12 Barrel Visor
+  description: Cylindrical tanker helm with armored narrow optic slot.
+  slot: 0
+  rarity: 2
+  brand: 0
+  mesh: {fileID: -2432090755550338912, guid: 172be65dd796cb040b5f53d412979d7b, type: 3}
+  icon: {fileID: 21300000, guid: ed9daec860a169a448b432cc6bae6377, type: 3}
+  baseStats:
+    maxHp: 68
+    attack: 9
+    speed: 7
+    defense: 10
+    stamina: 10
+    critChance: 0.07
+    overdriveGain: 6
+  buyCostScrap: 490
+  upgradeBaseScrap: 165
+  upgradeBaseShards: 11
+  meshScale: {x: 1, y: 1, z: 1}

@@ -20,16 +20,16 @@ MonoBehaviour:
   isBoss: 1
   aiStyle: 2
   aiDifficulty: 0.38
-  skeletonId: skel_gorilla
-  headPartId: head_cage
-  torsoPartId: torso_dozer
-  leftArmPartId: larm_wreckball
-  rightArmPartId: rarm_piledriver
-  legsPartId: legs_sumo
-  corePartId: core_drumbattery
+  skeletonId: skel_a03
+  headPartId: head_a03
+  torsoPartId: torso_a03
+  leftArmPartId: larm_a03
+  rightArmPartId: rarm_a06
+  legsPartId: legs_a03
+  corePartId: core_a03
   partLevel: 2
   colorSchemeId: color_crimson
   specialAbilityId: ability_guard_crusher
   rewardScrap: 240
   rewardShards: 14
-  quote: Nothing survives the crusher!
+  quote: Nothing survives the tow-hook!

@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3e875e127b9d7b4cad6815e43cc0eed, type: 3}
+  m_Name: larm_a13
+  m_EditorClassIdentifier: IronKnuckle.Runtime::IronKnuckle.Data.RobotPartData
+  id: larm_a13
+  displayName: A-13 Buckler Bracer L
+  description: Dual-shield forearm bracer maximizing speed and parries.
+  slot: 2
+  rarity: 2
+  brand: 3
+  mesh: {fileID: -2432090755550338912, guid: 167b743f8d6cd1546bc5b904605a626a, type: 3}
+  icon: {fileID: 21300000, guid: babf0ad8d48c2ac4b8075a58b4736791, type: 3}
+  baseStats:
+    maxHp: 32
+    attack: 20
+    speed: 12
+    defense: 9
+    stamina: 10
+    critChance: 0.1
+    overdriveGain: 7
+  buyCostScrap: 560
+  upgradeBaseScrap: 175
+  upgradeBaseShards: 11
+  meshScale: {x: 1, y: 1, z: 1}

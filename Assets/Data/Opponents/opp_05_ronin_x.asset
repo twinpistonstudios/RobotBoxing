@@ -14,19 +14,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: IronKnuckle.Runtime::IronKnuckle.Data.OpponentData
   id: opp_05_ronin_x
   fighterName: Ronin-X
-  title: Cyber Duelist
+  title: Cage Counterist
   leagueIndex: 1
   matchIndex: 1
   isBoss: 0
   aiStyle: 3
   aiDifficulty: 0.52
-  skeletonId: skel_shogun
-  headPartId: head_samurai
-  torsoPartId: torso_shogun
-  leftArmPartId: larm_mantis
-  rightArmPartId: rarm_shock
-  legsPartId: legs_hakama
-  corePartId: core_plasma
+  skeletonId: skel_a13
+  headPartId: head_a13
+  torsoPartId: torso_a13
+  leftArmPartId: larm_a13
+  rightArmPartId: rarm_a05
+  legsPartId: legs_a13
+  corePartId: core_a13
   partLevel: 2
   colorSchemeId: color_phantom
   specialAbilityId: ability_hydraulic_flurry

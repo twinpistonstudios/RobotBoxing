@@ -65,15 +65,15 @@ namespace IronKnuckle.Data
                     rewardScrap = 180,
                     rewardShards = 8,
                     rewardXp = 70,
-                    rewardPartOrSkeletonId = "head_crt_retro",
+                    rewardPartOrSkeletonId = "head_a08",
                     introLines = new[]
                     {
                         new StoryDialogueLine("VEX 'SPANNER'", "npc_vex.png", "The Iron Syndicate torched our convoy last night and stole half our hydraulic rigs."),
-                        new StoryDialogueLine("VEX 'SPANNER'", "npc_vex.png", "You've got a rusted Brawler chassis and two heavy fists. Come find me at the Scrap Forge out in the Wasteland.")
+                        new StoryDialogueLine("VEX 'SPANNER'", "npc_vex.png", "You've got a rusted Seri A-01 Wasteland chassis and two heavy fists. Come find me at the Scrap Forge out in the Wasteland.")
                     },
                     completeLines = new[]
                     {
-                        new StoryDialogueLine("VEX 'SPANNER'", "npc_vex.png", "Good, your servos are still humming! Bolt this salvaged CRT-Optic dome onto your dome and sweep the yard for scrap.")
+                        new StoryDialogueLine("VEX 'SPANNER'", "npc_vex.png", "Good, your servos are still humming! Bolt this riveted A-08 combat helmet onto your frame and sweep the yard for scrap.")
                     }
                 },
                 new StoryQuestDef
@@ -89,14 +89,14 @@ namespace IronKnuckle.Data
                     rewardScrap = 240,
                     rewardShards = 12,
                     rewardXp = 90,
-                    rewardPartOrSkeletonId = "larm_wreckball",
+                    rewardPartOrSkeletonId = "larm_a06",
                     introLines = new[]
                     {
                         new StoryDialogueLine("VEX 'SPANNER'", "npc_vex.png", "Raiders dropped iron crates around the canyon perimeter. Grab at least two before the rust storms bury 'em.")
                     },
                     completeLines = new[]
                     {
-                        new StoryDialogueLine("VEX 'SPANNER'", "npc_vex.png", "Solid haul! Look what was buried under the oil drums — a genuine Wrecking Ball gauntlet!")
+                        new StoryDialogueLine("VEX 'SPANNER'", "npc_vex.png", "Solid haul! Look what was buried under the oil drums — a genuine Hurdaci A-06 heavy left gauntlet!")
                     }
                 },
                 new StoryQuestDef
@@ -112,14 +112,14 @@ namespace IronKnuckle.Data
                     rewardScrap = 360,
                     rewardShards = 18,
                     rewardXp = 140,
-                    rewardPartOrSkeletonId = "skel_scrap_exo",
+                    rewardPartOrSkeletonId = "skel_a02",
                     introLines = new[]
                     {
                         new StoryDialogueLine("VEX 'SPANNER'", "npc_vex.png", "Step into the Rustpit Cage and flatten Crankjaw's rookie bracket. Take the belt and they'll have to notice us.")
                     },
                     completeLines = new[]
                     {
-                        new StoryDialogueLine("VEX 'SPANNER'", "npc_vex.png", "THE RUSTPIT ROARS YOUR NAME! Take this welded Scrap Exo-Rig chassis — next stop is the Gasworks.")
+                        new StoryDialogueLine("VEX 'SPANNER'", "npc_vex.png", "THE RUSTPIT ROARS YOUR NAME! Take this welded Ironbrawl Mk-IV A-02 skeleton frame — next stop is the Gasworks.")
                     }
                 },
 
@@ -139,14 +139,14 @@ namespace IronKnuckle.Data
                     rewardScrap = 220,
                     rewardShards = 10,
                     rewardXp = 95,
-                    rewardPartOrSkeletonId = "core_v8pipes",
+                    rewardPartOrSkeletonId = "core_a09",
                     introLines = new[]
                     {
                         new StoryDialogueLine("CRANKJAW", "npc_crankjaw.png", "So Vex's shiny pet thinks it can box? Come sniff the fumes over at the Gasworks Refinery, scrapheap!")
                     },
                     completeLines = new[]
                     {
-                        new StoryDialogueLine("CRANKJAW", "npc_crankjaw.png", "Haha! You don't flinch! Bolt on my spare V8 Exhaust Pack — you'll need the lung power for the Refinery Pit.")
+                        new StoryDialogueLine("CRANKJAW", "npc_crankjaw.png", "Haha! You don't flinch! Bolt on my spare A-09 Twin-Compressor Pack — you'll need the lung power for the Refinery Pit.")
                     }
                 },
                 new StoryQuestDef
@@ -162,14 +162,14 @@ namespace IronKnuckle.Data
                     rewardScrap = 280,
                     rewardShards = 14,
                     rewardXp = 110,
-                    rewardPartOrSkeletonId = "torso_v8engine",
+                    rewardPartOrSkeletonId = "torso_a12",
                     introLines = new[]
                     {
                         new StoryDialogueLine("VEX 'SPANNER'", "npc_vex.png", "Factory chrome snaps under Refinery brawlers. Head to the Scrap Forge and weld upgrades onto two parts.")
                     },
                     completeLines = new[]
                     {
-                        new StoryDialogueLine("VEX 'SPANNER'", "npc_vex.png", "Now she purrs like a war rig! Here's a V8 Supercharger torso straight off an old road tanker.")
+                        new StoryDialogueLine("VEX 'SPANNER'", "npc_vex.png", "Now she purrs like a war rig! Here's a ribbed Oil-Drum A-12 torso welded straight off a road tanker.")
                     }
                 },
                 new StoryQuestDef
@@ -185,14 +185,14 @@ namespace IronKnuckle.Data
                     rewardScrap = 480,
                     rewardShards = 24,
                     rewardXp = 175,
-                    rewardPartOrSkeletonId = "rarm_jackhammer",
+                    rewardPartOrSkeletonId = "rarm_a06",
                     introLines = new[]
                     {
                         new StoryDialogueLine("CRANKJAW", "npc_crankjaw.png", "Eight cylinders, boiling grease, zero mercy. Win my Gasworks Brawl and the Syndicate War-Rigs will start sweating.")
                     },
                     completeLines = new[]
                     {
-                        new StoryDialogueLine("CRANKJAW", "npc_crankjaw.png", "You cracked steel hulls open all night! Keep the Jackhammer Right gauntlet — you earned the thunder.")
+                        new StoryDialogueLine("CRANKJAW", "npc_crankjaw.png", "You cracked steel hulls open all night! Keep the Forged Tow-Hook A-06 right arm — you earned the iron bite.")
                     }
                 },
 
@@ -212,14 +212,14 @@ namespace IronKnuckle.Data
                     rewardScrap = 320,
                     rewardShards = 15,
                     rewardXp = 130,
-                    rewardPartOrSkeletonId = "legs_piston_hopper",
+                    rewardPartOrSkeletonId = "legs_a11",
                     introLines = new[]
                     {
                         new StoryDialogueLine("VALKYRIE SIX", "npc_valkyrie.png", "Warlord Krom's convoy is rolling through Red Canyon. Meet me by the canyon gate if you want a shot at his lieutenants.")
                     },
                     completeLines = new[]
                     {
-                        new StoryDialogueLine("VALKYRIE SIX", "npc_valkyrie.png", "Good timing. Strip these Piston Hopper legs onto your frame — you'll need agile footwork in the canyon dust.")
+                        new StoryDialogueLine("VALKYRIE SIX", "npc_valkyrie.png", "Good timing. Mount these Coil-Suspension A-11 legs onto your frame — you'll need hydraulic shock absorption in the canyon dust.")
                     }
                 },
                 new StoryQuestDef
@@ -235,14 +235,14 @@ namespace IronKnuckle.Data
                     rewardScrap = 380,
                     rewardShards = 18,
                     rewardXp = 150,
-                    rewardPartOrSkeletonId = "head_gladiator",
+                    rewardPartOrSkeletonId = "head_a13",
                     introLines = new[]
                     {
                         new StoryDialogueLine("VALKYRIE SIX", "npc_valkyrie.png", "Heavy bruisers telegraph wide. Use your Dash or Slip right through their hooks and punish with clean Counters.")
                     },
                     completeLines = new[]
                     {
-                        new StoryDialogueLine("VALKYRIE SIX", "npc_valkyrie.png", "Textbook reflexes! Wear this Arena Gladiator helm — strikes fear into convoy bullies.")
+                        new StoryDialogueLine("VALKYRIE SIX", "npc_valkyrie.png", "Textbook reflexes! Wear this Slatted Face-Cage A-13 helm — strikes fear into convoy bullies.")
                     }
                 },
                 new StoryQuestDef
@@ -258,14 +258,14 @@ namespace IronKnuckle.Data
                     rewardScrap = 640,
                     rewardShards = 30,
                     rewardXp = 220,
-                    rewardPartOrSkeletonId = "skel_furnace",
+                    rewardPartOrSkeletonId = "skel_a07",
                     introLines = new[]
                     {
                         new StoryDialogueLine("VALKYRIE SIX", "npc_valkyrie.png", "An 8-fighter gauntlet on red canyon stone. Three rounds of knockout madness. Tear through the whole bracket!")
                     },
                     completeLines = new[]
                     {
-                        new StoryDialogueLine("VALKYRIE SIX", "npc_valkyrie.png", "Eight contenders smashed into scrap! Vex pulled a Furnace Piston Frame straight from their lead war-rig!")
+                        new StoryDialogueLine("VALKYRIE SIX", "npc_valkyrie.png", "Eight contenders smashed into scrap! Vex pulled a Desert Radiator A-07 skeleton frame straight from their lead war-rig!")
                     }
                 },
 
@@ -285,14 +285,14 @@ namespace IronKnuckle.Data
                     rewardScrap = 440,
                     rewardShards = 22,
                     rewardXp = 180,
-                    rewardPartOrSkeletonId = "larm_drill",
+                    rewardPartOrSkeletonId = "torso_a07",
                     introLines = new[]
                     {
                         new StoryDialogueLine("CRANKJAW", "npc_crankjaw.png", "Krom stashed war crates behind every wreck in the sector. Clean out five crates before his scavengers retrieve 'em!")
                     },
                     completeLines = new[]
                     {
-                        new StoryDialogueLine("CRANKJAW", "npc_crankjaw.png", "We hit the motherlode! Look at the rotary cone on this Auger Drill Left gauntlet — tears guard bars like paper!")
+                        new StoryDialogueLine("CRANKJAW", "npc_crankjaw.png", "We hit the motherlode! Look at the heavy grille on this Desert Radiator A-07 torso — shrugs off punches all night!")
                     }
                 },
                 new StoryQuestDef
@@ -308,14 +308,14 @@ namespace IronKnuckle.Data
                     rewardScrap = 520,
                     rewardShards = 26,
                     rewardXp = 200,
-                    rewardPartOrSkeletonId = "torso_furnace",
+                    rewardPartOrSkeletonId = "rarm_a14",
                     introLines = new[]
                     {
                         new StoryDialogueLine("VEX 'SPANNER'", "npc_vex.png", "The Iron Warlords pack serious tonnage. Weld stronger parts and tune your chassis to 420+ Power Rating.")
                     },
                     completeLines = new[]
                     {
-                        new StoryDialogueLine("VEX 'SPANNER'", "npc_vex.png", "420+ PWR! Now strap this pressurized Furnace Boiler torso on — you're built like a siege locomotive.")
+                        new StoryDialogueLine("VEX 'SPANNER'", "npc_vex.png", "420+ PWR! Now bolt this hydraulic Jack-Fist A-14 right gauntlet on — crushes steel guard plates flat.")
                     }
                 },
                 new StoryQuestDef
@@ -331,14 +331,14 @@ namespace IronKnuckle.Data
                     rewardScrap = 820,
                     rewardShards = 40,
                     rewardXp = 260,
-                    rewardPartOrSkeletonId = "skel_dreadnought",
+                    rewardPartOrSkeletonId = "head_a10",
                     introLines = new[]
                     {
                         new StoryDialogueLine("VEX 'SPANNER'", "npc_vex.png", "Every Syndicate champion trains in the Foundry Masters. Break their bracket and nothing stands between us and the Citadel!")
                     },
                     completeLines = new[]
                     {
-                        new StoryDialogueLine("VEX 'SPANNER'", "npc_vex.png", "YOU TOOK THE FOUNDRY CROWN! Behold the colossal Dreadnought skeleton frame — forged from fallen bosses!")
+                        new StoryDialogueLine("VEX 'SPANNER'", "npc_vex.png", "YOU TOOK THE FOUNDRY CROWN! Take this hardened Chisel-Jaw A-10 head — forged from fallen champions!")
                     }
                 },
 
@@ -358,14 +358,14 @@ namespace IronKnuckle.Data
                     rewardScrap = 600,
                     rewardShards = 28,
                     rewardXp = 220,
-                    rewardPartOrSkeletonId = "core_fusion",
+                    rewardPartOrSkeletonId = "skel_a14",
                     introLines = new[]
                     {
                         new StoryDialogueLine("WARLORD KROM", "npc_krom.png", "You dare limp up to the Citadel gates, rust-rat? Step beneath the Thunderdome chains and speak to your doom!")
                     },
                     completeLines = new[]
                     {
-                        new StoryDialogueLine("WARLORD KROM", "npc_krom.png", "Hmph. At least you bring iron! Have Vex wire this Fusion Stack — I want you at full steam when I flatten you.")
+                        new StoryDialogueLine("WARLORD KROM", "npc_krom.png", "Hmph. At least you bring iron! Have Vex mount this Jack-Fist A-14 heavy frame — I want you at full pressure when I flatten you.")
                     }
                 },
                 new StoryQuestDef
@@ -381,14 +381,14 @@ namespace IronKnuckle.Data
                     rewardScrap = 750,
                     rewardShards = 35,
                     rewardXp = 250,
-                    rewardPartOrSkeletonId = "head_overlord",
+                    rewardPartOrSkeletonId = "larm_a14",
                     introLines = new[]
                     {
                         new StoryDialogueLine("VALKYRIE SIX", "npc_valkyrie.png", "Before facing Krom's grand finale, sharpen your pilot instincts to Level 4. Every punch, counter, and bracket win counts.")
                     },
                     completeLines = new[]
                     {
-                        new StoryDialogueLine("VALKYRIE SIX", "npc_valkyrie.png", "Pilot Rank 4 achieved! Bolt on this Dreadnought Overlord helm and storm the Thunderdome!")
+                        new StoryDialogueLine("VALKYRIE SIX", "npc_valkyrie.png", "Pilot Rank 4 achieved! Complete the pair with this Jack-Fist A-14 left gauntlet and storm the Thunderdome!")
                     }
                 },
                 new StoryQuestDef
@@ -404,14 +404,14 @@ namespace IronKnuckle.Data
                     rewardScrap = 1500,
                     rewardShards = 75,
                     rewardXp = 500,
-                    rewardPartOrSkeletonId = "skel_apex_sovereign",
+                    rewardPartOrSkeletonId = "skel_a15",
                     introLines = new[]
                     {
                         new StoryDialogueLine("WARLORD KROM", "npc_krom.png", "EIGHT WARLORDS. ONE THUNDERDOME. SHOW ME WHAT YOUR WASTELAND IRON CAN ENDURE!")
                     },
                     completeLines = new[]
                     {
-                        new StoryDialogueLine("VEX 'SPANNER'", "npc_vex.png", "YOU DID IT! The Citadel belongs to the free scavengers! Take the Supreme Apex Sovereign Frame — the Endless Pit awaits true immortals!")
+                        new StoryDialogueLine("VEX 'SPANNER'", "npc_vex.png", "YOU DID IT! The Citadel belongs to the free scavengers! Take the Supreme Sandstorm-Eye A-15 Frame — the Endless Pit awaits true immortals!")
                     }
                 }
             };

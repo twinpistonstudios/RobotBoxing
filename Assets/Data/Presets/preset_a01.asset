@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d9f952a64bf6e8b4891269eecad1567f, type: 3}
+  m_Name: preset_a01
+  m_EditorClassIdentifier: IronKnuckle.Runtime::IronKnuckle.Data.RobotPresetData
+  id: preset_a01
+  displayName: A-01 Wasteland Boxer
+  tagline: Iconic valve-wheel brawler (Complete Seri A-01 rig).
+  archetype: All-Rounder
+  buyCostScrap: 0
+  isStarter: 1
+  skeletonId: skel_a01
+  headPartId: head_a01
+  torsoPartId: torso_a01
+  leftArmPartId: larm_a01
+  rightArmPartId: rarm_a01
+  legsPartId: legs_a01
+  corePartId: core_a01
+  defaultColorSchemeId: color_wasteland_ochre

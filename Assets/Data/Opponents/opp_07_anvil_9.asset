@@ -20,13 +20,13 @@ MonoBehaviour:
   isBoss: 0
   aiStyle: 2
   aiDifficulty: 0.66
-  skeletonId: skel_sumo
-  headPartId: head_horned
-  torsoPartId: torso_anvil
-  leftArmPartId: larm_shield
-  rightArmPartId: rarm_piledriver
-  legsPartId: legs_centurion
-  corePartId: core_pods
+  skeletonId: skel_a04
+  headPartId: head_a04
+  torsoPartId: torso_a04
+  leftArmPartId: larm_a04
+  rightArmPartId: rarm_a04
+  legsPartId: legs_a04
+  corePartId: core_a04
   partLevel: 3
   colorSchemeId: color_hazard
   specialAbilityId: ability_guard_crusher

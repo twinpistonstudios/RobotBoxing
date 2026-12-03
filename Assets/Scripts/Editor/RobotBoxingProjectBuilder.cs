@@ -105,9 +105,11 @@ namespace IronKnuckle.Editor
                     imp.spriteImportMode = SpriteImportMode.Single;
                     changed = true;
                 }
-                if (path.Contains("ui_panel") || path.Contains("ui_button") || path.Contains("ui_bar"))
+                if (path.Contains("ui_panel") || path.Contains("ui_button") || path.Contains("ui_bar") || path.Contains("ui_btn_combat"))
                 {
-                    Vector4 targetBorder = path.Contains("ui_bar") ? new Vector4(12, 12, 12, 12) : new Vector4(28, 28, 28, 28);
+                    Vector4 targetBorder = path.Contains("ui_btn_combat")
+                        ? new Vector4(48, 48, 48, 48)
+                        : (path.Contains("ui_bar") ? new Vector4(12, 12, 12, 12) : new Vector4(28, 28, 28, 28));
                     if (imp.spriteBorder != targetBorder)
                     {
                         imp.spriteBorder = targetBorder;
@@ -215,6 +217,7 @@ namespace IronKnuckle.Editor
                 mat.shader = shader;
             }
             configure?.Invoke(mat);
+            mat.enableInstancing = true;
             EditorUtility.SetDirty(mat);
             return mat;
         }
@@ -457,6 +460,27 @@ namespace IronKnuckle.Editor
             CreateOrUpdateMaterial("Mat_RingRopeWhite.mat", urpLit, m => m.SetColor("_BaseColor", new Color(0.94f, 0.96f, 1f, 1f)));
             CreateOrUpdateMaterial("Mat_RingRopeBlue.mat", urpLit, m => m.SetColor("_BaseColor", new Color(0.18f, 0.56f, 0.98f, 1f)));
 
+            // Wasteland Spectator Crowd & Brazier Flame Materials (GPU-Instanced)
+            CreateOrUpdateMaterial("Mat_CrowdRust.mat", urpLit, m =>
+            {
+                m.SetColor("_BaseColor", new Color(0.56f, 0.34f, 0.22f, 1f));
+                m.SetFloat("_Smoothness", 0.25f);
+            });
+            CreateOrUpdateMaterial("Mat_CrowdScrap.mat", urpLit, m =>
+            {
+                m.SetColor("_BaseColor", new Color(0.28f, 0.30f, 0.34f, 1f));
+                m.SetFloat("_Smoothness", 0.42f);
+            });
+            CreateOrUpdateMaterial("Mat_CrowdOchre.mat", urpLit, m =>
+            {
+                m.SetColor("_BaseColor", new Color(0.76f, 0.56f, 0.24f, 1f));
+                m.SetFloat("_Smoothness", 0.28f);
+            });
+            CreateOrUpdateMaterial("Mat_BrazierFlame.mat", urpUnlit, m =>
+            {
+                m.SetColor("_BaseColor", new Color(1.0f, 0.48f, 0.08f, 1f));
+            });
+
             string dbPath = "Assets/Resources/GameDatabase.asset";
             var db = AssetDatabase.LoadAssetAtPath<GameDatabase>(dbPath);
             if (db == null)
@@ -465,10 +489,10 @@ namespace IronKnuckle.Editor
                 AssetDatabase.CreateAsset(db, dbPath);
             }
 
-            db.visorScreenMesh = LoadMesh("Assets/Art/Models/Parts/head_visor_screen.obj");
-            db.pelvisMesh = LoadMesh("Assets/Art/Models/Parts/skel_brawler_pelvis.obj");
-            db.shoulderPadMesh = LoadMesh("Assets/Art/Models/Parts/skel_brawler_shoulder.obj");
-            db.upperArmMesh = LoadMesh("Assets/Art/Models/Parts/skel_brawler_upperarm.obj");
+            db.visorScreenMesh = null;
+            db.pelvisMesh = LoadMesh("Assets/Art/Models/Parts/skel_a01_pelvis.obj");
+            db.shoulderPadMesh = LoadMesh("Assets/Art/Models/Parts/skel_a01_shoulder.obj");
+            db.upperArmMesh = LoadMesh("Assets/Art/Models/Parts/skel_a01_upperarm.obj");
             db.robotBaseMaterial = matRobot;
             db.gunmetalBaseMaterial = matGunmetal;
             db.emissiveBaseMaterial = matEmissive;
@@ -506,8 +530,7 @@ namespace IronKnuckle.Editor
         {
             var list = new List<RobotSkeletonData>();
             void AddSkel(string id, string name, string arch, string desc, PartRarity rarity, RobotBrand brand, string slug,
-                float pelY, float shW, float shH, float armLen, float legSp, float headH, float scale,
-                float hp, float atk, float spd, float def, float stm, float crit, float od, int cost, int upS, int upG)
+                float scale, float hp, float atk, float spd, float def, float stm, float crit, float od, int cost, int upS, int upG)
             {
                 var s = CreateOrLoadSO<RobotSkeletonData>($"{DataRoot}/Skeletons/{id}.asset");
                 s.id = id;
@@ -520,12 +543,12 @@ namespace IronKnuckle.Editor
                 s.shoulderMesh = LoadMesh($"Assets/Art/Models/Parts/skel_{slug}_shoulder.obj");
                 s.upperArmMesh = LoadMesh($"Assets/Art/Models/Parts/skel_{slug}_upperarm.obj");
                 s.icon = LoadPartIcon($"icon_skel_{slug}.png");
-                s.pelvisHeight = pelY;
-                s.shoulderWidth = shW;
-                s.shoulderHeight = shH;
-                s.upperArmLength = armLen;
-                s.legSpacing = legSp;
-                s.headHeight = headH;
+                s.pelvisHeight = 0.96f;
+                s.shoulderWidth = 0.44f;
+                s.shoulderHeight = 0.52f;
+                s.upperArmLength = 0.34f;
+                s.legSpacing = 0.24f;
+                s.headHeight = 0.68f;
                 s.overallScale = scale;
                 s.baseStats = new RobotStats
                 {
@@ -538,30 +561,21 @@ namespace IronKnuckle.Editor
                 list.Add(s);
             }
 
-            AddSkel("skel_brawler", "Brawler Mk-I", "Balanced Frame", "Classic championship boxing chassis with balanced reach and stance.", PartRarity.Common, RobotBrand.Scrapworks, "brawler",
-                0.88f, 0.49f, 0.66f, 0.44f, 0.22f, 0.86f, 1.00f, 40, 6, 6, 6, 10, 0.02f, 4, 0, 80, 5);
-            AddSkel("skel_scrap_exo", "Scrap Exo-Rig", "Light Industrial", "Exposed tubular roll-cage rig built for scrappy street brawls.", PartRarity.Common, RobotBrand.Scrapworks, "scrap_exo",
-                0.86f, 0.47f, 0.64f, 0.43f, 0.21f, 0.84f, 0.98f, 46, 8, 8, 5, 14, 0.03f, 5, 140, 85, 5);
-            AddSkel("skel_volt_runner", "Volt Featherweight", "Speed Frame", "Narrow athletic frame with capacitor shoulder coils and rapid pivots.", PartRarity.Rare, RobotBrand.VoltTech, "volt_runner",
-                0.90f, 0.44f, 0.65f, 0.42f, 0.19f, 0.85f, 0.95f, 42, 8, 15, 5, 18, 0.05f, 11, 210, 100, 6);
-            AddSkel("skel_gorilla", "Gorilla Heavy Frame", "Long-Reach Bruiser", "Broad ape-like shoulder span with long crushing hydraulic arms.", PartRarity.Rare, RobotBrand.TitanForge, "gorilla",
-                0.85f, 0.57f, 0.68f, 0.50f, 0.25f, 0.85f, 1.04f, 68, 13, 3, 12, 12, 0.03f, 4, 260, 115, 7);
-            AddSkel("skel_sumo", "Sumo Anchor Frame", "Wide Tank", "Ultra-wide stance pelvis maximizing guard stability against heavy hooks.", PartRarity.Rare, RobotBrand.TitanForge, "sumo",
-                0.83f, 0.56f, 0.64f, 0.43f, 0.28f, 0.84f, 1.05f, 82, 10, 1, 16, 12, 0.02f, 4, 290, 120, 8);
-            AddSkel("skel_mantis", "Mantis Striker Frame", "Agile Out-Boxer", "Razor-slim frame engineered for lightning slips and counter combos.", PartRarity.Epic, RobotBrand.MantisLabs, "mantis",
-                0.92f, 0.43f, 0.66f, 0.44f, 0.18f, 0.87f, 0.94f, 48, 11, 18, 6, 20, 0.08f, 7, 380, 140, 9);
-            AddSkel("skel_shogun", "Shogun Ronin Frame", "Balanced Duelist", "Layered samurai pauldrons housing twin kinetic stabilizers.", PartRarity.Epic, RobotBrand.VoltTech, "shogun",
-                0.89f, 0.51f, 0.68f, 0.45f, 0.22f, 0.87f, 1.01f, 62, 13, 11, 11, 18, 0.06f, 9, 440, 150, 10);
-            AddSkel("skel_furnace", "Furnace Piston Frame", "Thermal Powerhouse", "Pressurized heavy chassis venting superheated steam during combos.", PartRarity.Epic, RobotBrand.PyroCore, "furnace",
-                0.88f, 0.54f, 0.67f, 0.46f, 0.24f, 0.86f, 1.03f, 72, 15, 6, 12, 24, 0.05f, 8, 490, 160, 10);
-            AddSkel("skel_arachnid", "Arachnid Stalker Frame", "Crit Predator", "Spiked angular rig built for predatory angles and sharp uppercuts.", PartRarity.Epic, RobotBrand.PyroCore, "arachnid",
-                0.91f, 0.48f, 0.69f, 0.46f, 0.21f, 0.86f, 0.99f, 58, 14, 13, 8, 20, 0.10f, 8, 530, 170, 11);
-            AddSkel("skel_valkyrie", "Valkyrie Aero Frame", "Aerial Featherweight", "Wing-flared high-mobility chassis dominating ring footwork.", PartRarity.Epic, RobotBrand.MantisLabs, "valkyrie",
-                0.92f, 0.46f, 0.67f, 0.44f, 0.20f, 0.87f, 0.97f, 56, 12, 19, 8, 22, 0.09f, 9, 570, 175, 12);
-            AddSkel("skel_dreadnought", "Dreadnought Colossus", "Siege Juggernaut", "Towering heavy fortress skeleton dwarfing lighter contenders.", PartRarity.Legendary, RobotBrand.TitanForge, "dreadnought",
-                0.90f, 0.60f, 0.70f, 0.48f, 0.27f, 0.88f, 1.10f, 112, 17, 3, 20, 18, 0.04f, 6, 740, 200, 14);
-            AddSkel("skel_apex_sovereign", "Apex Sovereign Frame", "World Champion", "Supreme championship titanium endoskeleton tuning every stat.", PartRarity.Legendary, RobotBrand.ApexCorp, "apex_sovereign",
-                0.91f, 0.54f, 0.69f, 0.46f, 0.23f, 0.88f, 1.06f, 95, 19, 15, 16, 26, 0.10f, 13, 880, 220, 15);
+            AddSkel("skel_a01", "A-01 Wasteland Boxer", "Balanced Frame", "Classic rust-belt championship boxing endoskeleton with balanced reach.", PartRarity.Common, RobotBrand.Scrapworks, "a01", 1.00f, 44, 7, 7, 7, 12, 0.03f, 5, 0, 80, 5);
+            AddSkel("skel_a02", "A-02 Ironbrawl Mk-IV", "Heavy Industrial", "Thick welded pelvis & hydraulic shoulder yokes built for slugfests.", PartRarity.Common, RobotBrand.Scrapworks, "a02", 1.01f, 54, 9, 5, 8, 14, 0.03f, 5, 140, 85, 5);
+            AddSkel("skel_a03", "A-03 Bastion Mk-IV", "Roll-Cage Rig", "Tubular steel roll-cage skeleton offering sturdy midrange poise.", PartRarity.Common, RobotBrand.TitanForge, "a03", 1.02f, 60, 8, 6, 10, 13, 0.02f, 4, 180, 90, 6);
+            AddSkel("skel_a04", "A-04 Ironclad Arena", "Gladiator Frame", "Chain-belted pit fighter chassis tuned for sustained pocket exchanges.", PartRarity.Rare, RobotBrand.TitanForge, "a04", 1.03f, 68, 11, 6, 12, 16, 0.04f, 6, 240, 105, 7);
+            AddSkel("skel_a05", "A-05 Muffler Brawler", "Light Exhaust Rig", "Trimmed street frame stripped down for brisk footwork & exhaust burst.", PartRarity.Rare, RobotBrand.Scrapworks, "a05", 0.97f, 48, 9, 13, 6, 18, 0.05f, 8, 220, 100, 6);
+            AddSkel("skel_a06", "A-06 Kanca Hurdaci", "Scavenger Hook", "Salvaged loader chassis balanced for asymmetric hook & jab pressure.", PartRarity.Rare, RobotBrand.PyroCore, "a06", 1.00f, 56, 12, 9, 8, 16, 0.06f, 7, 270, 115, 7);
+            AddSkel("skel_a07", "A-07 Desert Radiator", "Thermal Siege", "Heavy twin-tank radiator endoskeleton cooling high-output servos.", PartRarity.Rare, RobotBrand.PyroCore, "a07", 1.04f, 76, 13, 5, 13, 20, 0.04f, 7, 320, 125, 8);
+            AddSkel("skel_a08", "A-08 Riveted Helmet", "Pit Veteran", "Broad shouldered street veteran frame reinforced with dome rivets.", PartRarity.Epic, RobotBrand.TitanForge, "a08", 1.02f, 72, 13, 9, 13, 18, 0.06f, 8, 380, 140, 9);
+            AddSkel("skel_a09", "A-09 Compressor Rig", "Overdrive Frame", "Pressurized twin-cylinder frame feeding rapid combo stamina.", PartRarity.Epic, RobotBrand.VoltTech, "a09", 0.99f, 62, 12, 13, 9, 24, 0.06f, 12, 420, 145, 9);
+            AddSkel("skel_a10", "A-10 Chisel Jaw", "Hardened Bruiser", "Hardened steel hip-drum chassis anchoring crushing counters.", PartRarity.Epic, RobotBrand.TitanForge, "a10", 1.04f, 84, 15, 6, 15, 18, 0.06f, 7, 460, 155, 10);
+            AddSkel("skel_a11", "A-11 Coil Suspension", "Shock Absorber", "External coil-over suspension frame turning heavy hits into forward drive.", PartRarity.Epic, RobotBrand.VoltTech, "a11", 1.03f, 78, 14, 11, 14, 22, 0.07f, 10, 510, 165, 11);
+            AddSkel("skel_a12", "A-12 Oil Drum", "Tanker Chassis", "Heavy road-tanker drum core engineered for maximum ring durability.", PartRarity.Epic, RobotBrand.PyroCore, "a12", 1.03f, 88, 14, 7, 16, 22, 0.05f, 8, 540, 170, 11);
+            AddSkel("skel_a13", "A-13 Cage Mask", "Agile Counter", "Compact reinforced skeleton calibrated for lightning slips and parries.", PartRarity.Epic, RobotBrand.MantisLabs, "a13", 0.95f, 58, 13, 18, 8, 22, 0.09f, 9, 580, 175, 12);
+            AddSkel("skel_a14", "A-14 Jack-Fist", "Siege Colossus", "Towering heavy hydraulic frame dwarfing lighter wasteland bots.", PartRarity.Legendary, RobotBrand.TitanForge, "a14", 1.08f, 110, 18, 5, 20, 22, 0.06f, 8, 740, 200, 14);
+            AddSkel("skel_a15", "A-15 Storm-Eye", "Thunderdome Apex", "Supreme desert warlord endoskeleton tuning speed, power & Overdrive.", PartRarity.Legendary, RobotBrand.ApexCorp, "a15", 1.06f, 96, 19, 15, 16, 26, 0.10f, 13, 880, 220, 15);
 
             return list;
         }
@@ -593,94 +607,99 @@ namespace IronKnuckle.Editor
                 list.Add(p);
             }
 
-            // 14 HEADS
-            AddPart("head_classic", "Scrap Visor", "Reliable starter boxing helmet with reinforced jaw.", PartSlot.Head, PartRarity.Common, RobotBrand.Scrapworks, "head_classic.obj", 30, 3, 4, 4, 5, 0.03f, 2, 0, 70, 4);
-            AddPart("head_crt_retro", "Retro CRT-Box", "Vintage arcade monitor chassis with crisp target tracking.", PartSlot.Head, PartRarity.Common, RobotBrand.Scrapworks, "head_crt_retro.obj", 36, 4, 3, 5, 6, 0.05f, 3, 110, 75, 4);
-            AddPart("head_cage", "Iron Cage Mask", "Welded steel bar-grill built to absorb uppercuts.", PartSlot.Head, PartRarity.Common, RobotBrand.TitanForge, "head_cage.obj", 44, 4, 2, 7, 5, 0.02f, 2, 130, 80, 5);
-            AddPart("head_cyclops", "Cyclops Optic", "Heavy targeting dome boosting critical precision.", PartSlot.Head, PartRarity.Rare, RobotBrand.VoltTech, "head_cyclops.obj", 42, 6, 4, 6, 6, 0.08f, 4, 160, 95, 6);
-            AddPart("head_horned", "Bullhorn Helm", "Aggressive twin-horn chassis built for brawlers.", PartSlot.Head, PartRarity.Rare, RobotBrand.TitanForge, "head_horned.obj", 55, 8, 2, 7, 6, 0.05f, 3, 220, 110, 7);
-            AddPart("head_mohawk", "Spark Mohawk", "Rebellious street circuit crest with overclocked audio-sensors.", PartSlot.Head, PartRarity.Rare, RobotBrand.PyroCore, "head_mohawk.obj", 44, 9, 7, 4, 7, 0.07f, 4, 240, 115, 7);
-            AddPart("head_pharaoh", "Pharaoh Nemes", "Regal gold-crested sensor hood balancing guard & Overdrive.", PartSlot.Head, PartRarity.Rare, RobotBrand.VoltTech, "head_pharaoh.obj", 52, 8, 6, 8, 8, 0.07f, 6, 280, 125, 8);
-            AddPart("head_gladiator", "Arena Gladiator", "Plumed bronze championship helm built for fierce exchanges.", PartSlot.Head, PartRarity.Epic, RobotBrand.PyroCore, "head_gladiator.obj", 62, 10, 7, 8, 9, 0.09f, 5, 350, 140, 9);
-            AddPart("head_samurai", "Ronin Crest", "Aerodynamic battle helm with rapid reflex sensors.", PartSlot.Head, PartRarity.Epic, RobotBrand.MantisLabs, "head_samurai.obj", 48, 7, 11, 5, 8, 0.09f, 5, 340, 135, 9);
-            AddPart("head_valkyrie", "Valkyrie Wing", "Winged aero-stabilizer head for lightning slips.", PartSlot.Head, PartRarity.Epic, RobotBrand.MantisLabs, "head_valkyrie.obj", 50, 8, 12, 6, 9, 0.08f, 5, 380, 145, 9);
-            AddPart("head_tesla", "Tesla Dome", "Arc-capacitor crown accelerating Overdrive charge.", PartSlot.Head, PartRarity.Epic, RobotBrand.VoltTech, "head_tesla.obj", 54, 8, 6, 6, 9, 0.07f, 11, 410, 150, 10);
-            AddPart("head_arachnid", "Arachnid Quad", "Four-lens predatory scanner locking weak points.", PartSlot.Head, PartRarity.Epic, RobotBrand.PyroCore, "head_arachnid.obj", 58, 11, 7, 7, 9, 0.11f, 6, 470, 165, 11);
-            AddPart("head_overlord", "Dreadnought Helm", "Massive armored siege helm with heavy brow plating.", PartSlot.Head, PartRarity.Legendary, RobotBrand.TitanForge, "head_overlord.obj", 88, 12, 4, 13, 10, 0.06f, 6, 640, 185, 13);
-            AddPart("head_apex", "Apex Crown", "Championship-grade command head with top sensors.", PartSlot.Head, PartRarity.Legendary, RobotBrand.ApexCorp, "head_apex.obj", 78, 13, 10, 10, 12, 0.12f, 9, 720, 195, 14);
-
-            // 14 TORSOS
-            AddPart("torso_scrap", "Barrel Chassis", "Welded steel drum torso for balanced rookie brawls.", PartSlot.Torso, PartRarity.Common, RobotBrand.Scrapworks, "torso_scrap.obj", 85, 5, 3, 8, 12, 0.01f, 2, 0, 80, 5);
-            AddPart("torso_ribcage", "Piston Ribcage", "Open-frame pneumatic torso with lightweight ribs.", PartSlot.Torso, PartRarity.Common, RobotBrand.Scrapworks, "torso_ribcage.obj", 80, 7, 6, 6, 15, 0.03f, 3, 130, 85, 5);
-            AddPart("torso_v8engine", "V8 Supercharger", "Roaring twin-bank V8 engine block pumping raw punch torque.", PartSlot.Torso, PartRarity.Rare, RobotBrand.Scrapworks, "torso_v8engine.obj", 118, 12, 6, 9, 19, 0.04f, 5, 220, 110, 7);
-            AddPart("torso_aero", "Aero Frame", "Sleek V-tapered frame built for dodging and speed.", PartSlot.Torso, PartRarity.Rare, RobotBrand.MantisLabs, "torso_aero.obj", 95, 7, 11, 7, 16, 0.03f, 4, 210, 105, 7);
-            AddPart("torso_dozer", "Bulldozer Hull", "Broad street-sweeper chest plate with ramming bumper.", PartSlot.Torso, PartRarity.Rare, RobotBrand.TitanForge, "torso_dozer.obj", 132, 9, 1, 13, 13, 0.02f, 3, 230, 110, 7);
-            AddPart("torso_anvil", "Anvil Plate", "Ultra-dense frontal plating that shrugs off hooks.", PartSlot.Torso, PartRarity.Rare, RobotBrand.TitanForge, "torso_anvil.obj", 145, 6, -2, 16, 12, 0.01f, 3, 260, 115, 7);
-            AddPart("torso_turbine", "Twin-Jet Chest", "Dual intake turbines feeding stamina & rush speed.", PartSlot.Torso, PartRarity.Rare, RobotBrand.VoltTech, "torso_turbine.obj", 110, 9, 10, 8, 20, 0.04f, 7, 290, 125, 8);
-            AddPart("torso_mantis", "Mantis Shell", "Lightweight kinetic frame tuned for counter combos.", PartSlot.Torso, PartRarity.Epic, RobotBrand.MantisLabs, "torso_mantis.obj", 115, 11, 13, 9, 18, 0.05f, 5, 420, 145, 10);
-            AddPart("torso_cyber_monk", "Halo Monk Shell", "Gyro-balanced collar chassis harmonizing dodge and Overdrive.", PartSlot.Torso, PartRarity.Epic, RobotBrand.MantisLabs, "torso_cyber_monk.obj", 130, 11, 12, 11, 22, 0.06f, 9, 450, 150, 10);
-            AddPart("torso_shogun", "Shogun Lamellar", "Layered cyber-samurai chest armor with balanced poise.", PartSlot.Torso, PartRarity.Epic, RobotBrand.VoltTech, "torso_shogun.obj", 138, 12, 9, 13, 18, 0.05f, 7, 460, 150, 10);
-            AddPart("torso_furnace", "Furnace Boiler", "Pressurized steam core torso with high stamina output.", PartSlot.Torso, PartRarity.Epic, RobotBrand.PyroCore, "torso_furnace.obj", 155, 13, 4, 15, 24, 0.03f, 6, 510, 160, 11);
-            AddPart("torso_vault", "Bank Vault Door", "Impervious fortress bulkhead with massive armor HP.", PartSlot.Torso, PartRarity.Legendary, RobotBrand.TitanForge, "torso_vault.obj", 215, 10, -3, 24, 16, 0.02f, 5, 700, 195, 14);
-            AddPart("torso_exo", "Quantum Exo", "High-energy field chassis boosting power & agility.", PartSlot.Torso, PartRarity.Legendary, RobotBrand.ApexCorp, "torso_exo.obj", 168, 17, 14, 15, 24, 0.07f, 10, 760, 205, 14);
-            AddPart("torso_titan", "Titan Aegis", "Legend-tier reinforced championship armor.", PartSlot.Torso, PartRarity.Legendary, RobotBrand.ApexCorp, "torso_titan.obj", 195, 16, 8, 20, 22, 0.05f, 8, 840, 215, 15);
-
-            // 14 LEFT ARMS & 14 RIGHT ARMS (28 Items)
-            void AddArmPair(string slug, string baseName, string desc, PartRarity rarity, RobotBrand brand, string objFile,
+            void AddArmPair(string slug, string baseName, string desc, PartRarity rarity, RobotBrand brand,
                 float hp, float atkL, float atkR, float spd, float def, float stm, float crit, float od, int cost, int upScrap, int upShards)
             {
-                AddPart("larm_" + slug, baseName + " Left", desc, PartSlot.LeftArm, rarity, brand, objFile,
+                AddPart("larm_" + slug, baseName + " L", desc, PartSlot.LeftArm, rarity, brand, "larm_" + slug + ".obj",
                     hp, atkL, spd, def, stm, crit, od, cost, upScrap, upShards);
-                AddPart("rarm_" + slug, baseName + " Right", desc, PartSlot.RightArm, rarity, brand, objFile,
+                AddPart("rarm_" + slug, baseName + " R", desc, PartSlot.RightArm, rarity, brand, "rarm_" + slug + ".obj",
                     hp, atkR, spd, def, stm, crit + 0.01f, od, cost == 0 ? 0 : cost + 10, upScrap, upShards);
             }
 
-            AddArmPair("riveted", "Riveted", "Standard steel-knuckle boxing glove.", PartRarity.Common, RobotBrand.Scrapworks, "glove_riveted.obj", 18, 10, 12, 5, 3, 6, 0.02f, 2, 0, 75, 4);
-            AddArmPair("wreckball", "Wrecking Ball", "Heavy iron sphere fist with raw crushing momentum.", PartRarity.Common, RobotBrand.Scrapworks, "glove_wreckball.obj", 24, 14, 16, 1, 4, 5, 0.03f, 2, 120, 80, 5);
-            AddArmPair("buzzguard", "Buzzguard", "Circular armored cuff built for tight parries.", PartRarity.Common, RobotBrand.TitanForge, "glove_buzzguard.obj", 25, 13, 15, 4, 6, 6, 0.03f, 3, 145, 85, 5);
-            AddArmPair("knuckleduster", "Brass Duster", "Quad-ring street brawler fist engineered for heavy counter crits.", PartRarity.Rare, RobotBrand.Scrapworks, "glove_knuckleduster.obj", 24, 16, 18, 6, 4, 7, 0.07f, 4, 175, 95, 6);
-            AddArmPair("shock", "Volt Shock", "Electrified knuckle coil that builds Overdrive.", PartRarity.Rare, RobotBrand.VoltTech, "glove_shock.obj", 22, 15, 17, 7, 3, 7, 0.05f, 7, 180, 100, 6);
-            AddArmPair("piledriver", "Piledriver", "Heavy hydraulic ram fist for shattering guards.", PartRarity.Rare, RobotBrand.TitanForge, "glove_piledriver.obj", 30, 19, 22, 1, 6, 5, 0.03f, 3, 240, 115, 7);
-            AddArmPair("jackhammer", "Jackhammer", "Pneumatic piston fist delivering rapid recoil strikes.", PartRarity.Rare, RobotBrand.PyroCore, "glove_jackhammer.obj", 28, 20, 22, 5, 5, 7, 0.05f, 4, 275, 120, 8);
-            AddArmPair("drill", "Auger Drill", "Rotary piercing cone gauntlet tearing straight through blocks.", PartRarity.Epic, RobotBrand.PyroCore, "glove_drill.obj", 29, 24, 26, 6, 4, 8, 0.08f, 6, 360, 135, 9);
-            AddArmPair("mantis", "Mantis Blade", "Razor-fast light fist for lightning jab combos.", PartRarity.Epic, RobotBrand.MantisLabs, "glove_mantis.obj", 24, 17, 19, 13, 3, 9, 0.08f, 5, 370, 140, 9);
-            AddArmPair("shield", "Riot Buckler", "Armored forearm buckler maximizing guard defense.", PartRarity.Epic, RobotBrand.TitanForge, "glove_shield.obj", 38, 18, 20, 4, 12, 7, 0.04f, 4, 410, 145, 10);
-            AddArmPair("magma", "Magma Piston", "Superheated exhaust fist with explosive impact.", PartRarity.Epic, RobotBrand.PyroCore, "glove_magma.obj", 32, 24, 27, 5, 5, 8, 0.07f, 6, 460, 155, 11);
-            AddArmPair("plasmaclaw", "Plasma Claw", "Triple plasma-knuckle gauntlet with lethal crits.", PartRarity.Epic, RobotBrand.VoltTech, "glove_plasmaclaw.obj", 28, 23, 25, 10, 4, 9, 0.11f, 8, 520, 165, 11);
-            AddArmPair("gravity", "Gravity Orb", "Magnetic singularity fist pulling targets off-balance.", PartRarity.Legendary, RobotBrand.ApexCorp, "glove_gravity.obj", 38, 28, 30, 10, 7, 10, 0.10f, 10, 690, 190, 13);
-            AddArmPair("titan", "Titan Mega", "Supreme championship power gauntlet.", PartRarity.Legendary, RobotBrand.ApexCorp, "glove_titan.obj", 42, 30, 33, 9, 8, 10, 0.10f, 8, 760, 200, 14);
+            // 15 HEADS (Seri A-01 .. A-15)
+            AddPart("head_a01", "A-01 Dual-Optic Hood", "Starter wasteland boxing dome with twin glowing amber optics.", PartSlot.Head, PartRarity.Common, RobotBrand.Scrapworks, "head_a01.obj", 32, 4, 4, 4, 6, 0.03f, 2, 0, 70, 4);
+            AddPart("head_a02", "A-02 Ironbrawl Visor", "Slatted amber lens sensor helm off the Mk-IV pit rig.", PartSlot.Head, PartRarity.Common, RobotBrand.Scrapworks, "head_a02.obj", 38, 5, 4, 5, 6, 0.05f, 3, 110, 75, 4);
+            AddPart("head_a03", "A-03 Bastion Brow", "Heavy armored hood built to shrug off overhead hooks.", PartSlot.Head, PartRarity.Common, RobotBrand.TitanForge, "head_a03.obj", 44, 4, 3, 7, 5, 0.03f, 2, 130, 80, 5);
+            AddPart("head_a04", "A-04 Ironclad Crest", "Vertical-barred arena visor guarding the optic core.", PartSlot.Head, PartRarity.Rare, RobotBrand.TitanForge, "head_a04.obj", 52, 6, 4, 7, 7, 0.06f, 4, 170, 95, 6);
+            AddPart("head_a05", "A-05 Muffler Slit", "Wide-panoramic sensor slit tuned for agile dodging.", PartSlot.Head, PartRarity.Rare, RobotBrand.Scrapworks, "head_a05.obj", 44, 7, 8, 5, 8, 0.07f, 4, 195, 100, 6);
+            AddPart("head_a06", "A-06 Scavenger Hood", "Weathered industrial dome with side rangefinder comms.", PartSlot.Head, PartRarity.Rare, RobotBrand.PyroCore, "head_a06.obj", 48, 8, 6, 6, 7, 0.07f, 5, 230, 110, 7);
+            AddPart("head_a07", "A-07 Radiator Jaw", "Vented heavyjaw helmet dispersing combat servo heat.", PartSlot.Head, PartRarity.Rare, RobotBrand.PyroCore, "head_a07.obj", 58, 9, 4, 8, 9, 0.05f, 5, 270, 120, 8);
+            AddPart("head_a08", "A-08 Riveted Dome", "Riveted foundry helmet engineered for ruthless brawls.", PartSlot.Head, PartRarity.Epic, RobotBrand.TitanForge, "head_a08.obj", 64, 10, 6, 9, 9, 0.08f, 5, 330, 135, 9);
+            AddPart("head_a09", "A-09 Compressor Cowl", "Twin-optic recessed sensor pod with high Overdrive tuning.", PartSlot.Head, PartRarity.Epic, RobotBrand.VoltTech, "head_a09.obj", 56, 9, 8, 7, 10, 0.08f, 9, 360, 140, 9);
+            AddPart("head_a10", "A-10 Chisel-Jaw", "Signature forged steel chisel-jaw helm built for counters.", PartSlot.Head, PartRarity.Epic, RobotBrand.PyroCore, "head_a10.obj", 66, 12, 6, 9, 9, 0.09f, 6, 420, 150, 10);
+            AddPart("head_a11", "A-11 Coil Fin Helm", "Twin ear rangefinder fins feeding predictive strike logic.", PartSlot.Head, PartRarity.Epic, RobotBrand.VoltTech, "head_a11.obj", 60, 10, 10, 8, 10, 0.10f, 8, 460, 160, 10);
+            AddPart("head_a12", "A-12 Barrel Visor", "Cylindrical tanker helm with armored narrow optic slot.", PartSlot.Head, PartRarity.Epic, RobotBrand.Scrapworks, "head_a12.obj", 68, 9, 7, 10, 10, 0.07f, 6, 490, 165, 11);
+            AddPart("head_a13", "A-13 Steel Face-Cage", "Iconic slatted steel face-cage blocking fierce uppercuts.", PartSlot.Head, PartRarity.Epic, RobotBrand.MantisLabs, "head_a13.obj", 58, 10, 12, 9, 10, 0.11f, 7, 540, 175, 11);
+            AddPart("head_a14", "A-14 Jack-Brow", "Armored heavy war-rig head locking weak points at close range.", PartSlot.Head, PartRarity.Legendary, RobotBrand.TitanForge, "head_a14.obj", 86, 13, 5, 13, 11, 0.08f, 7, 650, 190, 13);
+            AddPart("head_a15", "A-15 Storm-Goggles", "Giant twin dust-goggle visor crowning the Thunderdome Warlord.", PartSlot.Head, PartRarity.Legendary, RobotBrand.ApexCorp, "head_a15.obj", 78, 14, 11, 10, 13, 0.12f, 10, 740, 200, 14);
 
-            // 14 LEGS
-            AddPart("legs_spring", "Spring Struts", "Bouncy coil legs for agile rookie footwork.", PartSlot.Legs, PartRarity.Common, RobotBrand.Scrapworks, "leg_spring.obj", 28, 2, 7, 4, 14, 0.01f, 2, 0, 70, 4);
-            AddPart("legs_wheels", "Roller Skates", "Motorized wheel boots for quick lateral slips.", PartSlot.Legs, PartRarity.Common, RobotBrand.Scrapworks, "leg_wheels.obj", 30, 3, 11, 3, 16, 0.02f, 3, 115, 75, 5);
-            AddPart("legs_sumo", "Sumo Pillars", "Wide heavy stance legs nearly impossible to knock down.", PartSlot.Legs, PartRarity.Common, RobotBrand.TitanForge, "leg_sumo.obj", 52, 4, 1, 11, 12, 0.01f, 2, 140, 85, 5);
-            AddPart("legs_piston_hopper", "Piston Hoppers", "Recurved spring-hydraulic calves engineered for agile dashes.", PartSlot.Legs, PartRarity.Rare, RobotBrand.Scrapworks, "leg_piston_hopper.obj", 38, 5, 13, 5, 18, 0.03f, 4, 175, 95, 6);
-            AddPart("legs_hover", "Hover Thrusters", "Micro-thruster calves enabling rapid slips.", PartSlot.Legs, PartRarity.Rare, RobotBrand.VoltTech, "leg_hover.obj", 34, 3, 14, 4, 18, 0.02f, 5, 190, 95, 6);
-            AddPart("legs_tread", "Tread Stompers", "Wide armored tank boots anchoring heavy blows.", PartSlot.Legs, PartRarity.Rare, RobotBrand.TitanForge, "leg_tread.obj", 58, 5, 2, 12, 14, 0.01f, 2, 230, 110, 7);
-            AddPart("legs_reverse", "Raptor Reverse", "Digitigrade mech joints built for explosive lunges.", PartSlot.Legs, PartRarity.Rare, RobotBrand.MantisLabs, "leg_reverse.obj", 38, 6, 15, 4, 19, 0.04f, 4, 270, 120, 7);
-            AddPart("legs_centurion", "Centurion Greaves", "Segmented gladiator leg plates balancing mobility and armor.", PartSlot.Legs, PartRarity.Epic, RobotBrand.TitanForge, "leg_centurion.obj", 62, 7, 9, 13, 21, 0.04f, 5, 340, 135, 9);
-            AddPart("legs_strider", "Aero Striders", "Precision servo legs for lightning-fast evasion.", PartSlot.Legs, PartRarity.Epic, RobotBrand.MantisLabs, "leg_strider.obj", 44, 4, 18, 6, 22, 0.04f, 5, 360, 135, 9);
-            AddPart("legs_hakama", "Shogun Hakama", "Armored cyber-skirts concealing reinforced knee servos.", PartSlot.Legs, PartRarity.Epic, RobotBrand.VoltTech, "leg_hakama.obj", 56, 7, 11, 11, 20, 0.04f, 6, 410, 145, 9);
-            AddPart("legs_hydraulic", "Hydraulic Pistons", "Pressurized pistons adding drive to every punch.", PartSlot.Legs, PartRarity.Epic, RobotBrand.PyroCore, "leg_hydraulic.obj", 64, 9, 8, 12, 20, 0.03f, 4, 450, 150, 10);
-            AddPart("legs_jetboot", "Rocket Jetboots", "Rear-mounted rocket boosters driving ferocious hooks.", PartSlot.Legs, PartRarity.Epic, RobotBrand.PyroCore, "leg_jetboot.obj", 54, 10, 14, 8, 24, 0.05f, 6, 510, 160, 11);
-            AddPart("legs_quantum", "Quantum Struts", "Energy-stabilized combat legs with high Overdrive flow.", PartSlot.Legs, PartRarity.Legendary, RobotBrand.ApexCorp, "leg_quantum.obj", 68, 9, 17, 12, 28, 0.06f, 8, 650, 185, 13);
-            AddPart("legs_apex", "Apex Greaves", "Pro-circuit carbon-titanium combat legs.", PartSlot.Legs, PartRarity.Legendary, RobotBrand.ApexCorp, "leg_apex.obj", 78, 11, 15, 15, 26, 0.05f, 7, 720, 195, 14);
+            // 15 TORSOS (Seri A-01 .. A-15)
+            AddPart("torso_a01", "A-01 Valve-Wheel Hull", "Starter desert torso sporting the signature cast-iron chest wheel.", PartSlot.Torso, PartRarity.Common, RobotBrand.Scrapworks, "torso_a01.obj", 88, 6, 4, 8, 12, 0.02f, 2, 0, 80, 5);
+            AddPart("torso_a02", "A-02 Ironbrawl Chest", "Bolted twin-plate hull tuned for sturdy pocket trading.", PartSlot.Torso, PartRarity.Common, RobotBrand.Scrapworks, "torso_a02.obj", 98, 8, 4, 9, 14, 0.02f, 3, 135, 85, 5);
+            AddPart("torso_a03", "A-03 Bastion Roll-Cage", "Twin shoulder roll-bars guarding the upper collar from hooks.", PartSlot.Torso, PartRarity.Common, RobotBrand.TitanForge, "torso_a03.obj", 112, 7, 3, 12, 13, 0.02f, 3, 165, 95, 6);
+            AddPart("torso_a04", "A-04 Ironclad Glacis", "Sloped pit-gladiator pectoral armor with intake louvers.", PartSlot.Torso, PartRarity.Rare, RobotBrand.TitanForge, "torso_a04.obj", 128, 9, 3, 14, 14, 0.02f, 3, 210, 105, 7);
+            AddPart("torso_a05", "A-05 Muffler Frame", "Nimble welded chest hatch built for quick dash pivots.", PartSlot.Torso, PartRarity.Rare, RobotBrand.Scrapworks, "torso_a05.obj", 104, 9, 10, 8, 18, 0.04f, 5, 225, 110, 7);
+            AddPart("torso_a06", "A-06 Scrapper Chassis", "Exposed dual-core sternum armor with balanced heat vents.", PartSlot.Torso, PartRarity.Rare, RobotBrand.PyroCore, "torso_a06.obj", 118, 11, 7, 10, 18, 0.04f, 5, 260, 115, 7);
+            AddPart("torso_a07", "A-07 Radiator Grille", "Massive armored front radiator grille absorbing brutal counters.", PartSlot.Torso, PartRarity.Rare, RobotBrand.PyroCore, "torso_a07.obj", 142, 11, 4, 15, 19, 0.03f, 5, 310, 125, 8);
+            AddPart("torso_a08", "A-08 Riveted Carapace", "Twin-ribbed foundry carapace forged under high pressure.", PartSlot.Torso, PartRarity.Epic, RobotBrand.TitanForge, "torso_a08.obj", 148, 12, 6, 15, 18, 0.04f, 6, 390, 140, 9);
+            AddPart("torso_a09", "A-09 Compressor Hull", "Over-pressured circuit frame maximizing Overdrive & stamina.", PartSlot.Torso, PartRarity.Epic, RobotBrand.VoltTech, "torso_a09.obj", 126, 12, 11, 11, 22, 0.05f, 9, 430, 150, 10);
+            AddPart("torso_a10", "A-10 Unit-10 Carapace", "Stenciled heavy chest carapace balancing guard and torque.", PartSlot.Torso, PartRarity.Epic, RobotBrand.VoltTech, "torso_a10.obj", 150, 14, 7, 15, 20, 0.05f, 7, 470, 155, 10);
+            AddPart("torso_a11", "A-11 Brawler Bumper", "Sternum ram bumper torso designed for relentless infighting.", PartSlot.Torso, PartRarity.Epic, RobotBrand.VoltTech, "torso_a11.obj", 156, 15, 8, 15, 21, 0.05f, 8, 520, 165, 11);
+            AddPart("torso_a12", "A-12 Ribbed Oil-Drum", "Iconic reinforced 55-gallon oil-drum hull welded for war.", PartSlot.Torso, PartRarity.Epic, RobotBrand.PyroCore, "torso_a12.obj", 168, 14, 5, 17, 23, 0.04f, 7, 560, 170, 11);
+            AddPart("torso_a13", "A-13 Cage Endoskeleton", "Featherweight kinetic chest shell accelerating dodge timing.", PartSlot.Torso, PartRarity.Epic, RobotBrand.MantisLabs, "torso_a13.obj", 128, 13, 15, 10, 22, 0.07f, 8, 590, 175, 12);
+            AddPart("torso_a14", "A-14 Unit-14 Bulkhead", "Ultra-dense siege bulkhead smashing through lighter fighters.", PartSlot.Torso, PartRarity.Legendary, RobotBrand.TitanForge, "torso_a14.obj", 210, 16, 4, 22, 22, 0.04f, 7, 740, 200, 14);
+            AddPart("torso_a15", "A-15 Sovereign Core-Hull", "Championship apex chest rig uniting durability, speed & impact.", PartSlot.Torso, PartRarity.Legendary, RobotBrand.ApexCorp, "torso_a15.obj", 192, 18, 12, 19, 25, 0.07f, 11, 840, 215, 15);
 
-            // 14 POWER CORES
-            AddPart("core_battery", "Lead Cell", "Basic backup battery pack.", PartSlot.Core, PartRarity.Common, RobotBrand.Scrapworks, "core_battery.obj", 16, 2, 2, 2, 16, 0.01f, 5, 0, 65, 4);
-            AddPart("core_v8pipes", "V8 Exhaust Pack", "Dual roaring exhaust stacks pumping stamina.", PartSlot.Core, PartRarity.Common, RobotBrand.Scrapworks, "core_v8pipes.obj", 20, 5, 3, 2, 22, 0.02f, 6, 115, 75, 5);
-            AddPart("core_drumbattery", "Drum Reactor", "Cylindrical industrial barrel battery with steady surge.", PartSlot.Core, PartRarity.Rare, RobotBrand.TitanForge, "core_drumbattery.obj", 30, 5, 4, 7, 23, 0.02f, 8, 165, 90, 6);
-            AddPart("core_volt", "Twin Volt Coils", "Dual capacitor cylinders that rapidly charge specials.", PartSlot.Core, PartRarity.Rare, RobotBrand.VoltTech, "core_volt.obj", 22, 4, 5, 3, 20, 0.03f, 12, 170, 95, 6);
-            AddPart("core_flywheel", "Kinetic Flywheel", "Spinning gyro core converting blocks into energy.", PartSlot.Core, PartRarity.Rare, RobotBrand.TitanForge, "core_flywheel.obj", 34, 6, 4, 8, 22, 0.02f, 9, 220, 105, 7);
-            AddPart("core_jetpack", "Twin Thruster", "Dual-nozzle boost pack amplifying lunge speed.", PartSlot.Core, PartRarity.Rare, RobotBrand.MantisLabs, "core_jetpack.obj", 24, 6, 12, 3, 24, 0.04f, 9, 260, 115, 7);
-            AddPart("core_nitro_tanks", "Twin Nitro Tanks", "Pressurized boost canisters feeding explosive dash speed.", PartSlot.Core, PartRarity.Epic, RobotBrand.PyroCore, "core_nitro_tanks.obj", 32, 10, 11, 5, 29, 0.05f, 12, 320, 125, 8);
-            AddPart("core_teslatower", "Tesla Arc Tower", "High-voltage spire supercharging Special Attacks.", PartSlot.Core, PartRarity.Epic, RobotBrand.VoltTech, "core_teslatower.obj", 28, 7, 6, 4, 24, 0.05f, 17, 340, 130, 9);
-            AddPart("core_plasma", "Plasma Heart", "High-output reactor boosting stamina and crit.", PartSlot.Core, PartRarity.Epic, RobotBrand.PyroCore, "core_plasma.obj", 35, 8, 7, 5, 28, 0.06f, 14, 370, 135, 9);
-            AddPart("core_pods", "Shoulder Pods", "Twin heavy ordnance packs increasing raw punch power.", PartSlot.Core, PartRarity.Epic, RobotBrand.TitanForge, "core_pods.obj", 44, 13, 3, 9, 22, 0.05f, 10, 420, 145, 10);
-            AddPart("core_fusion", "Fusion Stack", "Twin exhaust thermal engine for relentless combos.", PartSlot.Core, PartRarity.Epic, RobotBrand.PyroCore, "core_fusion.obj", 45, 11, 6, 8, 32, 0.05f, 15, 460, 155, 11);
-            AddPart("core_halo", "Halo Ring Core", "Orbital gyro ring radiating constant defensive energy.", PartSlot.Core, PartRarity.Legendary, RobotBrand.MantisLabs, "core_halo.obj", 48, 9, 14, 10, 32, 0.08f, 16, 620, 180, 12);
-            AddPart("core_quantum", "Quantum Wings", "Winged apex reactor maximizing Overdrive and speed.", PartSlot.Core, PartRarity.Legendary, RobotBrand.ApexCorp, "core_quantum.obj", 55, 12, 12, 10, 38, 0.08f, 20, 720, 195, 14);
-            AddPart("core_angelwings", "Seraphim Wings", "Iconic championship wing-array with peak balanced power.", PartSlot.Core, PartRarity.Legendary, RobotBrand.ApexCorp, "core_angelwings.obj", 62, 15, 14, 12, 40, 0.09f, 22, 850, 215, 15);
+            // 15 LEFT ARMS & 15 RIGHT ARMS (30 Items)
+            AddArmPair("a01", "A-01 Strapped Glove", "Hydraulic leather-strapped boxing gauntlet.", PartRarity.Common, RobotBrand.Scrapworks, 20, 11, 13, 5, 3, 6, 0.02f, 2, 0, 75, 4);
+            AddArmPair("a02", "A-02 Bolted Ironbrawl", "Heavy bolted steel forearm gauntlet with knuckle plate.", PartRarity.Common, RobotBrand.Scrapworks, 24, 14, 16, 4, 4, 6, 0.03f, 3, 120, 80, 5);
+            AddArmPair("a03", "A-03 Bastion Ram-Cuff", "Squared cage forearm bracer tuned for tight guard.", PartRarity.Common, RobotBrand.TitanForge, 26, 13, 15, 4, 6, 6, 0.03f, 3, 145, 85, 5);
+            AddArmPair("a04", "A-04 Ironclad Fist", "Recessed actuator fist built for clean counter-crosses.", PartRarity.Rare, RobotBrand.TitanForge, 27, 16, 18, 5, 6, 7, 0.05f, 4, 180, 95, 6);
+            AddArmPair("a05", "A-05 Muffler Striker", "Articulated finger-plated street brawler glove.", PartRarity.Rare, RobotBrand.Scrapworks, 24, 16, 18, 8, 4, 8, 0.06f, 5, 200, 100, 6);
+            AddArmPair("a06", "A-06 Tow-Hook Arm", "Asymmetric forged steel crane tow-hook paired with heavy bracer.", PartRarity.Rare, RobotBrand.PyroCore, 28, 17, 23, 5, 5, 7, 0.08f, 5, 245, 115, 7);
+            AddArmPair("a07", "A-07 Radiator Fist", "Twin-vented piston forearm delivering heavy concussive punches.", PartRarity.Rare, RobotBrand.PyroCore, 30, 19, 21, 5, 6, 8, 0.05f, 5, 280, 120, 8);
+            AddArmPair("a08", "A-08 Riveted Knuckle", "Padded dorsal knuckle cuff protecting wrists during blocks.", PartRarity.Epic, RobotBrand.TitanForge, 33, 21, 23, 6, 8, 8, 0.06f, 5, 350, 135, 9);
+            AddArmPair("a09", "A-09 Pressure Puncher", "Pneumatic accumulator gauntlet charging rapid Overdrive.", PartRarity.Epic, RobotBrand.VoltTech, 28, 20, 22, 8, 5, 9, 0.07f, 9, 390, 145, 9);
+            AddArmPair("a10", "A-10 Rotary Chisel", "Drum-hinged gauntlet built for devastating hooks.", PartRarity.Epic, RobotBrand.VoltTech, 32, 23, 25, 7, 6, 8, 0.08f, 6, 440, 150, 10);
+            AddArmPair("a11", "A-11 Coil Knuckle", "Spring-assisted brawler fist multiplying uppercut snap.", PartRarity.Epic, RobotBrand.VoltTech, 31, 23, 25, 9, 6, 9, 0.08f, 7, 480, 160, 10);
+            AddArmPair("a12", "A-12 Oil-Drum Crusher", "Tri-pad welded knuckle block with reinforced cuff.", PartRarity.Epic, RobotBrand.PyroCore, 35, 24, 26, 5, 8, 9, 0.07f, 6, 520, 165, 11);
+            AddArmPair("a13", "A-13 Buckler Bracer", "Dual-shield forearm bracer maximizing speed and parries.", PartRarity.Epic, RobotBrand.MantisLabs, 32, 20, 22, 12, 9, 10, 0.10f, 7, 560, 175, 11);
+            AddArmPair("a14", "A-14 Hydraulic Jack-Fist", "Colossal hydraulic jack-piston gauntlet shattering guards.", PartRarity.Legendary, RobotBrand.TitanForge, 40, 28, 31, 6, 9, 10, 0.09f, 8, 690, 195, 13);
+            AddArmPair("a15", "A-15 Storm-Gauntlet", "Apex Thunderdome war-gauntlet uniting velocity and knockout force.", PartRarity.Legendary, RobotBrand.ApexCorp, 42, 30, 33, 11, 8, 11, 0.11f, 10, 770, 205, 14);
+
+            // 15 LEGS (Seri A-01 .. A-15)
+            AddPart("legs_a01", "A-01 Riveted Greaves", "Starter heavy hydraulic shin plates with wide steel boots.", PartSlot.Legs, PartRarity.Common, RobotBrand.Scrapworks, "legs_a01.obj", 32, 3, 6, 5, 14, 0.02f, 2, 0, 70, 4);
+            AddPart("legs_a02", "A-02 Ironbrawl Pistons", "Twin-strut knee joints stabilizing heavy hook pivots.", PartSlot.Legs, PartRarity.Common, RobotBrand.Scrapworks, "legs_a02.obj", 38, 4, 6, 6, 15, 0.02f, 3, 115, 75, 5);
+            AddPart("legs_a03", "A-03 Bastion Pillars", "Wide stance armored boots built for anchor defense.", PartSlot.Legs, PartRarity.Common, RobotBrand.TitanForge, "legs_a03.obj", 46, 4, 4, 9, 14, 0.01f, 2, 140, 85, 5);
+            AddPart("legs_a04", "A-04 Ironclad Struts", "Achilles-actuator legs driving crisp forward step-ins.", PartSlot.Legs, PartRarity.Rare, RobotBrand.TitanForge, "legs_a04.obj", 52, 5, 7, 10, 17, 0.03f, 4, 185, 95, 6);
+            AddPart("legs_a05", "A-05 Muffler Dashers", "Light alloy knee struts accelerating lateral slips.", PartSlot.Legs, PartRarity.Rare, RobotBrand.Scrapworks, "legs_a05.obj", 40, 5, 13, 5, 19, 0.04f, 4, 205, 100, 6);
+            AddPart("legs_a06", "A-06 Scrapper Shins", "Heavy welded shin bumpers built for yard endurance.", PartSlot.Legs, PartRarity.Rare, RobotBrand.PyroCore, "legs_a06.obj", 50, 6, 8, 9, 18, 0.03f, 4, 240, 110, 7);
+            AddPart("legs_a07", "A-07 Radiator Ankles", "Dual-damper hydraulic legs absorbing ring shockwaves.", PartSlot.Legs, PartRarity.Rare, RobotBrand.PyroCore, "legs_a07.obj", 58, 7, 6, 11, 18, 0.03f, 4, 280, 120, 7);
+            AddPart("legs_a08", "A-08 Riveted Anchors", "Broad heavy boots maximizing guard balance under pressure.", PartSlot.Legs, PartRarity.Epic, RobotBrand.TitanForge, "legs_a08.obj", 62, 7, 8, 12, 20, 0.04f, 5, 350, 135, 9);
+            AddPart("legs_a09", "A-09 Strider Servos", "High-torque thighs engineered for rapid ring circling.", PartSlot.Legs, PartRarity.Epic, RobotBrand.VoltTech, "legs_a09.obj", 52, 7, 14, 8, 22, 0.05f, 7, 390, 145, 9);
+            AddPart("legs_a10", "A-10 Drum-Knee Legs", "Rotary knee-drum legs anchoring fierce counter uppercuts.", PartSlot.Legs, PartRarity.Epic, RobotBrand.TitanForge, "legs_a10.obj", 64, 9, 9, 13, 21, 0.04f, 5, 440, 150, 10);
+            AddPart("legs_a11", "A-11 Coil-Spring Legs", "Signature external coil-suspension struts multiplying dash drive.", PartSlot.Legs, PartRarity.Epic, RobotBrand.VoltTech, "legs_a11.obj", 60, 10, 13, 11, 24, 0.05f, 7, 490, 160, 10);
+            AddPart("legs_a12", "A-12 Damper Boots", "Pressurized damper shins resisting wall-slam stuns.", PartSlot.Legs, PartRarity.Epic, RobotBrand.PyroCore, "legs_a12.obj", 68, 9, 9, 14, 22, 0.04f, 5, 530, 165, 11);
+            AddPart("legs_a13", "A-13 Cage Runners", "Slim lightweight pursuit legs with blazing dash recovery.", PartSlot.Legs, PartRarity.Epic, RobotBrand.MantisLabs, "legs_a13.obj", 48, 8, 18, 7, 25, 0.06f, 6, 570, 170, 11);
+            AddPart("legs_a14", "A-14 Hydraulic Stompers", "Reinforced war-rig greaves adding devastating mass behind hooks.", PartSlot.Legs, PartRarity.Legendary, RobotBrand.TitanForge, "legs_a14.obj", 76, 12, 9, 16, 25, 0.05f, 6, 680, 190, 13);
+            AddPart("legs_a15", "A-15 Storm Striders", "Apex championship titanium greaves tuning agility & power.", PartSlot.Legs, PartRarity.Legendary, RobotBrand.ApexCorp, "legs_a15.obj", 78, 12, 16, 15, 28, 0.06f, 8, 760, 200, 14);
+
+            // 15 POWER CORES / DORSAL PACKS (Seri A-01 .. A-15)
+            AddPart("core_a01", "A-01 Dual Stacks", "Starter twin exhaust pipes and rear junction battery.", PartSlot.Core, PartRarity.Common, RobotBrand.Scrapworks, "core_a01.obj", 18, 3, 2, 3, 16, 0.01f, 5, 0, 65, 4);
+            AddPart("core_a02", "A-02 Chrome Exhausts", "Heat-stained dual diesel pipes with dorsal engine housing.", PartSlot.Core, PartRarity.Common, RobotBrand.Scrapworks, "core_a02.obj", 24, 5, 3, 4, 20, 0.02f, 6, 115, 75, 5);
+            AddPart("core_a03", "A-03 Bastion Reactor", "Caged rear heat-sink pack feeding steady guard endurance.", PartSlot.Core, PartRarity.Rare, RobotBrand.TitanForge, "core_a03.obj", 30, 5, 4, 7, 22, 0.02f, 7, 165, 90, 6);
+            AddPart("core_a04", "A-04 Dorsal Fin Pack", "Slotted heat-dissipation fins steadying stamina regeneration.", PartSlot.Core, PartRarity.Rare, RobotBrand.TitanForge, "core_a04.obj", 32, 6, 5, 7, 23, 0.03f, 8, 195, 95, 6);
+            AddPart("core_a05", "A-05 Finned Muffler", "Dual back heat-sink array accelerating sprint burst.", PartSlot.Core, PartRarity.Rare, RobotBrand.Scrapworks, "core_a05.obj", 26, 6, 10, 4, 24, 0.04f, 8, 225, 105, 7);
+            AddPart("core_a06", "A-06 Dual Canisters", "Twin rugged exhaust canisters for prolonged alley bouts.", PartSlot.Core, PartRarity.Rare, RobotBrand.PyroCore, "core_a06.obj", 30, 8, 7, 5, 25, 0.04f, 9, 260, 115, 7);
+            AddPart("core_a07", "A-07 Coolant Tanks", "Twin pressurized coolant tanks supercharging heavy blows.", PartSlot.Core, PartRarity.Epic, RobotBrand.PyroCore, "core_a07.obj", 36, 10, 6, 7, 28, 0.04f, 11, 320, 125, 8);
+            AddPart("core_a08", "A-08 Spine Carapace", "Armored spinal exhaust shell shielding flank strikes.", PartSlot.Core, PartRarity.Epic, RobotBrand.TitanForge, "core_a08.obj", 42, 9, 6, 10, 26, 0.04f, 10, 360, 135, 9);
+            AddPart("core_a09", "A-09 Twin Compressor", "Signature dual-cylinder compressor with analog pressure gauges.", PartSlot.Core, PartRarity.Epic, RobotBrand.VoltTech, "core_a09.obj", 36, 9, 9, 6, 30, 0.06f, 16, 420, 145, 10);
+            AddPart("core_a10", "A-10 Unit-10 Reactor", "Shielded industrial reactor feeding relentless combinations.", PartSlot.Core, PartRarity.Epic, RobotBrand.VoltTech, "core_a10.obj", 40, 11, 8, 8, 29, 0.06f, 14, 460, 155, 10);
+            AddPart("core_a11", "A-11 Rear Twin-Cooler", "Oversized thermal core array venting superheated overdrive.", PartSlot.Core, PartRarity.Epic, RobotBrand.PyroCore, "core_a11.obj", 44, 12, 8, 8, 32, 0.05f, 14, 510, 165, 11);
+            AddPart("core_a12", "A-12 Tanker Powerpack", "Vented heavy powerpack mounted cleanly to drum hulls.", PartSlot.Core, PartRarity.Epic, RobotBrand.PyroCore, "core_a12.obj", 46, 11, 7, 10, 31, 0.05f, 13, 550, 170, 11);
+            AddPart("core_a13", "A-13 Kinetic Vents", "Featherweight twin dorsal vents maximizing evade recovery.", PartSlot.Core, PartRarity.Legendary, RobotBrand.MantisLabs, "core_a13.obj", 44, 10, 15, 9, 34, 0.08f, 15, 630, 185, 12);
+            AddPart("core_a14", "A-14 Siege Generator", "High-output war-rig pack amplifying guard breaks & hooks.", PartSlot.Core, PartRarity.Legendary, RobotBrand.TitanForge, "core_a14.obj", 56, 14, 8, 12, 36, 0.07f, 17, 730, 200, 14);
+            AddPart("core_a15", "A-15 Sovereign Core", "Supreme Thunderdome dorsal reactor with peak energy throughput.", PartSlot.Core, PartRarity.Legendary, RobotBrand.ApexCorp, "core_a15.obj", 62, 15, 13, 12, 40, 0.09f, 21, 850, 215, 15);
 
             return list;
         }
@@ -688,8 +707,7 @@ namespace IronKnuckle.Editor
         private static List<RobotPresetData> CreateAllPresets()
         {
             var list = new List<RobotPresetData>();
-            void AddPreset(string id, string name, string tagline, string arch, int cost, bool starter, string skel,
-                string h, string t, string la, string ra, string l, string c, string col)
+            void AddPreset(string id, string name, string tagline, string arch, int cost, bool starter, string slug, string col)
             {
                 var p = CreateOrLoadSO<RobotPresetData>($"{DataRoot}/Presets/{id}.asset");
                 p.id = id;
@@ -698,34 +716,33 @@ namespace IronKnuckle.Editor
                 p.archetype = arch;
                 p.buyCostScrap = cost;
                 p.isStarter = starter;
-                p.skeletonId = skel;
-                p.headPartId = h;
-                p.torsoPartId = t;
-                p.leftArmPartId = la;
-                p.rightArmPartId = ra;
-                p.legsPartId = l;
-                p.corePartId = c;
+                p.skeletonId = "skel_" + slug;
+                p.headPartId = "head_" + slug;
+                p.torsoPartId = "torso_" + slug;
+                p.leftArmPartId = "larm_" + slug;
+                p.rightArmPartId = "rarm_" + slug;
+                p.legsPartId = "legs_" + slug;
+                p.corePartId = "core_" + slug;
                 p.defaultColorSchemeId = col;
                 EditorUtility.SetDirty(p);
                 list.Add(p);
             }
 
-            AddPreset("preset_rusty_jab", "Rusty Jab", "Scrapworks starter underdog (3pc+ Scrapworks Set).", "All-Rounder", 0, true,
-                "skel_brawler", "head_classic", "torso_scrap", "larm_riveted", "rarm_riveted", "legs_spring", "core_battery", "color_cobalt");
-            AddPreset("preset_road_hog", "Road Hog V8", "Street-roaring V8 engine chassis with brass knuckles.", "Brawler", 480, false,
-                "skel_scrap_exo", "head_mohawk", "torso_v8engine", "larm_knuckleduster", "rarm_knuckleduster", "legs_piston_hopper", "core_v8pipes", "color_sunset");
-            AddPreset("preset_volt_runner", "Volt Runner", "Full Volt-Tech circuit runner with shock knuckles.", "Speed / Overdrive", 620, false,
-                "skel_volt_runner", "head_cyclops", "torso_turbine", "larm_shock", "rarm_shock", "legs_hover", "core_volt", "color_neon_cyan");
-            AddPreset("preset_iron_anvil", "Iron Anvil", "TitanForge siege fortress built to shatter guards.", "Heavy Tank", 850, false,
-                "skel_gorilla", "head_horned", "torso_anvil", "larm_piledriver", "rarm_piledriver", "legs_tread", "core_flywheel", "color_hazard");
-            AddPreset("preset_crimson_mantis", "Crimson Mantis", "Mantis Labs duelist with lethal counter crits.", "Counter Striker", 1350, false,
-                "skel_mantis", "head_samurai", "torso_mantis", "larm_mantis", "rarm_mantis", "legs_strider", "core_jetpack", "color_crimson");
-            AddPreset("preset_arena_centurion", "Gold Centurion", "Plumed arena veteran built for relentless pressure.", "Gladiator", 1600, false,
-                "skel_shogun", "head_gladiator", "torso_shogun", "larm_drill", "rarm_drill", "legs_centurion", "core_nitro_tanks", "color_pharaoh");
-            AddPreset("preset_magma_forge", "Magma Forge", "PyroCore thermal powerhouse with endless stamina.", "Power Slugger", 1950, false,
-                "skel_furnace", "head_arachnid", "torso_furnace", "larm_magma", "rarm_magma", "legs_hydraulic", "core_fusion", "color_magma");
-            AddPreset("preset_apex_titan", "Apex Seraph", "Ultimate Apex Corp champion with Seraphim Wings.", "Apex Champion", 3200, false,
-                "skel_apex_sovereign", "head_apex", "torso_titan", "larm_titan", "rarm_titan", "legs_apex", "core_angelwings", "color_gold");
+            AddPreset("preset_a01", "A-01 Wasteland Boxer", "Iconic valve-wheel brawler (Complete Seri A-01 rig).", "All-Rounder", 0, true, "a01", "color_wasteland_ochre");
+            AddPreset("preset_a02", "A-02 Ironbrawl Mk-IV", "Heavy chrome-exhaust desert bruiser.", "Brawler", 440, false, "a02", "color_cobalt");
+            AddPreset("preset_a03", "A-03 Bastion Mk-IV", "Roll-cage fortified sandy armored brawler.", "Sturdy Guard", 560, false, "a03", "color_hazard");
+            AddPreset("preset_a04", "A-04 Ironclad Arena", "Chain-belted slate-and-sienna pit gladiator.", "Arena Veteran", 720, false, "a04", "color_crimson");
+            AddPreset("preset_a05", "A-05 Muffler Brawler", "Light nimble street boxer with twin back fins.", "Speed Boxer", 820, false, "a05", "color_sunset");
+            AddPreset("preset_a06", "A-06 Kanca Hurdaci", "Asymmetric forged tow-hook scavenger mech.", "Hook Specialist", 960, false, "a06", "color_wasteland_ochre");
+            AddPreset("preset_a07", "A-07 Desert Radiator", "Twin coolant tank heavy thermal slugger.", "Heavy Slugger", 1180, false, "a07", "color_magma");
+            AddPreset("preset_a08", "A-08 Riveted Helmet", "Bolted heavy-dome wasteland pit contender.", "Bruiser", 1360, false, "a08", "color_cobalt");
+            AddPreset("preset_a09", "A-09 Compressor Rig", "Twin air-compressor high-Overdrive striker.", "Overdrive Striker", 1540, false, "a09", "color_neon_cyan");
+            AddPreset("preset_a10", "A-10 Chisel-Jaw", "Hardened steel-jaw knockout counter fighter.", "Counter Heavy", 1720, false, "a10", "color_pharaoh");
+            AddPreset("preset_a11", "A-11 Coil Suspension", "Exposed spring-suspension shock brawler.", "Shock Fighter", 1920, false, "a11", "color_emerald");
+            AddPreset("preset_a12", "A-12 Oil Drum", "Ribbed 55-gallon oil-drum tanker war rig.", "Heavy Tank", 2150, false, "a12", "color_sunset");
+            AddPreset("preset_a13", "A-13 Cage Mask", "Slatted face-cage agile counter specialist.", "Counter Striker", 2380, false, "a13", "color_phantom");
+            AddPreset("preset_a14", "A-14 Hydraulic Jack-Fist", "Rusted ochre siege powerhouse with jackhammer fists.", "Siege Colossus", 2850, false, "a14", "color_crimson");
+            AddPreset("preset_a15", "A-15 Storm-Eye Sovereign", "Supreme twin-goggle Thunderdome champion.", "Apex Champion", 3400, false, "a15", "color_gold");
 
             return list;
         }
@@ -802,7 +819,8 @@ namespace IronKnuckle.Editor
                 list.Add(c);
             }
 
-            AddColor("color_cobalt", "Wasteland Iron-Rust", new Color(0.56f, 0.32f, 0.20f), new Color(0.20f, 0.17f, 0.15f), new Color(0.96f, 0.52f, 0.14f), new Color(1.0f, 0.58f, 0.18f), 0);
+            AddColor("color_wasteland_ochre", "Seri-A Desert Ochre", new Color(0.68f, 0.38f, 0.16f), new Color(0.18f, 0.17f, 0.17f), new Color(0.86f, 0.68f, 0.34f), new Color(1.0f, 0.56f, 0.12f), 0);
+            AddColor("color_cobalt", "Wasteland Cobalt", new Color(0.24f, 0.42f, 0.62f), new Color(0.17f, 0.18f, 0.20f), new Color(0.92f, 0.60f, 0.18f), new Color(0.32f, 0.86f, 1.0f), 0);
             AddColor("color_crimson", "Blood & Rust", new Color(0.68f, 0.18f, 0.14f), new Color(0.18f, 0.14f, 0.13f), new Color(0.92f, 0.68f, 0.20f), new Color(1.0f, 0.32f, 0.16f), 0);
             AddColor("color_hazard", "Dozer Hazard Rust", new Color(0.84f, 0.58f, 0.14f), new Color(0.16f, 0.14f, 0.12f), new Color(0.92f, 0.26f, 0.12f), new Color(1.0f, 0.76f, 0.20f), 90);
             AddColor("color_neon_cyan", "Verdigris Oxide", new Color(0.24f, 0.58f, 0.52f), new Color(0.16f, 0.15f, 0.14f), new Color(0.92f, 0.44f, 0.16f), new Color(0.32f, 0.92f, 0.78f), 120);
@@ -812,7 +830,6 @@ namespace IronKnuckle.Editor
             AddColor("color_pharaoh", "Desert Brass-War", new Color(0.72f, 0.52f, 0.22f), new Color(0.18f, 0.14f, 0.12f), new Color(0.92f, 0.34f, 0.14f), new Color(1.0f, 0.82f, 0.32f), 200);
             AddColor("color_phantom", "Ash & Bone Warpaint", new Color(0.78f, 0.73f, 0.64f), new Color(0.22f, 0.19f, 0.17f), new Color(0.88f, 0.32f, 0.14f), new Color(1.0f, 0.65f, 0.25f), 220);
             AddColor("color_violet", "Oil-Slick Bruiser", new Color(0.38f, 0.24f, 0.34f), new Color(0.14f, 0.12f, 0.13f), new Color(0.94f, 0.54f, 0.18f), new Color(0.96f, 0.42f, 0.28f), 250);
-            AddColor("color_stealth", "Tar-Black Roadwar", new Color(0.15f, 0.14f, 0.13f), new Color(0.08f, 0.07f, 0.07f), new Color(0.92f, 0.24f, 0.12f), new Color(1.0f, 0.28f, 0.16f), 280);
             AddColor("color_gold", "Thunderdome Warlord", new Color(0.86f, 0.62f, 0.20f), new Color(0.18f, 0.14f, 0.11f), new Color(1.0f, 0.40f, 0.10f), new Color(1.0f, 0.84f, 0.32f), 320);
 
             return list;
@@ -850,33 +867,33 @@ namespace IronKnuckle.Editor
                 list.Add(o);
             }
 
-            AddOpp("opp_01_tin_man", "Tin Man", "Rookie Rustbucket", 0, 0, false, AIStyle.Swarmer, 0.20f, "skel_scrap_exo",
-                "head_crt_retro", "torso_scrap", "larm_riveted", "rarm_riveted", "legs_spring", "core_battery", 1, "color_hazard", "ability_rocket_upper", 130, 7, "Hope your bolts are tightened!");
-            AddOpp("opp_02_sparky", "Sparky", "Garage Welder", 0, 1, false, AIStyle.OutBoxer, 0.28f, "skel_brawler",
-                "head_cyclops", "torso_ribcage", "larm_knuckleduster", "rarm_riveted", "legs_piston_hopper", "core_v8pipes", 1, "color_emerald", "ability_emp_hook", 160, 9, "Catch a face full of static!");
-            AddOpp("opp_03_bulldozer", "Bulldozer", "Scrapyard Boss", 0, 2, true, AIStyle.Slugger, 0.38f, "skel_gorilla",
-                "head_cage", "torso_dozer", "larm_wreckball", "rarm_piledriver", "legs_sumo", "core_drumbattery", 2, "color_crimson", "ability_guard_crusher", 240, 14, "Nothing survives the crusher!");
+            AddOpp("opp_01_tin_man", "Tin Man", "Rookie Rustbucket", 0, 0, false, AIStyle.Swarmer, 0.20f, "skel_a02",
+                "head_a02", "torso_a02", "larm_a02", "rarm_a02", "legs_a02", "core_a02", 1, "color_hazard", "ability_rocket_upper", 130, 7, "Hope your bolts are tightened!");
+            AddOpp("opp_02_sparky", "Sparky", "Garage Welder", 0, 1, false, AIStyle.OutBoxer, 0.28f, "skel_a05",
+                "head_a05", "torso_a05", "larm_a05", "rarm_a05", "legs_a05", "core_a05", 1, "color_emerald", "ability_emp_hook", 160, 9, "Catch a face full of static!");
+            AddOpp("opp_03_bulldozer", "Bulldozer", "Scrapyard Boss", 0, 2, true, AIStyle.Slugger, 0.38f, "skel_a03",
+                "head_a03", "torso_a03", "larm_a03", "rarm_a06", "legs_a03", "core_a03", 2, "color_crimson", "ability_guard_crusher", 240, 14, "Nothing survives the tow-hook!");
 
-            AddOpp("opp_04_neon_kid", "Neon Kid", "Alley Dash", 1, 0, false, AIStyle.Swarmer, 0.45f, "skel_volt_runner",
-                "head_mohawk", "torso_aero", "larm_shock", "rarm_shock", "legs_hover", "core_volt", 2, "color_neon_cyan", "ability_emp_hook", 270, 14, "Too fast for your optics!");
-            AddOpp("opp_05_ronin_x", "Ronin-X", "Cyber Duelist", 1, 1, false, AIStyle.CounterPuncher, 0.52f, "skel_shogun",
-                "head_samurai", "torso_shogun", "larm_mantis", "rarm_shock", "legs_hakama", "core_plasma", 2, "color_phantom", "ability_hydraulic_flurry", 320, 16, "Show me your rhythm.");
-            AddOpp("opp_06_volt_king", "Volt King", "Street Circuit Boss", 1, 2, true, AIStyle.OutBoxer, 0.60f, "skel_volt_runner",
-                "head_tesla", "torso_turbine", "larm_plasmaclaw", "rarm_piledriver", "legs_hover", "core_teslatower", 3, "color_cobalt", "ability_emp_hook", 420, 22, "Feel 10,000 volts in the ring!");
+            AddOpp("opp_04_neon_kid", "Neon Kid", "Alley Dash", 1, 0, false, AIStyle.Swarmer, 0.45f, "skel_a06",
+                "head_a06", "torso_a06", "larm_a06", "rarm_a06", "legs_a06", "core_a06", 2, "color_neon_cyan", "ability_emp_hook", 270, 14, "Too fast for your optics!");
+            AddOpp("opp_05_ronin_x", "Ronin-X", "Cage Counterist", 1, 1, false, AIStyle.CounterPuncher, 0.52f, "skel_a13",
+                "head_a13", "torso_a13", "larm_a13", "rarm_a05", "legs_a13", "core_a13", 2, "color_phantom", "ability_hydraulic_flurry", 320, 16, "Show me your rhythm.");
+            AddOpp("opp_06_volt_king", "Volt King", "Street Circuit Boss", 1, 2, true, AIStyle.OutBoxer, 0.60f, "skel_a09",
+                "head_a09", "torso_a09", "larm_a09", "rarm_a09", "legs_a09", "core_a09", 3, "color_cobalt", "ability_emp_hook", 420, 22, "Feel full compressor pressure in the ring!");
 
-            AddOpp("opp_07_anvil_9", "Anvil-9", "Heavy Forged", 2, 0, false, AIStyle.Slugger, 0.66f, "skel_sumo",
-                "head_horned", "torso_anvil", "larm_shield", "rarm_piledriver", "legs_centurion", "core_pods", 3, "color_hazard", "ability_guard_crusher", 470, 24, "Try blocking this, lightweight!");
-            AddOpp("opp_08_cinder", "Cinder", "Boiler Bruiser", 2, 1, false, AIStyle.Swarmer, 0.72f, "skel_furnace",
-                "head_gladiator", "torso_v8engine", "larm_drill", "rarm_magma", "legs_jetboot", "core_nitro_tanks", 4, "color_sunset", "ability_magma_haymaker", 540, 28, "The foundry is heating up!");
-            AddOpp("opp_09_magma_lord", "Magma Lord", "Foundry Boss", 2, 2, true, AIStyle.Slugger, 0.80f, "skel_dreadnought",
-                "head_overlord", "torso_vault", "larm_magma", "rarm_magma", "legs_hydraulic", "core_fusion", 4, "color_magma", "ability_magma_haymaker", 700, 35, "Melt in the furnace!");
+            AddOpp("opp_07_anvil_9", "Anvil-9", "Heavy Forged", 2, 0, false, AIStyle.Slugger, 0.66f, "skel_a04",
+                "head_a04", "torso_a04", "larm_a04", "rarm_a04", "legs_a04", "core_a04", 3, "color_hazard", "ability_guard_crusher", 470, 24, "Try blocking this, lightweight!");
+            AddOpp("opp_08_cinder", "Cinder", "Radiator Bruiser", 2, 1, false, AIStyle.Swarmer, 0.72f, "skel_a07",
+                "head_a07", "torso_a07", "larm_a07", "rarm_a07", "legs_a07", "core_a07", 4, "color_sunset", "ability_magma_haymaker", 540, 28, "The radiator is boiling over!");
+            AddOpp("opp_09_magma_lord", "Magma Lord", "Tanker Boss", 2, 2, true, AIStyle.Slugger, 0.80f, "skel_a12",
+                "head_a08", "torso_a12", "larm_a12", "rarm_a12", "legs_a12", "core_a12", 4, "color_magma", "ability_magma_haymaker", 700, 35, "Melt inside the oil drum!");
 
-            AddOpp("opp_10_phantom_0", "Phantom Zero", "Shadow Boxer", 3, 0, false, AIStyle.CounterPuncher, 0.85f, "skel_valkyrie",
-                "head_valkyrie", "torso_cyber_monk", "larm_mantis", "rarm_mantis", "legs_reverse", "core_halo", 4, "color_stealth", "ability_hydraulic_flurry", 780, 38, "Every opening is mine.");
-            AddOpp("opp_11_aegis_prime", "Aegis Prime", "Grand Semifinalist", 3, 1, false, AIStyle.OutBoxer, 0.92f, "skel_arachnid",
-                "head_pharaoh", "torso_exo", "larm_gravity", "rarm_titan", "legs_quantum", "core_quantum", 5, "color_pharaoh", "ability_guard_crusher", 940, 46, "Only perfection reaches the belt.");
-            AddOpp("opp_12_omega_apex", "OMEGA APEX", "Undisputed World Champion", 3, 2, true, AIStyle.CounterPuncher, 1.0f, "skel_apex_sovereign",
-                "head_apex", "torso_titan", "larm_titan", "rarm_titan", "legs_apex", "core_angelwings", 5, "color_gold", "ability_quantum_overdrive", 1500, 70, "Step into history — if you can stand!");
+            AddOpp("opp_10_phantom_0", "Phantom Zero", "Chisel Striker", 3, 0, false, AIStyle.CounterPuncher, 0.85f, "skel_a10",
+                "head_a10", "torso_a10", "larm_a10", "rarm_a10", "legs_a10", "core_a10", 4, "color_violet", "ability_hydraulic_flurry", 780, 38, "Every opening is mine.");
+            AddOpp("opp_11_aegis_prime", "Aegis Prime", "Grand Semifinalist", 3, 1, false, AIStyle.OutBoxer, 0.92f, "skel_a11",
+                "head_a11", "torso_a11", "larm_a11", "rarm_a14", "legs_a11", "core_a11", 5, "color_pharaoh", "ability_guard_crusher", 940, 46, "Only perfection reaches the belt.");
+            AddOpp("opp_12_omega_apex", "OMEGA APEX", "Undisputed Warlord", 3, 2, true, AIStyle.CounterPuncher, 1.0f, "skel_a15",
+                "head_a15", "torso_a14", "larm_a14", "rarm_a15", "legs_a15", "core_a15", 5, "color_gold", "ability_quantum_overdrive", 1500, 70, "Two bots enter, one rolls out!");
 
             return list;
         }
@@ -1125,10 +1142,10 @@ namespace IronKnuckle.Editor
 
             var botGo = new GameObject("ShowcaseRobot");
             botGo.transform.position = Vector3.zero;
-            botGo.transform.rotation = Quaternion.Euler(0f, 162f, 0f);
+            botGo.transform.rotation = Quaternion.Euler(0f, 172f, 0f);
             var builder = botGo.AddComponent<RobotBuilder>();
             var vis = botGo.AddComponent<RobotVisualController>();
-            builder.ApplyLoadout(db, "head_classic", "torso_scrap", "larm_riveted", "rarm_riveted", "legs_spring", "core_battery", "color_cobalt", 0, "skel_brawler");
+            builder.ApplyLoadout(db, "head_a01", "torso_a01", "larm_a01", "rarm_a01", "legs_a01", "core_a01", "color_wasteland_ochre", 0, "skel_a01");
             vis.Initialize(true);
 
             var tt = botGo.AddComponent<GarageTurntableController>();
@@ -1244,7 +1261,7 @@ namespace IronKnuckle.Editor
             menuUI.workshopButton = UIThemeHelper.CreateButton("WorkshopBtn", leftPanel.transform, "SCRAP GARAGE", UIThemeHelper.AccentGold, 19, btnPrimary);
             menuUI.workshopButton.gameObject.AddComponent<LayoutElement>().preferredHeight = 48f;
 
-            menuUI.skillLabButton = UIThemeHelper.CreateButton("SkillLabBtn", leftPanel.transform, "COMBAT SKILL LAB", new Color(0.55f, 0.34f, 0.22f), 18, btnSecondary);
+            menuUI.skillLabButton = UIThemeHelper.CreateButton("SkillLabBtn", leftPanel.transform, "SKILL TREE & PART SKILLS", new Color(0.55f, 0.34f, 0.22f), 18, btnSecondary);
             menuUI.skillLabButton.gameObject.AddComponent<LayoutElement>().preferredHeight = 44f;
 
             // Right Operations & Contracts Glass Drawer (Leaves centerpiece robot 100% unobstructed)
@@ -1329,6 +1346,7 @@ namespace IronKnuckle.Editor
             BuildLeagueModal(safeGo.transform, menuUI, panelSp, btnPrimary, btnSecondary);
             menuUI.tournamentModal = WastelandContentBuilder.BuildSharedTournamentModal(safeGo.transform);
             menuUI.storyModal = WastelandContentBuilder.BuildSharedStoryModal(safeGo.transform);
+            menuUI.skillTreeModal = SkillTreeUI.BuildModal(safeGo.transform, panelSp, panelAcc, btnPrimary, btnSecondary);
             menuUI.settingsModal = BuildGraphicsModal(safeGo.transform, panelSp, btnPrimary, btnSecondary);
 
             EditorSceneManager.SaveScene(scene, ScenesRoot + "/MainMenu.unity");
@@ -1397,7 +1415,7 @@ namespace IronKnuckle.Editor
             botGo.transform.rotation = Quaternion.Euler(0f, 160f, 0f);
             var builder = botGo.AddComponent<RobotBuilder>();
             var vis = botGo.AddComponent<RobotVisualController>();
-            builder.ApplyLoadout(db, "head_classic", "torso_scrap", "larm_riveted", "rarm_riveted", "legs_spring", "core_battery", "color_cobalt", 0, "skel_brawler");
+            builder.ApplyLoadout(db, "head_a01", "torso_a01", "larm_a01", "rarm_a01", "legs_a01", "core_a01", "color_wasteland_ochre", 0, "skel_a01");
             vis.Initialize(true);
 
             var tt = botGo.AddComponent<GarageTurntableController>();
@@ -1703,6 +1721,7 @@ namespace IronKnuckle.Editor
             garageUI.listContainer = content.transform;
 
             garageUI.graphicsModal = BuildGraphicsModal(safeGo.transform, panelSp, btnPrimary, btnSecondary);
+            garageUI.skillTreeModal = SkillTreeUI.BuildModal(safeGo.transform, panelSp, panelAcc, btnPrimary, btnSecondary);
 
             EditorSceneManager.SaveScene(scene, ScenesRoot + "/Garage.unity");
         }
@@ -1854,6 +1873,8 @@ namespace IronKnuckle.Editor
             var inputCtrl = sysGo.AddComponent<PlayerInputController>();
             var aiCtrl = sysGo.AddComponent<EnemyAIController>();
             var vfxMgr = sysGo.AddComponent<CombatVFXManager>();
+            var crowdCtrl = BuildArenaSpectatorsAndBraziers();
+            combatMgr.crowdController = crowdCtrl;
 
             inputCtrl.playerFighter = playerCtrl;
             aiCtrl.aiFighter = oppCtrl;
@@ -1981,49 +2002,80 @@ namespace IronKnuckle.Editor
             joyHandle.rectTransform.anchoredPosition = Vector2.zero;
 
             var joystick = joyBg.gameObject.AddComponent<VirtualJoystick>();
+            var joyGlow = UIThemeHelper.CreatePanel("DirectionGlow", joyBg.transform, new Color(1f, 0.62f, 0.16f, 0f), LoadUISprite("ui_joystick_glow.png"));
+            joyGlow.type = Image.Type.Simple;
+            joyGlow.preserveAspect = true;
+            joyGlow.raycastTarget = false;
+            UIThemeHelper.StretchFull(joyGlow.rectTransform, 4f);
+            joyGlow.transform.SetAsFirstSibling();
+
             joystick.background = joyBg.rectTransform;
             joystick.handle = joyHandle.rectTransform;
+            joystick.directionGlow = joyGlow;
+            joystick.outerRing = joyBg;
             joystick.maxRadius = 72f;
             if (inputCtrl != null) inputCtrl.movementJoystick = joystick;
 
-            hud.lockOnButton = UIThemeHelper.CreateButton("LockOnBtn", safeRoot, "FREE ROAM", UIThemeHelper.MutedSlate, 16, btnSecondary);
-            SetRect(hud.lockOnButton.GetComponent<RectTransform>(), 0.025f, 0.36f, 0.175f, 0.435f);
+            Sprite btnCombat = LoadUISprite("ui_btn_combat_round.png") ?? btnPrimary;
+            hud.lockOnButton = UIThemeHelper.CreateButton("LockOnBtn", safeRoot, "FREE ROAM", UIThemeHelper.MutedSlate, 15, btnSecondary);
+            SetRect(hud.lockOnButton.GetComponent<RectTransform>(), 0.025f, 0.36f, 0.185f, 0.44f);
             hud.lockOnLabel = hud.lockOnButton.GetComponentInChildren<Text>();
+            AttachActionIcon(hud.lockOnButton, LoadUISprite("ui_icon_lockon.png"), false);
 
-            // Unified Right-Side Combat Cluster (Defense + Dash + Offense + Specials)
+            // Unified Right-Side Wasteland Industrial Combat Cluster
             var combatCluster = UIThemeHelper.CreateUIObject("CombatCluster", safeRoot);
-            SetRect(combatCluster.GetComponent<RectTransform>(), 0.52f, 0.03f, 0.98f, 0.42f);
+            SetRect(combatCluster.GetComponent<RectTransform>(), 0.50f, 0.03f, 0.98f, 0.43f);
 
-            hud.special1Button = UIThemeHelper.CreateButton("Special1", combatCluster.transform, "SPECIAL 1", UIThemeHelper.AccentOrange, 19, btnPrimary);
-            SetRect(hud.special1Button.GetComponent<RectTransform>(), 0f, 0.69f, 0.485f, 1f);
+            hud.special1Button = UIThemeHelper.CreateButton("Special1", combatCluster.transform, "SPECIAL 1", UIThemeHelper.AccentOrange, 16, btnPrimary);
+            SetRect(hud.special1Button.GetComponent<RectTransform>(), 0f, 0.70f, 0.32f, 1f);
             hud.special1Label = hud.special1Button.GetComponentInChildren<Text>();
 
-            hud.special2Button = UIThemeHelper.CreateButton("Special2", combatCluster.transform, "SPECIAL 2", new Color(0.68f, 0.28f, 0.22f), 19, btnPrimary);
-            SetRect(hud.special2Button.GetComponent<RectTransform>(), 0.515f, 0.69f, 1f, 1f);
+            hud.partSignatureButton = UIThemeHelper.CreateButton("PartSignatureBtn", combatCluster.transform, "PART SKILL", new Color(0.18f, 0.72f, 0.78f), 16, btnPrimary);
+            SetRect(hud.partSignatureButton.GetComponent<RectTransform>(), 0.34f, 0.70f, 0.66f, 1f);
+            var sigCd = UIThemeHelper.CreatePanel("CooldownFill", hud.partSignatureButton.transform, new Color(1f, 0.85f, 0.22f, 0.28f), barFill);
+            sigCd.type = Image.Type.Filled;
+            sigCd.fillMethod = Image.FillMethod.Horizontal;
+            sigCd.fillAmount = 1f;
+            sigCd.raycastTarget = false;
+            UIThemeHelper.StretchFull(sigCd.rectTransform, 4f);
+            sigCd.transform.SetAsFirstSibling();
+            hud.partSignatureCooldownFill = sigCd;
+            hud.partSignatureLabel = hud.partSignatureButton.GetComponentInChildren<Text>();
+            AttachActionIcon(hud.partSignatureButton, LoadUISprite("ui_icon_partskill.png"), true);
+
+            hud.special2Button = UIThemeHelper.CreateButton("Special2", combatCluster.transform, "SPECIAL 2", new Color(0.72f, 0.28f, 0.22f), 16, btnPrimary);
+            SetRect(hud.special2Button.GetComponent<RectTransform>(), 0.68f, 0.70f, 1f, 1f);
             hud.special2Label = hud.special2Button.GetComponentInChildren<Text>();
 
-            hud.slipLeftButton = UIThemeHelper.CreateButton("SlipL", combatCluster.transform, "SLIP L", UIThemeHelper.PanelCard, 17, btnSecondary);
-            SetRect(hud.slipLeftButton.GetComponent<RectTransform>(), 0f, 0.35f, 0.23f, 0.64f);
+            hud.slipLeftButton = UIThemeHelper.CreateButton("SlipL", combatCluster.transform, "SLIP L", UIThemeHelper.PanelCard, 15, btnCombat);
+            SetRect(hud.slipLeftButton.GetComponent<RectTransform>(), 0f, 0.36f, 0.23f, 0.66f);
+            AttachActionIcon(hud.slipLeftButton, LoadUISprite("ui_icon_slip_l.png"), true);
 
-            var guardBtn = UIThemeHelper.CreateButton("GuardHold", combatCluster.transform, "GUARD", UIThemeHelper.PrimaryCyan, 18, btnPrimary);
-            SetRect(guardBtn.GetComponent<RectTransform>(), 0.25f, 0.35f, 0.52f, 0.64f);
+            var guardBtn = UIThemeHelper.CreateButton("GuardHold", combatCluster.transform, "GUARD", UIThemeHelper.PrimaryCyan, 15, btnCombat);
+            SetRect(guardBtn.GetComponent<RectTransform>(), 0.25f, 0.36f, 0.52f, 0.66f);
+            AttachActionIcon(guardBtn, LoadUISprite("ui_icon_guard.png"), true);
             hud.guardHoldTrigger = guardBtn.gameObject.AddComponent<EventTrigger>();
 
-            hud.slipRightButton = UIThemeHelper.CreateButton("SlipR", combatCluster.transform, "SLIP R", UIThemeHelper.PanelCard, 17, btnSecondary);
-            SetRect(hud.slipRightButton.GetComponent<RectTransform>(), 0.54f, 0.35f, 0.77f, 0.64f);
+            hud.slipRightButton = UIThemeHelper.CreateButton("SlipR", combatCluster.transform, "SLIP R", UIThemeHelper.PanelCard, 15, btnCombat);
+            SetRect(hud.slipRightButton.GetComponent<RectTransform>(), 0.54f, 0.36f, 0.77f, 0.66f);
+            AttachActionIcon(hud.slipRightButton, LoadUISprite("ui_icon_slip_r.png"), true);
 
-            hud.dashButton = UIThemeHelper.CreateButton("DashBtn", combatCluster.transform, "DASH", UIThemeHelper.AccentGold, 18, btnSecondary);
-            SetRect(hud.dashButton.GetComponent<RectTransform>(), 0.79f, 0.35f, 1f, 0.64f);
+            hud.dashButton = UIThemeHelper.CreateButton("DashBtn", combatCluster.transform, "DASH", UIThemeHelper.AccentGold, 15, btnCombat);
+            SetRect(hud.dashButton.GetComponent<RectTransform>(), 0.79f, 0.36f, 1f, 0.66f);
+            AttachActionIcon(hud.dashButton, LoadUISprite("ui_icon_dash.png"), true);
 
-            hud.jabButton = UIThemeHelper.CreateButton("JabBtn", combatCluster.transform, "JAB", UIThemeHelper.AccentGold, 23, btnPrimary);
-            SetRect(hud.jabButton.GetComponent<RectTransform>(), 0f, 0f, 0.31f, 0.31f);
+            hud.jabButton = UIThemeHelper.CreateButton("JabBtn", combatCluster.transform, "JAB", UIThemeHelper.AccentGold, 18, btnCombat);
+            SetRect(hud.jabButton.GetComponent<RectTransform>(), 0f, 0f, 0.31f, 0.32f);
+            AttachActionIcon(hud.jabButton, LoadUISprite("ui_icon_jab.png"), true);
 
-            hud.hookButton = UIThemeHelper.CreateButton("HookBtn", combatCluster.transform, "HOOK (HOLD)", UIThemeHelper.AccentOrange, 20, btnPrimary);
-            SetRect(hud.hookButton.GetComponent<RectTransform>(), 0.335f, 0f, 0.665f, 0.31f);
+            hud.hookButton = UIThemeHelper.CreateButton("HookBtn", combatCluster.transform, "HOOK (HOLD)", UIThemeHelper.AccentOrange, 16, btnCombat);
+            SetRect(hud.hookButton.GetComponent<RectTransform>(), 0.335f, 0f, 0.665f, 0.32f);
+            AttachActionIcon(hud.hookButton, LoadUISprite("ui_icon_hook.png"), true);
             hud.hookHoldTrigger = hud.hookButton.gameObject.AddComponent<EventTrigger>();
 
-            hud.uppercutButton = UIThemeHelper.CreateButton("UpperBtn", combatCluster.transform, "UPPER (HOLD)", UIThemeHelper.AccentRed, 20, btnPrimary);
-            SetRect(hud.uppercutButton.GetComponent<RectTransform>(), 0.69f, 0f, 1f, 0.31f);
+            hud.uppercutButton = UIThemeHelper.CreateButton("UpperBtn", combatCluster.transform, "UPPER (HOLD)", UIThemeHelper.AccentRed, 16, btnCombat);
+            SetRect(hud.uppercutButton.GetComponent<RectTransform>(), 0.69f, 0f, 1f, 0.32f);
+            AttachActionIcon(hud.uppercutButton, LoadUISprite("ui_icon_upper.png"), true);
             hud.upperHoldTrigger = hud.uppercutButton.gameObject.AddComponent<EventTrigger>();
 
             var tutPanel = UIThemeHelper.CreatePanel("TutorialBanner", safeRoot, new Color(0.06f, 0.10f, 0.18f, 0.92f), panelSp);
@@ -2126,6 +2178,192 @@ namespace IronKnuckle.Editor
             hud.rematchButton = UIThemeHelper.CreateButton("Rematch", rBtns.transform, "REMATCH", UIThemeHelper.AccentOrange, 24, btnPrimary);
             hud.workshopButton = UIThemeHelper.CreateButton("Workshop", rBtns.transform, "WORKSHOP", UIThemeHelper.PrimaryCyan, 24, btnPrimary);
             hud.menuButton = UIThemeHelper.CreateButton("Menu", rBtns.transform, "MAIN MENU", UIThemeHelper.MutedSlate, 24, btnSecondary);
+        }
+
+        private static void AttachActionIcon(Button btn, Sprite iconSprite, bool stackAboveLabel)
+        {
+            if (btn == null || iconSprite == null) return;
+            var icGo = UIThemeHelper.CreateUIObject("Icon", btn.transform);
+            var icRt = icGo.GetComponent<RectTransform>();
+            if (stackAboveLabel)
+            {
+                icRt.anchorMin = new Vector2(0.18f, 0.40f);
+                icRt.anchorMax = new Vector2(0.82f, 0.90f);
+            }
+            else
+            {
+                icRt.anchorMin = new Vector2(0.06f, 0.16f);
+                icRt.anchorMax = new Vector2(0.26f, 0.84f);
+            }
+            icRt.offsetMin = Vector2.zero;
+            icRt.offsetMax = Vector2.zero;
+            var ic = icGo.AddComponent<Image>();
+            ic.sprite = iconSprite;
+            ic.preserveAspect = true;
+            ic.raycastTarget = false;
+            ic.color = new Color(1f, 0.96f, 0.88f, 0.95f);
+
+            var lbl = btn.GetComponentInChildren<Text>();
+            if (lbl != null)
+            {
+                var lRt = lbl.rectTransform;
+                if (stackAboveLabel)
+                {
+                    lRt.anchorMin = new Vector2(0.04f, 0.04f);
+                    lRt.anchorMax = new Vector2(0.96f, 0.40f);
+                }
+                else
+                {
+                    lRt.anchorMin = new Vector2(0.28f, 0.06f);
+                    lRt.anchorMax = new Vector2(0.96f, 0.94f);
+                }
+                lRt.offsetMin = Vector2.zero;
+                lRt.offsetMax = Vector2.zero;
+            }
+        }
+
+        private static ArenaCrowdController BuildArenaSpectatorsAndBraziers()
+        {
+            var root = new GameObject("[ArenaCrowdAndProps]");
+            var ctrl = root.AddComponent<ArenaCrowdController>();
+
+            Material metalMat = AssetDatabase.LoadAssetAtPath<Material>(MaterialsRoot + "/Mat_ArenaMetal.mat");
+            Material hazardMat = AssetDatabase.LoadAssetAtPath<Material>(MaterialsRoot + "/Mat_Hazard.mat");
+            Material[] crowdMats =
+            {
+                AssetDatabase.LoadAssetAtPath<Material>(MaterialsRoot + "/Mat_CrowdRust.mat"),
+                AssetDatabase.LoadAssetAtPath<Material>(MaterialsRoot + "/Mat_CrowdScrap.mat"),
+                AssetDatabase.LoadAssetAtPath<Material>(MaterialsRoot + "/Mat_CrowdOchre.mat")
+            };
+            Material visorMat = AssetDatabase.LoadAssetAtPath<Material>(MaterialsRoot + "/Mat_EmissiveBase.mat");
+            Material flameMat = AssetDatabase.LoadAssetAtPath<Material>(MaterialsRoot + "/Mat_BrazierFlame.mat");
+
+            GameObject MakeDeco(PrimitiveType type, string name, Transform parent, Vector3 pos, Vector3 rot, Vector3 scale, Material mat)
+            {
+                var g = GameObject.CreatePrimitive(type);
+                g.name = name;
+                var c = g.GetComponent<Collider>();
+                if (c != null) UnityEngine.Object.DestroyImmediate(c);
+                g.transform.SetParent(parent, false);
+                g.transform.position = pos;
+                g.transform.rotation = Quaternion.Euler(rot);
+                g.transform.localScale = scale;
+                var r = g.GetComponent<Renderer>();
+                r.sharedMaterial = mat;
+                r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+                r.receiveShadows = false;
+                return g;
+            }
+
+            // 4-sided Tiered Wasteland Steel Bleachers + Safety Barriers
+            Vector3[] sideDirs = { Vector3.forward, Vector3.back, Vector3.right, Vector3.left };
+            for (int s = 0; s < 4; s++)
+            {
+                Vector3 fwd = sideDirs[s];
+                Vector3 right = Vector3.Cross(Vector3.up, fwd);
+                float yaw = Mathf.Atan2(fwd.x, fwd.z) * Mathf.Rad2Deg;
+                // Row 1 & Row 2 Bleacher Decks
+                MakeDeco(PrimitiveType.Cube, $"Bleacher_{s}_R1", root.transform, fwd * 9.6f + Vector3.up * -0.15f, new Vector3(0f, yaw, 0f), new Vector3(16.8f, 0.9f, 1.8f), metalMat);
+                MakeDeco(PrimitiveType.Cube, $"Bleacher_{s}_R2", root.transform, fwd * 11.4f + Vector3.up * 0.65f, new Vector3(0f, yaw, 0f), new Vector3(18.6f, 1.5f, 1.9f), metalMat);
+                MakeDeco(PrimitiveType.Cube, $"Rail_{s}", root.transform, fwd * 8.6f + Vector3.up * 0.48f, new Vector3(0f, yaw, 0f), new Vector3(16.4f, 0.16f, 0.16f), hazardMat);
+            }
+
+            // 56 Stylized Wasteland & Scrap-Bot Spectators (14 per side across 2 tiered rows)
+            int totalSpec = 56;
+            ctrl.spectatorBodies = new Transform[totalSpec];
+            ctrl.leftArms = new Transform[totalSpec];
+            ctrl.rightArms = new Transform[totalSpec];
+            ctrl.baseBodyPositions = new Vector3[totalSpec];
+            ctrl.phaseOffsets = new float[totalSpec];
+            ctrl.speedMults = new float[totalSpec];
+
+            int idx = 0;
+            for (int s = 0; s < 4; s++)
+            {
+                Vector3 fwd = sideDirs[s];
+                Vector3 right = Vector3.Cross(Vector3.up, fwd);
+                for (int row = 0; row < 2; row++)
+                {
+                    int cols = 7;
+                    float distOut = row == 0 ? 9.5f : 11.3f;
+                    float deckY = row == 0 ? 0.35f : 1.45f;
+                    for (int c = 0; c < cols; c++)
+                    {
+                        float lateral = Mathf.Lerp(-6.6f, 6.6f, c / (float)(cols - 1)) + ((idx % 2 == 0) ? 0.18f : -0.18f);
+                        Vector3 pos = fwd * distOut + right * lateral + Vector3.up * deckY;
+                        Quaternion lookRing = Quaternion.LookRotation((Vector3.up * 1.1f - pos).normalized);
+                        float eulerY = lookRing.eulerAngles.y;
+
+                        var bodyGo = MakeDeco(PrimitiveType.Cube, $"Spectator_{idx}", root.transform, pos, new Vector3(0f, eulerY, 0f), new Vector3(0.46f, 0.64f, 0.32f), crowdMats[idx % crowdMats.Length]);
+                        Transform bt = bodyGo.transform;
+
+                        // Head (some wearing glowing scrap-bot optics!)
+                        var headMat = (idx % 3 == 0) ? visorMat : crowdMats[(idx + 1) % crowdMats.Length];
+                        var head = MakeDeco(PrimitiveType.Cube, "Head", bt, Vector3.zero, Vector3.zero, new Vector3(0.65f, 0.48f, 0.68f), headMat);
+                        head.transform.localPosition = new Vector3(0f, 0.72f, 0f);
+
+                        // Left & Right Cheering Arm Pivots
+                        var lPivot = new GameObject("LArmPivot").transform;
+                        lPivot.SetParent(bt, false);
+                        lPivot.localPosition = new Vector3(-0.62f, 0.35f, 0f);
+                        var lArm = MakeDeco(PrimitiveType.Cube, "Arm", lPivot, Vector3.zero, Vector3.zero, new Vector3(0.24f, 0.65f, 0.24f), crowdMats[(idx + 2) % crowdMats.Length]);
+                        lArm.transform.localPosition = new Vector3(0f, 0.30f, 0f);
+
+                        var rPivot = new GameObject("RArmPivot").transform;
+                        rPivot.SetParent(bt, false);
+                        rPivot.localPosition = new Vector3(0.62f, 0.35f, 0f);
+                        var rArm = MakeDeco(PrimitiveType.Cube, "Arm", rPivot, Vector3.zero, Vector3.zero, new Vector3(0.24f, 0.65f, 0.24f), crowdMats[(idx + 1) % crowdMats.Length]);
+                        rArm.transform.localPosition = new Vector3(0f, 0.30f, 0f);
+
+                        ctrl.spectatorBodies[idx] = bt;
+                        ctrl.leftArms[idx] = lPivot;
+                        ctrl.rightArms[idx] = rPivot;
+                        ctrl.baseBodyPositions[idx] = bt.localPosition;
+                        ctrl.phaseOffsets[idx] = idx * 0.87f;
+                        ctrl.speedMults[idx] = 0.88f + (idx % 5) * 0.08f;
+                        idx++;
+                    }
+                }
+            }
+
+            // 8 Flaming Oil-Barrel Braziers around perimeter + 4 Corner Flickering Point Lights
+            Vector3[] brazierPos =
+            {
+                new Vector3(-7.6f, 0f, -7.6f), new Vector3(7.6f, 0f, -7.6f),
+                new Vector3(-7.6f, 0f,  7.6f), new Vector3(7.6f, 0f,  7.6f),
+                new Vector3(-8.2f, 0f,  0f),   new Vector3(8.2f, 0f,  0f),
+                new Vector3(0f,    0f, -8.2f), new Vector3(0f,   0f,  8.2f)
+            };
+            ctrl.flameCores = new Transform[brazierPos.Length];
+            ctrl.flameBaseScales = new Vector3[brazierPos.Length];
+            ctrl.brazierLights = new Light[4];
+            ctrl.brazierBaseIntensities = new float[4];
+
+            for (int b = 0; b < brazierPos.Length; b++)
+            {
+                Vector3 bp = brazierPos[b];
+                MakeDeco(PrimitiveType.Cylinder, $"OilBrazier_{b}", root.transform, bp + Vector3.up * 0.45f, Vector3.zero, new Vector3(0.76f, 0.55f, 0.76f), metalMat);
+                var flame = MakeDeco(PrimitiveType.Sphere, $"Flame_{b}", root.transform, bp + Vector3.up * 1.15f, Vector3.zero, new Vector3(0.48f, 0.78f, 0.48f), flameMat);
+                ctrl.flameCores[b] = flame.transform;
+                ctrl.flameBaseScales[b] = flame.transform.localScale;
+
+                if (b < 4)
+                {
+                    var lg = new GameObject($"BrazierLight_{b}");
+                    lg.transform.SetParent(root.transform, false);
+                    lg.transform.position = bp + Vector3.up * 1.75f;
+                    var pt = lg.AddComponent<Light>();
+                    pt.type = LightType.Point;
+                    pt.color = new Color(1.0f, 0.52f, 0.14f);
+                    pt.range = 10.5f;
+                    pt.intensity = 3.6f;
+                    pt.shadows = LightShadows.None;
+                    ctrl.brazierLights[b] = pt;
+                    ctrl.brazierBaseIntensities[b] = 3.6f;
+                }
+            }
+
+            return ctrl;
         }
 
         private static void CreateMeterBar(string name, Transform parent, float x0, float y0, float x1, float y1,

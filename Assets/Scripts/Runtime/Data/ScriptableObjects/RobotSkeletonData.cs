@@ -18,13 +18,13 @@ namespace IronKnuckle.Data
         public Mesh upperArmMesh;
         public Sprite icon;
 
-        [Header("Skeletal Rig Proportions")]
-        public float pelvisHeight = 0.88f;
-        public float shoulderWidth = 0.49f;
-        public float shoulderHeight = 0.66f;
-        public float upperArmLength = 0.44f;
-        public float legSpacing = 0.22f;
-        public float headHeight = 0.86f;
+        [Header("Skeletal Rig Proportions (Canonical Seri A)")]
+        public float pelvisHeight = 0.96f;
+        public float shoulderWidth = 0.44f;
+        public float shoulderHeight = 0.52f;
+        public float upperArmLength = 0.34f;
+        public float legSpacing = 0.24f;
+        public float headHeight = 0.68f;
         public float overallScale = 1.0f;
 
         [Header("Frame Stats & Economy")]

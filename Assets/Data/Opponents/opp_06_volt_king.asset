@@ -20,16 +20,16 @@ MonoBehaviour:
   isBoss: 1
   aiStyle: 1
   aiDifficulty: 0.6
-  skeletonId: skel_volt_runner
-  headPartId: head_tesla
-  torsoPartId: torso_turbine
-  leftArmPartId: larm_plasmaclaw
-  rightArmPartId: rarm_piledriver
-  legsPartId: legs_hover
-  corePartId: core_teslatower
+  skeletonId: skel_a09
+  headPartId: head_a09
+  torsoPartId: torso_a09
+  leftArmPartId: larm_a09
+  rightArmPartId: rarm_a09
+  legsPartId: legs_a09
+  corePartId: core_a09
   partLevel: 3
   colorSchemeId: color_cobalt
   specialAbilityId: ability_emp_hook
   rewardScrap: 420
   rewardShards: 22
-  quote: Feel 10,000 volts in the ring!
+  quote: Feel full compressor pressure in the ring!

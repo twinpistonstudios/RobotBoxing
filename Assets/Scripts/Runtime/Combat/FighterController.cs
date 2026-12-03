@@ -16,11 +16,11 @@ namespace IronKnuckle.Combat
         public WeightClass RigWeightClass { get; private set; }
 
         public float CurrentHp { get; private set; }
-        public float MaxHp => Mathf.Max(1f, Stats.maxHp);
+        public float MaxHp => Mathf.Max(1f, Stats.maxHp * Mathf.Max(1f, SkillModifiers.maxHpMult));
         public float CurrentStamina { get; private set; }
         public float MaxStamina => Mathf.Max(20f, Stats.stamina);
         public float GuardStability { get; private set; }
-        public float MaxGuardStability => RigWeightClass == WeightClass.Heavy ? 115f : 100f;
+        public float MaxGuardStability => (RigWeightClass == WeightClass.Heavy ? 115f : 100f) + SkillModifiers.guardStabilityBonus;
         public float Overdrive { get; private set; }
         public int ComboCount { get; private set; }
         public int KnockdownCount { get; private set; }
@@ -39,6 +39,11 @@ namespace IronKnuckle.Combat
         public CombatAbilityData Special1 { get; private set; }
         public CombatAbilityData Special2 { get; private set; }
         public CombatAbilityData PassiveMod { get; private set; }
+        public PartSignatureDef EquippedSignature { get; private set; }
+        public CombatSkillModifiers SkillModifiers { get; private set; } = CombatSkillModifiers.Identity;
+        public float SignatureCooldownRemaining { get; private set; }
+        public float AntiSpamHeat => Mathf.Clamp01(Mathf.Max(0, rapidChainCount - 2) / 4f);
+        public int RapidChainCount => rapidChainCount;
 
         public RobotBuilder Builder { get; private set; }
         public RobotVisualController Visuals { get; private set; }
@@ -49,18 +54,24 @@ namespace IronKnuckle.Combat
         public bool IsLockedOn { get; set; }
         public bool IsDashing => dashTimer > 0f;
         public bool IsDashInvulnerable => dashTimer > 0.05f;
+        public bool HasHyperArmor => ActivePunch == PunchType.PartSignature
+            && EquippedSignature != null
+            && EquippedSignature.grantsHyperArmor
+            && (State == FighterState.Windup || State == FighterState.StrikeActive);
         public float CurrentMoveSpeedNormalized { get; private set; }
         public Vector3 CurrentWorldVelocity { get; private set; }
         public Vector2 LocalVelocityNormalized { get; private set; }
         public float MovementSpeedMultiplier { get; set; } = 1f;
-        public float DistanceToOpponent => Opponent != null ? Vector3.Distance(new Vector3(transform.position.x, 0f, transform.position.z), new Vector3(Opponent.transform.position.x, 0f, Opponent.transform.position.z)) : 99f;
+        public float DistanceToOpponent => Opponent != null
+            ? Vector3.Distance(new Vector3(transform.position.x, 0f, transform.position.z), new Vector3(Opponent.transform.position.x, 0f, Opponent.transform.position.z))
+            : 99f;
         public int DamageTier { get { float pct = MaxHp > 0f ? CurrentHp / MaxHp : 1f; return pct < 0.28f ? 2 : (pct < 0.55f ? 1 : 0); } }
         public float HypeStaminaRegenMult { get; set; } = 1f;
         public float HypeOverdriveMult { get; set; } = 1f;
 
         public const float RingBoundary = 6.0f;
         public const float MinSeparation = 1.38f;
-        private const float InputBufferWindow = 0.28f;
+        private const float InputBufferWindow = 0.26f;
 
         public event Action<FighterController, PunchType> OnPunchSwung;
         public event Action<FighterController, FighterController, PunchType, HitResolution> OnAttackLanded;
@@ -68,6 +79,7 @@ namespace IronKnuckle.Combat
         public event Action<FighterController> OnOverheated;
         public event Action<FighterController> OnFighterDashed;
         public event Action<FighterController, float> OnWallSlam;
+        public event Action<FighterController, FighterController> OnPerfectSlip;
 
         private float stateTimer;
         private float stateDuration = 0.25f;
@@ -75,9 +87,19 @@ namespace IronKnuckle.Combat
         private float counterWindowTimer;
         private float overheatTimer;
         private bool strikeEvaluated;
+        private bool strikeHitTarget;
         private bool wantGuardHeld;
         private float windupOverride = -1f;
         private float pendingChargeMult = 1f;
+        private PunchFrameProfile activeProfile;
+
+        // Grounded physics momentum / knockback slide
+        private Vector3 knockbackVelocity;
+        private bool pendingSlideCanWallSlam;
+
+        // Anti-spam discipline
+        private int rapidChainCount;
+        private float rapidChainDecayTimer;
 
         // 360-degree Hydraulic Thruster Dash
         private Vector3 dashDir;
@@ -117,6 +139,7 @@ namespace IronKnuckle.Combat
             Special1 = special1;
             Special2 = special2;
             PassiveMod = passive;
+            if (SkillModifiers.maxHpMult <= 0f) SkillModifiers = CombatSkillModifiers.Identity;
 
             CurrentHp = MaxHp;
             CurrentStamina = MaxStamina;
@@ -134,8 +157,13 @@ namespace IronKnuckle.Combat
             roundAtkMult = 1f;
             roundStamRegenBonus = 0f;
             currentMoveVelocity = Vector3.zero;
+            knockbackVelocity = Vector3.zero;
+            pendingSlideCanWallSlam = false;
             dashTimer = 0f;
             dashCooldownTimer = 0f;
+            SignatureCooldownRemaining = 0f;
+            rapidChainCount = 0;
+            rapidChainDecayTimer = 0f;
             recentCount = 0;
             hasBufferedInput = false;
             pendingChargeMult = 1f;
@@ -144,7 +172,20 @@ namespace IronKnuckle.Combat
             Builder = GetComponent<RobotBuilder>();
             Visuals = GetComponent<RobotVisualController>();
             Visuals.Initialize(false);
+            if (EquippedSignature != null) Visuals.SetActiveSignature(EquippedSignature.effectKind);
             Visuals.SetCombatPose(FighterState.Idle, PunchType.LeftJab, 0f, 0.2f);
+        }
+
+        public void ConfigurePartSignatureAndSkills(PartSignatureDef signature, CombatSkillModifiers skillMods)
+        {
+            EquippedSignature = signature;
+            SkillModifiers = skillMods.maxHpMult > 0f ? skillMods : CombatSkillModifiers.Identity;
+            CurrentHp = MaxHp;
+            GuardStability = MaxGuardStability;
+            if (Visuals != null && signature != null)
+            {
+                Visuals.SetActiveSignature(signature.effectKind);
+            }
         }
 
         public void ResetForNewRound(bool fullHealth = false)
@@ -166,13 +207,18 @@ namespace IronKnuckle.Combat
             IsOverheated = false;
             ComboCount = 0;
             recentCount = 0;
+            rapidChainCount = 0;
+            rapidChainDecayTimer = 0f;
             counterWindowTimer = 0f;
             hasBufferedInput = false;
             wantGuardHeld = false;
             roundAtkMult = 1f;
             roundStamRegenBonus = 0f;
             currentMoveVelocity = Vector3.zero;
+            knockbackVelocity = Vector3.zero;
+            pendingSlideCanWallSlam = false;
             dashTimer = 0f;
+            SignatureCooldownRemaining = 0f;
             pendingChargeMult = 1f;
             SetState(FighterState.Idle, 0.2f);
         }
@@ -198,6 +244,8 @@ namespace IronKnuckle.Combat
             IsOverheated = false;
             wantGuardHeld = false;
             currentMoveVelocity = Vector3.zero;
+            knockbackVelocity = Vector3.zero;
+            pendingSlideCanWallSlam = false;
             dashTimer = 0f;
             SetState(FighterState.Idle, 0.25f);
         }
@@ -205,6 +253,7 @@ namespace IronKnuckle.Combat
         public void SetVictoryPose()
         {
             wantGuardHeld = false;
+            knockbackVelocity = Vector3.zero;
             SetState(FighterState.Victory, 1.0f);
         }
 
@@ -215,7 +264,24 @@ namespace IronKnuckle.Combat
 
         private bool CanActOrHitCancel()
         {
-            return CanAct() || (State == FighterState.StrikeActive && strikeEvaluated && stateTimer >= stateDuration * 0.72f);
+            if (CanAct()) return true;
+            // Strict cancel: only after a strike has actually connected (no whiff-cancel button mashing!)
+            return State == FighterState.StrikeActive && strikeEvaluated && strikeHitTarget && stateTimer >= stateDuration * 0.78f;
+        }
+
+        public bool CanUsePartSignature()
+        {
+            if (EquippedSignature == null) return false;
+            if (IsOverheated || SignatureCooldownRemaining > 0f) return false;
+            if (Overdrive < EquippedSignature.overdriveCost) return false;
+            if (CurrentStamina < EquippedSignature.staminaCost * 0.5f) return false;
+            return CanActOrHitCancel();
+        }
+
+        public bool TryUsePartSignature()
+        {
+            if (EquippedSignature == null || SignatureCooldownRemaining > 0f) return false;
+            return RequestPunch(PunchType.PartSignature, 1f);
         }
 
         public bool TryDash(Vector2 inputDir)
@@ -225,6 +291,7 @@ namespace IronKnuckle.Combat
             if (CurrentStamina < 12f) return false;
 
             wantGuardHeld = false;
+            rapidChainCount = 0;
             CurrentStamina -= 12f;
             Vector3 basisForward = GetMovementForwardBasis();
             Vector3 basisRight = Vector3.Cross(Vector3.up, basisForward).normalized;
@@ -236,13 +303,19 @@ namespace IronKnuckle.Combat
 
             dashDir = desired.normalized;
             dashTimer = 0.22f;
-            dashCooldownTimer = RigWeightClass == WeightClass.Light ? 0.85f : (RigWeightClass == WeightClass.Medium ? 1.05f : 1.30f);
+            float baseCd = RigWeightClass == WeightClass.Light ? 0.85f : (RigWeightClass == WeightClass.Medium ? 1.05f : 1.30f);
+            dashCooldownTimer = baseCd * Mathf.Max(0.55f, SkillModifiers.dashCooldownMult);
             OnFighterDashed?.Invoke(this);
             return true;
         }
 
         public bool RequestPunch(PunchType punch, float chargeMult = 1f)
         {
+            if (punch == PunchType.PartSignature)
+            {
+                if (EquippedSignature == null || SignatureCooldownRemaining > 0f) return false;
+            }
+
             if (CanActOrHitCancel())
             {
                 hasBufferedInput = false;
@@ -275,6 +348,7 @@ namespace IronKnuckle.Combat
             wantGuardHeld = held;
             if (held && (State == FighterState.Idle || State == FighterState.Recovery))
             {
+                rapidChainCount = Mathf.Max(0, rapidChainCount - 1);
                 guardEnterTime = Time.time;
                 SetState(FighterState.Guarding, 0.2f);
             }
@@ -290,6 +364,7 @@ namespace IronKnuckle.Combat
             if (CurrentStamina < 10f) return false;
 
             wantGuardHeld = false;
+            rapidChainCount = 0;
             CurrentStamina -= 10f;
             SetState(left ? FighterState.SlipLeft : FighterState.SlipRight, 0.34f);
             return true;
@@ -299,17 +374,42 @@ namespace IronKnuckle.Combat
         {
             if (!CanActOrHitCancel()) return false;
 
-            if (punch == PunchType.Special1 || punch == PunchType.Special2)
+            PartSignatureDef sig = punch == PunchType.PartSignature ? EquippedSignature : null;
+            if (punch == PunchType.PartSignature)
+            {
+                if (sig == null || IsOverheated || SignatureCooldownRemaining > 0f) return false;
+                if (Overdrive < sig.overdriveCost) return false;
+                float sigStam = Mathf.Max(6f, sig.staminaCost);
+                if (CurrentStamina < sigStam * 0.5f) return false;
+                Overdrive -= sig.overdriveCost;
+                CurrentStamina = Mathf.Max(0f, CurrentStamina - sigStam);
+                SignatureCooldownRemaining = sig.cooldown;
+                rapidChainCount = 0;
+                if (sig.selfGuardRestore > 0f)
+                    GuardStability = Mathf.Min(MaxGuardStability, GuardStability + sig.selfGuardRestore);
+                if (sig.selfHealPct > 0f)
+                    CurrentHp = Mathf.Min(MaxHp, CurrentHp + MaxHp * sig.selfHealPct);
+                if (sig.selfOverdriveGain > 0f)
+                    AddOverdrive(sig.selfOverdriveGain);
+                if (Visuals != null) Visuals.SetActiveSignature(sig.effectKind);
+            }
+            else if (punch == PunchType.Special1 || punch == PunchType.Special2)
             {
                 var ab = punch == PunchType.Special1 ? Special1 : Special2;
                 float cost = ab != null ? ab.overdriveCost : 50f;
                 if (Overdrive < cost) return false;
                 Overdrive -= cost;
+                rapidChainCount = 0;
             }
             else
             {
                 if (IsOverheated) return false;
-                float stamCost = CombatCalculator.GetPunchStaminaCost(punch);
+                rapidChainCount++;
+                rapidChainDecayTimer = 1.25f;
+
+                int extraMash = Mathf.Max(0, rapidChainCount - 3);
+                float spamPenalty = 1f + extraMash * 0.24f * (1f - SkillModifiers.antiSpamReduction);
+                float stamCost = CombatCalculator.GetPunchStaminaCost(punch) * spamPenalty;
                 CurrentStamina -= stamCost;
                 if (CurrentStamina <= 0f)
                 {
@@ -320,10 +420,17 @@ namespace IronKnuckle.Combat
 
             wantGuardHeld = false;
             ActivePunch = punch;
+            activeProfile = CombatCalculator.GetPunchFrameProfile(punch, Stats.speed, sig);
             strikeEvaluated = false;
+            strikeHitTarget = false;
             windupOverride = customWindup;
             pendingChargeMult = Mathf.Clamp(chargeMult, 1f, 1.60f);
-            float windup = customWindup > 0f ? customWindup : CombatCalculator.GetWindupDuration(punch, Stats.speed);
+
+            int windupMash = Mathf.Max(0, rapidChainCount - 3);
+            float spamWindupMult = (punch == PunchType.PartSignature || punch == PunchType.Special1 || punch == PunchType.Special2)
+                ? 1f
+                : (1f + windupMash * 0.10f * (1f - SkillModifiers.antiSpamReduction));
+            float windup = (customWindup > 0f ? customWindup : activeProfile.windup) * spamWindupMult;
             SetState(FighterState.Windup, windup);
             return true;
         }
@@ -332,6 +439,7 @@ namespace IronKnuckle.Combat
         {
             IsOverheated = true;
             overheatTimer = 1.65f;
+            rapidChainCount = 0;
             OnOverheated?.Invoke(this);
         }
 
@@ -346,6 +454,13 @@ namespace IronKnuckle.Combat
 
             if (counterWindowTimer > 0f) counterWindowTimer = Mathf.Max(0f, counterWindowTimer - dt);
             if (dashCooldownTimer > 0f) dashCooldownTimer = Mathf.Max(0f, dashCooldownTimer - dt);
+            if (SignatureCooldownRemaining > 0f) SignatureCooldownRemaining = Mathf.Max(0f, SignatureCooldownRemaining - dt);
+
+            if (rapidChainCount > 0)
+            {
+                rapidChainDecayTimer -= dt;
+                if (rapidChainDecayTimer <= 0f) rapidChainCount = 0;
+            }
             if (recentCount > 0)
             {
                 comboChainTimer -= dt;
@@ -368,15 +483,16 @@ namespace IronKnuckle.Combat
                     CurrentStamina = MaxStamina * 0.5f;
                 }
             }
-            else if (State == FighterState.Idle || State == FighterState.Guarding)
+            else if (State == FighterState.Idle || State == FighterState.Guarding || State == FighterState.Recovery)
             {
                 float regen = (18f + (PassiveMod != null ? PassiveMod.passiveStaminaRegenBonus : 0f) + roundStamRegenBonus)
+                    * SkillModifiers.staminaRegenMult
                     * HypeStaminaRegenMult
-                    * (State == FighterState.Guarding ? 0.35f : 1f);
+                    * (State == FighterState.Guarding ? 0.32f : (State == FighterState.Recovery ? 0.45f : 1f));
                 CurrentStamina = Mathf.Min(MaxStamina, CurrentStamina + regen * dt);
                 if (State == FighterState.Idle)
                 {
-                    GuardStability = Mathf.Min(MaxGuardStability, GuardStability + 14f * dt);
+                    GuardStability = Mathf.Min(MaxGuardStability, GuardStability + 15f * dt);
                 }
             }
 
@@ -384,19 +500,23 @@ namespace IronKnuckle.Combat
 
             if (State == FighterState.Windup && stateTimer >= stateDuration)
             {
-                SetState(FighterState.StrikeActive, 0.14f);
+                float activeDur = activeProfile.active > 0.05f ? activeProfile.active : 0.16f;
+                SetState(FighterState.StrikeActive, activeDur);
                 OnPunchSwung?.Invoke(this, ActivePunch);
             }
             else if (State == FighterState.StrikeActive)
             {
-                if (!strikeEvaluated && stateTimer >= stateDuration * 0.45f)
+                if (!strikeEvaluated && stateTimer >= stateDuration * 0.42f)
                 {
                     strikeEvaluated = true;
                     EvaluateStrikeImpact();
                 }
                 if (stateTimer >= stateDuration)
                 {
-                    SetState(FighterState.Recovery, 0.16f);
+                    float recDur = activeProfile.recovery > 0.05f ? activeProfile.recovery : 0.20f;
+                    // Whiffing an attack adds commitment recovery lag (discourages reckless spamming!)
+                    if (!strikeHitTarget) recDur *= 1.25f;
+                    SetState(FighterState.Recovery, recDur);
                 }
             }
             else if (State == FighterState.Recovery || State == FighterState.SlipLeft || State == FighterState.SlipRight || State == FighterState.HitStun || State == FighterState.GuardBroken || State == FighterState.Stunned)
@@ -461,6 +581,16 @@ namespace IronKnuckle.Combat
                 CurrentMoveSpeedNormalized = 0f;
                 LocalVelocityNormalized = Vector2.zero;
                 currentMoveVelocity = Vector3.zero;
+                if (knockbackVelocity.sqrMagnitude > 0.001f)
+                {
+                    Vector3 soloPos = transform.position + knockbackVelocity * dt;
+                    soloPos.x = Mathf.Clamp(soloPos.x, -RingBoundary, RingBoundary);
+                    soloPos.z = Mathf.Clamp(soloPos.z, -RingBoundary, RingBoundary);
+                    soloPos.y = 0f;
+                    transform.position = soloPos;
+                    knockbackVelocity *= Mathf.Exp(-7.2f * dt);
+                    if (knockbackVelocity.sqrMagnitude < 0.01f) knockbackVelocity = Vector3.zero;
+                }
                 return;
             }
 
@@ -476,7 +606,10 @@ namespace IronKnuckle.Combat
             Vector3 prevPos = transform.position;
             Vector3 pos = prevPos;
             float weightFactor = RigWeightClass == WeightClass.Light ? 1.08f : (RigWeightClass == WeightClass.Heavy ? 0.90f : 1.0f);
-            float baseSpeed = (1.76f + Mathf.Clamp(Stats.speed, 0f, 90f) * 0.011f) * MovementSpeedMultiplier * weightFactor;
+            float baseSpeed = (1.76f + Mathf.Clamp(Stats.speed, 0f, 90f) * 0.011f)
+                * MovementSpeedMultiplier
+                * SkillModifiers.moveSpeedMult
+                * weightFactor;
             float moveScale = State == FighterState.Idle ? 1f : (State == FighterState.Guarding ? 0.42f : (State == FighterState.Recovery ? 0.25f : 0f));
 
             Vector2 clampedInput = Vector2.ClampMagnitude(MoveInput, 1f);
@@ -500,7 +633,24 @@ namespace IronKnuckle.Combat
                 pos += currentMoveVelocity * dt;
             }
 
-            // Free-Roam turning: face movement direction while roaming freely; lock onto opponent during Guard / Attacks / LockOn
+            // Smooth physical knockback / stumble velocity decay
+            if (knockbackVelocity.sqrMagnitude > 0.001f)
+            {
+                pos += knockbackVelocity * dt;
+                knockbackVelocity *= Mathf.Exp(-7.0f * dt);
+                if (knockbackVelocity.sqrMagnitude < 0.015f)
+                {
+                    knockbackVelocity = Vector3.zero;
+                    pendingSlideCanWallSlam = false;
+                }
+                else if (pendingSlideCanWallSlam && (Mathf.Abs(pos.x) >= RingBoundary - 0.02f || Mathf.Abs(pos.z) >= RingBoundary - 0.02f))
+                {
+                    pendingSlideCanWallSlam = false;
+                    TriggerCageWallSlam(pos);
+                    pos = transform.position;
+                }
+            }
+
             bool faceOpponent = !IsPlayer || IsLockedOn || State != FighterState.Idle || currentMoveVelocity.sqrMagnitude < 0.08f;
             Vector3 desiredFacing = faceOpponent ? oppForward : currentMoveVelocity.normalized;
             desiredFacing.y = 0f;
@@ -515,12 +665,14 @@ namespace IronKnuckle.Combat
                 ? new Vector2(Vector3.Dot(currentMoveVelocity, oppRight), Vector3.Dot(currentMoveVelocity, oppForward)) / baseSpeed
                 : Vector2.zero;
 
-            if (State == FighterState.SlipLeft) pos -= oppRight * (1.70f * dt);
-            else if (State == FighterState.SlipRight) pos += oppRight * (1.70f * dt);
+            if (State == FighterState.SlipLeft) pos -= oppRight * (1.75f * dt);
+            else if (State == FighterState.SlipRight) pos += oppRight * (1.75f * dt);
 
-            if ((State == FighterState.Windup || (State == FighterState.StrikeActive && StateProgress < 0.45f)) && dist > 1.55f && dist < 3.65f)
+            if ((State == FighterState.Windup || (State == FighterState.StrikeActive && StateProgress < 0.45f)) && dist > 1.55f && dist < 3.75f)
             {
-                pos += oppForward * (1.65f * dt);
+                float lungeMult = (ActivePunch == PunchType.PartSignature && EquippedSignature != null && EquippedSignature.effectKind == SignatureEffectKind.LeapHook)
+                    ? 2.85f : 1.65f;
+                pos += oppForward * (lungeMult * dt);
             }
 
             Vector3 afterToOpp = Opponent.transform.position - pos;
@@ -544,31 +696,80 @@ namespace IronKnuckle.Combat
             transform.position = pos;
         }
 
+        private void TriggerCageWallSlam(Vector3 rawPos)
+        {
+            if (State == FighterState.KO || State == FighterState.KnockedDown) return;
+            Vector3 bounceDir = new Vector3(
+                -Mathf.Sign(rawPos.x) * (Mathf.Abs(rawPos.x) >= RingBoundary - 0.12f ? 1f : 0f),
+                0f,
+                -Mathf.Sign(rawPos.z) * (Mathf.Abs(rawPos.z) >= RingBoundary - 0.12f ? 1f : 0f));
+            Vector3 clamped = new Vector3(Mathf.Clamp(rawPos.x, -RingBoundary, RingBoundary), 0f, Mathf.Clamp(rawPos.z, -RingBoundary, RingBoundary));
+            if (bounceDir.sqrMagnitude > 0.01f)
+            {
+                clamped += bounceDir.normalized * 0.45f;
+                knockbackVelocity = bounceDir.normalized * 2.4f;
+            }
+            else
+            {
+                knockbackVelocity = Vector3.zero;
+            }
+            transform.position = clamped;
+            float slamDmg = Mathf.Round(18f * (1f + SkillModifiers.wallSlamBonus));
+            CurrentHp = Mathf.Max(1f, CurrentHp - slamDmg);
+            Visuals?.SetHitReaction(HitDirection.Center, 1.35f);
+            SetState(FighterState.Stunned, 0.78f);
+            OnWallSlam?.Invoke(this, slamDmg);
+        }
+
         public void ApplyKnockback(Vector3 worldDir, float distance, bool canWallSlam = false)
         {
-            if (worldDir.sqrMagnitude < 0.0001f || distance <= 0f) return;
+            if (worldDir.sqrMagnitude < 0.0001f || Mathf.Abs(distance) <= 0.001f) return;
             float resist = RigWeightClass == WeightClass.Heavy ? 0.78f : (RigWeightClass == WeightClass.Light ? 1.15f : 1.0f);
             Vector3 flat = new Vector3(worldDir.x, 0f, worldDir.z).normalized;
-            Vector3 rawPos = transform.position + flat * (distance * resist);
 
-            bool hitWall = canWallSlam && (Mathf.Abs(rawPos.x) >= RingBoundary - 0.05f || Mathf.Abs(rawPos.z) >= RingBoundary - 0.05f);
-            rawPos.x = Mathf.Clamp(rawPos.x, -RingBoundary, RingBoundary);
-            rawPos.z = Mathf.Clamp(rawPos.z, -RingBoundary, RingBoundary);
-            rawPos.y = 0f;
-            transform.position = rawPos;
-
-            if (hitWall && State != FighterState.KO && State != FighterState.KnockedDown)
+            // Negative distance = Hook Pull (a06 MEATHOOK YANK drags victim straight toward attacker!)
+            if (distance < 0f)
             {
-                // Bounce back inward off cage mesh with bonus Wall-Slam damage & brief stun
-                Vector3 bounceDir = new Vector3(-Mathf.Sign(rawPos.x) * (Mathf.Abs(rawPos.x) >= RingBoundary - 0.08f ? 1f : 0f), 0f, -Mathf.Sign(rawPos.z) * (Mathf.Abs(rawPos.z) >= RingBoundary - 0.08f ? 1f : 0f));
-                if (bounceDir.sqrMagnitude > 0.01f)
+                float pullDist = -distance;
+                Vector3 pullDir = -flat;
+                knockbackVelocity = pullDir * (pullDist * 5.2f);
+                pendingSlideCanWallSlam = false;
+                Vector3 stepped = transform.position + pullDir * (pullDist * 0.35f);
+                if (Opponent != null)
                 {
-                    transform.position += bounceDir.normalized * 0.65f;
+                    Vector3 toOpp = Opponent.transform.position - stepped;
+                    toOpp.y = 0f;
+                    if (toOpp.magnitude < MinSeparation)
+                    {
+                        stepped = Opponent.transform.position - toOpp.normalized * MinSeparation;
+                    }
                 }
-                float slamDmg = 18f;
-                CurrentHp = Mathf.Max(1f, CurrentHp - slamDmg);
-                SetState(FighterState.Stunned, 0.75f);
-                OnWallSlam?.Invoke(this, slamDmg);
+                stepped.x = Mathf.Clamp(stepped.x, -RingBoundary, RingBoundary);
+                stepped.z = Mathf.Clamp(stepped.z, -RingBoundary, RingBoundary);
+                stepped.y = 0f;
+                transform.position = stepped;
+                return;
+            }
+
+            float scaledDist = distance * resist;
+            Vector3 joltPos = transform.position + flat * (scaledDist * 0.25f);
+            Vector3 projectedPos = transform.position + flat * scaledDist;
+            knockbackVelocity = flat * (scaledDist * 5.0f);
+            pendingSlideCanWallSlam = canWallSlam;
+
+            bool hitWall = canWallSlam && (
+                Mathf.Abs(projectedPos.x) >= RingBoundary - 0.05f ||
+                Mathf.Abs(projectedPos.z) >= RingBoundary - 0.05f);
+
+            joltPos.x = Mathf.Clamp(joltPos.x, -RingBoundary, RingBoundary);
+            joltPos.z = Mathf.Clamp(joltPos.z, -RingBoundary, RingBoundary);
+            joltPos.y = 0f;
+            transform.position = joltPos;
+
+            if (hitWall)
+            {
+                pendingSlideCanWallSlam = false;
+                TriggerCageWallSlam(projectedPos);
             }
         }
 
@@ -587,19 +788,28 @@ namespace IronKnuckle.Combat
                 return;
             }
 
+            PartSignatureDef activeSig = ActivePunch == PunchType.PartSignature ? EquippedSignature : null;
+            float reach = activeProfile.reach > 0.1f
+                ? activeProfile.reach
+                : ((ActivePunch == PunchType.Special1 || ActivePunch == PunchType.Special2) ? 3.05f : 2.65f);
+
             Vector3 flatDelta = Opponent.transform.position - transform.position;
             flatDelta.y = 0f;
             float dist = flatDelta.magnitude;
-            float reach = (ActivePunch == PunchType.Special1 || ActivePunch == PunchType.Special2)
-                ? 3.05f
-                : (ActivePunch == PunchType.Uppercut ? 2.55f : 2.68f);
             if (dist > reach)
             {
                 ComboCount = 0;
                 recentCount = 0;
+                strikeHitTarget = false;
+                // Whiffing an attack drains extra stamina so blind spam gasses out!
+                if (!IsOverheated && ActivePunch != PunchType.Special1 && ActivePunch != PunchType.Special2)
+                {
+                    CurrentStamina = Mathf.Max(0f, CurrentStamina - 5f);
+                }
                 return;
             }
 
+            strikeHitTarget = true;
             bool isSweetSpot = dist >= 1.50f && dist <= 2.25f;
 
             CombatAbilityData ab = null;
@@ -640,12 +850,13 @@ namespace IronKnuckle.Combat
             RobotStats effectiveStats = Stats;
             effectiveStats.attack *= roundAtkMult;
 
-            ArmorZone zone = Opponent.State == FighterState.Guarding ? ArmorZone.Arms : CombatCalculator.GetHitZone(ActivePunch);
+            ArmorZone zone = Opponent.State == FighterState.Guarding ? ArmorZone.Arms : CombatCalculator.GetHitZone(ActivePunch, activeSig);
             bool zoneCracked = (zone == ArmorZone.Head && Opponent.HeadArmor <= 35f)
                 || (zone == ArmorZone.Torso && Opponent.TorsoArmor <= 35f)
                 || (zone == ArmorZone.Arms && Opponent.ArmsArmor <= 35f);
 
-            bool parryWindow = Opponent.State == FighterState.Guarding && (Time.time - Opponent.guardEnterTime <= 0.25f);
+            float parryWindowLimit = 0.25f + Opponent.SkillModifiers.parryWindowBonus;
+            bool parryWindow = Opponent.State == FighterState.Guarding && (Time.time - Opponent.guardEnterTime <= parryWindowLimit);
             float passiveCounter = PassiveMod != null ? PassiveMod.passiveCounterDamageBonus : 0f;
 
             var res = CombatCalculator.ResolveHit(
@@ -664,30 +875,47 @@ namespace IronKnuckle.Combat
                 finisherMult,
                 finisherName,
                 pendingChargeMult,
-                zoneCracked);
+                zoneCracked,
+                SkillModifiers,
+                activeSig);
 
             if (res.wasDodged)
             {
-                Opponent.GrantCounterWindow(1.5f);
-                Opponent.AddOverdrive(14f);
+                Opponent.GrantCounterWindow(1.55f);
+                Opponent.AddOverdrive(15f * Opponent.SkillModifiers.overdriveGainMult);
+                Opponent.CurrentStamina = Mathf.Min(Opponent.MaxStamina, Opponent.CurrentStamina + 14f);
+                // Attacker overcommits slightly when slipped cleanly
+                ApplyKnockback(flatDelta.sqrMagnitude > 0.001f ? flatDelta : transform.forward, 0.35f, false);
                 ComboCount = 0;
                 recentCount = 0;
+                OnPerfectSlip?.Invoke(Opponent, this);
                 OnAttackLanded?.Invoke(this, Opponent, ActivePunch, res);
                 return;
             }
 
             if (res.wasParried)
             {
-                Opponent.GrantCounterWindow(1.6f);
-                Opponent.AddOverdrive(24f);
+                Opponent.GrantCounterWindow(1.65f);
+                Opponent.AddOverdrive(22f * Opponent.SkillModifiers.overdriveGainMult);
+                Opponent.CurrentStamina = Mathf.Min(Opponent.MaxStamina, Opponent.CurrentStamina + 16f);
                 ComboCount = 0;
                 recentCount = 0;
-                SetState(FighterState.Stunned, 0.95f);
+                // Shove the attacker visibly backward into Stun!
+                Visuals?.SetHitReaction(HitDirection.Center, 1.3f);
+                ApplyKnockback(-(flatDelta.sqrMagnitude > 0.001f ? flatDelta : transform.forward), 1.35f, false);
+                SetState(FighterState.Stunned, 0.90f);
                 OnAttackLanded?.Invoke(this, Opponent, ActivePunch, res);
                 return;
             }
 
-            if (HasCounterWindow) counterWindowTimer = 0f;
+            if (HasCounterWindow)
+            {
+                counterWindowTimer = 0f;
+                if (SkillModifiers.lifestealOnCounter > 0f)
+                {
+                    CurrentHp = Mathf.Min(MaxHp, CurrentHp + res.finalDamage * SkillModifiers.lifestealOnCounter);
+                }
+            }
 
             if (res.wasBlocked && !res.brokeGuard) recentCount = 0;
             else if (!string.IsNullOrEmpty(finisherName)) recentCount = 0;
@@ -704,19 +932,29 @@ namespace IronKnuckle.Combat
             }
 
             ComboCount++;
-            float baseOd = (ActivePunch == PunchType.Special1 || ActivePunch == PunchType.Special2)
+            float baseOd = (ActivePunch == PunchType.Special1 || ActivePunch == PunchType.Special2 || ActivePunch == PunchType.PartSignature)
                 ? 0f
                 : (8f + Stats.overdriveGain * 0.25f + (isSweetSpot ? 5f : 0f) + finisherOdBonus);
-            AddOverdrive(baseOd * HypeOverdriveMult);
+            AddOverdrive(baseOd * HypeOverdriveMult * SkillModifiers.overdriveGainMult);
 
-            bool isHeavy = pendingChargeMult >= 1.15f || !string.IsNullOrEmpty(finisherName) || res.wasCrit || res.wasCounter || ActivePunch == PunchType.Uppercut || ActivePunch == PunchType.Special1 || ActivePunch == PunchType.Special2;
-            float kbDist = res.wasBlocked ? 0.16f : (isHeavy ? 0.85f * pendingChargeMult : 0.28f);
+            bool isHeavy = pendingChargeMult >= 1.15f
+                || !string.IsNullOrEmpty(finisherName)
+                || res.wasCrit
+                || res.wasCounter
+                || ActivePunch == PunchType.LeftHook
+                || ActivePunch == PunchType.RightHook
+                || ActivePunch == PunchType.Uppercut
+                || ActivePunch == PunchType.Special1
+                || ActivePunch == PunchType.Special2
+                || ActivePunch == PunchType.PartSignature;
 
-            bool crackedNow = Opponent.ApplyZoneArmorDamage(res.hitZone, isHeavy ? 22f : 11f);
+            float kbDist = res.knockbackForce;
+            float wear = activeSig != null ? activeSig.armorShred : (isHeavy ? 22f : 11f);
+            bool crackedNow = Opponent.ApplyZoneArmorDamage(res.hitZone, wear);
             res.crackedArmor = crackedNow;
 
-            Opponent.ApplyKnockback(flatDelta, kbDist, isHeavy);
-            Opponent.ReceiveHit(res, ab);
+            Opponent.ApplyKnockback(flatDelta, kbDist, isHeavy && kbDist > 0f);
+            Opponent.ReceiveHit(res, ab, activeSig);
             OnAttackLanded?.Invoke(this, Opponent, ActivePunch, res);
         }
 
@@ -754,7 +992,7 @@ namespace IronKnuckle.Combat
             Overdrive = Mathf.Clamp(Overdrive + amount, 0f, 100f);
         }
 
-        public void ReceiveHit(HitResolution res, CombatAbilityData incomingAbility)
+        public void ReceiveHit(HitResolution res, CombatAbilityData incomingAbility, PartSignatureDef incomingSig = null)
         {
             CurrentHp = Mathf.Max(0f, CurrentHp - res.finalDamage);
             GuardStability = Mathf.Max(0f, GuardStability - res.guardDamage);
@@ -763,6 +1001,8 @@ namespace IronKnuckle.Combat
             recentCount = 0;
 
             Visuals?.TriggerHitFlash(res.wasBlocked ? 0.35f : 1.0f);
+            float hitIntensity = res.wasCrit || res.wasCounter || incomingSig != null ? 1.35f : 1.0f;
+            Visuals?.SetHitReaction(res.hitDirection, hitIntensity);
 
             if (CurrentHp <= 0f)
             {
@@ -785,17 +1025,33 @@ namespace IronKnuckle.Combat
                 wantGuardHeld = false;
                 GuardStability = 0f;
                 SetState(FighterState.GuardBroken, 0.9f);
+                return;
             }
-            else if (!res.wasBlocked)
+
+            // Hyper-armor absorbs light stagger during armored Part Signatures
+            if (HasHyperArmor && !res.brokeGuard)
             {
-                if (incomingAbility != null && incomingAbility.stunDuration > 0.2f)
-                {
-                    SetState(FighterState.Stunned, incomingAbility.stunDuration);
-                }
-                else
-                {
-                    SetState(FighterState.HitStun, res.wasCrit || res.wasCounter ? 0.34f : 0.22f);
-                }
+                return;
+            }
+
+            if (res.wasBlocked)
+            {
+                Visuals?.TriggerGuardRecoil(Mathf.Clamp01(res.guardDamage / 35f));
+                return;
+            }
+
+            if (incomingSig != null && incomingSig.stunDuration > 0.25f)
+            {
+                SetState(FighterState.Stunned, incomingSig.stunDuration);
+            }
+            else if (incomingAbility != null && incomingAbility.stunDuration > 0.2f)
+            {
+                SetState(FighterState.Stunned, incomingAbility.stunDuration);
+            }
+            else
+            {
+                float stunTime = (res.wasCrit || res.wasCounter || Mathf.Abs(res.knockbackForce) >= 1.15f) ? 0.34f : 0.23f;
+                SetState(FighterState.HitStun, stunTime);
             }
         }
 

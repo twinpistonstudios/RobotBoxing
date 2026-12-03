@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3e875e127b9d7b4cad6815e43cc0eed, type: 3}
+  m_Name: legs_a02
+  m_EditorClassIdentifier: IronKnuckle.Runtime::IronKnuckle.Data.RobotPartData
+  id: legs_a02
+  displayName: A-02 Ironbrawl Pistons
+  description: Twin-strut knee joints stabilizing heavy hook pivots.
+  slot: 4
+  rarity: 0
+  brand: 0
+  mesh: {fileID: -2432090755550338912, guid: f4c399a6fc5ad434fb040219358e2736, type: 3}
+  icon: {fileID: 21300000, guid: 4cfe33a47ea6dd543aeb7f27665bdecc, type: 3}
+  baseStats:
+    maxHp: 38
+    attack: 4
+    speed: 6
+    defense: 6
+    stamina: 15
+    critChance: 0.02
+    overdriveGain: 3
+  buyCostScrap: 115
+  upgradeBaseScrap: 75
+  upgradeBaseShards: 5
+  meshScale: {x: 1, y: 1, z: 1}

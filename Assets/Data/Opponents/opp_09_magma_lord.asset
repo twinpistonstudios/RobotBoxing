@@ -14,22 +14,22 @@ MonoBehaviour:
   m_EditorClassIdentifier: IronKnuckle.Runtime::IronKnuckle.Data.OpponentData
   id: opp_09_magma_lord
   fighterName: Magma Lord
-  title: Foundry Boss
+  title: Tanker Boss
   leagueIndex: 2
   matchIndex: 2
   isBoss: 1
   aiStyle: 2
   aiDifficulty: 0.8
-  skeletonId: skel_dreadnought
-  headPartId: head_overlord
-  torsoPartId: torso_vault
-  leftArmPartId: larm_magma
-  rightArmPartId: rarm_magma
-  legsPartId: legs_hydraulic
-  corePartId: core_fusion
+  skeletonId: skel_a12
+  headPartId: head_a08
+  torsoPartId: torso_a12
+  leftArmPartId: larm_a12
+  rightArmPartId: rarm_a12
+  legsPartId: legs_a12
+  corePartId: core_a12
   partLevel: 4
   colorSchemeId: color_magma
   specialAbilityId: ability_magma_haymaker
   rewardScrap: 700
   rewardShards: 35
-  quote: Melt in the furnace!
+  quote: Melt inside the oil drum!

@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5434e96c847a4e0419ba1442c7858a35, type: 3}
+  m_Name: skel_a06
+  m_EditorClassIdentifier: IronKnuckle.Runtime::IronKnuckle.Data.RobotSkeletonData
+  id: skel_a06
+  displayName: A-06 Kanca Hurdaci
+  archetype: Scavenger Hook
+  description: Salvaged loader chassis balanced for asymmetric hook & jab pressure.
+  rarity: 1
+  brand: 4
+  pelvisMesh: {fileID: -2432090755550338912, guid: 2396e46450ef6254d81e32d158646136, type: 3}
+  shoulderMesh: {fileID: -2432090755550338912, guid: 664203131b151c04191126a7f0dfa878, type: 3}
+  upperArmMesh: {fileID: -2432090755550338912, guid: 95d6716be84802b4d953f598b254cee3, type: 3}
+  icon: {fileID: 21300000, guid: c89ad6cc05bda5e47986085cad444493, type: 3}
+  pelvisHeight: 0.96
+  shoulderWidth: 0.44
+  shoulderHeight: 0.52
+  upperArmLength: 0.34
+  legSpacing: 0.24
+  headHeight: 0.68
+  overallScale: 1
+  baseStats:
+    maxHp: 56
+    attack: 12
+    speed: 9
+    defense: 8
+    stamina: 16
+    critChance: 0.06
+    overdriveGain: 7
+  buyCostScrap: 270
+  upgradeBaseScrap: 115
+  upgradeBaseShards: 7

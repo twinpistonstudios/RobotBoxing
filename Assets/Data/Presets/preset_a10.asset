@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d9f952a64bf6e8b4891269eecad1567f, type: 3}
+  m_Name: preset_a10
+  m_EditorClassIdentifier: IronKnuckle.Runtime::IronKnuckle.Data.RobotPresetData
+  id: preset_a10
+  displayName: A-10 Chisel-Jaw
+  tagline: Hardened steel-jaw knockout counter fighter.
+  archetype: Counter Heavy
+  buyCostScrap: 1720
+  isStarter: 0
+  skeletonId: skel_a10
+  headPartId: head_a10
+  torsoPartId: torso_a10
+  leftArmPartId: larm_a10
+  rightArmPartId: rarm_a10
+  legsPartId: legs_a10
+  corePartId: core_a10
+  defaultColorSchemeId: color_pharaoh
