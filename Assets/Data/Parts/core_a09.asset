@@ -18,6 +18,12 @@ MonoBehaviour:
   slot: 5
   rarity: 2
   brand: 1
+  series: 0
+  isBlackMarket: 0
+  requiredPilotLevel: 1
+  requiredWins: 0
+  contrabandPerk: 
+  contrabandDrawback: 
   mesh: {fileID: -2432090755550338912, guid: c8378836b52d93141b289d4d17f00314, type: 3}
   icon: {fileID: 21300000, guid: 5f5b24c4d7a34604580c5384983c6349, type: 3}
   baseStats:
@@ -32,3 +38,32 @@ MonoBehaviour:
   upgradeBaseScrap: 145
   upgradeBaseShards: 10
   meshScale: {x: 1, y: 1, z: 1}
+  defaultMaterials:
+  - {fileID: 2100000, guid: 91f1f142a4b2c88458eba00bccb6f1dc, type: 2}
+  - {fileID: 2100000, guid: 9ed9d508aa45fcd428dbdbc3727cdd66, type: 2}
+  - {fileID: 2100000, guid: 8043b3f2460dca241981b26afa003006, type: 2}
+  - {fileID: 2100000, guid: 4121d73cf00b2f441bb29d6fa83b59f5, type: 2}
+  - {fileID: 2100000, guid: e5be5c501d9b7a94aafa3b6a100f0cc1, type: 2}
+  - {fileID: 2100000, guid: cca6d90f9b07ea34398a50a22a1cbd99, type: 2}
+  - {fileID: 2100000, guid: 78967e6290eff6d49873510967113794, type: 2}
+  - {fileID: 2100000, guid: 12d61032195976d499e8823cb6c48321, type: 2}
+  - {fileID: 2100000, guid: caace954c8f5f4b48b0cd67d91b40dbc, type: 2}
+  submeshBuckets: 000000000100000002000000030000000000000000000000000000000000000003000000i
+  kineticParts:
+  - id: kin_a09_top_valve
+    mesh: {fileID: -2432090755550338912, guid: 78c71567e8687a34eb4e5a5b346ad639, type: 3}
+    defaultMaterials:
+    - {fileID: 2100000, guid: 09d471ddfc999aa42b0bf8c68399672d, type: 2}
+    - {fileID: 2100000, guid: 9ed9d508aa45fcd428dbdbc3727cdd66, type: 2}
+    - {fileID: 2100000, guid: 8043b3f2460dca241981b26afa003006, type: 2}
+    - {fileID: 2100000, guid: 3177618999c4ddd47b9c858a86dc271a, type: 2}
+    submeshBuckets: 00000000010000000200000003000000i
+    localPosition: {x: 0, y: 0.30737, z: -0.127339}
+    motionType: 0
+    localAxis: {x: -0, y: 1, z: 0}
+    idleSpeed: 85
+    idleAmplitude: 1
+    combatAmplitude: 290
+    phaseOffset: 0
+    reactTrigger: 1
+    clampPositive: 0

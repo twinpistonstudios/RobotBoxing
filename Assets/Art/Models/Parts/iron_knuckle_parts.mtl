@@ -1,20 +1,1466 @@
-# Iron Knuckle Seri A - Canonical 4-Submesh Material Library
+# Iron Knuckle Seri A - Original Asset Materials
 newmtl Armor
-Kd 0.72 0.41 0.19
-Ks 0.25 0.25 0.25
-Ns 64.0
-
+Kd 0.7216 0.4078 0.1882
+d 1.0
 newmtl Gunmetal
-Kd 0.23 0.24 0.25
-Ks 0.35 0.35 0.35
-Ns 48.0
-
+Kd 0.2275 0.2353 0.2510
+d 1.0
 newmtl Emissive
-Kd 1.00 0.51 0.10
-Ke 1.00 0.51 0.10
-Ns 96.0
-
+Kd 1.0000 0.5098 0.1020
+d 1.0
 newmtl Trim
-Kd 0.81 0.70 0.50
-Ks 0.65 0.65 0.65
-Ns 128.0
+Kd 0.8078 0.6980 0.5020
+d 1.0
+newmtl m_a01_0
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriA/seri_a01_t1.png
+d 1.0
+newmtl m_a01_1
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriA/seri_a01_t4.png
+d 1.0
+newmtl m_a01_10
+Kd 0.7080 0.5790 0.3696
+d 1.0
+newmtl m_a01_11
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriA/seri_a01_t16.png
+d 1.0
+newmtl m_a01_2
+Kd 0.5984 0.6335 0.6765
+d 1.0
+newmtl m_a01_3
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriA/seri_a01_t7.png
+d 1.0
+newmtl m_a01_4
+Kd 0.8589 0.8830 0.9152
+d 1.0
+newmtl m_a01_5
+Kd 0.1666 0.1841 0.2124
+d 1.0
+newmtl m_a01_6
+Kd 0.1115 0.1217 0.1388
+d 1.0
+newmtl m_a01_7
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriA/seri_a01_t10.png
+d 1.0
+newmtl m_a01_8
+Kd 1.0000 0.6530 0.2303
+Ke 0.8991 0.4071 0.0981
+d 1.0
+newmtl m_a01_9
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriA/seri_a01_t13.png
+d 1.0
+newmtl m_a01_fb_Armor
+Kd 0.5500 0.4200 0.2800
+d 1.0
+newmtl m_a01_fb_Emissive
+Kd 1.0000 0.5000 0.1200
+Ke 1.0000 0.4500 0.0800
+d 1.0
+newmtl m_a01_fb_Gunmetal
+Kd 0.2000 0.2100 0.2300
+d 1.0
+newmtl m_a01_fb_Trim
+Kd 0.7400 0.7400 0.7600
+d 1.0
+newmtl m_a02_0
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriA/seri_a02_t1.png
+d 1.0
+newmtl m_a02_1
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriA/seri_a02_t4.png
+d 1.0
+newmtl m_a02_10
+Kd 0.6922 0.5250 0.2519
+d 1.0
+newmtl m_a02_11
+Kd 0.8991 0.9232 0.9474
+d 1.0
+newmtl m_a02_12
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriA/seri_a02_t14.png
+d 1.0
+newmtl m_a02_2
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriA/seri_a02_t7.png
+d 1.0
+newmtl m_a02_3
+Kd 0.1666 0.1841 0.2053
+d 1.0
+newmtl m_a02_4
+Kd 1.0000 0.6452 0.2375
+Ke 0.8469 0.4638 0.0568
+d 1.0
+newmtl m_a02_5
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriA/seri_a02_t10.png
+d 1.0
+newmtl m_a02_6
+Kd 0.4905 0.4259 0.3808
+d 1.0
+newmtl m_a02_7
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriA/seri_a02_t1.png
+d 1.0
+newmtl m_a02_8
+Kd 0.5984 0.6296 0.6726
+d 1.0
+newmtl m_a02_9
+Kd 0.2411 0.2664 0.3029
+d 1.0
+newmtl m_a02_fb_Armor
+Kd 0.5500 0.4200 0.2800
+d 1.0
+newmtl m_a02_fb_Emissive
+Kd 1.0000 0.5000 0.1200
+Ke 1.0000 0.4500 0.0800
+d 1.0
+newmtl m_a02_fb_Gunmetal
+Kd 0.2000 0.2100 0.2300
+d 1.0
+newmtl m_a02_fb_Trim
+Kd 0.7400 0.7400 0.7600
+d 1.0
+newmtl m_a03_0
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriA/seri_a03_t1.png
+d 1.0
+newmtl m_a03_1
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriA/seri_a03_t4.png
+d 1.0
+newmtl m_a03_10
+Kd 1.0000 0.6608 0.1526
+Ke 1.0000 0.5442 0.0648
+map_Kd ../../Textures/SeriA/seri_a03_t8.png
+d 1.0
+newmtl m_a03_11
+Kd 1.0000 0.6962 0.2303
+Ke 1.1500 0.8006 0.2648
+d 1.0
+newmtl m_a03_2
+Kd 0.8589 0.7594 0.6062
+map_Kd ../../Textures/SeriA/seri_a03_t4.png
+d 1.0
+newmtl m_a03_3
+Kd 0.1526 0.1666 0.1876
+d 1.0
+newmtl m_a03_4
+Kd 0.7911 0.8230 0.8589
+d 1.0
+newmtl m_a03_5
+Kd 0.1806 0.1947 0.2196
+d 1.0
+newmtl m_a03_6
+Kd 0.2993 0.3176 0.3472
+d 1.0
+newmtl m_a03_7
+Kd 0.4486 0.4221 0.3883
+d 1.0
+newmtl m_a03_8
+Kd 0.5558 0.5829 0.6140
+d 1.0
+newmtl m_a03_9
+Kd 0.6765 0.7080 0.7435
+map_Kd ../../Textures/SeriA/seri_a03_t1.png
+d 1.0
+newmtl m_a03_fb_Armor
+Kd 0.5500 0.4200 0.2800
+d 1.0
+newmtl m_a03_fb_Emissive
+Kd 1.0000 0.5000 0.1200
+Ke 1.0000 0.4500 0.0800
+d 1.0
+newmtl m_a03_fb_Gunmetal
+Kd 0.2000 0.2100 0.2300
+d 1.0
+newmtl m_a03_fb_Trim
+Kd 0.7400 0.7400 0.7600
+d 1.0
+newmtl m_a04_0
+Kd 0.2411 0.2701 0.3029
+d 1.0
+newmtl m_a04_1
+Kd 0.4790 0.5135 0.5519
+d 1.0
+newmtl m_a04_2
+Kd 0.1457 0.1596 0.1806
+d 1.0
+newmtl m_a04_3
+Kd 0.8429 0.8710 0.8991
+d 1.0
+newmtl m_a04_4
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriA/seri_a04_t1.png
+d 1.0
+newmtl m_a04_5
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriA/seri_a04_t4.png
+d 1.0
+newmtl m_a04_6
+Kd 0.1666 0.1841 0.2053
+d 1.0
+newmtl m_a04_7
+Kd 0.8270 0.4562 0.1735
+Ke 0.5945 0.2483 0.0648
+d 1.0
+newmtl m_a04_8
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriA/seri_a04_t7.png
+d 1.0
+newmtl m_a04_fb_Armor
+Kd 0.5500 0.4200 0.2800
+d 1.0
+newmtl m_a04_fb_Emissive
+Kd 1.0000 0.5000 0.1200
+Ke 1.0000 0.4500 0.0800
+d 1.0
+newmtl m_a04_fb_Gunmetal
+Kd 0.2000 0.2100 0.2300
+d 1.0
+newmtl m_a04_fb_Trim
+Kd 0.7400 0.7400 0.7600
+d 1.0
+newmtl m_a05_0
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriA/seri_a05_t1.png
+d 1.0
+newmtl m_a05_1
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriA/seri_a05_t4.png
+d 1.0
+newmtl m_a05_10
+Kd 0.1526 0.1285 0.1048
+Ke 0.1755 0.1478 0.1205
+d 1.0
+newmtl m_a05_11
+Kd 0.8469 0.6023 0.2701
+Ke 0.7554 0.4790 0.1526
+d 1.0
+newmtl m_a05_2
+Kd 0.8469 0.8150 0.7475
+map_Kd ../../Textures/SeriA/seri_a05_t4.png
+d 1.0
+newmtl m_a05_3
+Kd 0.8070 0.8230 0.8429
+map_Kd ../../Textures/SeriA/seri_a05_t1.png
+d 1.0
+newmtl m_a05_4
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriA/seri_a05_t9.png
+d 1.0
+newmtl m_a05_5
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriA/seri_a05_t12.png
+d 1.0
+newmtl m_a05_6
+Kd 0.0981 0.1048 0.1149
+d 1.0
+newmtl m_a05_7
+Kd 0.3621 0.3770 0.3995
+d 1.0
+newmtl m_a05_8
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriA/seri_a05_t15.png
+d 1.0
+newmtl m_a05_9
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriA/seri_a05_t18.png
+d 1.0
+newmtl m_a05_fb_Armor
+Kd 0.5500 0.4200 0.2800
+d 1.0
+newmtl m_a05_fb_Emissive
+Kd 1.0000 0.5000 0.1200
+Ke 1.0000 0.4500 0.0800
+d 1.0
+newmtl m_a05_fb_Gunmetal
+Kd 0.2000 0.2100 0.2300
+d 1.0
+newmtl m_a05_fb_Trim
+Kd 0.7400 0.7400 0.7600
+d 1.0
+newmtl m_a06_0
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriA/seri_a06_t1.png
+d 1.0
+newmtl m_a06_1
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriA/seri_a06_t4.png
+d 1.0
+newmtl m_a06_2
+Kd 0.7792 0.8110 0.8429
+d 1.0
+newmtl m_a06_3
+Kd 0.7080 0.4676 0.3696
+map_Kd ../../Textures/SeriA/seri_a06_t4.png
+d 1.0
+newmtl m_a06_4
+Kd 0.1457 0.1631 0.1876
+d 1.0
+newmtl m_a06_5
+Kd 0.1082 0.1183 0.1320
+d 1.0
+newmtl m_a06_6
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriA/seri_a06_t8.png
+d 1.0
+newmtl m_a06_7
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriA/seri_a06_t10.png
+d 1.0
+newmtl m_a06_8
+Kd 1.0000 0.6452 0.2018
+Ke 0.9071 0.4486 0.0981
+d 1.0
+newmtl m_a06_fb_Armor
+Kd 0.5500 0.4200 0.2800
+d 1.0
+newmtl m_a06_fb_Emissive
+Kd 1.0000 0.5000 0.1200
+Ke 1.0000 0.4500 0.0800
+d 1.0
+newmtl m_a06_fb_Gunmetal
+Kd 0.2000 0.2100 0.2300
+d 1.0
+newmtl m_a06_fb_Trim
+Kd 0.7400 0.7400 0.7600
+d 1.0
+newmtl m_a07_0
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriA/seri_a07_t1.png
+d 1.0
+newmtl m_a07_1
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriA/seri_a07_t4.png
+d 1.0
+newmtl m_a07_10
+Kd 0.5500 0.5500 0.5500
+d 1.0
+newmtl m_a07_11
+Kd 0.1947 0.1423 0.0981
+Ke 0.8469 0.4638 0.0568
+d 1.0
+newmtl m_a07_12
+Kd 0.5500 0.5500 0.5500
+d 1.0
+newmtl m_a07_13
+Kd 0.5500 0.5500 0.5500
+d 1.0
+newmtl m_a07_14
+Kd 0.5500 0.5500 0.5500
+d 1.0
+newmtl m_a07_15
+Kd 0.5500 0.5500 0.5500
+d 1.0
+newmtl m_a07_16
+Kd 0.5500 0.5500 0.5500
+d 1.0
+newmtl m_a07_2
+Kd 0.1806 0.1982 0.2231
+d 1.0
+newmtl m_a07_3
+Kd 0.7080 0.6062 0.4524
+map_Kd ../../Textures/SeriA/seri_a07_t4.png
+d 1.0
+newmtl m_a07_4
+Kd 0.3845 0.4108 0.4486
+d 1.0
+newmtl m_a07_5
+Kd 0.8830 0.9071 0.9313
+d 1.0
+newmtl m_a07_6
+Kd 0.2124 0.2267 0.2483
+d 1.0
+newmtl m_a07_7
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriA/seri_a07_t8.png
+d 1.0
+newmtl m_a07_8
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriA/seri_a07_t10.png
+d 1.0
+newmtl m_a07_9
+Kd 1.0000 0.6844 0.1947
+Ke 0.9595 0.6140 0.0750
+d 1.0
+newmtl m_a07_fb_Armor
+Kd 0.5500 0.4200 0.2800
+d 1.0
+newmtl m_a07_fb_Emissive
+Kd 1.0000 0.5000 0.1200
+Ke 1.0000 0.4500 0.0800
+d 1.0
+newmtl m_a07_fb_Gunmetal
+Kd 0.2000 0.2100 0.2300
+d 1.0
+newmtl m_a07_fb_Trim
+Kd 0.7400 0.7400 0.7600
+d 1.0
+newmtl m_a08_0
+Kd 0.1388 0.1492 0.1666
+d 1.0
+newmtl m_a08_1
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriA/seri_a08_t1.png
+d 1.0
+newmtl m_a08_10
+Kd 0.0948 0.1014 0.1115
+d 1.0
+newmtl m_a08_11
+Kd 0.8469 0.4981 0.2089
+Ke 0.7832 0.4221 0.1526
+d 1.0
+newmtl m_a08_12
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriA/seri_a08_t13.png
+d 1.0
+newmtl m_a08_13
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriA/seri_a08_t10.png
+d 1.0
+newmtl m_a08_2
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriA/seri_a08_t4.png
+d 1.0
+newmtl m_a08_3
+Kd 0.6335 0.4905 0.3066
+d 1.0
+newmtl m_a08_4
+Kd 0.7673 0.7951 0.8270
+d 1.0
+newmtl m_a08_5
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriA/seri_a08_t7.png
+d 1.0
+newmtl m_a08_6
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriA/seri_a08_t10.png
+d 1.0
+newmtl m_a08_7
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriA/seri_a08_t12.png
+d 1.0
+newmtl m_a08_8
+Kd 0.2993 0.3213 0.3584
+d 1.0
+newmtl m_a08_9
+Kd 0.6608 0.6922 0.7317
+d 1.0
+newmtl m_a08_fb_Armor
+Kd 0.5500 0.4200 0.2800
+d 1.0
+newmtl m_a08_fb_Emissive
+Kd 1.0000 0.5000 0.1200
+Ke 1.0000 0.4500 0.0800
+d 1.0
+newmtl m_a08_fb_Gunmetal
+Kd 0.2000 0.2100 0.2300
+d 1.0
+newmtl m_a08_fb_Trim
+Kd 0.7400 0.7400 0.7600
+d 1.0
+newmtl m_a09_0
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriA/seri_a09_t1.png
+d 1.0
+newmtl m_a09_1
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriA/seri_a09_t4.png
+d 1.0
+newmtl m_a09_10
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriA/seri_a09_t11.png
+d 1.0
+newmtl m_a09_11
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriA/seri_a09_t13.png
+d 1.0
+newmtl m_a09_12
+Kd 0.9152 0.9393 0.9474
+d 1.0
+newmtl m_a09_13
+Kd 0.5635 0.2053 0.1596
+d 1.0
+newmtl m_a09_14
+Kd 0.1388 0.1457 0.1526
+d 1.0
+newmtl m_a09_2
+Kd 0.8429 0.8190 0.7475
+map_Kd ../../Textures/SeriA/seri_a09_t4.png
+d 1.0
+newmtl m_a09_3
+Kd 0.1457 0.1596 0.1771
+d 1.0
+newmtl m_a09_4
+Kd 0.2411 0.1735 0.0981
+Ke 0.7554 0.4752 0.1596
+d 1.0
+newmtl m_a09_5
+Kd 0.7080 0.5481 0.2773
+d 1.0
+newmtl m_a09_6
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriA/seri_a09_t8.png
+d 1.0
+newmtl m_a09_7
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriA/seri_a09_t10.png
+d 1.0
+newmtl m_a09_8
+Kd 0.2773 0.3029 0.3324
+d 1.0
+newmtl m_a09_9
+Kd 0.8429 0.8710 0.8991
+d 1.0
+newmtl m_a09_fb_Armor
+Kd 0.5500 0.4200 0.2800
+d 1.0
+newmtl m_a09_fb_Emissive
+Kd 1.0000 0.5000 0.1200
+Ke 1.0000 0.4500 0.0800
+d 1.0
+newmtl m_a09_fb_Gunmetal
+Kd 0.2000 0.2100 0.2300
+d 1.0
+newmtl m_a09_fb_Trim
+Kd 0.7400 0.7400 0.7600
+d 1.0
+newmtl m_a10_0
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriA/seri_a10_t1.png
+d 1.0
+newmtl m_a10_1
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriA/seri_a10_t4.png
+d 1.0
+newmtl m_a10_2
+Kd 0.1666 0.1526 0.1423
+d 1.0
+newmtl m_a10_3
+Kd 0.1876 0.1048 0.0568
+Ke 0.8991 0.4486 0.1388
+d 1.0
+newmtl m_a10_4
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriA/seri_a10_t6.png
+d 1.0
+newmtl m_a10_5
+Kd 0.8469 0.7554 0.6922
+map_Kd ../../Textures/SeriA/seri_a10_t4.png
+d 1.0
+newmtl m_a10_6
+Kd 0.5519 0.5135 0.4676
+d 1.0
+newmtl m_a10_7
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriA/seri_a10_t10.png
+d 1.0
+newmtl m_a10_fb_Armor
+Kd 0.5500 0.4200 0.2800
+d 1.0
+newmtl m_a10_fb_Emissive
+Kd 1.0000 0.5000 0.1200
+Ke 1.0000 0.4500 0.0800
+d 1.0
+newmtl m_a10_fb_Gunmetal
+Kd 0.2000 0.2100 0.2300
+d 1.0
+newmtl m_a10_fb_Trim
+Kd 0.7400 0.7400 0.7600
+d 1.0
+newmtl m_a11_0
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriA/seri_a11_t1.png
+d 1.0
+newmtl m_a11_1
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriA/seri_a11_t4.png
+d 1.0
+newmtl m_a11_2
+Kd 0.5481 0.4676 0.3547
+d 1.0
+newmtl m_a11_3
+Kd 0.9474 0.6179 0.2483
+Ke 0.8469 0.4486 0.1115
+d 1.0
+newmtl m_a11_4
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriA/seri_a11_t8.png
+d 1.0
+newmtl m_a11_5
+Kd 0.1666 0.1806 0.2018
+d 1.0
+newmtl m_a11_6
+Kd 0.8870 0.9071 0.9313
+d 1.0
+newmtl m_a11_7
+Kd 0.1251 0.1320 0.1423
+d 1.0
+newmtl m_a11_8
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriA/seri_a11_t11.png
+d 1.0
+newmtl m_a11_9
+Kd 0.7832 0.4790 0.1841
+d 1.0
+newmtl m_a11_fb_Armor
+Kd 0.5500 0.4200 0.2800
+d 1.0
+newmtl m_a11_fb_Emissive
+Kd 1.0000 0.5000 0.1200
+Ke 1.0000 0.4500 0.0800
+d 1.0
+newmtl m_a11_fb_Gunmetal
+Kd 0.2000 0.2100 0.2300
+d 1.0
+newmtl m_a11_fb_Trim
+Kd 0.7400 0.7400 0.7600
+d 1.0
+newmtl m_a12_0
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriA/seri_a12_t1.png
+d 1.0
+newmtl m_a12_1
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriA/seri_a12_t4.png
+d 1.0
+newmtl m_a12_2
+Kd 0.1526 0.1666 0.1876
+d 1.0
+newmtl m_a12_3
+Kd 0.1911 0.2124 0.2411
+d 1.0
+newmtl m_a12_4
+Kd 0.8270 0.8549 0.8870
+d 1.0
+newmtl m_a12_5
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriA/seri_a12_t7.png
+d 1.0
+newmtl m_a12_6
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriA/seri_a12_t10.png
+d 1.0
+newmtl m_a12_7
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriA/seri_a12_t13.png
+d 1.0
+newmtl m_a12_8
+Kd 1.0000 0.5984 0.1947
+Ke 1.0000 0.4146 0.0000
+d 1.0
+newmtl m_a12_fb_Armor
+Kd 0.5500 0.4200 0.2800
+d 1.0
+newmtl m_a12_fb_Emissive
+Kd 1.0000 0.5000 0.1200
+Ke 1.0000 0.4500 0.0800
+d 1.0
+newmtl m_a12_fb_Gunmetal
+Kd 0.2000 0.2100 0.2300
+d 1.0
+newmtl m_a12_fb_Trim
+Kd 0.7400 0.7400 0.7600
+d 1.0
+newmtl m_a13_0
+Kd 0.3621 0.3920 0.4372
+d 1.0
+newmtl m_a13_1
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriA/seri_a13_t2.png
+d 1.0
+newmtl m_a13_2
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriA/seri_a13_t5.png
+d 1.0
+newmtl m_a13_3
+Kd 0.1014 0.1115 0.1285
+d 1.0
+newmtl m_a13_4
+Kd 0.4033 0.9071 0.9757
+Ke 0.0000 0.8950 1.0000
+d 1.0
+newmtl m_a13_5
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriA/seri_a13_t8.png
+d 1.0
+newmtl m_a13_fb_Armor
+Kd 0.5500 0.4200 0.2800
+d 1.0
+newmtl m_a13_fb_Emissive
+Kd 1.0000 0.5000 0.1200
+Ke 1.0000 0.4500 0.0800
+d 1.0
+newmtl m_a13_fb_Gunmetal
+Kd 0.2000 0.2100 0.2300
+d 1.0
+newmtl m_a13_fb_Trim
+Kd 0.7400 0.7400 0.7600
+d 1.0
+newmtl m_a14_0
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriA/seri_a14_t0.png
+d 1.0
+newmtl m_a14_1
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriA/seri_a14_t3.png
+d 1.0
+newmtl m_a14_2
+Kd 0.1320 0.1423 0.1596
+d 1.0
+newmtl m_a14_3
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriA/seri_a14_t6.png
+d 1.0
+newmtl m_a14_4
+Kd 0.6062 0.4184 0.2375
+d 1.0
+newmtl m_a14_5
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriA/seri_a14_t8.png
+d 1.0
+newmtl m_a14_6
+Kd 0.8469 0.4638 0.1596
+Ke 0.7554 0.3510 0.0981
+d 1.0
+newmtl m_a14_fb_Armor
+Kd 0.5500 0.4200 0.2800
+d 1.0
+newmtl m_a14_fb_Emissive
+Kd 1.0000 0.5000 0.1200
+Ke 1.0000 0.4500 0.0800
+d 1.0
+newmtl m_a14_fb_Gunmetal
+Kd 0.2000 0.2100 0.2300
+d 1.0
+newmtl m_a14_fb_Trim
+Kd 0.7400 0.7400 0.7600
+d 1.0
+newmtl m_a15_0
+Kd 0.1354 0.1423 0.1561
+d 1.0
+newmtl m_a15_1
+Kd 0.2375 0.2555 0.2846
+d 1.0
+newmtl m_a15_10
+Kd 0.3621 0.3287 0.2846
+d 1.0
+newmtl m_a15_2
+Kd 0.7832 0.8110 0.8429
+d 1.0
+newmtl m_a15_3
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriA/seri_a15_t3.png
+d 1.0
+newmtl m_a15_4
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriA/seri_a15_t6.png
+d 1.0
+newmtl m_a15_5
+Kd 0.4829 0.3658 0.2375
+d 1.0
+newmtl m_a15_6
+Kd 0.1666 0.1806 0.2018
+d 1.0
+newmtl m_a15_7
+Kd 0.5519 0.5829 0.6218
+d 1.0
+newmtl m_a15_8
+Kd 1.0000 0.6452 0.1771
+Ke 0.9071 0.4790 0.0782
+map_Kd ../../Textures/SeriA/seri_a15_t9.png
+d 1.0
+newmtl m_a15_9
+Kd 0.9555 0.5597 0.1115
+Ke 0.4184 0.2089 0.0000
+d 1.0
+newmtl m_a15_fb_Armor
+Kd 0.5500 0.4200 0.2800
+d 1.0
+newmtl m_a15_fb_Emissive
+Kd 1.0000 0.5000 0.1200
+Ke 1.0000 0.4500 0.0800
+d 1.0
+newmtl m_a15_fb_Gunmetal
+Kd 0.2000 0.2100 0.2300
+d 1.0
+newmtl m_a15_fb_Trim
+Kd 0.7400 0.7400 0.7600
+d 1.0
+# --- SERI B MATERIALS ---
+newmtl m_b16_0
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriB/seri_b16_t0.png
+d 1.0
+newmtl m_b16_1
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriB/seri_b16_t3.png
+d 1.0
+newmtl m_b16_2
+Kd 0.8270 0.4752 0.3883
+map_Kd ../../Textures/SeriB/seri_b16_t3.png
+d 1.0
+newmtl m_b16_3
+Kd 0.2124 0.2339 0.2664
+d 1.0
+newmtl m_b16_4
+Kd 0.8350 0.8630 0.8950
+d 1.0
+newmtl m_b16_5
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriB/seri_b16_t6.png
+d 1.0
+newmtl m_b16_6
+Kd 0.9595 0.6140 0.0750
+Ke 0.8991 0.4905 0.0981
+d 1.0
+newmtl m_b16_fb_Armor
+Kd 0.5500 0.4200 0.2800
+d 1.0
+newmtl m_b16_fb_Emissive
+Kd 1.0000 0.5000 0.1200
+Ke 1.0000 0.4500 0.0800
+d 1.0
+newmtl m_b16_fb_Gunmetal
+Kd 0.2000 0.2100 0.2300
+d 1.0
+newmtl m_b16_fb_Trim
+Kd 0.7400 0.7400 0.7600
+d 1.0
+newmtl m_b17_0
+Kd 0.5984 0.6374 0.6922
+d 1.0
+newmtl m_b17_1
+Kd 0.7792 0.5674 0.2231
+d 1.0
+newmtl m_b17_2
+Kd 0.4259 0.4638 0.5250
+d 1.0
+newmtl m_b17_3
+Kd 0.1285 0.1457 0.1771
+d 1.0
+newmtl m_b17_4
+Kd 0.1666 0.1911 0.2303
+d 1.0
+newmtl m_b17_5
+Kd 0.1048 0.1183 0.1457
+d 1.0
+newmtl m_b17_6
+Kd 0.8469 0.6608 0.3029
+d 1.0
+newmtl m_b17_7
+Kd 0.7080 0.7396 0.7911
+d 1.0
+newmtl m_b17_fb_Armor
+Kd 0.5500 0.4200 0.2800
+d 1.0
+newmtl m_b17_fb_Emissive
+Kd 1.0000 0.5000 0.1200
+Ke 1.0000 0.4500 0.0800
+d 1.0
+newmtl m_b17_fb_Gunmetal
+Kd 0.2000 0.2100 0.2300
+d 1.0
+newmtl m_b17_fb_Trim
+Kd 0.7400 0.7400 0.7600
+d 1.0
+newmtl m_b18_0
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriB/seri_b18_t1.png
+d 1.0
+newmtl m_b18_1
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriB/seri_b18_t4.png
+d 1.0
+newmtl m_b18_2
+Kd 0.1115 0.1183 0.1320
+d 1.0
+newmtl m_b18_3
+Kd 0.5984 0.6335 0.6726
+d 1.0
+newmtl m_b18_4
+Kd 0.9595 0.6140 0.0750
+Ke 0.8469 0.4638 0.0568
+d 1.0
+newmtl m_b18_fb_Armor
+Kd 0.5500 0.4200 0.2800
+d 1.0
+newmtl m_b18_fb_Emissive
+Kd 1.0000 0.5000 0.1200
+Ke 1.0000 0.4500 0.0800
+d 1.0
+newmtl m_b18_fb_Gunmetal
+Kd 0.2000 0.2100 0.2300
+d 1.0
+newmtl m_b18_fb_Trim
+Kd 0.7400 0.7400 0.7600
+d 1.0
+newmtl m_b19_0
+Kd 0.2231 0.2411 0.2664
+d 1.0
+newmtl m_b19_1
+Kd 0.1285 0.1320 0.1423
+d 1.0
+newmtl m_b19_2
+Kd 0.5481 0.5790 0.6140
+d 1.0
+newmtl m_b19_3
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriB/seri_b19_t3.png
+d 1.0
+newmtl m_b19_4
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriB/seri_b19_t6.png
+d 1.0
+newmtl m_b19_5
+Kd 0.6374 0.5442 0.4033
+d 1.0
+newmtl m_b19_6
+Kd 0.4033 0.4259 0.4562
+d 1.0
+newmtl m_b19_7
+Kd 0.9393 0.6101 0.2303
+Ke 0.8469 0.4638 0.1217
+d 1.0
+newmtl m_b19_fb_Armor
+Kd 0.5500 0.4200 0.2800
+d 1.0
+newmtl m_b19_fb_Emissive
+Kd 1.0000 0.5000 0.1200
+Ke 1.0000 0.4500 0.0800
+d 1.0
+newmtl m_b19_fb_Gunmetal
+Kd 0.2000 0.2100 0.2300
+d 1.0
+newmtl m_b19_fb_Trim
+Kd 0.7400 0.7400 0.7600
+d 1.0
+newmtl m_b20_0
+Kd 0.1388 0.1526 0.1735
+d 1.0
+newmtl m_b20_1
+Kd 0.3621 0.3958 0.4448
+d 1.0
+newmtl m_b20_2
+Kd 0.7159 0.7554 0.8030
+d 1.0
+newmtl m_b20_3
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriB/seri_b20_t1.png
+d 1.0
+newmtl m_b20_4
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriB/seri_b20_t4.png
+d 1.0
+newmtl m_b20_5
+Kd 0.0914 1.0000 0.3995
+Ke 0.1048 0.9595 0.4071
+d 1.0
+newmtl m_b20_6
+Kd 0.0914 0.7198 0.5020
+Ke 0.0523 0.5829 0.4108
+d 1.0
+newmtl m_b20_7
+Kd 0.5481 0.3435 0.1183
+d 1.0
+newmtl m_b20_fb_Armor
+Kd 0.5500 0.4200 0.2800
+d 1.0
+newmtl m_b20_fb_Emissive
+Kd 1.0000 0.5000 0.1200
+Ke 1.0000 0.4500 0.0800
+d 1.0
+newmtl m_b20_fb_Gunmetal
+Kd 0.2000 0.2100 0.2300
+d 1.0
+newmtl m_b20_fb_Trim
+Kd 0.7400 0.7400 0.7600
+d 1.0
+newmtl m_b21_0
+Kd 0.1388 0.1526 0.1700
+d 1.0
+newmtl m_b21_1
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriB/seri_b21_t1.png
+d 1.0
+newmtl m_b21_10
+Kd 1.0000 0.9716 0.9192
+d 1.0
+newmtl m_b21_11
+Kd 0.1631 0.1806 0.2018
+d 1.0
+newmtl m_b21_2
+Kd 0.6844 0.5135 0.2883
+d 1.0
+newmtl m_b21_3
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriB/seri_b21_t4.png
+d 1.0
+newmtl m_b21_4
+Kd 0.4829 0.2124 0.1285
+d 1.0
+newmtl m_b21_5
+Kd 1.0000 0.6962 0.2846
+Ke 1.0000 0.6101 0.1947
+d 1.0
+newmtl m_b21_6
+Kd 0.3398 0.3733 0.4071
+d 1.0
+newmtl m_b21_7
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriB/seri_b21_t7.png
+d 1.0
+newmtl m_b21_8
+Kd 0.8469 0.8670 0.8870
+d 1.0
+newmtl m_b21_9
+Kd 1.0000 0.8910 0.7040
+Ke 1.0000 0.6962 0.2846
+d 1.0
+newmtl m_b21_fb_Armor
+Kd 0.5500 0.4200 0.2800
+d 1.0
+newmtl m_b21_fb_Emissive
+Kd 1.0000 0.5000 0.1200
+Ke 1.0000 0.4500 0.0800
+d 1.0
+newmtl m_b21_fb_Gunmetal
+Kd 0.2000 0.2100 0.2300
+d 1.0
+newmtl m_b21_fb_Trim
+Kd 0.7400 0.7400 0.7600
+d 1.0
+newmtl m_b22_0
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriB/seri_b22_t1.png
+d 1.0
+newmtl m_b22_1
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriB/seri_b22_t4.png
+d 1.0
+newmtl m_b22_2
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriB/seri_b22_t7.png
+d 1.0
+newmtl m_b22_3
+Kd 0.3398 0.3658 0.4033
+d 1.0
+newmtl m_b22_4
+Kd 0.5945 0.4829 0.3435
+d 1.0
+newmtl m_b22_5
+Kd 0.1285 0.1354 0.1526
+d 1.0
+newmtl m_b22_6
+Kd 0.7673 0.7991 0.8350
+d 1.0
+newmtl m_b22_7
+Kd 0.1048 0.1115 0.1217
+Ke 0.1205 0.1282 0.1400
+d 1.0
+newmtl m_b22_8
+Kd 0.9071 0.5365 0.1596
+Ke 0.7633 0.3696 0.0717
+d 1.0
+newmtl m_b22_9
+Kd 0.9192 0.9434 0.9716
+d 1.0
+newmtl m_b22_fb_Armor
+Kd 0.5500 0.4200 0.2800
+d 1.0
+newmtl m_b22_fb_Emissive
+Kd 1.0000 0.5000 0.1200
+Ke 1.0000 0.4500 0.0800
+d 1.0
+newmtl m_b22_fb_Gunmetal
+Kd 0.2000 0.2100 0.2300
+d 1.0
+newmtl m_b22_fb_Trim
+Kd 0.7400 0.7400 0.7600
+d 1.0
+newmtl m_b23_0
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriB/seri_b23_t1.png
+d 1.0
+newmtl m_b23_1
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriB/seri_b23_t4.png
+d 1.0
+newmtl m_b23_2
+Kd 0.2411 0.2664 0.2993
+d 1.0
+newmtl m_b23_3
+Kd 1.0000 0.6218 0.2018
+Ke 0.8469 0.4184 0.1700
+d 1.0
+newmtl m_b23_4
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriB/seri_b23_t7.png
+d 1.0
+newmtl m_b23_5
+Kd 0.5250 0.5635 0.6062
+d 1.0
+newmtl m_b23_6
+Kd 0.8190 0.7911 0.7356
+d 1.0
+newmtl m_b23_7
+Kd 0.7633 0.4752 0.2519
+d 1.0
+newmtl m_b23_8
+Kd 0.6922 0.7238 0.7554
+d 1.0
+newmtl m_b23_fb_Armor
+Kd 0.5500 0.4200 0.2800
+d 1.0
+newmtl m_b23_fb_Emissive
+Kd 1.0000 0.5000 0.1200
+Ke 1.0000 0.4500 0.0800
+d 1.0
+newmtl m_b23_fb_Gunmetal
+Kd 0.2000 0.2100 0.2300
+d 1.0
+newmtl m_b23_fb_Trim
+Kd 0.7400 0.7400 0.7600
+d 1.0
+newmtl m_b24_0
+Kd 0.1285 0.1354 0.1492
+d 1.0
+newmtl m_b24_1
+Kd 0.4071 0.4297 0.4676
+d 1.0
+newmtl m_b24_2
+Kd 0.1806 0.1911 0.2089
+d 1.0
+newmtl m_b24_3
+Kd 0.6452 0.5096 0.3398
+d 1.0
+newmtl m_b24_4
+Kd 0.7673 0.6335 0.4524
+map_Kd ../../Textures/SeriB/seri_b24_t7.png
+d 1.0
+newmtl m_b24_5
+Kd 1.0000 0.4146 0.1048
+Ke 1.0000 0.4146 0.1048
+d 1.0
+newmtl m_b24_6
+Kd 1.0000 0.5442 0.2664
+Ke 1.1500 0.6258 0.3064
+d 1.0
+newmtl m_b24_7
+Kd 0.2411 0.2124 0.1841
+d 1.0
+newmtl m_b24_8
+Kd 0.4790 0.4981 0.5327
+d 1.0
+newmtl m_b24_fb_Armor
+Kd 0.5500 0.4200 0.2800
+d 1.0
+newmtl m_b24_fb_Emissive
+Kd 1.0000 0.5000 0.1200
+Ke 1.0000 0.4500 0.0800
+d 1.0
+newmtl m_b24_fb_Gunmetal
+Kd 0.2000 0.2100 0.2300
+d 1.0
+newmtl m_b24_fb_Trim
+Kd 0.7400 0.7400 0.7600
+d 1.0
+newmtl m_b25_0
+Kd 0.1876 0.2018 0.2231
+d 1.0
+newmtl m_b25_1
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriB/seri_b25_t0.png
+d 1.0
+newmtl m_b25_10
+Kd 0.5558 0.5058 0.4600
+d 1.0
+newmtl m_b25_11
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriB/seri_b25_t15.png
+d 1.0
+newmtl m_b25_12
+Kd 0.2411 0.1183 0.0473
+Ke 0.8469 0.3958 0.0750
+d 1.0
+newmtl m_b25_13
+Kd 0.1561 0.1631 0.1735
+d 1.0
+newmtl m_b25_2
+Kd 0.8830 0.8991 0.9152
+map_Kd ../../Textures/SeriB/seri_b25_t2.png
+d 1.0
+newmtl m_b25_3
+Kd 0.3621 0.3920 0.4297
+d 1.0
+newmtl m_b25_4
+Kd 0.8429 0.8670 0.8910
+d 1.0
+newmtl m_b25_5
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriB/seri_b25_t5.png
+d 1.0
+newmtl m_b25_6
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriB/seri_b25_t2.png
+d 1.0
+newmtl m_b25_7
+Kd 0.8469 0.7554 0.7159
+map_Kd ../../Textures/SeriB/seri_b25_t5.png
+d 1.0
+newmtl m_b25_8
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriB/seri_b25_t10.png
+d 1.0
+newmtl m_b25_9
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriB/seri_b25_t12.png
+d 1.0
+newmtl m_b25_fb_Armor
+Kd 0.5500 0.4200 0.2800
+d 1.0
+newmtl m_b25_fb_Emissive
+Kd 1.0000 0.5000 0.1200
+Ke 1.0000 0.4500 0.0800
+d 1.0
+newmtl m_b25_fb_Gunmetal
+Kd 0.2000 0.2100 0.2300
+d 1.0
+newmtl m_b25_fb_Trim
+Kd 0.7400 0.7400 0.7600
+d 1.0
+newmtl m_b26_0
+Kd 0.3547 0.3883 0.4297
+d 1.0
+newmtl m_b26_1
+Kd 0.1457 0.1561 0.1771
+d 1.0
+newmtl m_b26_2
+Kd 0.8310 0.8589 0.8910
+d 1.0
+newmtl m_b26_3
+Kd 0.7159 0.4524 0.1771
+map_Kd ../../Textures/SeriB/seri_b26_t2.png
+d 1.0
+newmtl m_b26_4
+Kd 0.9474 0.6452 0.2124
+Ke 0.8870 0.5173 0.1183
+d 1.0
+newmtl m_b26_5
+Kd 0.7159 0.4524 0.1771
+map_Kd ../../Textures/SeriB/seri_b26_t3.png
+d 1.0
+newmtl m_b26_6
+Kd 0.7633 0.5558 0.2267
+d 1.0
+newmtl m_b26_7
+Kd 0.1285 0.1423 0.1631
+d 1.0
+newmtl m_b26_fb_Armor
+Kd 0.5500 0.4200 0.2800
+d 1.0
+newmtl m_b26_fb_Emissive
+Kd 1.0000 0.5000 0.1200
+Ke 1.0000 0.4500 0.0800
+d 1.0
+newmtl m_b26_fb_Gunmetal
+Kd 0.2000 0.2100 0.2300
+d 1.0
+newmtl m_b26_fb_Trim
+Kd 0.7400 0.7400 0.7600
+d 1.0
+newmtl m_b27_0
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriB/seri_b27_t1.png
+d 1.0
+newmtl m_b27_1
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriB/seri_b27_t4.png
+d 1.0
+newmtl m_b27_2
+Kd 0.1666 0.1841 0.2053
+d 1.0
+newmtl m_b27_3
+Kd 0.6374 0.6687 0.7040
+d 1.0
+newmtl m_b27_4
+Kd 0.1320 0.1457 0.1596
+d 1.0
+newmtl m_b27_5
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriB/seri_b27_t7.png
+d 1.0
+newmtl m_b27_6
+Kd 0.1320 0.1048 0.0914
+Ke 0.8469 0.4829 0.1596
+d 1.0
+newmtl m_b27_fb_Armor
+Kd 0.5500 0.4200 0.2800
+d 1.0
+newmtl m_b27_fb_Emissive
+Kd 1.0000 0.5000 0.1200
+Ke 1.0000 0.4500 0.0800
+d 1.0
+newmtl m_b27_fb_Gunmetal
+Kd 0.2000 0.2100 0.2300
+d 1.0
+newmtl m_b27_fb_Trim
+Kd 0.7400 0.7400 0.7600
+d 1.0
+newmtl m_b28_0
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriB/seri_b28_t0.png
+d 1.0
+newmtl m_b28_1
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriB/seri_b28_t3.png
+d 1.0
+newmtl m_b28_10
+Kd 0.1354 0.3733 0.4562
+d 1.0
+newmtl m_b28_11
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriB/seri_b28_t15.png
+d 1.0
+newmtl m_b28_12
+Kd 0.4752 0.3103 0.1388
+d 1.0
+newmtl m_b28_13
+Kd 0.1251 0.1320 0.1457
+d 1.0
+newmtl m_b28_2
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriB/seri_b28_t6.png
+d 1.0
+newmtl m_b28_3
+Kd 0.6296 0.6687 0.7159
+d 1.0
+newmtl m_b28_4
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriB/seri_b28_t8.png
+d 1.0
+newmtl m_b28_5
+Kd 0.7080 0.5211 0.2919
+d 1.0
+newmtl m_b28_6
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriB/seri_b28_t11.png
+d 1.0
+newmtl m_b28_7
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriB/seri_b28_t13.png
+d 1.0
+newmtl m_b28_8
+Kd 0.0782 0.1149 0.1354
+Ke 0.1423 0.3696 0.4448
+d 1.0
+newmtl m_b28_9
+Kd 0.1666 0.1841 0.2089
+d 1.0
+newmtl m_b28_fb_Armor
+Kd 0.5500 0.4200 0.2800
+d 1.0
+newmtl m_b28_fb_Emissive
+Kd 1.0000 0.5000 0.1200
+Ke 1.0000 0.4500 0.0800
+d 1.0
+newmtl m_b28_fb_Gunmetal
+Kd 0.2000 0.2100 0.2300
+d 1.0
+newmtl m_b28_fb_Trim
+Kd 0.7400 0.7400 0.7600
+d 1.0
+newmtl m_b29_0
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriB/seri_b29_t1.png
+d 1.0
+newmtl m_b29_1
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriB/seri_b29_t3.png
+d 1.0
+newmtl m_b29_2
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriB/seri_b29_t6.png
+d 1.0
+newmtl m_b29_3
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriB/seri_b29_t9.png
+d 1.0
+newmtl m_b29_4
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriB/seri_b29_t12.png
+d 1.0
+newmtl m_b29_5
+Kd 0.4335 0.4638 0.5135
+d 1.0
+newmtl m_b29_6
+Kd 0.6374 0.6687 0.7159
+d 1.0
+newmtl m_b29_7
+Kd 0.1947 0.1251 0.0848
+Ke 0.7832 0.3883 0.1596
+d 1.0
+newmtl m_b29_fb_Armor
+Kd 0.5500 0.4200 0.2800
+d 1.0
+newmtl m_b29_fb_Emissive
+Kd 1.0000 0.5000 0.1200
+Ke 1.0000 0.4500 0.0800
+d 1.0
+newmtl m_b29_fb_Gunmetal
+Kd 0.2000 0.2100 0.2300
+d 1.0
+newmtl m_b29_fb_Trim
+Kd 0.7400 0.7400 0.7600
+d 1.0
+newmtl m_b30_0
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriB/seri_b30_t0.png
+d 1.0
+newmtl m_b30_1
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriB/seri_b30_t3.png
+d 1.0
+newmtl m_b30_2
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriB/seri_b30_t6.png
+d 1.0
+newmtl m_b30_3
+Kd 0.3621 0.3920 0.4297
+d 1.0
+newmtl m_b30_4
+Kd 0.6452 0.6844 0.7317
+d 1.0
+newmtl m_b30_5
+Kd 1.0000 1.0000 1.0000
+map_Kd ../../Textures/SeriB/seri_b30_t8.png
+d 1.0
+newmtl m_b30_6
+Kd 0.1388 0.1457 0.1596
+d 1.0
+newmtl m_b30_7
+Kd 0.0914 0.0981 0.1082
+d 1.0
+newmtl m_b30_8
+Kd 1.0000 0.7159 0.3066
+Ke 0.9595 0.6140 0.0750
+d 1.0
+newmtl m_b30_fb_Armor
+Kd 0.5500 0.4200 0.2800
+d 1.0
+newmtl m_b30_fb_Emissive
+Kd 1.0000 0.5000 0.1200
+Ke 1.0000 0.4500 0.0800
+d 1.0
+newmtl m_b30_fb_Gunmetal
+Kd 0.2000 0.2100 0.2300
+d 1.0
+newmtl m_b30_fb_Trim
+Kd 0.7400 0.7400 0.7600
+d 1.0

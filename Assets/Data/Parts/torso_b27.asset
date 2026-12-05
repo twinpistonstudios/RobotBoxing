@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3e875e127b9d7b4cad6815e43cc0eed, type: 3}
+  m_Name: torso_b27
+  m_EditorClassIdentifier: IronKnuckle.Runtime::IronKnuckle.Data.RobotPartData
+  id: torso_b27
+  displayName: B-27 V-Wing Sprinter Hull
+  description: Supersonic Aero featherweight gyro carapace for ground-roll flexibility.
+  slot: 1
+  rarity: 3
+  brand: 6
+  series: 1
+  isBlackMarket: 0
+  requiredPilotLevel: 7
+  requiredWins: 10
+  contrabandPerk: 
+  contrabandDrawback: 
+  mesh: {fileID: -2432090755550338912, guid: 9fb6ed63bacdd2843800df2a63f89795, type: 3}
+  icon: {fileID: 21300000, guid: 5fee0dfeb4dbaf84db87761a272e2c9d, type: 3}
+  baseStats:
+    maxHp: 56
+    attack: 4
+    speed: 19
+    defense: 7
+    stamina: 16
+    critChance: 0.07
+    overdriveGain: 10
+  buyCostScrap: 925
+  upgradeBaseScrap: 271
+  upgradeBaseShards: 17
+  meshScale: {x: 1, y: 1, z: 1}
+  defaultMaterials:
+  - {fileID: 2100000, guid: 123a13e1048450d41bc03591d91816c0, type: 2}
+  - {fileID: 2100000, guid: a903c405c11f2e74b80c2e077948c906, type: 2}
+  - {fileID: 2100000, guid: d3bebb9b175e1e343bc10757d4ff614f, type: 2}
+  - {fileID: 2100000, guid: d5ba4af72bc147b4687cb050a4d0b447, type: 2}
+  - {fileID: 2100000, guid: 6edf2d4469860234ab652e0e3b7006dc, type: 2}
+  - {fileID: 2100000, guid: 0f569ae186afb6f44983cd0ee356475e, type: 2}
+  - {fileID: 2100000, guid: 8d7150c99f290e34b897e66a29e44d67, type: 2}
+  submeshBuckets: 00000000010000000200000003000000000000000000000001000000i
+  kineticParts: []

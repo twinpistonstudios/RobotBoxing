@@ -1,0 +1,73 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5434e96c847a4e0419ba1442c7858a35, type: 3}
+  m_Name: skel_b22
+  m_EditorClassIdentifier: IronKnuckle.Runtime::IronKnuckle.Data.RobotSkeletonData
+  id: skel_b22
+  displayName: B-22 Edge-Blade Rig
+  archetype: Blade Acrobat
+  description: Razor-slim agile frame turning rolled dodges into immediate blade flurries.
+  rarity: 2
+  brand: 3
+  series: 1
+  isBlackMarket: 0
+  requiredPilotLevel: 4
+  requiredWins: 5
+  contrabandPerk: 
+  contrabandDrawback: 
+  pelvisMesh: {fileID: -2432090755550338912, guid: a5e130396c30d3c46b12473103a9bbda, type: 3}
+  shoulderMesh: {fileID: -2432090755550338912, guid: b5f957b761e861346a2d2d7d797ccaa7, type: 3}
+  upperArmMesh: {fileID: -2432090755550338912, guid: debc9a36feb2e1d49ae3e838b0ab7aa0, type: 3}
+  icon: {fileID: 21300000, guid: 8f974585e90e5114189d0519e7f06e46, type: 3}
+  pelvisDefaultMaterials:
+  - {fileID: 2100000, guid: 860c8bad89a5580489681c4077644c3f, type: 2}
+  - {fileID: 2100000, guid: ac9a01b383b34e0489645395cc6f101c, type: 2}
+  - {fileID: 2100000, guid: 243aec9dd92545f4abb25297a363fe83, type: 2}
+  - {fileID: 2100000, guid: 8abffeaaf2cb9f84e87079160f64ddb8, type: 2}
+  - {fileID: 2100000, guid: 34cf3d3629b899740be8cee0908172f3, type: 2}
+  - {fileID: 2100000, guid: ab21fc363f7500c4a8f2678ad97749ec, type: 2}
+  - {fileID: 2100000, guid: 640526859c66e3143b8a13b5c871a39b, type: 2}
+  - {fileID: 2100000, guid: 75a0ca2f1aaead14fa1806e96af37938, type: 2}
+  pelvisSubmeshBuckets: 0000000001000000020000000300000000000000010000000100000001000000i
+  shoulderDefaultMaterials:
+  - {fileID: 2100000, guid: 34cf3d3629b899740be8cee0908172f3, type: 2}
+  - {fileID: 2100000, guid: ab21fc363f7500c4a8f2678ad97749ec, type: 2}
+  - {fileID: 2100000, guid: 243aec9dd92545f4abb25297a363fe83, type: 2}
+  - {fileID: 2100000, guid: 8abffeaaf2cb9f84e87079160f64ddb8, type: 2}
+  - {fileID: 2100000, guid: 860c8bad89a5580489681c4077644c3f, type: 2}
+  - {fileID: 2100000, guid: ac9a01b383b34e0489645395cc6f101c, type: 2}
+  - {fileID: 2100000, guid: 75a0ca2f1aaead14fa1806e96af37938, type: 2}
+  shoulderSubmeshBuckets: 00000000010000000200000003000000000000000100000001000000i
+  upperArmDefaultMaterials:
+  - {fileID: 2100000, guid: 34cf3d3629b899740be8cee0908172f3, type: 2}
+  - {fileID: 2100000, guid: 640526859c66e3143b8a13b5c871a39b, type: 2}
+  - {fileID: 2100000, guid: 243aec9dd92545f4abb25297a363fe83, type: 2}
+  - {fileID: 2100000, guid: 8abffeaaf2cb9f84e87079160f64ddb8, type: 2}
+  upperArmSubmeshBuckets: 00000000010000000200000003000000i
+  pelvisHeight: 0.96
+  shoulderWidth: 0.42
+  shoulderHeight: 0.5
+  upperArmLength: 0.34
+  legSpacing: 0.22
+  headHeight: 0.68
+  overallScale: 0.96
+  baseStats:
+    maxHp: 42
+    attack: 9
+    speed: 25
+    defense: 5
+    stamina: 25
+    critChance: 0.11
+    overdriveGain: 11
+  buyCostScrap: 1080
+  upgradeBaseScrap: 195
+  upgradeBaseShards: 13

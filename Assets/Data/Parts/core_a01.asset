@@ -18,6 +18,12 @@ MonoBehaviour:
   slot: 5
   rarity: 0
   brand: 0
+  series: 0
+  isBlackMarket: 0
+  requiredPilotLevel: 1
+  requiredWins: 0
+  contrabandPerk: 
+  contrabandDrawback: 
   mesh: {fileID: -2432090755550338912, guid: 7102e3e1d72b915468de82290b193db1, type: 3}
   icon: {fileID: 21300000, guid: f80fe4870583edb4291f618393cb8e35, type: 3}
   baseStats:
@@ -32,3 +38,48 @@ MonoBehaviour:
   upgradeBaseScrap: 65
   upgradeBaseShards: 4
   meshScale: {x: 1, y: 1, z: 1}
+  defaultMaterials:
+  - {fileID: 2100000, guid: 72732cbab5f27e04ababc9ca4b169858, type: 2}
+  - {fileID: 2100000, guid: a30a6d98d172b5a4f8288363d1970cda, type: 2}
+  - {fileID: 2100000, guid: 0cfd3b3f6d3767c4486719a57392fd3f, type: 2}
+  - {fileID: 2100000, guid: c48c2511abe875f43b003439295c429f, type: 2}
+  - {fileID: 2100000, guid: 7bd77874adb2bf9488124b0fb29530b6, type: 2}
+  - {fileID: 2100000, guid: e76c3e0624469764eaeba697ec2965f9, type: 2}
+  - {fileID: 2100000, guid: 433df2b787ce6d94295cdf50217bebce, type: 2}
+  - {fileID: 2100000, guid: 5918fa69f5631244e9fbfe94c6111b6f, type: 2}
+  submeshBuckets: 0000000001000000020000000300000000000000000000000000000001000000i
+  kineticParts:
+  - id: kin_a01_exhaust_cap_r
+    mesh: {fileID: -2432090755550338912, guid: 182dc6675b4174a479f4fdd5fcde00f2, type: 3}
+    defaultMaterials:
+    - {fileID: 2100000, guid: e75943a76c968c145b7639c43bb10fed, type: 2}
+    - {fileID: 2100000, guid: 5918fa69f5631244e9fbfe94c6111b6f, type: 2}
+    - {fileID: 2100000, guid: 0cfd3b3f6d3767c4486719a57392fd3f, type: 2}
+    - {fileID: 2100000, guid: c48c2511abe875f43b003439295c429f, type: 2}
+    submeshBuckets: 00000000010000000200000003000000i
+    localPosition: {x: 0.216313, y: 0.334405, z: -0.078883}
+    motionType: 1
+    localAxis: {x: 1, y: 0, z: 0}
+    idleSpeed: 7.5
+    idleAmplitude: 9
+    combatAmplitude: 32
+    phaseOffset: 0
+    reactTrigger: 1
+    clampPositive: 1
+  - id: kin_a01_exhaust_cap_l
+    mesh: {fileID: -2432090755550338912, guid: 7bb7273af8601ef438114469a4096b65, type: 3}
+    defaultMaterials:
+    - {fileID: 2100000, guid: e75943a76c968c145b7639c43bb10fed, type: 2}
+    - {fileID: 2100000, guid: 5918fa69f5631244e9fbfe94c6111b6f, type: 2}
+    - {fileID: 2100000, guid: 0cfd3b3f6d3767c4486719a57392fd3f, type: 2}
+    - {fileID: 2100000, guid: c48c2511abe875f43b003439295c429f, type: 2}
+    submeshBuckets: 00000000010000000200000003000000i
+    localPosition: {x: -0.216313, y: 0.334405, z: -0.078883}
+    motionType: 1
+    localAxis: {x: 1, y: 0, z: 0}
+    idleSpeed: 7.5
+    idleAmplitude: 9
+    combatAmplitude: 32
+    phaseOffset: 1.6
+    reactTrigger: 1
+    clampPositive: 1

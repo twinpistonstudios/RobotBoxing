@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3e875e127b9d7b4cad6815e43cc0eed, type: 3}
+  m_Name: head_b23
+  m_EditorClassIdentifier: IronKnuckle.Runtime::IronKnuckle.Data.RobotPartData
+  id: head_b23
+  displayName: B-23 Signal-Whip Helm
+  description: Pulse Courier nimble sensor head tuned for evasion & critical tracking.
+  slot: 0
+  rarity: 2
+  brand: 1
+  series: 1
+  isBlackMarket: 0
+  requiredPilotLevel: 4
+  requiredWins: 6
+  contrabandPerk: 
+  contrabandDrawback: 
+  mesh: {fileID: -2432090755550338912, guid: 3d4632e3baca2f847bdcf0d5fdc308cf, type: 3}
+  icon: {fileID: 21300000, guid: 927774110cd432a49b8358b564c74793, type: 3}
+  baseStats:
+    maxHp: 19
+    attack: 3
+    speed: 14
+    defense: 3
+    stamina: 9
+    critChance: 0.086
+    overdriveGain: 7
+  buyCostScrap: 363
+  upgradeBaseScrap: 197
+  upgradeBaseShards: 12
+  meshScale: {x: 1, y: 1, z: 1}
+  defaultMaterials:
+  - {fileID: 2100000, guid: 5ff6c4ad84da8904e9802cc16edc4154, type: 2}
+  - {fileID: 2100000, guid: 5b54e8a04171b4449b8850cab3d2e5fe, type: 2}
+  - {fileID: 2100000, guid: 5501a95152ab10242966b8f74cd62158, type: 2}
+  - {fileID: 2100000, guid: eaa39d20824683e4cbb8a14d5cbdd405, type: 2}
+  - {fileID: 2100000, guid: 54727828d9e9f6647be343d4d488d5de, type: 2}
+  submeshBuckets: 0000000001000000020000000300000001000000i
+  kineticParts: []

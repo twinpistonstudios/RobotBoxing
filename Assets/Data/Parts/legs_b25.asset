@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3e875e127b9d7b4cad6815e43cc0eed, type: 3}
+  m_Name: legs_b25
+  m_EditorClassIdentifier: IronKnuckle.Runtime::IronKnuckle.Data.RobotPartData
+  id: legs_b25
+  displayName: B-25 Turbo Impeller Striders
+  description: Turbo Acrobat acrobatic thrusters engineered for floor-roll slips.
+  slot: 4
+  rarity: 2
+  brand: 1
+  series: 1
+  isBlackMarket: 0
+  requiredPilotLevel: 5
+  requiredWins: 8
+  contrabandPerk: 
+  contrabandDrawback: 
+  mesh: {fileID: -2432090755550338912, guid: cfd81574d88153347a06121be756d278, type: 3}
+  icon: {fileID: 21300000, guid: a971928a8d01618438f1ae3550d3573f, type: 3}
+  baseStats:
+    maxHp: 20
+    attack: 3
+    speed: 24
+    defense: 5
+    stamina: 28
+    critChance: 0.072
+    overdriveGain: 7
+  buyCostScrap: 555
+  upgradeBaseScrap: 234
+  upgradeBaseShards: 14
+  meshScale: {x: 1, y: 1, z: 1}
+  defaultMaterials:
+  - {fileID: 2100000, guid: e93bc4cec4744c54eb542dc8bbec6860, type: 2}
+  - {fileID: 2100000, guid: 53cff4e05d23e424cab1a8ec79345e78, type: 2}
+  - {fileID: 2100000, guid: 97035a5f68b43ca43b5db7c8f1a9c556, type: 2}
+  - {fileID: 2100000, guid: e25ee8b3bf223b04e83eb8170c4c973c, type: 2}
+  - {fileID: 2100000, guid: da730abb37771e34fbaf135656610624, type: 2}
+  - {fileID: 2100000, guid: a0cc1d2c7b57a664b90acccb25e26c8f, type: 2}
+  - {fileID: 2100000, guid: 3c4387ad78bb09846931dabf3909eaa3, type: 2}
+  - {fileID: 2100000, guid: 625c05443e173b54d97eaea42fe295b0, type: 2}
+  - {fileID: 2100000, guid: 9483de4acf8166348a8ca1fb42634b8f, type: 2}
+  submeshBuckets: 000000000100000002000000030000000000000000000000010000000100000001000000i
+  kineticParts: []

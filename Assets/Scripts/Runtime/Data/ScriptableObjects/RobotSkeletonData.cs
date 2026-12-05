@@ -11,12 +11,24 @@ namespace IronKnuckle.Data
         [TextArea] public string description;
         public PartRarity rarity;
         public RobotBrand brand;
+        public RobotSeries series = RobotSeries.SeriA;
+        public bool isBlackMarket;
+        public int requiredPilotLevel = 1;
+        public int requiredWins = 0;
+        public string contrabandPerk = "";
+        public string contrabandDrawback = "";
 
         [Header("Endoskeleton Frame Meshes")]
         public Mesh pelvisMesh;
         public Mesh shoulderMesh;
         public Mesh upperArmMesh;
         public Sprite icon;
+        public Material[] pelvisDefaultMaterials;
+        public int[] pelvisSubmeshBuckets;
+        public Material[] shoulderDefaultMaterials;
+        public int[] shoulderSubmeshBuckets;
+        public Material[] upperArmDefaultMaterials;
+        public int[] upperArmSubmeshBuckets;
 
         [Header("Skeletal Rig Proportions (Canonical Seri A)")]
         public float pelvisHeight = 0.96f;
@@ -35,12 +47,12 @@ namespace IronKnuckle.Data
 
         public int GetUpgradeScrapCost(int currentLevel)
         {
-            return Mathf.RoundToInt(upgradeBaseScrap * Mathf.Pow(1.55f, Mathf.Max(0, currentLevel - 1)));
+            return Mathf.RoundToInt(upgradeBaseScrap * Mathf.Pow(1.68f, Mathf.Max(0, currentLevel - 1)));
         }
 
         public int GetUpgradeShardsCost(int currentLevel)
         {
-            return Mathf.RoundToInt(upgradeBaseShards * Mathf.Pow(1.45f, Mathf.Max(0, currentLevel - 1)));
+            return Mathf.RoundToInt(upgradeBaseShards * Mathf.Pow(1.55f, Mathf.Max(0, currentLevel - 1)));
         }
     }
 }

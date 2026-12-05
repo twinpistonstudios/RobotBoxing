@@ -18,6 +18,10 @@ MonoBehaviour:
   leagueIndex: 2
   matchIndex: 2
   isBoss: 1
+  isUnderground: 0
+  preferredArenaTheme: 2
+  mutator: 0
+  entryFeeScrap: 0
   aiStyle: 2
   aiDifficulty: 0.8
   skeletonId: skel_a12
@@ -28,8 +32,8 @@ MonoBehaviour:
   legsPartId: legs_a12
   corePartId: core_a12
   partLevel: 4
-  colorSchemeId: color_magma
+  colorSchemeId: color_asset_default
   specialAbilityId: ability_magma_haymaker
-  rewardScrap: 700
-  rewardShards: 35
+  rewardScrap: 780
+  rewardShards: 38
   quote: Melt inside the oil drum!

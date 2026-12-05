@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 495cbf42b9082bd4981a3dc99249760b, type: 3}
+  m_Name: opp_ug_05_lens_sniper
+  m_EditorClassIdentifier: IronKnuckle.Runtime::IronKnuckle.Data.OpponentData
+  id: opp_ug_05_lens_sniper
+  fighterName: Optic-28 Ghost
+  title: Blood Ring Assassin
+  leagueIndex: 4
+  matchIndex: 4
+  isBoss: 0
+  isUnderground: 1
+  preferredArenaTheme: 6
+  mutator: 5
+  entryFeeScrap: 450
+  aiStyle: 3
+  aiDifficulty: 0.86
+  skeletonId: skel_b28
+  headPartId: head_b28
+  torsoPartId: torso_b28
+  leftArmPartId: larm_bm_saw
+  rightArmPartId: rarm_b28
+  legsPartId: legs_b28
+  corePartId: core_b28
+  partLevel: 4
+  colorSchemeId: color_asset_default
+  specialAbilityId: ability_magma_haymaker
+  rewardScrap: 1320
+  rewardShards: 56
+  quote: My telephoto lenses see your next punch before you throw it.

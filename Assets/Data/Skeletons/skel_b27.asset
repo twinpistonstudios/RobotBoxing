@@ -1,0 +1,68 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5434e96c847a4e0419ba1442c7858a35, type: 3}
+  m_Name: skel_b27
+  m_EditorClassIdentifier: IronKnuckle.Runtime::IronKnuckle.Data.RobotSkeletonData
+  id: skel_b27
+  displayName: B-27 V-Wing Sprinter
+  archetype: Supersonic Aero
+  description: V-spoiler stabilized frame delivering lightning dive attacks.
+  rarity: 3
+  brand: 6
+  series: 1
+  isBlackMarket: 0
+  requiredPilotLevel: 7
+  requiredWins: 10
+  contrabandPerk: 
+  contrabandDrawback: 
+  pelvisMesh: {fileID: -2432090755550338912, guid: 0da7052708ef24a479ad825b6a42ac41, type: 3}
+  shoulderMesh: {fileID: -2432090755550338912, guid: 78fb6f5e99b73554eb236d99a71bfe38, type: 3}
+  upperArmMesh: {fileID: -2432090755550338912, guid: bb225472d11ac3842b01ca3e7b50adcd, type: 3}
+  icon: {fileID: 21300000, guid: 0ff7a9e7efee5b2458d2f442f910f242, type: 3}
+  pelvisDefaultMaterials:
+  - {fileID: 2100000, guid: 123a13e1048450d41bc03591d91816c0, type: 2}
+  - {fileID: 2100000, guid: a903c405c11f2e74b80c2e077948c906, type: 2}
+  - {fileID: 2100000, guid: d3bebb9b175e1e343bc10757d4ff614f, type: 2}
+  - {fileID: 2100000, guid: d5ba4af72bc147b4687cb050a4d0b447, type: 2}
+  - {fileID: 2100000, guid: 6edf2d4469860234ab652e0e3b7006dc, type: 2}
+  pelvisSubmeshBuckets: 0000000001000000020000000300000000000000i
+  shoulderDefaultMaterials:
+  - {fileID: 2100000, guid: 123a13e1048450d41bc03591d91816c0, type: 2}
+  - {fileID: 2100000, guid: 800c4bdeaf384c943854b1695254187e, type: 2}
+  - {fileID: 2100000, guid: d3bebb9b175e1e343bc10757d4ff614f, type: 2}
+  - {fileID: 2100000, guid: d5ba4af72bc147b4687cb050a4d0b447, type: 2}
+  - {fileID: 2100000, guid: 6edf2d4469860234ab652e0e3b7006dc, type: 2}
+  shoulderSubmeshBuckets: 0000000001000000020000000300000000000000i
+  upperArmDefaultMaterials:
+  - {fileID: 2100000, guid: 123a13e1048450d41bc03591d91816c0, type: 2}
+  - {fileID: 2100000, guid: 8d7150c99f290e34b897e66a29e44d67, type: 2}
+  - {fileID: 2100000, guid: d3bebb9b175e1e343bc10757d4ff614f, type: 2}
+  - {fileID: 2100000, guid: d5ba4af72bc147b4687cb050a4d0b447, type: 2}
+  upperArmSubmeshBuckets: 00000000010000000200000003000000i
+  pelvisHeight: 0.96
+  shoulderWidth: 0.42
+  shoulderHeight: 0.5
+  upperArmLength: 0.34
+  legSpacing: 0.22
+  headHeight: 0.68
+  overallScale: 0.98
+  baseStats:
+    maxHp: 50
+    attack: 10
+    speed: 33
+    defense: 6
+    stamina: 31
+    critChance: 0.13
+    overdriveGain: 14
+  buyCostScrap: 2380
+  upgradeBaseScrap: 295
+  upgradeBaseShards: 19

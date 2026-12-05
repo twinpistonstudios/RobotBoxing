@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 495cbf42b9082bd4981a3dc99249760b, type: 3}
+  m_Name: opp_ug_06_underground_king
+  m_EditorClassIdentifier: IronKnuckle.Runtime::IronKnuckle.Data.OpponentData
+  id: opp_ug_06_underground_king
+  fighterName: SAND-SKIMMER 30
+  title: Underground Phantom Champion
+  leagueIndex: 4
+  matchIndex: 5
+  isBoss: 1
+  isUnderground: 1
+  preferredArenaTheme: 6
+  mutator: 4
+  entryFeeScrap: 700
+  aiStyle: 3
+  aiDifficulty: 0.98
+  skeletonId: skel_b30
+  headPartId: head_b30
+  torsoPartId: torso_bm_spikes
+  leftArmPartId: larm_b30
+  rightArmPartId: rarm_b17
+  legsPartId: legs_b30
+  corePartId: core_bm_nitro
+  partLevel: 5
+  colorSchemeId: color_asset_default
+  specialAbilityId: ability_quantum_overdrive
+  rewardScrap: 2400
+  rewardShards: 95
+  quote: "Welcome to the bottom of the pit \u2014 catch me if you can!"

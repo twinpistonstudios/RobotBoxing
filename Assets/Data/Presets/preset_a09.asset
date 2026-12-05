@@ -16,8 +16,12 @@ MonoBehaviour:
   displayName: A-09 Compressor Rig
   tagline: Twin air-compressor high-Overdrive striker.
   archetype: Overdrive Striker
-  buyCostScrap: 1540
+  buyCostScrap: 2850
   isStarter: 0
+  series: 0
+  isBlackMarket: 0
+  requiredPilotLevel: 4
+  requiredWins: 5
   skeletonId: skel_a09
   headPartId: head_a09
   torsoPartId: torso_a09
@@ -25,4 +29,4 @@ MonoBehaviour:
   rightArmPartId: rarm_a09
   legsPartId: legs_a09
   corePartId: core_a09
-  defaultColorSchemeId: color_neon_cyan
+  defaultColorSchemeId: color_asset_default

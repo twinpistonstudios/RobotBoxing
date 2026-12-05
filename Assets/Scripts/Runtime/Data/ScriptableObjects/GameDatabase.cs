@@ -39,6 +39,34 @@ namespace IronKnuckle.Data
             "Citadel Thunderdome"
         };
 
+        public static string GetArenaDisplayName(ArenaTheme theme)
+        {
+            switch (theme)
+            {
+                case ArenaTheme.RustpitCage: return "RUSTPIT SCRAP CAGE";
+                case ArenaTheme.GasworksRefinery: return "GASWORKS REFINERY";
+                case ArenaTheme.RedCanyonConvoy: return "RED CANYON CONVOY";
+                case ArenaTheme.CitadelThunderdome: return "CITADEL THUNDERDOME";
+                case ArenaTheme.SolarSaltFlats: return "SOLAR SALT FLATS";
+                case ArenaTheme.SunkenSubwayPit: return "SUNKEN SUBWAY PIT";
+                case ArenaTheme.UndergroundBloodRing: return "UNDERGROUND BLOOD RING";
+                default: return theme.ToString().ToUpperInvariant();
+            }
+        }
+
+        public static string GetMutatorDisplayName(UndergroundMutator mutator)
+        {
+            switch (mutator)
+            {
+                case UndergroundMutator.HighVoltageRing: return "HIGH-VOLTAGE WALLS (1.5x CAGE DMG)";
+                case UndergroundMutator.NoGuardBrawl: return "NO-GUARD BRAWL (FRAGILE BLOCKS)";
+                case UndergroundMutator.TurboAgility: return "TURBO AGILITY (+22% SPD & STAM)";
+                case UndergroundMutator.DoubleStakes: return "DOUBLE STAKES (2x SCRAP PAYOUT)";
+                case UndergroundMutator.IronEndurance: return "IRON ENDURANCE (+25% MAX HP)";
+                default: return "STANDARD RULES";
+            }
+        }
+
         public static readonly string[] FinishNames =
         {
             "Painted Matte",
@@ -65,6 +93,8 @@ namespace IronKnuckle.Data
                 case RobotBrand.MantisLabs: return "MANTIS LABS";
                 case RobotBrand.PyroCore: return "PYROCORE";
                 case RobotBrand.ApexCorp: return "APEX CORP";
+                case RobotBrand.NomadAero: return "NOMAD AERO";
+                case RobotBrand.SyndicateBlack: return "BLACK SYNDICATE";
                 default: return brand.ToString().ToUpperInvariant();
             }
         }
@@ -80,6 +110,8 @@ namespace IronKnuckle.Data
                 case RobotBrand.MantisLabs: bonus = "+12 SPD / +6% CRIT (3pc)  |  +24 SPD / +14% CRIT (6pc)"; break;
                 case RobotBrand.PyroCore: bonus = "+18 ATK / +20 STM (3pc)  |  +40 ATK / +45 STM (6pc)"; break;
                 case RobotBrand.ApexCorp: bonus = "+40 HP / +18 ATK (3pc)  |  +90 HP / +40 ATK / +15 SPD (6pc)"; break;
+                case RobotBrand.NomadAero: bonus = "+14 SPD / +18 STM (3pc)  |  +28 SPD / +38 STM / +10% CRIT (6pc)"; break;
+                case RobotBrand.SyndicateBlack: bonus = "+16 ATK / +6% CRIT (3pc)  |  +38 ATK / +15% CRIT / +24 OD (6pc)"; break;
                 default: bonus = ""; break;
             }
             return $"{GetBrandDisplayName(brand)} ({count}/6): {bonus}";
@@ -137,6 +169,17 @@ namespace IronKnuckle.Data
             return list;
         }
 
+        public List<RobotPartData> GetBlackMarketParts()
+        {
+            var list = new List<RobotPartData>();
+            for (int i = 0; i < parts.Count; i++)
+            {
+                if (parts[i] != null && (parts[i].isBlackMarket || parts[i].series == RobotSeries.BlackMarket))
+                    list.Add(parts[i]);
+            }
+            return list;
+        }
+
         public RobotPresetData GetPreset(string id)
         {
             for (int i = 0; i < presets.Count; i++)
@@ -188,7 +231,20 @@ namespace IronKnuckle.Data
             var list = new List<OpponentData>();
             for (int i = 0; i < opponents.Count; i++)
             {
-                if (opponents[i] != null && opponents[i].leagueIndex == leagueIndex) list.Add(opponents[i]);
+                if (opponents[i] != null && !opponents[i].isUnderground && opponents[i].leagueIndex == leagueIndex)
+                    list.Add(opponents[i]);
+            }
+            list.Sort((a, b) => a.matchIndex.CompareTo(b.matchIndex));
+            return list;
+        }
+
+        public List<OpponentData> GetUndergroundOpponents()
+        {
+            var list = new List<OpponentData>();
+            for (int i = 0; i < opponents.Count; i++)
+            {
+                if (opponents[i] != null && opponents[i].isUnderground)
+                    list.Add(opponents[i]);
             }
             list.Sort((a, b) => a.matchIndex.CompareTo(b.matchIndex));
             return list;

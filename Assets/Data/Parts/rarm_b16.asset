@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3e875e127b9d7b4cad6815e43cc0eed, type: 3}
+  m_Name: rarm_b16
+  m_EditorClassIdentifier: IronKnuckle.Runtime::IronKnuckle.Data.RobotPartData
+  id: rarm_b16
+  displayName: B-16 Jackal Evader Gauntlet R
+  description: Agile Scout rapid-snap striker forearm.
+  slot: 3
+  rarity: 0
+  brand: 6
+  series: 1
+  isBlackMarket: 0
+  requiredPilotLevel: 1
+  requiredWins: 0
+  contrabandPerk: 
+  contrabandDrawback: 
+  mesh: {fileID: -2432090755550338912, guid: 542971f6a0192fc4eb5f7baabeed3d37, type: 3}
+  icon: {fileID: 21300000, guid: ec9b43619d73c2943a05006b550f0a07, type: 3}
+  baseStats:
+    maxHp: 9
+    attack: 7
+    speed: 10
+    defense: 2
+    stamina: 8
+    critChance: 0.049999997
+    overdriveGain: 4
+  buyCostScrap: 125
+  upgradeBaseScrap: 101
+  upgradeBaseShards: 6
+  meshScale: {x: 1, y: 1, z: 1}
+  defaultMaterials:
+  - {fileID: 2100000, guid: 2bec1c525c560b348a7dddc7a521f60f, type: 2}
+  - {fileID: 2100000, guid: 88c845d43131bba4ab2096fe120ca68a, type: 2}
+  - {fileID: 2100000, guid: cb6cadfda0598ee48b5002d23afe220c, type: 2}
+  - {fileID: 2100000, guid: 9e51ffd78a6a37e469491de01aa2eb9d, type: 2}
+  - {fileID: 2100000, guid: 991c4067e3bca0b46baf68ff944d4cd8, type: 2}
+  - {fileID: 2100000, guid: dae8b4267e4d06842a7b5d3ced358848, type: 2}
+  submeshBuckets: 000000000100000002000000030000000000000001000000i
+  kineticParts: []

@@ -11,6 +11,10 @@ namespace IronKnuckle.Data
         public int leagueIndex;
         public int matchIndex;
         public bool isBoss;
+        public bool isUnderground;
+        public ArenaTheme preferredArenaTheme = ArenaTheme.RustpitCage;
+        public UndergroundMutator mutator = UndergroundMutator.None;
+        public int entryFeeScrap = 0;
         public AIStyle aiStyle;
         [Range(0.1f, 1.0f)] public float aiDifficulty = 0.3f;
 

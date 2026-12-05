@@ -12,5 +12,6 @@ namespace IronKnuckle.Data
         public Color accentColor = new Color(1.0f, 0.65f, 0.1f, 1f);
         public Color visorColor = new Color(0.15f, 0.92f, 1.0f, 1f);
         public int unlockCostScrap = 80;
+        public bool useAssetDefaultMaterials;
     }
 }

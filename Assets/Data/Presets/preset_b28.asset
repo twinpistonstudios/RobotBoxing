@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d9f952a64bf6e8b4891269eecad1567f, type: 3}
+  m_Name: preset_b28
+  m_EditorClassIdentifier: IronKnuckle.Runtime::IronKnuckle.Data.RobotPresetData
+  id: preset_b28
+  displayName: B-28 Twin-Lens Observer
+  tagline: Rotating telephoto lens critical sniper.
+  archetype: Sniper Gyro
+  buyCostScrap: 6400
+  isStarter: 0
+  series: 1
+  isBlackMarket: 0
+  requiredPilotLevel: 7
+  requiredWins: 11
+  skeletonId: skel_b28
+  headPartId: head_b28
+  torsoPartId: torso_b28
+  leftArmPartId: larm_b28
+  rightArmPartId: rarm_b28
+  legsPartId: legs_b28
+  corePartId: core_b28
+  defaultColorSchemeId: color_asset_default

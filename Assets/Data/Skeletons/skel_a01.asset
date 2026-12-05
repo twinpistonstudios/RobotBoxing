@@ -18,10 +18,39 @@ MonoBehaviour:
   description: Classic rust-belt championship boxing endoskeleton with balanced reach.
   rarity: 0
   brand: 0
+  series: 0
+  isBlackMarket: 0
+  requiredPilotLevel: 1
+  requiredWins: 0
+  contrabandPerk: 
+  contrabandDrawback: 
   pelvisMesh: {fileID: -2432090755550338912, guid: 8052a78ec38308745bc39cccd9abc2b2, type: 3}
   shoulderMesh: {fileID: -2432090755550338912, guid: 5c08be1f535d3ca4c9347215e40481e0, type: 3}
   upperArmMesh: {fileID: -2432090755550338912, guid: f93610d37bd729d46900c8184c087b73, type: 3}
   icon: {fileID: 21300000, guid: 0abf88f4aba57d740a4f0c59f1e2569d, type: 3}
+  pelvisDefaultMaterials:
+  - {fileID: 2100000, guid: 72732cbab5f27e04ababc9ca4b169858, type: 2}
+  - {fileID: 2100000, guid: a30a6d98d172b5a4f8288363d1970cda, type: 2}
+  - {fileID: 2100000, guid: 0cfd3b3f6d3767c4486719a57392fd3f, type: 2}
+  - {fileID: 2100000, guid: 25c57a262eab35946b15165d2b4f3366, type: 2}
+  - {fileID: 2100000, guid: e76c3e0624469764eaeba697ec2965f9, type: 2}
+  - {fileID: 2100000, guid: 433df2b787ce6d94295cdf50217bebce, type: 2}
+  - {fileID: 2100000, guid: 25d993a4cb70640429c89ada9b9839e9, type: 2}
+  pelvisSubmeshBuckets: 00000000010000000200000003000000000000000000000003000000i
+  shoulderDefaultMaterials:
+  - {fileID: 2100000, guid: 433df2b787ce6d94295cdf50217bebce, type: 2}
+  - {fileID: 2100000, guid: 340a1e4cf0841c14e8db5b81d91c083a, type: 2}
+  - {fileID: 2100000, guid: 0cfd3b3f6d3767c4486719a57392fd3f, type: 2}
+  - {fileID: 2100000, guid: 25d993a4cb70640429c89ada9b9839e9, type: 2}
+  - {fileID: 2100000, guid: 72732cbab5f27e04ababc9ca4b169858, type: 2}
+  shoulderSubmeshBuckets: 0000000001000000020000000300000000000000i
+  upperArmDefaultMaterials:
+  - {fileID: 2100000, guid: e76c3e0624469764eaeba697ec2965f9, type: 2}
+  - {fileID: 2100000, guid: a30a6d98d172b5a4f8288363d1970cda, type: 2}
+  - {fileID: 2100000, guid: 0cfd3b3f6d3767c4486719a57392fd3f, type: 2}
+  - {fileID: 2100000, guid: 25c57a262eab35946b15165d2b4f3366, type: 2}
+  - {fileID: 2100000, guid: 72732cbab5f27e04ababc9ca4b169858, type: 2}
+  upperArmSubmeshBuckets: 0000000001000000020000000300000000000000i
   pelvisHeight: 0.96
   shoulderWidth: 0.44
   shoulderHeight: 0.52
@@ -38,5 +67,5 @@ MonoBehaviour:
     critChance: 0.03
     overdriveGain: 5
   buyCostScrap: 0
-  upgradeBaseScrap: 80
+  upgradeBaseScrap: 90
   upgradeBaseShards: 5

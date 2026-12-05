@@ -25,7 +25,16 @@ namespace IronKnuckle.Data
         TitanForge = 2,
         MantisLabs = 3,
         PyroCore = 4,
-        ApexCorp = 5
+        ApexCorp = 5,
+        NomadAero = 6,
+        SyndicateBlack = 7
+    }
+
+    public enum RobotSeries
+    {
+        SeriA = 0,
+        SeriB = 1,
+        BlackMarket = 2
     }
 
     public enum SurfaceFinish
@@ -86,7 +95,14 @@ namespace IronKnuckle.Data
         LeapHook = 11,
         FortressShield = 12,
         BucklerParryBash = 13,
-        ApexBarrage = 14
+        ApexBarrage = 14,
+        ScorpionTailLash = 15,
+        WindbreakerSlash = 16,
+        TurboOverboost = 17,
+        WhipSnare = 18,
+        BladeCyclone = 19,
+        AeroDiveKick = 20,
+        OpticalSnipe = 21
     }
 
     public enum FighterState
@@ -129,7 +145,20 @@ namespace IronKnuckle.Data
         RustpitCage = 0,
         GasworksRefinery = 1,
         RedCanyonConvoy = 2,
-        CitadelThunderdome = 3
+        CitadelThunderdome = 3,
+        SolarSaltFlats = 4,
+        SunkenSubwayPit = 5,
+        UndergroundBloodRing = 6
+    }
+
+    public enum UndergroundMutator
+    {
+        None = 0,
+        HighVoltageRing = 1,
+        NoGuardBrawl = 2,
+        TurboAgility = 3,
+        DoubleStakes = 4,
+        IronEndurance = 5
     }
 
     public enum WeightClass
@@ -155,5 +184,23 @@ namespace IronKnuckle.Data
         Head = 0,
         Torso = 1,
         Arms = 2
+    }
+
+    public enum KineticMotionType
+    {
+        Spin = 0,
+        HingeFlutter = 1,
+        PistonPump = 2,
+        CoilCompress = 3
+    }
+
+    public enum KineticReactTrigger
+    {
+        Always = 0,
+        CombatExertion = 1,
+        LeftPunch = 2,
+        RightPunch = 3,
+        GuardBrace = 4,
+        LegLoad = 5
     }
 }

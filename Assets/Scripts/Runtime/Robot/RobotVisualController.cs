@@ -25,11 +25,18 @@ namespace IronKnuckle.Robot
         private float bouncePop;
         private float idlePhase;
         private bool isShowcaseMode;
+        private bool isAcrobaticRig;
+        public bool IsAcrobaticRig
+        {
+            get => isAcrobaticRig;
+            set => isAcrobaticRig = value;
+        }
         private bool playingDemoCombo;
         private float demoTimer;
         private float moveSpeedNorm;
         private Vector2 moveVelocityNorm;
         private float walkPhase;
+        private float kineticTime;
 
         private GameObject telegraphRing;
         private Renderer telegraphRenderer;
@@ -239,6 +246,134 @@ namespace IronKnuckle.Robot
             }
 
             UpdateModularMechPoses(t);
+            UpdateKineticParts(dt);
+        }
+
+        public void UpdateKineticParts(float dt)
+        {
+            if (dt <= 0f) return;
+            if (builder == null) builder = GetComponent<RobotBuilder>();
+            if (builder == null) return;
+            var kinetics = builder.ActiveKineticParts;
+            if (kinetics == null || kinetics.Count == 0) return;
+
+            kineticTime += dt;
+
+            bool isKO = visualState == FighterState.KO || visualState == FighterState.KnockedDown;
+            bool isHit = visualState == FighterState.HitStun || visualState == FighterState.GuardBroken;
+            bool isGuard = visualState == FighterState.Guarding;
+            bool isWindup = visualState == FighterState.Windup;
+            bool isStrike = visualState == FighterState.StrikeActive;
+            bool isSig = activePunch == PunchType.PartSignature;
+
+            bool isLeftPunch = activePunch == PunchType.LeftJab ||
+                               activePunch == PunchType.LeftHook ||
+                               activePunch == PunchType.Special2 ||
+                               (isSig && (activeSignature == SignatureEffectKind.GuardShatter ||
+                                          activeSignature == SignatureEffectKind.BucklerParryBash));
+            bool isRightPunch = activePunch == PunchType.RightCross ||
+                                activePunch == PunchType.RightHook ||
+                                activePunch == PunchType.Uppercut ||
+                                activePunch == PunchType.Special1 ||
+                                activePunch == PunchType.Special2 ||
+                                (isSig && (activeSignature == SignatureEffectKind.HookPull ||
+                                           activeSignature == SignatureEffectKind.GuardShatter ||
+                                           activeSignature == SignatureEffectKind.ChainHaymaker ||
+                                           activeSignature == SignatureEffectKind.LeapHook));
+
+            float exertion;
+            if (isKO) exertion = 0.05f;
+            else if (isHit) exertion = 0.5f;
+            else if (isStrike) exertion = isSig ? 1.2f : 1.0f;
+            else if (isWindup) exertion = 0.75f;
+            else if (isShowcaseMode) exertion = playingDemoCombo ? 0.85f : 0.15f;
+            else exertion = 0.25f + moveSpeedNorm * 0.35f;
+
+            float blend = 1f - Mathf.Exp(-14f * dt);
+
+            for (int i = 0; i < kinetics.Count; i++)
+            {
+                var k = kinetics[i];
+                if (k == null || k.transform == null || k.spec == null) continue;
+
+                Vector3 axis = k.spec.localAxis.sqrMagnitude > 0.0001f ? k.spec.localAxis.normalized : Vector3.forward;
+                float targetDrive;
+                switch (k.spec.reactTrigger)
+                {
+                    case KineticReactTrigger.Always:
+                        targetDrive = 0.25f + exertion * 0.4f;
+                        break;
+                    case KineticReactTrigger.LeftPunch:
+                        targetDrive = (isStrike && isLeftPunch) ? 1.0f
+                            : (isWindup && isLeftPunch) ? -0.35f
+                            : (playingDemoCombo ? Mathf.Max(0f, Mathf.Sin(demoTimer * 6f)) : 0f);
+                        break;
+                    case KineticReactTrigger.RightPunch:
+                        targetDrive = (isStrike && isRightPunch) ? 1.0f
+                            : (isWindup && isRightPunch) ? -0.35f
+                            : (playingDemoCombo ? Mathf.Max(0f, -Mathf.Sin(demoTimer * 6f)) : 0f);
+                        break;
+                    case KineticReactTrigger.GuardBrace:
+                        targetDrive = isGuard
+                            ? (1.0f + (guardRecoilTimer > 0f ? 0.35f : 0f))
+                            : ((isStrike && isSig && activeSignature == SignatureEffectKind.BucklerParryBash) ? 1.0f : 0f);
+                        break;
+                    case KineticReactTrigger.LegLoad:
+                        targetDrive = Mathf.Clamp01(0.18f + moveSpeedNorm * 0.45f
+                            + ((isWindup && isSig && activeSignature == SignatureEffectKind.LeapHook) ? 0.85f : 0f)
+                            + (isHit ? 0.45f : 0f)
+                            - ((isStrike && isSig && activeSignature == SignatureEffectKind.LeapHook) ? 0.45f : 0f));
+                        break;
+                    default: // CombatExertion
+                        targetDrive = exertion;
+                        break;
+                }
+
+                k.smoothedDrive = Mathf.Lerp(k.smoothedDrive, targetDrive, blend);
+
+                switch (k.spec.motionType)
+                {
+                    case KineticMotionType.Spin:
+                    {
+                        float speed = isKO
+                            ? k.spec.idleSpeed * 0.08f
+                            : (k.spec.idleSpeed + k.spec.combatAmplitude * Mathf.Abs(k.smoothedDrive));
+                        if (isHit) speed *= -0.45f;
+                        k.spinAngle = (k.spinAngle + speed * dt) % 360f;
+                        k.transform.localRotation = k.baseLocalRot * Quaternion.AngleAxis(k.spinAngle, axis);
+                        break;
+                    }
+                    case KineticMotionType.HingeFlutter:
+                    {
+                        float wave = Mathf.Sin(kineticTime * k.spec.idleSpeed + k.spec.phaseOffset + (k.isMirrored ? Mathf.PI : 0f));
+                        float angle = wave * k.spec.idleAmplitude + k.smoothedDrive * k.spec.combatAmplitude;
+                        if (k.spec.clampPositive) angle = Mathf.Max(0f, angle);
+                        k.transform.localRotation = k.baseLocalRot * Quaternion.AngleAxis(angle, axis);
+                        break;
+                    }
+                    case KineticMotionType.PistonPump:
+                    {
+                        float wave = Mathf.Sin(kineticTime * k.spec.idleSpeed + k.spec.phaseOffset + (k.isMirrored ? Mathf.PI : 0f));
+                        float offset = wave * k.spec.idleAmplitude + k.smoothedDrive * k.spec.combatAmplitude;
+                        if (k.spec.clampPositive) offset = Mathf.Max(0f, offset);
+                        k.transform.localPosition = k.baseLocalPos + axis * offset;
+                        break;
+                    }
+                    case KineticMotionType.CoilCompress:
+                    {
+                        float legWave = moveSpeedNorm > 0.04f
+                            ? Mathf.Sin(walkPhase + (k.isMirrored ? Mathf.PI : 0f))
+                            : Mathf.Sin(kineticTime * k.spec.idleSpeed + k.spec.phaseOffset);
+                        float comp = Mathf.Clamp(legWave * k.spec.idleAmplitude + k.smoothedDrive * k.spec.combatAmplitude, -0.08f, 0.28f);
+                        Vector3 sc = k.baseLocalScale;
+                        sc.x *= 1f + (1f - Mathf.Abs(axis.x)) * comp * 0.14f - Mathf.Abs(axis.x) * comp;
+                        sc.y *= 1f + (1f - Mathf.Abs(axis.y)) * comp * 0.14f - Mathf.Abs(axis.y) * comp;
+                        sc.z *= 1f + (1f - Mathf.Abs(axis.z)) * comp * 0.14f - Mathf.Abs(axis.z) * comp;
+                        k.transform.localScale = sc;
+                        break;
+                    }
+                }
+            }
         }
 
         private void UpdateModularMechPoses(float t)
@@ -289,20 +424,58 @@ namespace IronKnuckle.Robot
                     break;
 
                 case FighterState.SlipLeft:
+                {
                     float sl = Mathf.Sin(t * Mathf.PI);
-                    pelvisPos.x = -0.34f * sl;
-                    pelvisPos.y = baseY - 0.14f * sl;
-                    torsoRot = new Vector3(16f, -18f, 24f * sl);
-                    headRot = new Vector3(-6f, 14f, -10f * sl);
+                    if (isAcrobaticRig)
+                    {
+                        pelvisPos.x = -0.58f * sl;
+                        pelvisPos.y = Mathf.Lerp(baseY, 0.36f, sl);
+                        pelvisRot = new Vector3(12f * sl, 18f, t * 360f);
+                        torsoRot = new Vector3(38f * sl, -10f, 0f);
+                        headRot = new Vector3(18f * sl, 0f, 0f);
+                        lShoulderRot = new Vector3(-48f * sl, 28f, 24f);
+                        lElbowRot = new Vector3(-75f * sl, 0f, 0f);
+                        rShoulderRot = new Vector3(-48f * sl, -28f, -24f);
+                        rElbowRot = new Vector3(-75f * sl, 0f, 0f);
+                        lLegRot = new Vector3(-62f * sl, 0f, 8f);
+                        rLegRot = new Vector3(-62f * sl, 0f, -8f);
+                    }
+                    else
+                    {
+                        pelvisPos.x = -0.34f * sl;
+                        pelvisPos.y = baseY - 0.14f * sl;
+                        torsoRot = new Vector3(16f, -18f, 24f * sl);
+                        headRot = new Vector3(-6f, 14f, -10f * sl);
+                    }
                     break;
+                }
 
                 case FighterState.SlipRight:
+                {
                     float sr = Mathf.Sin(t * Mathf.PI);
-                    pelvisPos.x = 0.34f * sr;
-                    pelvisPos.y = baseY - 0.14f * sr;
-                    torsoRot = new Vector3(16f, 18f, -24f * sr);
-                    headRot = new Vector3(-6f, -14f, 10f * sr);
+                    if (isAcrobaticRig)
+                    {
+                        pelvisPos.x = 0.58f * sr;
+                        pelvisPos.y = Mathf.Lerp(baseY, 0.36f, sr);
+                        pelvisRot = new Vector3(12f * sr, 18f, -t * 360f);
+                        torsoRot = new Vector3(38f * sr, 10f, 0f);
+                        headRot = new Vector3(18f * sr, 0f, 0f);
+                        lShoulderRot = new Vector3(-48f * sr, 28f, 24f);
+                        lElbowRot = new Vector3(-75f * sr, 0f, 0f);
+                        rShoulderRot = new Vector3(-48f * sr, -28f, -24f);
+                        rElbowRot = new Vector3(-75f * sr, 0f, 0f);
+                        lLegRot = new Vector3(-62f * sr, 0f, 8f);
+                        rLegRot = new Vector3(-62f * sr, 0f, -8f);
+                    }
+                    else
+                    {
+                        pelvisPos.x = 0.34f * sr;
+                        pelvisPos.y = baseY - 0.14f * sr;
+                        torsoRot = new Vector3(16f, 18f, -24f * sr);
+                        headRot = new Vector3(-6f, -14f, 10f * sr);
+                    }
                     break;
+                }
 
                 case FighterState.Windup:
                     ApplyWindupPose(baseY, t, ref pelvisPos, ref torsoRot, ref lShoulderRot, ref lElbowRot, ref rShoulderRot, ref rElbowRot);
@@ -417,9 +590,14 @@ namespace IronKnuckle.Robot
                     break;
             }
 
-            float lerpSpeed = Application.isPlaying ? Time.deltaTime * (visualState == FighterState.StrikeActive || visualState == FighterState.HitStun ? 24f : 13.5f) : 1f;
+            bool doingAcrobaticRoll = isAcrobaticRig && (visualState == FighterState.SlipLeft || visualState == FighterState.SlipRight);
+            float lerpSpeed = Application.isPlaying
+                ? Time.deltaTime * (doingAcrobaticRoll ? 22f : ((visualState == FighterState.StrikeActive || visualState == FighterState.HitStun) ? 24f : 13.5f))
+                : 1f;
             builder.PelvisPivot.localPosition = Vector3.Lerp(builder.PelvisPivot.localPosition, pelvisPos, lerpSpeed);
-            builder.PelvisPivot.localRotation = Quaternion.Slerp(builder.PelvisPivot.localRotation, Quaternion.Euler(pelvisRot), lerpSpeed);
+            builder.PelvisPivot.localRotation = doingAcrobaticRoll
+                ? Quaternion.Euler(pelvisRot)
+                : Quaternion.Slerp(builder.PelvisPivot.localRotation, Quaternion.Euler(pelvisRot), lerpSpeed);
             builder.TorsoPivot.localRotation = Quaternion.Slerp(builder.TorsoPivot.localRotation, Quaternion.Euler(torsoRot), lerpSpeed);
             builder.HeadPivot.localRotation = Quaternion.Slerp(builder.HeadPivot.localRotation, Quaternion.Euler(headRot), lerpSpeed);
             builder.LeftShoulderPivot.localRotation = Quaternion.Slerp(builder.LeftShoulderPivot.localRotation, Quaternion.Euler(lShoulderRot), lerpSpeed);
@@ -526,6 +704,7 @@ namespace IronKnuckle.Robot
             switch (activeSignature)
             {
                 case SignatureEffectKind.HookPull: // 06 Kanca Kollu: wide arcing hook chamber out to the side
+                case SignatureEffectKind.WhipSnare:
                 case SignatureEffectKind.ChainHaymaker:
                     pelvisPos.y = baseY - 0.12f * t;
                     torsoRot = new Vector3(14f, 52f * t, -16f * t);
@@ -533,22 +712,33 @@ namespace IronKnuckle.Robot
                     rEl = new Vector3(-8f, -24f, 0f);
                     lSh = new Vector3(-28f, 22f, 12f);
                     break;
-                case SignatureEffectKind.LeapHook: // 11 Yaylı Bacak: deep coil crouch before spring jump
-                    pelvisPos.y = baseY - 0.28f * t;
-                    torsoRot = new Vector3(26f * t, 36f * t, 0f);
-                    rSh = new Vector3(12f, 28f * t, -45f * t);
+                case SignatureEffectKind.LeapHook: // 11 Yaylı Bacak / 27 Kanatlı: deep coil crouch before spring jump
+                case SignatureEffectKind.AeroDiveKick:
+                    pelvisPos.y = baseY - 0.30f * t;
+                    torsoRot = new Vector3(28f * t, 36f * t, 0f);
+                    rSh = new Vector3(12f, 28f * t, -48f * t);
                     break;
                 case SignatureEffectKind.GuardShatter: // 14 Kriko Yumruk: twin-piston pullback
+                case SignatureEffectKind.WindbreakerSlash:
+                case SignatureEffectKind.OpticalSnipe:
                     pelvisPos.y = baseY - 0.16f * t;
-                    torsoRot = new Vector3(-8f * t, 0f, 0f);
+                    torsoRot = new Vector3(-8f * t, 38f * t, 0f);
                     lSh = new Vector3(18f * t, 14f, 24f * t);
                     lEl = new Vector3(-56f, 0f, 0f);
-                    rSh = new Vector3(18f * t, -14f, -24f * t);
-                    rEl = new Vector3(-56f, 0f, 0f);
+                    rSh = new Vector3(24f * t, -22f, -34f * t);
+                    rEl = new Vector3(-62f, 0f, 0f);
                     break;
-                case SignatureEffectKind.IronHeadbutt: // 08 Perçinli Kask: arch torso backward
-                    pelvisPos.z = -0.14f * t;
-                    torsoRot = new Vector3(-28f * t, 0f, 0f);
+                case SignatureEffectKind.BladeCyclone:
+                case SignatureEffectKind.TurboOverboost:
+                    pelvisPos.y = baseY - 0.22f * t;
+                    torsoRot = new Vector3(22f * t, -45f * t, 0f);
+                    lSh = new Vector3(-34f, 44f * t, 54f * t);
+                    rSh = new Vector3(-34f, -44f * t, -54f * t);
+                    break;
+                case SignatureEffectKind.IronHeadbutt: // 08 Perçinli Kask / 18 Akrep: arch torso backward
+                case SignatureEffectKind.ScorpionTailLash:
+                    pelvisPos.z = -0.16f * t;
+                    torsoRot = new Vector3(-34f * t, 0f, 0f);
                     lSh = new Vector3(-8f, 12f, 28f * t);
                     rSh = new Vector3(-8f, -12f, -28f * t);
                     break;
@@ -581,8 +771,8 @@ namespace IronKnuckle.Robot
             switch (activeSignature)
             {
                 case SignatureEffectKind.HookPull:
+                case SignatureEffectKind.WhipSnare:
                 {
-                    // Phase 1 (0..0.55): huge curving 130° hook arc sweeping inward; Phase 2 (0.55..1.0): sharp YANK pullback!
                     float arc = Mathf.Clamp01(t / 0.55f);
                     float yank = Mathf.Clamp01((t - 0.55f) / 0.45f);
                     pelvisPos.z = 0.28f * (1f - yank * 0.85f);
@@ -592,19 +782,38 @@ namespace IronKnuckle.Robot
                     break;
                 }
                 case SignatureEffectKind.ChainHaymaker:
-                    torsoRot = new Vector3(14f, -62f * snap, 14f * snap);
-                    rSh = new Vector3(-64f, -48f * snap, -60f);
-                    rEl = new Vector3(28f, -52f, 0f);
+                case SignatureEffectKind.WindbreakerSlash:
+                    pelvisPos.z = 0.30f * snap;
+                    torsoRot = new Vector3(14f, -68f * snap, 16f * snap);
+                    rSh = new Vector3(-74f, -48f * snap, -58f);
+                    rEl = new Vector3(44f, -46f, 0f);
                     break;
                 case SignatureEffectKind.LeapHook:
+                case SignatureEffectKind.AeroDiveKick:
                     float airArc = Mathf.Sin(t * Mathf.PI);
-                    pelvisPos.y = baseY + 0.42f * airArc;
-                    pelvisPos.z = 0.36f * snap;
-                    torsoRot = new Vector3(18f, -50f * snap, 12f * snap);
-                    rSh = new Vector3(-62f, -42f * snap, -54f);
-                    rEl = new Vector3(20f, -42f, 0f);
+                    pelvisPos.y = baseY + 0.48f * airArc;
+                    pelvisPos.z = 0.40f * snap;
+                    torsoRot = new Vector3(22f, -54f * snap, 14f * snap);
+                    rSh = new Vector3(-68f, -42f * snap, -54f);
+                    rEl = new Vector3(26f, -42f, 0f);
+                    break;
+                case SignatureEffectKind.BladeCyclone:
+                    pelvisPos.z = 0.28f * snap;
+                    torsoRot = new Vector3(16f, t * 360f, 0f);
+                    lSh = new Vector3(-64f, -20f, 68f);
+                    rSh = new Vector3(-64f, 20f, -68f);
+                    lEl = new Vector3(42f, 0f, 0f);
+                    rEl = new Vector3(42f, 0f, 0f);
+                    break;
+                case SignatureEffectKind.TurboOverboost:
+                    pelvisPos.z = 0.42f * snap;
+                    torsoRot = new Vector3(24f * snap, -36f * snap, 0f);
+                    lSh = new Vector3(-84f, 10f, 6f);
+                    rSh = new Vector3(-86f, -10f, -6f);
+                    rEl = new Vector3(84f, 0f, 0f);
                     break;
                 case SignatureEffectKind.GuardShatter:
+                case SignatureEffectKind.OpticalSnipe:
                     pelvisPos.z = 0.34f * snap;
                     torsoRot = new Vector3(18f * snap, 0f, 0f);
                     lSh = new Vector3(-86f, 6f, 4f);
@@ -613,8 +822,9 @@ namespace IronKnuckle.Robot
                     rEl = new Vector3(82f, 0f, 0f);
                     break;
                 case SignatureEffectKind.IronHeadbutt:
-                    pelvisPos.z = 0.32f * snap;
-                    torsoRot = new Vector3(44f * snap, 0f, 0f);
+                case SignatureEffectKind.ScorpionTailLash:
+                    pelvisPos.z = 0.34f * snap;
+                    torsoRot = new Vector3(52f * snap, 0f, 0f);
                     lSh = new Vector3(14f, 16f, 28f);
                     rSh = new Vector3(14f, -16f, -28f);
                     break;

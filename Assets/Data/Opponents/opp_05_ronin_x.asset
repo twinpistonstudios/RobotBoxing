@@ -18,6 +18,10 @@ MonoBehaviour:
   leagueIndex: 1
   matchIndex: 1
   isBoss: 0
+  isUnderground: 0
+  preferredArenaTheme: 1
+  mutator: 0
+  entryFeeScrap: 0
   aiStyle: 3
   aiDifficulty: 0.52
   skeletonId: skel_a13
@@ -28,8 +32,8 @@ MonoBehaviour:
   legsPartId: legs_a13
   corePartId: core_a13
   partLevel: 2
-  colorSchemeId: color_phantom
+  colorSchemeId: color_asset_default
   specialAbilityId: ability_hydraulic_flurry
-  rewardScrap: 320
-  rewardShards: 16
+  rewardScrap: 360
+  rewardShards: 18
   quote: Show me your rhythm.

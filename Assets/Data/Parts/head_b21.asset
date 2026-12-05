@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3e875e127b9d7b4cad6815e43cc0eed, type: 3}
+  m_Name: head_b21
+  m_EditorClassIdentifier: IronKnuckle.Runtime::IronKnuckle.Data.RobotPartData
+  id: head_b21
+  displayName: B-21 Rally-Lite Helm
+  description: Desert Rally nimble sensor head tuned for evasion & critical tracking.
+  slot: 0
+  rarity: 1
+  brand: 6
+  series: 1
+  isBlackMarket: 0
+  requiredPilotLevel: 3
+  requiredWins: 4
+  contrabandPerk: 
+  contrabandDrawback: 
+  mesh: {fileID: -2432090755550338912, guid: 1b00c7517588efe449982689ee84ef85, type: 3}
+  icon: {fileID: 21300000, guid: 8cdb160d4e96cb746b7ba42bb958727f, type: 3}
+  baseStats:
+    maxHp: 18
+    attack: 3
+    speed: 12
+    defense: 3
+    stamina: 9
+    critChance: 0.074
+    overdriveGain: 6
+  buyCostScrap: 244
+  upgradeBaseScrap: 165
+  upgradeBaseShards: 10
+  meshScale: {x: 1, y: 1, z: 1}
+  defaultMaterials:
+  - {fileID: 2100000, guid: 9f2c34d1c99187c4f8691bf5bd2df8ef, type: 2}
+  - {fileID: 2100000, guid: f048e5221ee985c4586970c1fb49e4ec, type: 2}
+  - {fileID: 2100000, guid: 99fba2b86ce70c842ad0d3b47d582de8, type: 2}
+  - {fileID: 2100000, guid: 11c47b39e906a8c4889f8386891a606b, type: 2}
+  - {fileID: 2100000, guid: 1e5d8666c8d98914589c313e9ab543d4, type: 2}
+  - {fileID: 2100000, guid: fc1c4c38deb08a24b84c7921395625db, type: 2}
+  - {fileID: 2100000, guid: fd7b3ae95f2e1e04a8ad03810e639d23, type: 2}
+  submeshBuckets: 00000000010000000200000003000000000000000000000001000000i
+  kineticParts: []

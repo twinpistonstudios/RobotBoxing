@@ -1,0 +1,68 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5434e96c847a4e0419ba1442c7858a35, type: 3}
+  m_Name: skel_b26
+  m_EditorClassIdentifier: IronKnuckle.Runtime::IronKnuckle.Data.RobotSkeletonData
+  id: skel_b26
+  displayName: B-26 Whip-Cable Rig
+  archetype: Lash Acrobat
+  description: Articulated cable gyro frame maximizing whip range and dodge velocity.
+  rarity: 2
+  brand: 3
+  series: 1
+  isBlackMarket: 0
+  requiredPilotLevel: 6
+  requiredWins: 9
+  contrabandPerk: 
+  contrabandDrawback: 
+  pelvisMesh: {fileID: -2432090755550338912, guid: ff972136f2284cb418e4d32ec8c3cf9a, type: 3}
+  shoulderMesh: {fileID: -2432090755550338912, guid: 7fd372ed4dea2a540bb9271b4cb62156, type: 3}
+  upperArmMesh: {fileID: -2432090755550338912, guid: 55c126280822f9b4bbb69a08ce47b6c8, type: 3}
+  icon: {fileID: 21300000, guid: 8bc16cadd009d61449330b56d2de756a, type: 3}
+  pelvisDefaultMaterials:
+  - {fileID: 2100000, guid: 3baa22c3dffd4494bb465b30a27926ee, type: 2}
+  - {fileID: 2100000, guid: 69fd1613547b0c24fad1a1452fd2c9df, type: 2}
+  - {fileID: 2100000, guid: 312d460b57b84674d87878a55a03eb78, type: 2}
+  - {fileID: 2100000, guid: 625c6f55834354c4d8b26e1c3021ec5d, type: 2}
+  - {fileID: 2100000, guid: 59fd3bafb9138bb408ebea55c6f7e04b, type: 2}
+  pelvisSubmeshBuckets: 0000000001000000020000000300000001000000i
+  shoulderDefaultMaterials:
+  - {fileID: 2100000, guid: 3baa22c3dffd4494bb465b30a27926ee, type: 2}
+  - {fileID: 2100000, guid: 59fd3bafb9138bb408ebea55c6f7e04b, type: 2}
+  - {fileID: 2100000, guid: 312d460b57b84674d87878a55a03eb78, type: 2}
+  - {fileID: 2100000, guid: 625c6f55834354c4d8b26e1c3021ec5d, type: 2}
+  - {fileID: 2100000, guid: 69fd1613547b0c24fad1a1452fd2c9df, type: 2}
+  shoulderSubmeshBuckets: 0000000001000000020000000300000001000000i
+  upperArmDefaultMaterials:
+  - {fileID: 2100000, guid: 3baa22c3dffd4494bb465b30a27926ee, type: 2}
+  - {fileID: 2100000, guid: 69fd1613547b0c24fad1a1452fd2c9df, type: 2}
+  - {fileID: 2100000, guid: 312d460b57b84674d87878a55a03eb78, type: 2}
+  - {fileID: 2100000, guid: d4cb4ffcd07083c43b5447c97a47ccc6, type: 2}
+  upperArmSubmeshBuckets: 00000000010000000200000003000000i
+  pelvisHeight: 0.96
+  shoulderWidth: 0.42
+  shoulderHeight: 0.5
+  upperArmLength: 0.34
+  legSpacing: 0.22
+  headHeight: 0.68
+  overallScale: 0.97
+  baseStats:
+    maxHp: 48
+    attack: 10
+    speed: 30
+    defense: 6
+    stamina: 28
+    critChance: 0.12
+    overdriveGain: 12
+  buyCostScrap: 1940
+  upgradeBaseScrap: 265
+  upgradeBaseShards: 17

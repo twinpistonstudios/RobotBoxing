@@ -10,9 +10,12 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 SERI_A_DIR = r"c:\Users\lenovo\OneDrive\Masaüstü\Modeller\Robot_Models\Seri_A"
 PARTS_DIR = os.path.join(ROOT, "Assets", "Art", "Models", "Parts")
+SERI_A_TEX_DIR = os.path.join(ROOT, "Assets", "Art", "Textures", "SeriA")
+MANIFEST_PATH = os.path.join(PARTS_DIR, "seri_a_materials.json")
 QA_SHEET_PATH = r"C:\Users\lenovo\.gemini\antigravity\brain\8fee525d-9a8c-4376-98ac-06fe61887037\scratch\seri_a_qa_sheet.png"
 
 os.makedirs(PARTS_DIR, exist_ok=True)
+os.makedirs(SERI_A_TEX_DIR, exist_ok=True)
 os.makedirs(os.path.dirname(QA_SHEET_PATH), exist_ok=True)
 
 BUCKET_ORDER = ("Armor", "Gunmetal", "Emissive", "Trim")
@@ -392,12 +395,137 @@ def classify_primitive_slot(path_names, prim_center, model_stats):
 # ==============================================================================
 # Mesh Extraction, Transform, Canonical Normalization, and OBJ Export
 # ==============================================================================
-def extract_all_instances(gltf, bin_data):
+def extract_model_materials(slug, gltf, bin_data, mat_buckets):
+    """Extract original glTF material properties + embedded baseColorTextures for exact default appearance."""
+    mats = gltf.get("materials", [])
+    imgs = gltf.get("images", [])
+    texs = gltf.get("textures", [])
+    bvs = gltf.get("bufferViews", [])
+
+    def lin_to_srgb(c):
+        c = max(0.0, min(1.0, float(c)))
+        return c ** (1.0 / 2.2)
+
+    exported_imgs = {}  # img_src -> (asset_path, avg_rgb)
+
+    def ensure_img_exported(tex_idx):
+        if tex_idx is None or tex_idx >= len(texs):
+            return None, None
+        src = texs[tex_idx].get("source")
+        if src is None or src >= len(imgs):
+            return None, None
+        if src in exported_imgs:
+            return exported_imgs[src]
+        im = imgs[src]
+        if "bufferView" not in im:
+            exported_imgs[src] = (None, None)
+            return None, None
+        bv = bvs[im["bufferView"]]
+        off = bv.get("byteOffset", 0)
+        raw = bin_data[off:off + bv["byteLength"]]
+        try:
+            pil_im = Image.open(io.BytesIO(raw)).convert("RGBA")
+            if max(pil_im.size) > 512:
+                pil_im.thumbnail((512, 512), Image.Resampling.LANCZOS)
+            tex_fname = f"seri_{slug}_t{src}.png"
+            out_path = os.path.join(SERI_A_TEX_DIR, tex_fname)
+            pil_im.save(out_path)
+            small = pil_im.convert("RGB").resize((16, 16))
+            px = list(small.getdata())
+            avg = (
+                sum(p[0] for p in px) / (len(px) * 255.0),
+                sum(p[1] for p in px) / (len(px) * 255.0),
+                sum(p[2] for p in px) / (len(px) * 255.0),
+            )
+            asset_path = f"Assets/Art/Textures/SeriA/{tex_fname}"
+            exported_imgs[src] = (asset_path, avg)
+            return asset_path, avg
+        except Exception:
+            exported_imgs[src] = (None, None)
+            return None, None
+
+    mat_defs = {}
+    bucket_idx_map = {b: idx for idx, b in enumerate(BUCKET_ORDER)}
+
+    for i, m in enumerate(mats):
+        bucket = mat_buckets[i] if i < len(mat_buckets) else "Armor"
+        b_idx = bucket_idx_map.get(bucket, 0)
+        pbr = m.get("pbrMetallicRoughness", {})
+        bc = pbr.get("baseColorFactor")
+        bt = pbr.get("baseColorTexture")
+        em = m.get("emissiveFactor", [0.0, 0.0, 0.0])
+        met = max(0.0, min(1.0, float(pbr.get("metallicFactor", 0.65))))
+        rgh = max(0.05, min(1.0, float(pbr.get("roughnessFactor", 0.55))))
+        smoothness = max(0.08, min(0.92, 1.0 - rgh))
+
+        tex_asset = None
+        tex_avg = None
+        if bt is not None:
+            tex_asset, tex_avg = ensure_img_exported(bt.get("index"))
+
+        if bc is not None:
+            srgb = [round(lin_to_srgb(bc[0]), 4), round(lin_to_srgb(bc[1]), 4), round(lin_to_srgb(bc[2]), 4)]
+        else:
+            srgb = [1.0, 1.0, 1.0] if tex_asset else [0.55, 0.55, 0.55]
+
+        # Compute approximate preview RGB for QA/thumbnail rendering
+        if tex_avg is not None:
+            preview_rgb = (
+                int(max(0, min(255, tex_avg[0] * srgb[0] * 255.0))),
+                int(max(0, min(255, tex_avg[1] * srgb[1] * 255.0))),
+                int(max(0, min(255, tex_avg[2] * srgb[2] * 255.0))),
+            )
+        else:
+            preview_rgb = (int(srgb[0] * 255.0), int(srgb[1] * 255.0), int(srgb[2] * 255.0))
+
+        em_srgb = [round(lin_to_srgb(em[0]), 4), round(lin_to_srgb(em[1]), 4), round(lin_to_srgb(em[2]), 4)]
+        if bucket == "Emissive" and max(em_srgb) < 0.05:
+            em_srgb = [round(c * 1.15, 4) for c in srgb]
+
+        mname = f"m_{slug}_{i}"
+        mat_defs[mname] = {
+            "name": mname,
+            "slug": slug,
+            "bucket": b_idx,
+            "baseColor": srgb,
+            "emissive": em_srgb,
+            "metallic": round(met, 3),
+            "smoothness": round(smoothness, 3),
+            "albedoTexPath": tex_asset or "",
+            "previewRgb": list(preview_rgb),
+        }
+
+    # Add clean bucket fallback materials for any missing bucket in a sub-part
+    fb_defaults = {
+        "Armor":    ([0.55, 0.42, 0.28], [0.0, 0.0, 0.0], 0.55, 0.42, [140, 107, 71]),
+        "Gunmetal": ([0.20, 0.21, 0.23], [0.0, 0.0, 0.0], 0.78, 0.48, [51, 54, 59]),
+        "Emissive": ([1.00, 0.50, 0.12], [1.0, 0.45, 0.08], 0.10, 0.80, [255, 128, 31]),
+        "Trim":     ([0.74, 0.74, 0.76], [0.0, 0.0, 0.0], 0.90, 0.68, [189, 189, 194]),
+    }
+    for b in BUCKET_ORDER:
+        mname = f"m_{slug}_fb_{b}"
+        bc_v, em_v, mt_v, sm_v, pr_v = fb_defaults[b]
+        mat_defs[mname] = {
+            "name": mname,
+            "slug": slug,
+            "bucket": bucket_idx_map[b],
+            "baseColor": bc_v,
+            "emissive": em_v,
+            "metallic": mt_v,
+            "smoothness": sm_v,
+            "albedoTexPath": "",
+            "previewRgb": pr_v,
+        }
+    return mat_defs
+
+
+def extract_all_instances(gltf, bin_data, slug):
     nodes = gltf.get("nodes", [])
     meshes = gltf.get("meshes", [])
     accs = gltf.get("accessors", [])
     scene = gltf.get("scenes", [{}])[gltf.get("scene", 0)]
     mat_buckets = classify_materials(gltf, bin_data)
+    mat_defs = extract_model_materials(slug, gltf, bin_data, mat_buckets)
 
     # Pre-decode glTF primitive geometry (mesh_idx, prim_idx) -> data dict
     prim_cache = {}
@@ -420,6 +548,7 @@ def extract_all_instances(gltf, bin_data):
             mx = a_pos.get("max", [0, 0, 0])
             mat_i = p.get("material", 0)
             bucket = mat_buckets[mat_i] if mat_i < len(mat_buckets) else "Armor"
+            mat_name = f"m_{slug}_{mat_i}" if f"m_{slug}_{mat_i}" in mat_defs else f"m_{slug}_fb_{bucket}"
             prim_cache[(mi, pi)] = {
                 "pos": pos,
                 "nrm": nrm,
@@ -428,6 +557,7 @@ def extract_all_instances(gltf, bin_data):
                 "mn": mn,
                 "mx": mx,
                 "bucket": bucket,
+                "mat_name": mat_name,
             }
 
     entries = []  # (path_names, world_mat, prim_data)
@@ -482,7 +612,7 @@ def extract_all_instances(gltf, bin_data):
     for r in scene.get("nodes", []):
         walk(r, mat4_id(), [])
 
-    return entries, named_positions
+    return entries, named_positions, mat_defs
 
 
 def detect_yaw_fix(named_positions):
@@ -523,9 +653,10 @@ def find_pivot_in_bb(named_positions, kws, bb, side_x=0, pad=0.14, fallback=None
 
 
 def build_triangles_transformed(entry_list, post_mat4):
-    # Returns dict bucket -> list of ((p0,p1,p2), (n0,n1,n2), (uv0,uv1,uv2))
+    # Returns dict bucket -> list of ((p0,p1,p2), (n0,n1,n2), (uv0,uv1,uv2), mat_name, full_path)
     out = {b: [] for b in BUCKET_ORDER}
-    for _, wm, pd in entry_list:
+    for path_names, wm, pd in entry_list:
+        full_path = "/".join(path_names)
         fm = mat4_mul(post_mat4, wm)
         nm, det = normal_matrix_3x3(fm)
         flip = det < 0.0
@@ -534,6 +665,7 @@ def build_triangles_transformed(entry_list, post_mat4):
         uv_arr = pd["uv"]
         idxs = pd["idxs"]
         bucket = pd["bucket"]
+        mat_name = pd["mat_name"]
 
         xform_v = [xform_pt(fm, p) for p in pos_arr]
         if nrm_arr is not None:
@@ -562,7 +694,11 @@ def build_triangles_transformed(entry_list, post_mat4):
                 n0 = n1 = n2 = fn
 
             if uv_arr is not None:
-                u0, u1, u2 = uv_arr[i0], uv_arr[i1], uv_arr[i2]
+                # glTF 2.0 V=0 is top-left; OBJ/Unity V=0 is bottom-left
+                raw0, raw1, raw2 = uv_arr[i0], uv_arr[i1], uv_arr[i2]
+                u0 = (raw0[0], 1.0 - raw0[1])
+                u1 = (raw1[0], 1.0 - raw1[1])
+                u2 = (raw2[0], 1.0 - raw2[1])
             else:
                 # Box projection fallback
                 an = (abs(n0[0]), abs(n0[1]), abs(n0[2]))
@@ -574,7 +710,7 @@ def build_triangles_transformed(entry_list, post_mat4):
                     return (v[0] * 1.4 + 0.5, v[1] * 1.4 + 0.5)
                 u0, u1, u2 = proj(v0), proj(v1), proj(v2)
 
-            bucket_list.append(((v0, v1, v2), (n0, n1, n2), (u0, u1, u2)))
+            bucket_list.append(((v0, v1, v2), (n0, n1, n2), (u0, u1, u2), mat_name, full_path))
     return out
 
 
@@ -583,7 +719,7 @@ def compute_tris_bbox(bucket_dict):
     mx = [-1e9, -1e9, -1e9]
     cnt = 0
     for tris in bucket_dict.values():
-        for verts, _, _ in tris:
+        for verts, _, _, _, _ in tris:
             cnt += 1
             for vx, vy, vz in verts:
                 if vx < mn[0]: mn[0] = vx
@@ -600,8 +736,8 @@ def compute_tris_bbox(bucket_dict):
 def apply_transform_fn(bucket_dict, fn):
     for b in BUCKET_ORDER:
         new_list = []
-        for (v0, v1, v2), (n0, n1, n2), (u0, u1, u2) in bucket_dict[b]:
-            new_list.append(((fn(v0), fn(v1), fn(v2)), (n0, n1, n2), (u0, u1, u2)))
+        for (v0, v1, v2), (n0, n1, n2), (u0, u1, u2), mn, fp in bucket_dict[b]:
+            new_list.append(((fn(v0), fn(v1), fn(v2)), (n0, n1, n2), (u0, u1, u2), mn, fp))
         bucket_dict[b] = new_list
 
 
@@ -610,143 +746,18 @@ def apply_mat4_to_bucket_dict(bucket_dict, m):
     flip = det < 0.0
     for b in BUCKET_ORDER:
         new_list = []
-        for (v0, v1, v2), (n0, n1, n2), uvs in bucket_dict[b]:
+        for (v0, v1, v2), (n0, n1, n2), uvs, mn, fp in bucket_dict[b]:
             tv = (xform_pt(m, v0), xform_pt(m, v1), xform_pt(m, v2))
             tn = (xform_nrm(nm, n0), xform_nrm(nm, n1), xform_nrm(nm, n2))
             if flip:
                 tv = (tv[0], tv[2], tv[1])
                 tn = (tn[0], tn[2], tn[1])
                 uvs = (uvs[0], uvs[2], uvs[1])
-            new_list.append((tv, tn, uvs))
+            new_list.append((tv, tn, uvs, mn, fp))
         bucket_dict[b] = new_list
 
 
-SLOT_TRI_BUDGETS = {
-    "head": 1600,
-    "torso": 2000,
-    "larm": 1500,
-    "rarm": 1500,
-    "legs": 1600,
-    "core": 1200,
-    "pelvis": 1000,
-    "shoulder": 900,
-    "upperarm": 800,
-}
-
-
-def _cluster_tris_at_cell(tris, min_pt, inv_cell):
-    """Quantize vertices into grid cells, collapsing degenerate triangles while averaging attributes."""
-    cell_sum_v = {}
-    cell_sum_n = {}
-    cell_sum_u = {}
-    cell_cnt = {}
-
-    def quant(v):
-        return (
-            int(math.floor((v[0] - min_pt[0]) * inv_cell)),
-            int(math.floor((v[1] - min_pt[1]) * inv_cell)),
-            int(math.floor((v[2] - min_pt[2]) * inv_cell)),
-        )
-
-    for (v0, v1, v2), (n0, n1, n2), (u0, u1, u2) in tris:
-        for v, n, u in ((v0, n0, u0), (v1, n1, u1), (v2, n2, u2)):
-            q = quant(v)
-            if q not in cell_cnt:
-                cell_sum_v[q] = [v[0], v[1], v[2]]
-                cell_sum_n[q] = [n[0], n[1], n[2]]
-                cell_sum_u[q] = [u[0], u[1]]
-                cell_cnt[q] = 1
-            else:
-                sv = cell_sum_v[q]; sv[0] += v[0]; sv[1] += v[1]; sv[2] += v[2]
-                sn = cell_sum_n[q]; sn[0] += n[0]; sn[1] += n[1]; sn[2] += n[2]
-                su = cell_sum_u[q]; su[0] += u[0]; su[1] += u[1]
-                cell_cnt[q] += 1
-
-    rep_v = {}
-    rep_n = {}
-    rep_u = {}
-    for q, cnt in cell_cnt.items():
-        inv = 1.0 / cnt
-        sv = cell_sum_v[q]
-        rep_v[q] = (sv[0] * inv, sv[1] * inv, sv[2] * inv)
-        sn = cell_sum_n[q]
-        nx, ny, nz = sn[0] * inv, sn[1] * inv, sn[2] * inv
-        nl = math.sqrt(nx * nx + ny * ny + nz * nz)
-        rep_n[q] = (nx / nl, ny / nl, nz / nl) if nl > 1e-6 else (0.0, 1.0, 0.0)
-        su = cell_sum_u[q]
-        rep_u[q] = (su[0] * inv, su[1] * inv)
-
-    out = []
-    seen_tris = set()
-    for (v0, v1, v2), _, _ in tris:
-        q0, q1, q2 = quant(v0), quant(v1), quant(v2)
-        if q0 == q1 or q1 == q2 or q2 == q0:
-            continue
-        # Deduplicate coincident triangles with identical vertex cycle
-        key = min((q0, q1, q2), (q1, q2, q0), (q2, q0, q1))
-        if key in seen_tris:
-            continue
-        seen_tris.add(key)
-        out.append(((rep_v[q0], rep_v[q1], rep_v[q2]),
-                    (rep_n[q0], rep_n[q1], rep_n[q2]),
-                    (rep_u[q0], rep_u[q1], rep_u[q2])))
-    return out
-
-
-def decimate_slot_tris(bucket_dict, max_total_tris):
-    """Proportionally decimate oversized mesh parts using spatial vertex clustering while preserving all 4 submeshes."""
-    total = sum(len(bucket_dict[b]) for b in BUCKET_ORDER)
-    if total <= max_total_tris:
-        return
-
-    bb = compute_tris_bbox(bucket_dict)
-    if bb is None:
-        return
-    mn, mx, _ = bb
-    diag = max(0.05, math.sqrt((mx[0] - mn[0]) ** 2 + (mx[1] - mn[1]) ** 2 + (mx[2] - mn[2]) ** 2))
-
-    # Binary search grid cell size so surviving triangles fit under max_total_tris with maximum fidelity
-    lo = diag * 0.002
-    hi = diag * 0.14
-    best_result = None
-    for _ in range(7):
-        mid = (lo + hi) * 0.5
-        inv_cell = 1.0 / max(1e-5, mid)
-        cand = {}
-        cnt = 0
-        for b in BUCKET_ORDER:
-            tris = bucket_dict[b]
-            if not tris:
-                cand[b] = []
-            elif len(tris) <= 12:
-                cand[b] = tris
-                cnt += len(tris)
-            else:
-                dec = _cluster_tris_at_cell(tris, mn, inv_cell)
-                cand[b] = dec if dec else tris[:min(len(tris), 4)]
-                cnt += len(cand[b])
-        if cnt <= max_total_tris:
-            best_result = cand
-            hi = mid  # try finer cell (more detail)
-        else:
-            lo = mid  # need coarser cell
-
-    if best_result is None:
-        inv_cell = 1.0 / max(1e-5, hi)
-        best_result = {}
-        for b in BUCKET_ORDER:
-            tris = bucket_dict[b]
-            if not tris:
-                best_result[b] = []
-            else:
-                dec = _cluster_tris_at_cell(tris, mn, inv_cell)
-                best_result[b] = dec if dec else tris[:min(len(tris), 4)]
-
-    for b in BUCKET_ORDER:
-        bucket_dict[b] = best_result[b]
-
-
-def write_obj(path, name, bucket_dict):
+def write_obj(path, name, bucket_dict, slug):
     bb = compute_tris_bbox(bucket_dict)
     if bb is None:
         cx = cy = cz = 0.0
@@ -756,7 +767,7 @@ def write_obj(path, name, bucket_dict):
         cy = (mn[1] + mx[1]) * 0.5
         cz = (mn[2] + mx[2]) * 0.5
 
-    # Guarantee every bucket has at least 1 tiny hidden interior triangle so Unity imports 4 submeshes cleanly
+    # Guarantee every bucket has at least 1 tiny interior triangle so Unity imports >= 4 submeshes cleanly
     for b in BUCKET_ORDER:
         if not bucket_dict[b]:
             d = 0.0025
@@ -765,10 +776,27 @@ def write_obj(path, name, bucket_dict):
             v2 = (cx, cy + d, cz + d)
             n = (0.0, 1.0, 0.0)
             uv = (0.5, 0.5)
-            bucket_dict[b].append(((v0, v1, v2), (n, n, n), (uv, uv, uv)))
+            bucket_dict[b].append(((v0, v1, v2), (n, n, n), (uv, uv, uv), f"m_{slug}_fb_{b}", ""))
+
+    # Group triangles by (bucket, mat_name), placing 1 primary material per bucket [0..3] first, then extras
+    submesh_groups = []  # list of (mat_name, bucket_idx, tris)
+    extra_groups = []
+    for b_idx, b in enumerate(BUCKET_ORDER):
+        by_mat = {}
+        for tri in bucket_dict[b]:
+            mname = tri[3]
+            if mname not in by_mat:
+                by_mat[mname] = []
+            by_mat[mname].append(tri)
+        sorted_mats = sorted(by_mat.items(), key=lambda kv: (-len(kv[1]), kv[0]))
+        primary_name, primary_tris = sorted_mats[0]
+        submesh_groups.append((primary_name, b_idx, primary_tris))
+        for ex_name, ex_tris in sorted_mats[1:]:
+            extra_groups.append((ex_name, b_idx, ex_tris))
+    submesh_groups.extend(extra_groups)
 
     lines = [
-        f"# Iron Knuckle Seri A - {name}",
+        f"# Iron Knuckle Seri A - {name} (Original Full Poly)",
         "mtllib iron_knuckle_parts.mtl",
     ]
     v_lines = []
@@ -783,27 +811,26 @@ def write_obj(path, name, bucket_dict):
     vn_idx = 1
     total_tris = 0
 
-    for b in BUCKET_ORDER:
-        tris = bucket_dict[b]
-        f_lines.append(f"usemtl {b}")
-        for (v0, v1, v2), (n0, n1, n2), (u0, u1, u2) in tris:
+    for mname, _bidx, tris in submesh_groups:
+        f_lines.append(f"usemtl {mname}")
+        for (v0, v1, v2), (n0, n1, n2), (u0, u1, u2), _mn, _fp in tris:
             face_refs = []
             for v, n, u in ((v0, n0, u0), (v1, n1, u1), (v2, n2, u2)):
-                vk = (round(v[0], 5), round(v[1], 5), round(v[2], 5))
+                vk = (round(v[0], 6), round(v[1], 6), round(v[2], 6))
                 vi = v_map.get(vk)
                 if vi is None:
                     vi = v_idx
                     v_map[vk] = vi
                     v_idx += 1
-                    v_lines.append(f"v {vk[0]:.5f} {vk[1]:.5f} {vk[2]:.5f}")
+                    v_lines.append(f"v {vk[0]:.6f} {vk[1]:.6f} {vk[2]:.6f}")
 
-                uk = (round(u[0], 4), round(u[1], 4))
+                uk = (round(u[0], 5), round(u[1], 5))
                 uti = vt_map.get(uk)
                 if uti is None:
                     uti = vt_idx
                     vt_map[uk] = uti
                     vt_idx += 1
-                    vt_lines.append(f"vt {uk[0]:.4f} {uk[1]:.4f}")
+                    vt_lines.append(f"vt {uk[0]:.5f} {uk[1]:.5f}")
 
                 nk = (round(n[0], 4), round(n[1], 4), round(n[2], 4))
                 vni = vn_map.get(nk)
@@ -820,16 +847,181 @@ def write_obj(path, name, bucket_dict):
 
     with open(path, "w", encoding="utf-8") as f:
         f.write("\n".join(lines + v_lines + vt_lines + vn_lines + f_lines) + "\n")
-    return v_idx - 1, total_tris
+
+    submesh_mat_names = [g[0] for g in submesh_groups]
+    submesh_buckets = [g[1] for g in submesh_groups]
+    return v_idx - 1, total_tris, submesh_mat_names, submesh_buckets
 
 
 # ==============================================================================
-# Process Each Seri A GLB into 9 Canonical Modular OBJs
+# Modular Kinetic Sub-Parts (Per-Model Authentic Mechanical Motion)
+# ==============================================================================
+# Format: (spec_id, match_substrings, pivot_mode, motion_type, obj_axis,
+#          idle_speed, idle_amp, combat_amp, phase_offset, react_trigger, clamp_positive)
+KINETIC_SPECS = {
+    ("a01", "torso"): [
+        ("valve_wheel", ["Chest_CastIronValveWheel"], "center", "Spin", (0.0, 0.0, 1.0), 65.0, 1.0, 240.0, 0.0, "CombatExertion", False),
+    ],
+    ("a01", "core"): [
+        ("exhaust_cap_r", ["Rear_ExhaustStack_R/n148"], "rear_center", "HingeFlutter", (-1.0, 0.0, 0.0), 7.5, 9.0, 32.0, 0.0, "CombatExertion", True),
+        ("exhaust_cap_l", ["Rear_ExhaustStack_L/n156"], "rear_center", "HingeFlutter", (-1.0, 0.0, 0.0), 7.5, 9.0, 32.0, 1.6, "CombatExertion", True),
+    ],
+    ("a02", "core"): [
+        ("exhaust_tip_r", ["Right_Chrome_Exhaust_Stack/n20", "Right_Chrome_Exhaust_Stack/n21"], "bottom_center", "HingeFlutter", (-1.0, 0.0, 0.0), 9.0, 2.2, 8.5, 0.0, "CombatExertion", True),
+        ("exhaust_tip_l", ["Left_Chrome_Exhaust_Stack/n37", "Left_Chrome_Exhaust_Stack/n38"], "bottom_center", "HingeFlutter", (-1.0, 0.0, 0.0), 9.0, 2.2, 8.5, 1.8, "CombatExertion", True),
+    ],
+    ("a03", "torso"): [
+        ("vent_slat_0", ["Torso_VentSlat_0"], "center", "HingeFlutter", (-1.0, 0.0, 0.0), 3.2, 7.0, 22.0, 0.0, "CombatExertion", True),
+        ("vent_slat_1", ["Torso_VentSlat_1"], "center", "HingeFlutter", (-1.0, 0.0, 0.0), 3.2, 7.0, 22.0, 0.4, "CombatExertion", True),
+        ("vent_slat_2", ["Torso_VentSlat_2"], "center", "HingeFlutter", (-1.0, 0.0, 0.0), 3.2, 7.0, 22.0, 0.8, "CombatExertion", True),
+    ],
+    ("a04", "torso"): [
+        ("intake_slats", ["Torso_IntakeSlat_"], "center", "HingeFlutter", (-1.0, 0.0, 0.0), 3.5, 6.0, 20.0, 0.0, "CombatExertion", True),
+    ],
+    ("a04", "core"): [
+        ("back_fins_r", ["Torso_BackFin_R_"], "center", "HingeFlutter", (0.0, -1.0, 0.0), 3.8, 5.0, 18.0, 0.0, "CombatExertion", True),
+        ("back_fins_l", ["Torso_BackFin_L_"], "center", "HingeFlutter", (0.0, 1.0, 0.0), 3.8, 5.0, 18.0, 0.6, "CombatExertion", True),
+    ],
+    ("a04", "larm"): [
+        ("piston_rod_l", ["LeftArm_ForearmActuator_PistonRod"], "center", "PistonPump", (0.0, 0.0, 1.0), 3.5, 0.008, 0.036, 0.0, "LeftPunch", False),
+    ],
+    ("a04", "rarm"): [
+        ("piston_rod_r", ["RightArm_ForearmActuator_PistonRod"], "center", "PistonPump", (0.0, 0.0, 1.0), 3.5, 0.008, 0.036, 1.5, "RightPunch", False),
+    ],
+    ("a05", "torso"): [
+        ("chest_louvres", ["Chest_VentLouvre_"], "center", "HingeFlutter", (-1.0, 0.0, 0.0), 4.0, 7.0, 24.0, 0.0, "CombatExertion", True),
+    ],
+    ("a05", "head"): [
+        ("rangefinder", ["Head_Rangefinder"], "bottom_center", "HingeFlutter", (0.0, 1.0, 0.0), 2.4, 18.0, 12.0, 0.0, "Always", False),
+    ],
+    ("a06", "rarm"): [
+        ("tow_hook", ["Mech06_Forged_TowHook"], "anchor_pat:Mech06_Shackle_Pin", "HingeFlutter", (1.0, 0.0, 0.0), 2.6, 11.0, 34.0, 0.0, "RightPunch", False),
+    ],
+    ("a06", "core"): [
+        ("exhaust_cap_r", ["Torso_ExhaustCap_R"], "rear_center", "HingeFlutter", (-1.0, 0.0, 0.0), 8.0, 10.0, 34.0, 0.0, "CombatExertion", True),
+        ("exhaust_cap_l", ["Torso_ExhaustCap_L"], "rear_center", "HingeFlutter", (-1.0, 0.0, 0.0), 8.0, 10.0, 34.0, 1.5, "CombatExertion", True),
+    ],
+    ("a06", "torso"): [
+        ("intake_louvers", ["Torso_IntakeLouver_"], "center", "HingeFlutter", (-1.0, 0.0, 0.0), 3.6, 6.5, 20.0, 0.0, "CombatExertion", True),
+    ],
+    ("a07", "torso"): [
+        ("rad_cap", ["Radiator_PressureCap"], "center", "PistonPump", (0.0, 1.0, 0.0), 14.0, 0.006, 0.022, 0.0, "CombatExertion", True),
+        ("side_louvers_r", ["Torso_SideLouver_-1_"], "center", "HingeFlutter", (0.0, -1.0, 0.0), 3.8, 6.0, 20.0, 0.0, "CombatExertion", True),
+        ("side_louvers_l", ["Torso_SideLouver_1_"], "center", "HingeFlutter", (0.0, 1.0, 0.0), 3.8, 6.0, 20.0, 0.8, "CombatExertion", True),
+    ],
+    ("a07", "core"): [
+        ("tank_cap_r", ["Torso_TankCapTop_-1"], "center", "PistonPump", (0.0, 1.0, 0.0), 12.0, 0.005, 0.018, 0.0, "CombatExertion", True),
+        ("tank_cap_l", ["Torso_TankCapTop_1"], "center", "PistonPump", (0.0, 1.0, 0.0), 12.0, 0.005, 0.018, 1.9, "CombatExertion", True),
+    ],
+    ("a08", "larm"): [
+        ("recoil_strut_l", ["Left_Bracer_RecoilStrutA"], "center", "PistonPump", (0.0, 0.0, 1.0), 3.2, 0.008, 0.042, 0.0, "LeftPunch", False),
+    ],
+    ("a08", "rarm"): [
+        ("recoil_strut_r", ["Right_Bracer_RecoilStrutA"], "center", "PistonPump", (0.0, 0.0, 1.0), 3.2, 0.008, 0.042, 1.5, "RightPunch", False),
+    ],
+    ("a08", "torso"): [
+        ("waist_rods", ["Waist_PistonRod_"], "center", "PistonPump", (0.0, 1.0, 0.0), 2.8, 0.009, 0.020, 0.0, "CombatExertion", False),
+    ],
+    ("a09", "core"): [
+        ("top_valve", ["Compressor_Pack/n98"], "center", "Spin", (0.0, 1.0, 0.0), 85.0, 1.0, 290.0, 0.0, "CombatExertion", False),
+    ],
+    ("a10", "head"): [
+        ("chisel_jaw", ["Head_ChiselJawAssembly"], "top_rear", "HingeFlutter", (1.0, 0.0, 0.0), 2.8, 3.8, 18.0, 0.0, "CombatExertion", True),
+    ],
+    ("a11", "legs"): [
+        ("thigh_spring", ["L_OuterThighSuspension_CoilSpring"], "top_center", "CoilCompress", (0.0, 1.0, 0.0), 3.0, 0.07, 0.22, 0.0, "LegLoad", False),
+        ("calf_spring", ["L_OuterCalfSuspension_CoilSpring"], "top_center", "CoilCompress", (0.0, 1.0, 0.0), 3.0, 0.07, 0.22, 0.5, "LegLoad", False),
+    ],
+    ("a11", "head"): [
+        ("rangefin_r", ["Head_R_RangefinderFin"], "bottom_center", "HingeFlutter", (1.0, 0.0, 0.0), 2.4, 7.0, 14.0, 0.0, "Always", False),
+        ("rangefin_l", ["Head_L_RangefinderFin"], "bottom_center", "HingeFlutter", (1.0, 0.0, 0.0), 2.4, 7.0, 14.0, 1.4, "Always", False),
+    ],
+    ("a11", "torso"): [
+        ("chest_slats", ["Torso_ChestVent_Slat_"], "center", "HingeFlutter", (-1.0, 0.0, 0.0), 3.5, 6.5, 20.0, 0.0, "CombatExertion", True),
+    ],
+    ("a12", "torso"): [
+        ("bung_cap_main", ["Bung_Cap_Main", "Bung_Slot_Main"], "center", "Spin", (0.0, 1.0, 0.0), 28.0, 1.0, 130.0, 0.0, "CombatExertion", False),
+        ("bung_cap_vent", ["Bung_Cap_Vent"], "center", "PistonPump", (0.0, 1.0, 0.0), 13.0, 0.005, 0.018, 0.7, "CombatExertion", True),
+    ],
+    ("a12", "core"): [
+        ("dorsal_slats", ["Dorsal_VentSlat_"], "center", "HingeFlutter", (-1.0, 0.0, 0.0), 3.6, 7.0, 22.0, 0.0, "CombatExertion", True),
+    ],
+    ("a12", "head"): [
+        ("comms_fin", ["Head_CommsFin"], "bottom_center", "HingeFlutter", (0.0, 0.0, 1.0), 2.2, 6.0, 10.0, 0.0, "Always", False),
+    ],
+    ("a13", "head"): [
+        ("face_cage", ["Head_Slatted_FaceCage"], "top_center", "HingeFlutter", (-1.0, 0.0, 0.0), 2.5, 4.0, 14.0, 0.0, "GuardBrace", True),
+    ],
+    ("a13", "larm"): [
+        ("buckler_l", ["Arm_ReinforcedShield_L"], "center", "PistonPump", (0.0, 0.0, 1.0), 2.4, 0.006, 0.055, 0.0, "GuardBrace", True),
+    ],
+    ("a13", "rarm"): [
+        ("buckler_r", ["Arm_ReinforcedShield_R"], "center", "PistonPump", (0.0, 0.0, 1.0), 2.4, 0.006, 0.055, 0.0, "GuardBrace", True),
+    ],
+    ("a14", "larm"): [
+        ("jack_screw_l", ["LeftArm_ForearmGauntlet/n89"], "center", "Spin", (1.0, 0.0, 0.0), 110.0, 1.0, 420.0, 0.0, "LeftPunch", False),
+        ("jack_fist_l", ["LeftArm_KnuckleFist"], "center", "PistonPump", (0.0, 0.0, 1.0), 3.2, 0.012, 0.135, 0.0, "LeftPunch", False),
+    ],
+    ("a14", "rarm"): [
+        ("jack_screw_r", ["RightArm_ForearmGauntlet/n123"], "center", "Spin", (1.0, 0.0, 0.0), 110.0, 1.0, 420.0, 1.5, "RightPunch", False),
+        ("jack_fist_r", ["RightArm_KnuckleFist"], "center", "PistonPump", (0.0, 0.0, 1.0), 3.2, 0.012, 0.135, 1.5, "RightPunch", False),
+    ],
+    ("a15", "torso"): [
+        ("side_vents_r", ["Torso_Pivot/n12", "Torso_Pivot/n13", "Torso_Pivot/n14", "Torso_Pivot/n15"], "center", "HingeFlutter", (0.0, -1.0, 0.0), 3.8, 5.5, 18.0, 0.0, "CombatExertion", True),
+        ("side_vents_l", ["Torso_Pivot/n16", "Torso_Pivot/n17", "Torso_Pivot/n18", "Torso_Pivot/n19"], "center", "HingeFlutter", (0.0, 1.0, 0.0), 3.8, 5.5, 18.0, 0.8, "CombatExertion", True),
+    ],
+    ("a15", "head"): [
+        ("sensor_mast", ["Head_Pivot/n54"], "bottom_center", "HingeFlutter", (1.0, 0.0, 0.0), 2.6, 8.0, 14.0, 0.0, "Always", False),
+    ],
+}
+
+
+def compute_pivot_from_mode(bucket_dict, all_slot_tris, pivot_mode):
+    if pivot_mode.startswith("anchor_pat:"):
+        anchor = pivot_mode.split(":", 1)[1].lower()
+        mn = [1e9, 1e9, 1e9]
+        mx = [-1e9, -1e9, -1e9]
+        found = False
+        for src in (all_slot_tris, bucket_dict):
+            for tris in src.values():
+                for verts, _, _, _, fp in tris:
+                    if anchor in fp.lower():
+                        found = True
+                        for vx, vy, vz in verts:
+                            if vx < mn[0]: mn[0] = vx
+                            if vx > mx[0]: mx[0] = vx
+                            if vy < mn[1]: mn[1] = vy
+                            if vy > mx[1]: mx[1] = vy
+                            if vz < mn[2]: mn[2] = vz
+                            if vz > mx[2]: mx[2] = vz
+        if found:
+            return ((mn[0] + mx[0]) * 0.5, (mn[1] + mx[1]) * 0.5, (mn[2] + mx[2]) * 0.5)
+
+    bb = compute_tris_bbox(bucket_dict)
+    if bb is None:
+        return (0.0, 0.0, 0.0)
+    mn, mx, _ = bb
+    cx = (mn[0] + mx[0]) * 0.5
+    cy = (mn[1] + mx[1]) * 0.5
+    cz = (mn[2] + mx[2]) * 0.5
+    if pivot_mode == "top_center":
+        return (cx, mx[1], cz)
+    if pivot_mode == "bottom_center":
+        return (cx, mn[1], cz)
+    if pivot_mode == "rear_center":
+        return (cx, cy, mn[2])
+    if pivot_mode == "top_rear":
+        return (cx, mx[1], mn[2])
+    return (cx, cy, cz)
+
+
+# ==============================================================================
+# Process Each Seri A GLB into 9 Canonical Modular OBJs + Kinetic Sub-Parts
 # ==============================================================================
 def process_model(slug, filename):
     glb_path = os.path.join(SERI_A_DIR, filename)
     gltf, bin_data = read_glb(glb_path)
-    entries, raw_named = extract_all_instances(gltf, bin_data)
+    entries, raw_named, mat_defs = extract_all_instances(gltf, bin_data, slug)
 
     yaw = detect_yaw_fix(raw_named)
     yaw_m = rot_y_mat4(yaw) if abs(yaw) > 1e-4 else mat4_id()
@@ -939,7 +1131,7 @@ def process_model(slug, filename):
 
     # --- CANONICAL SOCKET RE-ROOTING ---
     def slot_pts(tris):
-        return [v for b in BUCKET_ORDER for verts, _, _ in tris[b] for v in verts]
+        return [v for b in BUCKET_ORDER for verts, _, _, _, _ in tris[b] for v in verts]
 
     def band_centroid_z(pts, frac_lo, frac_hi):
         zs = sorted(v[2] for v in pts)
@@ -986,6 +1178,7 @@ def process_model(slug, filename):
         apply_transform_fn(slot_tris["pelvis"], lambda p: ((p[0] - px) * sx, (p[1] - py) * sy, (p[2] - pz) * sx))
 
     # 3. TORSO (Waist base at (0, 0, 0) on TorsoPivot = (0, 1.08, 0), top/neck collar at Y = +0.68)
+    torso_scales = (1.0, 1.0, 1.0)
     tor_bb = slot_bb["torso"]
     if tor_bb:
         t_mn, t_mx, _ = tor_bb
@@ -997,6 +1190,7 @@ def process_model(slug, filename):
         sy = 0.68 / th
         sx = min(1.08, 0.84 / tw) if tw > 0.84 else max(0.92, 0.64 / tw)
         sz = sx
+        torso_scales = (sx, sy, sz)
         apply_transform_fn(slot_tris["torso"], lambda p: ((p[0] - tx) * sx, (p[1] - ty0) * sy, (p[2] - tz) * sz))
 
     # 4. HEAD (Seated on HeadPivot at (0, -0.02, 0), height in [0.30, 0.42])
@@ -1083,7 +1277,7 @@ def process_model(slug, filename):
     normalize_forearm("larm", ("elbow_joint_l", "left_elbow", "elbow_pivot_l", "l_elbow", "elbow_l", "elbow_left", "arm_l_elbowpivot", "leftelbow"), +1)
     normalize_forearm("rarm", ("elbow_joint_r", "right_elbow", "elbow_pivot_r", "r_elbow", "elbow_r", "elbow_right", "arm_r_elbowpivot", "rightelbow"), -1)
 
-    # Export all 9 OBJs
+    # Export all 9 canonical OBJs + per-model kinetic sub-parts
     file_map = {
         "pelvis":   f"skel_{slug}_pelvis.obj",
         "shoulder": f"skel_{slug}_shoulder.obj",
@@ -1096,12 +1290,75 @@ def process_model(slug, filename):
         "core":     f"core_{slug}.obj",
     }
     stats = {}
+    part_entries = []
+    kinetic_entries = []
     for skey, fname in file_map.items():
-        decimate_slot_tris(slot_tris[skey], SLOT_TRI_BUDGETS.get(skey, 1500))
+        obj_key = os.path.splitext(fname)[0]
+        specs = KINETIC_SPECS.get((slug, skey), [])
+        for (spec_id, match_pats, pivot_mode, motion_type, obj_axis,
+             idle_spd, idle_amp, combat_amp, phase_off, react_trig, clamp_pos) in specs:
+            pats_low = [mp.lower() for mp in match_pats]
+            kin_tris = {b: [] for b in BUCKET_ORDER}
+            rem_tris = {b: [] for b in BUCKET_ORDER}
+            matched_cnt = 0
+            for b in BUCKET_ORDER:
+                for tri in slot_tris[skey][b]:
+                    fp_low = tri[4].lower()
+                    if any(mp in fp_low for mp in pats_low):
+                        kin_tris[b].append(tri)
+                        matched_cnt += 1
+                    else:
+                        rem_tris[b].append(tri)
+            if matched_cnt == 0:
+                raise RuntimeError(f"Kinetic spec ({slug}, {skey}, {spec_id}) matched 0 triangles for patterns {match_pats}")
+
+            px, py, pz = compute_pivot_from_mode(kin_tris, slot_tris[skey], pivot_mode)
+            slot_tris[skey] = rem_tris
+
+            # Shift kinetic mesh vertices relative to pivot at (0, 0, 0)
+            apply_transform_fn(kin_tris, lambda p, px=px, py=py, pz=pz: (p[0] - px, p[1] - py, p[2] - pz))
+
+            # Preserve circularity on non-uniformly scaled torso spin components (e.g., a01 Chest_CastIronValveWheel)
+            if skey == "torso" and motion_type == "Spin" and abs(obj_axis[2]) > 0.5:
+                tsx, tsy, _tsz = torso_scales
+                if abs(tsx - tsy) > 1e-4 and tsx > 1e-4 and tsy > 1e-4:
+                    r_uni = min(tsx, tsy)
+                    fx = r_uni / tsx
+                    fy = r_uni / tsy
+                    apply_transform_fn(kin_tris, lambda p, fx=fx, fy=fy: (p[0] * fx, p[1] * fy, p[2]))
+
+            kin_key = f"kin_{slug}_{spec_id}"
+            kin_path = os.path.join(PARTS_DIR, f"{kin_key}.obj")
+            kv, kt, k_mats, k_buckets = write_obj(kin_path, kin_key, kin_tris, slug)
+            kinetic_entries.append({
+                "id": kin_key,
+                "parentObjKey": obj_key,
+                "objKey": kin_key,
+                "materialNames": k_mats,
+                "buckets": k_buckets,
+                # Unity's OBJ importer negates X on import, so mirror X cleanly for both position & axis
+                "localPosition": [-round(px, 6), round(py, 6), round(pz, 6)],
+                "objPivot": [round(px, 6), round(py, 6), round(pz, 6)],
+                "motionType": motion_type,
+                "localAxis": [-obj_axis[0], obj_axis[1], obj_axis[2]],
+                "idleSpeed": idle_spd,
+                "idleAmplitude": idle_amp,
+                "combatAmplitude": combat_amp,
+                "phaseOffset": phase_off,
+                "reactTrigger": react_trig,
+                "clampPositive": clamp_pos,
+                "tris": kt,
+            })
+
         out_p = os.path.join(PARTS_DIR, fname)
-        v_cnt, t_cnt = write_obj(out_p, f"{skey}_{slug}", slot_tris[skey])
+        v_cnt, t_cnt, sub_mats, sub_buckets = write_obj(out_p, f"{skey}_{slug}", slot_tris[skey], slug)
         stats[skey] = (v_cnt, t_cnt)
-    return stats
+        part_entries.append({
+            "objKey": obj_key,
+            "materialNames": sub_mats,
+            "buckets": sub_buckets,
+        })
+    return stats, mat_defs, part_entries, kinetic_entries
 
 
 # ==============================================================================
@@ -1113,6 +1370,8 @@ MAT_PALETTE = {
     "Emissive": (255, 130, 26),
     "Trim":     (206, 178, 128),
 }
+MAT_COLOR_MAP = {}
+MAT_EMISSIVE_SET = set()
 
 
 def load_obj_tris_transformed(path, offset=(0, 0, 0), scale=(1, 1, 1), rot_x_deg=0.0, rot_y_deg=0.0):
@@ -1152,6 +1411,9 @@ def load_obj_tris_transformed(path, offset=(0, 0, 0), scale=(1, 1, 1), rot_x_deg
     return tris
 
 
+KINETIC_QA_MAP = {}
+
+
 def assemble_bot_tris(skel, head, torso, larm, rarm, legs, core):
     # Matches canonical RobotBuilder hierarchy:
     # Pelvis (0, 0.96, 0), Legs (+/-0.24, 0.94, 0), Torso (0, 1.08, 0),
@@ -1169,6 +1431,24 @@ def assemble_bot_tris(skel, head, torso, larm, rarm, legs, core):
     t += load_obj_tris_transformed(os.path.join(PARTS_DIR, f"skel_{skel}_upperarm.obj"), (-0.44, 1.60, 0), scale=(-1, 1, 1))
     t += load_obj_tris_transformed(os.path.join(PARTS_DIR, f"larm_{larm}.obj"), (0.44, 1.26, 0))
     t += load_obj_tris_transformed(os.path.join(PARTS_DIR, f"rarm_{rarm}.obj"), (-0.44, 1.26, 0))
+
+    slot_offsets = [
+        (f"legs_{legs}", (0.24, 0.94, 0), (1, 1, 1)),
+        (f"legs_{legs}", (-0.24, 0.94, 0), (-1, 1, 1)),
+        (f"torso_{torso}", (0, 1.08, 0), (1, 1, 1)),
+        (f"head_{head}", (0, 1.76, 0.02), (1, 1, 1)),
+        (f"core_{core}", (0, 1.52, -0.22), (1, 1, 1)),
+        (f"larm_{larm}", (0.44, 1.26, 0), (1, 1, 1)),
+        (f"rarm_{rarm}", (-0.44, 1.26, 0), (1, 1, 1)),
+    ]
+    for pkey, (bx, by, bz), (sx, sy, sz) in slot_offsets:
+        for kd in KINETIC_QA_MAP.get(pkey, []):
+            px, py, pz = kd["objPivot"]
+            t += load_obj_tris_transformed(
+                os.path.join(PARTS_DIR, f"{kd['objKey']}.obj"),
+                (bx + px * sx, by + py * sy, bz + pz * sz),
+                scale=(sx, sy, sz),
+            )
     return t
 
 
@@ -1223,8 +1503,8 @@ def render_tile(tris, label, size=320, yaw_deg=152.0, pitch_deg=-10.0):
             inv_area = 1.0 / area
             bx0, bx1 = max(0, int(min(x0, x1, x2))), min(size - 1, int(max(x0, x1, x2)) + 1)
             by0, by1 = max(0, int(min(y0, y1, y2))), min(size - 1, int(max(y0, y1, y2)) + 1)
-            base_rgb = MAT_PALETTE.get(mat, (160, 160, 160))
-            if mat == "Emissive":
+            base_rgb = MAT_COLOR_MAP.get(mat, MAT_PALETTE.get(mat, (160, 160, 160)))
+            if mat == "Emissive" or mat in MAT_EMISSIVE_SET:
                 col = (base_rgb[0], base_rgb[1], base_rgb[2], 255)
             else:
                 ndotl = (nx * lx + ny * ly + nz * lz) * 0.5 + 0.5
@@ -1251,21 +1531,75 @@ def render_tile(tris, label, size=320, yaw_deg=152.0, pitch_deg=-10.0):
     return img
 
 
+def write_mtl_and_manifest(all_mat_defs, all_parts, all_kinetics):
+    mtl_path = os.path.join(PARTS_DIR, "iron_knuckle_parts.mtl")
+    mtl_lines = ["# Iron Knuckle Seri A - Original Asset Materials"]
+    for b in BUCKET_ORDER:
+        rgb = MAT_PALETTE[b]
+        mtl_lines.append(f"newmtl {b}")
+        mtl_lines.append(f"Kd {rgb[0]/255.0:.4f} {rgb[1]/255.0:.4f} {rgb[2]/255.0:.4f}")
+        mtl_lines.append("d 1.0")
+    for mname in sorted(all_mat_defs.keys()):
+        md = all_mat_defs[mname]
+        bc = md["baseColor"]
+        mtl_lines.append(f"newmtl {mname}")
+        mtl_lines.append(f"Kd {bc[0]:.4f} {bc[1]:.4f} {bc[2]:.4f}")
+        if max(md["emissive"]) > 0.02:
+            em = md["emissive"]
+            mtl_lines.append(f"Ke {em[0]:.4f} {em[1]:.4f} {em[2]:.4f}")
+        if md["albedoTexPath"]:
+            rel = "../../Textures/SeriA/" + os.path.basename(md["albedoTexPath"])
+            mtl_lines.append(f"map_Kd {rel}")
+        mtl_lines.append("d 1.0")
+    with open(mtl_path, "w", encoding="utf-8") as f:
+        f.write("\n".join(mtl_lines) + "\n")
+
+    manifest = {
+        "materials": [all_mat_defs[k] for k in sorted(all_mat_defs.keys())],
+        "parts": all_parts,
+        "kineticParts": all_kinetics,
+    }
+    with open(MANIFEST_PATH, "w", encoding="utf-8") as f:
+        json.dump(manifest, f, indent=2)
+
+
 def main():
     t0 = time.time()
-    print(f"Extracting 15 Seri A GLBs from: {SERI_A_DIR}")
+    print(f"Extracting 15 Seri A GLBs (100% original face counts + textures + kinetic sub-parts) from: {SERI_A_DIR}")
     print(f"Output directory: {PARTS_DIR}\n")
 
+    # Remove stale kinetic_*.obj files before regenerating
+    for old_f in os.listdir(PARTS_DIR):
+        if old_f.startswith("kin_") and old_f.endswith(".obj"):
+            os.remove(os.path.join(PARTS_DIR, old_f))
+
     all_ok = True
+    all_mat_defs = {}
+    all_parts = []
+    all_kinetics = []
     for slug, filename in MODELS:
-        st = process_model(slug, filename)
+        st, mat_defs, part_entries, kin_entries = process_model(slug, filename)
+        all_mat_defs.update(mat_defs)
+        all_parts.extend(part_entries)
+        all_kinetics.extend(kin_entries)
         summary = " | ".join(f"{k}:{st[k][1]}" for k in ("pelvis", "shoulder", "upperarm", "head", "torso", "larm", "rarm", "legs", "core"))
         min_t = min(v[1] for v in st.values())
         max_v = max(v[0] for v in st.values())
-        ok = (min_t > 4 and max_v < 60000)
+        ok = (min_t > 4 and max_v < 65000)
         if not ok:
             all_ok = False
-        print(f"[{'OK' if ok else 'FAIL'}] {slug} ({filename[:24]:24s}) -> {summary}")
+        print(f"[{'OK' if ok else 'FAIL'}] {slug} ({filename[:24]:24s}) kin={len(kin_entries)} -> {summary}")
+
+    write_mtl_and_manifest(all_mat_defs, all_parts, all_kinetics)
+    MAT_COLOR_MAP.clear()
+    MAT_EMISSIVE_SET.clear()
+    KINETIC_QA_MAP.clear()
+    for mname, md in all_mat_defs.items():
+        MAT_COLOR_MAP[mname] = tuple(md["previewRgb"])
+        if md["bucket"] == 2:
+            MAT_EMISSIVE_SET.add(mname)
+    for kd in all_kinetics:
+        KINETIC_QA_MAP.setdefault(kd["parentObjKey"], []).append(kd)
 
     # Generate visual QA contact sheet: 6 stock mechs + 2 cross-model Franken-bots (4x2 grid)
     cases = [
@@ -1283,7 +1617,7 @@ def main():
         tile = render_tile(tris, lbl, size=320, yaw_deg=148.0, pitch_deg=-10.0)
         sheet.paste(tile, ((idx % 4) * 320, (idx // 4) * 320))
     sheet.save(QA_SHEET_PATH)
-    print(f"\nExported 135 modular OBJs (15x9) + QA sheet in {time.time() - t0:.2f}s | ALL_OK={all_ok}")
+    print(f"\nExported 135 modular OBJs + {len(all_kinetics)} kinetic OBJs + QA sheet in {time.time() - t0:.2f}s | ALL_OK={all_ok}")
     print(f"QA Sheet: {QA_SHEET_PATH}")
 
 

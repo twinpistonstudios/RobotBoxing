@@ -25,6 +25,8 @@ namespace IronKnuckle.World
 
         public TournamentUI tournamentModal;
         public StoryDialogueUI storyModal;
+        public BlackMarketUI blackMarketModal;
+        public UndergroundStadiumUI undergroundModal;
 
         private float toastTimer;
 
@@ -33,6 +35,8 @@ namespace IronKnuckle.World
             if (fastTravelModal != null) fastTravelModal.SetActive(false);
             if (tournamentModal != null) tournamentModal.gameObject.SetActive(false);
             if (storyModal != null) storyModal.gameObject.SetActive(false);
+            if (blackMarketModal != null) blackMarketModal.gameObject.SetActive(false);
+            if (undergroundModal != null) undergroundModal.gameObject.SetActive(false);
             if (toastBannerText != null) toastBannerText.gameObject.SetActive(false);
             closeMapButton?.onClick.AddListener(() => { if (fastTravelModal != null) fastTravelModal.SetActive(false); });
         }

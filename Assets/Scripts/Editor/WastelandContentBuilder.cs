@@ -406,6 +406,8 @@ namespace IronKnuckle.Editor
             SpawnZone("Gate_Foundry", new Vector3(25f, 0f, -18f), WastelandPointType.TournamentGate, "gate_foundry", "IRON FOUNDRY MASTERS", "OPEN BRACKET", UIThemeHelper.AccentGold, true, "tourn_foundry_masters");
             SpawnZone("Gate_Endless", new Vector3(31f, 0f, -6f), WastelandPointType.TournamentGate, "gate_endless", "ENDLESS SURVIVAL PIT", "ENTER PIT", UIThemeHelper.AccentRed, true, "tourn_endless_pit");
             SpawnZone("Gate_Citadel", new Vector3(0f, 0f, -34f), WastelandPointType.TournamentGate, "gate_citadel", "CITADEL THUNDERDOME", "ENTER FINALS", UIThemeHelper.AccentRed, true, "tourn_citadel_finals");
+            SpawnZone("Vault_BlackMarket", new Vector3(-14f, 0f, 28f), WastelandPointType.BlackMarketVault, "vault_black_market", "UNDERGROUND BLACK MARKET", "OPEN CONTRABAND", new Color(0.96f, 0.24f, 0.36f), true);
+            SpawnZone("Gate_Underground", new Vector3(14f, 0f, -31f), WastelandPointType.UndergroundStadium, "gate_underground", "UNDERGROUND BLOOD RING", "ENTER CIRCUIT", new Color(1.0f, 0.22f, 0.30f), true);
 
             // 4 Story NPCs
             SpawnZone("NPC_Vex", new Vector3(-5.5f, 0f, 11f), WastelandPointType.StoryNPC, "npc_vex", "VEX 'SPANNER'", "TALK TO VEX", UIThemeHelper.AccentGold, false, "", "VEX 'SPANNER'", "npc_vex.png", "Weld thicker plates onto your shoulders before stepping into Krom's Citadel!");
@@ -434,9 +436,11 @@ namespace IronKnuckle.Editor
                 new Vector3(20f, 0f, 12f),
                 new Vector3(-21f, 0f, -20f),
                 new Vector3(0f, 0f, -28f),
-                new Vector3(26f, 0f, -12f)
+                new Vector3(26f, 0f, -12f),
+                new Vector3(-12f, 0f, 24f),
+                new Vector3(12f, 0f, -25f)
             };
-            worldMgr.landmarkNames = new[] { "SCRAP FORGE", "RUSTPIT CAGE", "GASWORKS REFINERY", "RED CANYON", "CITADEL THUNDERDOME", "FOUNDRY & ENDLESS PIT" };
+            worldMgr.landmarkNames = new[] { "SCRAP FORGE", "RUSTPIT CAGE", "GASWORKS REFINERY", "RED CANYON", "CITADEL THUNDERDOME", "FOUNDRY & ENDLESS", "BLACK MARKET VAULT", "UNDERGROUND STADIUM" };
 
             // Player 3D Robot
             var pGo = new GameObject("WastelandPlayer");
@@ -566,6 +570,8 @@ namespace IronKnuckle.Editor
 
             hud.tournamentModal = BuildSharedTournamentModal(safeGo.transform);
             hud.storyModal = BuildSharedStoryModal(safeGo.transform);
+            hud.blackMarketModal = BlackMarketUI.BuildModal(safeGo.transform, panelSp, panelAcc, btnPrimary, btnSec);
+            hud.undergroundModal = UndergroundStadiumUI.BuildModal(safeGo.transform, panelSp, panelAcc, btnPrimary, btnSec);
 
             EditorSceneManager.SaveScene(scene, "Assets/Scenes/WastelandHub.unity");
         }

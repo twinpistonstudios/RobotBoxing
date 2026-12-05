@@ -1,0 +1,68 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5434e96c847a4e0419ba1442c7858a35, type: 3}
+  m_Name: skel_b18
+  m_EditorClassIdentifier: IronKnuckle.Runtime::IronKnuckle.Data.RobotSkeletonData
+  id: skel_b18
+  displayName: B-18 Scorpion Frame
+  archetype: Venom Striker
+  description: Whip-balanced agile chassis tuned for low ducking rolls and sudden counters.
+  rarity: 1
+  brand: 6
+  series: 1
+  isBlackMarket: 0
+  requiredPilotLevel: 1
+  requiredWins: 1
+  contrabandPerk: 
+  contrabandDrawback: 
+  pelvisMesh: {fileID: -2432090755550338912, guid: 076d02c46538fb343a7572846e61d9fc, type: 3}
+  shoulderMesh: {fileID: -2432090755550338912, guid: 6531d69b98f255d47b14e893217a2178, type: 3}
+  upperArmMesh: {fileID: -2432090755550338912, guid: 51a5774b57fa2ec46ae6e59985733744, type: 3}
+  icon: {fileID: 21300000, guid: fb72743beb5295a4c8c1706fcb6cb8df, type: 3}
+  pelvisDefaultMaterials:
+  - {fileID: 2100000, guid: 8c7f358ab88ee4845b828ea773c46411, type: 2}
+  - {fileID: 2100000, guid: 56a565888e283494598a4c6fffe0667c, type: 2}
+  - {fileID: 2100000, guid: 05f6ad0ab403df548b6f6272d4e2a6b3, type: 2}
+  - {fileID: 2100000, guid: 4a274cb2b01720d428928a427872f336, type: 2}
+  - {fileID: 2100000, guid: 4349c7e2bc17c8e479dc70dc07b0f7c2, type: 2}
+  - {fileID: 2100000, guid: 80ccf911a64e3164f99dc1b16970d51e, type: 2}
+  pelvisSubmeshBuckets: 000000000100000002000000030000000100000001000000i
+  shoulderDefaultMaterials:
+  - {fileID: 2100000, guid: 7ffdbe600aa07764286795216394f124, type: 2}
+  - {fileID: 2100000, guid: f341cdb7084c91c43b958a0c85c42bea, type: 2}
+  - {fileID: 2100000, guid: 05f6ad0ab403df548b6f6272d4e2a6b3, type: 2}
+  - {fileID: 2100000, guid: 4a274cb2b01720d428928a427872f336, type: 2}
+  shoulderSubmeshBuckets: 00000000010000000200000003000000i
+  upperArmDefaultMaterials:
+  - {fileID: 2100000, guid: 7ffdbe600aa07764286795216394f124, type: 2}
+  - {fileID: 2100000, guid: f341cdb7084c91c43b958a0c85c42bea, type: 2}
+  - {fileID: 2100000, guid: 05f6ad0ab403df548b6f6272d4e2a6b3, type: 2}
+  - {fileID: 2100000, guid: 4a274cb2b01720d428928a427872f336, type: 2}
+  upperArmSubmeshBuckets: 00000000010000000200000003000000i
+  pelvisHeight: 0.96
+  shoulderWidth: 0.42
+  shoulderHeight: 0.5
+  upperArmLength: 0.34
+  legSpacing: 0.22
+  headHeight: 0.68
+  overallScale: 0.96
+  baseStats:
+    maxHp: 34
+    attack: 6
+    speed: 18
+    defense: 4
+    stamina: 20
+    critChance: 0.07
+    overdriveGain: 8
+  buyCostScrap: 420
+  upgradeBaseScrap: 125
+  upgradeBaseShards: 8

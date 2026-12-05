@@ -18,10 +18,41 @@ MonoBehaviour:
   description: Pressurized twin-cylinder frame feeding rapid combo stamina.
   rarity: 2
   brand: 1
+  series: 0
+  isBlackMarket: 0
+  requiredPilotLevel: 3
+  requiredWins: 4
+  contrabandPerk: 
+  contrabandDrawback: 
   pelvisMesh: {fileID: -2432090755550338912, guid: 8b7f5e8f378e7bb4eb31504d4d05ac86, type: 3}
   shoulderMesh: {fileID: -2432090755550338912, guid: 22f381243c485a94589f91d46ec37670, type: 3}
   upperArmMesh: {fileID: -2432090755550338912, guid: cbac7e9b78d6f6044bb096261d19e91e, type: 3}
   icon: {fileID: 21300000, guid: 76d08a0dc11caed478ec0858c76e7731, type: 3}
+  pelvisDefaultMaterials:
+  - {fileID: 2100000, guid: e5be5c501d9b7a94aafa3b6a100f0cc1, type: 2}
+  - {fileID: 2100000, guid: 15a19f0d386f62c4aad6d3cdf456be3c, type: 2}
+  - {fileID: 2100000, guid: 8043b3f2460dca241981b26afa003006, type: 2}
+  - {fileID: 2100000, guid: 2820ccf76011102499648dce5c1a8d35, type: 2}
+  - {fileID: 2100000, guid: ff03daeb0cd72ea418296e789e8047c3, type: 2}
+  - {fileID: 2100000, guid: cca6d90f9b07ea34398a50a22a1cbd99, type: 2}
+  - {fileID: 2100000, guid: 2971f7a7221edd44fb8439e73e3a2dbc, type: 2}
+  - {fileID: 2100000, guid: 4121d73cf00b2f441bb29d6fa83b59f5, type: 2}
+  pelvisSubmeshBuckets: 0000000001000000020000000300000000000000000000000100000003000000i
+  shoulderDefaultMaterials:
+  - {fileID: 2100000, guid: e5be5c501d9b7a94aafa3b6a100f0cc1, type: 2}
+  - {fileID: 2100000, guid: 2971f7a7221edd44fb8439e73e3a2dbc, type: 2}
+  - {fileID: 2100000, guid: 8043b3f2460dca241981b26afa003006, type: 2}
+  - {fileID: 2100000, guid: 4121d73cf00b2f441bb29d6fa83b59f5, type: 2}
+  - {fileID: 2100000, guid: ff03daeb0cd72ea418296e789e8047c3, type: 2}
+  - {fileID: 2100000, guid: cca6d90f9b07ea34398a50a22a1cbd99, type: 2}
+  - {fileID: 2100000, guid: 15a19f0d386f62c4aad6d3cdf456be3c, type: 2}
+  shoulderSubmeshBuckets: 00000000010000000200000003000000000000000000000001000000i
+  upperArmDefaultMaterials:
+  - {fileID: 2100000, guid: 12fadda0a87d851428dbf71a94e1aafd, type: 2}
+  - {fileID: 2100000, guid: 9ed9d508aa45fcd428dbdbc3727cdd66, type: 2}
+  - {fileID: 2100000, guid: 8043b3f2460dca241981b26afa003006, type: 2}
+  - {fileID: 2100000, guid: 2820ccf76011102499648dce5c1a8d35, type: 2}
+  upperArmSubmeshBuckets: 00000000010000000200000003000000i
   pelvisHeight: 0.96
   shoulderWidth: 0.44
   shoulderHeight: 0.52
@@ -30,13 +61,13 @@ MonoBehaviour:
   headHeight: 0.68
   overallScale: 0.99
   baseStats:
-    maxHp: 62
+    maxHp: 64
     attack: 12
     speed: 13
     defense: 9
     stamina: 24
     critChance: 0.06
     overdriveGain: 12
-  buyCostScrap: 420
-  upgradeBaseScrap: 145
-  upgradeBaseShards: 9
+  buyCostScrap: 920
+  upgradeBaseScrap: 180
+  upgradeBaseShards: 12

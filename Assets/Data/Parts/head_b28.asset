@@ -1,0 +1,89 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3e875e127b9d7b4cad6815e43cc0eed, type: 3}
+  m_Name: head_b28
+  m_EditorClassIdentifier: IronKnuckle.Runtime::IronKnuckle.Data.RobotPartData
+  id: head_b28
+  displayName: B-28 Twin-Lens Observer Helm
+  description: Sniper Gyro nimble sensor head tuned for evasion & critical tracking.
+  slot: 0
+  rarity: 3
+  brand: 3
+  series: 1
+  isBlackMarket: 0
+  requiredPilotLevel: 7
+  requiredWins: 11
+  contrabandPerk: 
+  contrabandDrawback: 
+  mesh: {fileID: -2432090755550338912, guid: 2f3ca4fd94eebb646a790c1fdcadd6f7, type: 3}
+  icon: {fileID: 21300000, guid: 1e5e91cf80b49b14fa376ee5d16984b7, type: 3}
+  baseStats:
+    maxHp: 23
+    attack: 3
+    speed: 17
+    defense: 3
+    stamina: 9
+    critChance: 0.116000004
+    overdriveGain: 9
+  buyCostScrap: 980
+  upgradeBaseScrap: 277
+  upgradeBaseShards: 17
+  meshScale: {x: 1, y: 1, z: 1}
+  defaultMaterials:
+  - {fileID: 2100000, guid: 33a77f777199ed24791fb05caa4660ca, type: 2}
+  - {fileID: 2100000, guid: 8ebab2a60bd3bd740b36e96cc769a09b, type: 2}
+  - {fileID: 2100000, guid: 7ec2215865e155649ac9bb192d891dbb, type: 2}
+  - {fileID: 2100000, guid: 104e1f85ce8ce5f49bb55d3672a49cee, type: 2}
+  - {fileID: 2100000, guid: b875d51a3b2e11e4283ce4a978566a03, type: 2}
+  - {fileID: 2100000, guid: 207a580e4e12f9d4fbc852bbc42567ef, type: 2}
+  - {fileID: 2100000, guid: 7f347d041b327104bb644ca39e9c6a04, type: 2}
+  - {fileID: 2100000, guid: 7e7c9ab9dc6f5024186c20c6db45ad66, type: 2}
+  - {fileID: 2100000, guid: 54f5993076372e74db723de8cb1bed23, type: 2}
+  - {fileID: 2100000, guid: ae9abee09c2a2eb48b395200d4392a58, type: 2}
+  submeshBuckets: 00000000010000000200000003000000000000000000000000000000010000000100000003000000i
+  kineticParts:
+  - id: kin_b28_telephoto_ring
+    mesh: {fileID: -2432090755550338912, guid: ea7127328311b804e983117c21d41af0, type: 3}
+    defaultMaterials:
+    - {fileID: 2100000, guid: 36339b30ff1e8824d94b62439dd51d03, type: 2}
+    - {fileID: 2100000, guid: 7e7c9ab9dc6f5024186c20c6db45ad66, type: 2}
+    - {fileID: 2100000, guid: 5fcf4d31209e4594598ef2a19934b51f, type: 2}
+    - {fileID: 2100000, guid: ae9abee09c2a2eb48b395200d4392a58, type: 2}
+    - {fileID: 2100000, guid: 3bc7eba2140dd8b449f2e93592a5a85b, type: 2}
+    submeshBuckets: 0000000001000000020000000300000001000000i
+    localPosition: {x: -0.062364, y: 0.11038, z: 0.158874}
+    motionType: 0
+    localAxis: {x: -0, y: 0, z: 1}
+    idleSpeed: 48
+    idleAmplitude: 1
+    combatAmplitude: 180
+    phaseOffset: 0
+    reactTrigger: 1
+    clampPositive: 0
+  - id: kin_b28_rangefinder_ring
+    mesh: {fileID: -2432090755550338912, guid: ce290069aa9b5484088feec679cde00c, type: 3}
+    defaultMaterials:
+    - {fileID: 2100000, guid: 36339b30ff1e8824d94b62439dd51d03, type: 2}
+    - {fileID: 2100000, guid: 7e7c9ab9dc6f5024186c20c6db45ad66, type: 2}
+    - {fileID: 2100000, guid: 5fcf4d31209e4594598ef2a19934b51f, type: 2}
+    - {fileID: 2100000, guid: ae9abee09c2a2eb48b395200d4392a58, type: 2}
+    - {fileID: 2100000, guid: 7e8899e675d248e46a6f793f83e9add3, type: 2}
+    submeshBuckets: 0000000001000000020000000300000001000000i
+    localPosition: {x: 0.084375, y: 0.15899, z: 0.128953}
+    motionType: 0
+    localAxis: {x: -0, y: 0, z: 1}
+    idleSpeed: -62
+    idleAmplitude: 1
+    combatAmplitude: -210
+    phaseOffset: 1
+    reactTrigger: 1
+    clampPositive: 0

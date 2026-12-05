@@ -1,0 +1,85 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3e875e127b9d7b4cad6815e43cc0eed, type: 3}
+  m_Name: torso_b19
+  m_EditorClassIdentifier: IronKnuckle.Runtime::IronKnuckle.Data.RobotPartData
+  id: torso_b19
+  displayName: B-19 Aero-Curve Hull
+  description: Vent Sprinter featherweight gyro carapace for ground-roll flexibility.
+  slot: 1
+  rarity: 1
+  brand: 6
+  series: 1
+  isBlackMarket: 0
+  requiredPilotLevel: 2
+  requiredWins: 2
+  contrabandPerk: 
+  contrabandDrawback: 
+  mesh: {fileID: -2432090755550338912, guid: 6b50fb0fd2b9b2b4d819e39d90c89212, type: 3}
+  icon: {fileID: 21300000, guid: 4cce33b11b1123242926694c7cf4eac7, type: 3}
+  baseStats:
+    maxHp: 41
+    attack: 3
+    speed: 12
+    defense: 4
+    stamina: 16
+    critChance: 0.038
+    overdriveGain: 6
+  buyCostScrap: 189
+  upgradeBaseScrap: 143
+  upgradeBaseShards: 9
+  meshScale: {x: 1, y: 1, z: 1}
+  defaultMaterials:
+  - {fileID: 2100000, guid: 23a0bd1a1a8292b4782ca527259fbb07, type: 2}
+  - {fileID: 2100000, guid: 2d2464594e1ff2942b89aaa72ae02e63, type: 2}
+  - {fileID: 2100000, guid: acd00f302d03d50499e63a10cf1318b3, type: 2}
+  - {fileID: 2100000, guid: 5e727f8276cb96d4880e245426d270cc, type: 2}
+  - {fileID: 2100000, guid: 2821ddf0eac9f654791789f58633ec2a, type: 2}
+  - {fileID: 2100000, guid: 738983b57f6c5b049a46e2fb4d2742c8, type: 2}
+  - {fileID: 2100000, guid: 54a39f40dcb9a22458ef2d9f93854909, type: 2}
+  - {fileID: 2100000, guid: a3ca4ae7ef862e947b67ac19521992af, type: 2}
+  submeshBuckets: 0000000001000000020000000300000000000000000000000100000001000000i
+  kineticParts:
+  - id: kin_b19_rad_fin_r
+    mesh: {fileID: -2432090755550338912, guid: 9c81e3b25e721e94f80a942ac9d71e00, type: 3}
+    defaultMaterials:
+    - {fileID: 2100000, guid: bf508751c72256a478ea2b1901ee9509, type: 2}
+    - {fileID: 2100000, guid: 21e2139e76e5b6641bd9d61eff031b76, type: 2}
+    - {fileID: 2100000, guid: acd00f302d03d50499e63a10cf1318b3, type: 2}
+    - {fileID: 2100000, guid: 5e727f8276cb96d4880e245426d270cc, type: 2}
+    submeshBuckets: 00000000010000000200000003000000i
+    localPosition: {x: 0.099886, y: 0.393767, z: -0.168308}
+    motionType: 1
+    localAxis: {x: -0, y: -1, z: 0}
+    idleSpeed: 4.2
+    idleAmplitude: 6
+    combatAmplitude: 22
+    phaseOffset: 0
+    reactTrigger: 1
+    clampPositive: 1
+  - id: kin_b19_rad_fin_l
+    mesh: {fileID: -2432090755550338912, guid: fba8ed00bd1d2704d9a62598485b6a35, type: 3}
+    defaultMaterials:
+    - {fileID: 2100000, guid: bf508751c72256a478ea2b1901ee9509, type: 2}
+    - {fileID: 2100000, guid: 21e2139e76e5b6641bd9d61eff031b76, type: 2}
+    - {fileID: 2100000, guid: acd00f302d03d50499e63a10cf1318b3, type: 2}
+    - {fileID: 2100000, guid: 5e727f8276cb96d4880e245426d270cc, type: 2}
+    submeshBuckets: 00000000010000000200000003000000i
+    localPosition: {x: -0.099886, y: 0.393767, z: -0.168308}
+    motionType: 1
+    localAxis: {x: -0, y: 1, z: 0}
+    idleSpeed: 4.2
+    idleAmplitude: 6
+    combatAmplitude: 22
+    phaseOffset: 0.8
+    reactTrigger: 1
+    clampPositive: 1

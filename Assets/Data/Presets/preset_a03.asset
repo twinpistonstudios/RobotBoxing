@@ -16,8 +16,12 @@ MonoBehaviour:
   displayName: A-03 Bastion Mk-IV
   tagline: Roll-cage fortified sandy armored brawler.
   archetype: Sturdy Guard
-  buyCostScrap: 560
+  buyCostScrap: 720
   isStarter: 0
+  series: 0
+  isBlackMarket: 0
+  requiredPilotLevel: 1
+  requiredWins: 0
   skeletonId: skel_a03
   headPartId: head_a03
   torsoPartId: torso_a03
@@ -25,4 +29,4 @@ MonoBehaviour:
   rightArmPartId: rarm_a03
   legsPartId: legs_a03
   corePartId: core_a03
-  defaultColorSchemeId: color_hazard
+  defaultColorSchemeId: color_asset_default

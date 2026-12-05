@@ -1,0 +1,87 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3e875e127b9d7b4cad6815e43cc0eed, type: 3}
+  m_Name: core_b23
+  m_EditorClassIdentifier: IronKnuckle.Runtime::IronKnuckle.Data.RobotPartData
+  id: core_b23
+  displayName: B-23 Signal-Whip Core
+  description: Pulse Courier high-RPM dorsal gyro & overdrive pack.
+  slot: 5
+  rarity: 2
+  brand: 1
+  series: 1
+  isBlackMarket: 0
+  requiredPilotLevel: 4
+  requiredWins: 6
+  contrabandPerk: 
+  contrabandDrawback: 
+  mesh: {fileID: -2432090755550338912, guid: 17ea3d0f0ecc85545b6c6145cdfd13fc, type: 3}
+  icon: {fileID: 21300000, guid: 890943de5f90f8d4087619106b3ddc63, type: 3}
+  baseStats:
+    maxHp: 14
+    attack: 3
+    speed: 16
+    defense: 3
+    stamina: 28
+    critChance: 0.054
+    overdriveGain: 14
+  buyCostScrap: 388
+  upgradeBaseScrap: 205
+  upgradeBaseShards: 13
+  meshScale: {x: 1, y: 1, z: 1}
+  defaultMaterials:
+  - {fileID: 2100000, guid: 5ff6c4ad84da8904e9802cc16edc4154, type: 2}
+  - {fileID: 2100000, guid: 54727828d9e9f6647be343d4d488d5de, type: 2}
+  - {fileID: 2100000, guid: 6550d48c443e1594abea4f1d64c8be04, type: 2}
+  - {fileID: 2100000, guid: eaa39d20824683e4cbb8a14d5cbdd405, type: 2}
+  - {fileID: 2100000, guid: 5c628f738f246e648816fba889308b1c, type: 2}
+  - {fileID: 2100000, guid: 5b54e8a04171b4449b8850cab3d2e5fe, type: 2}
+  submeshBuckets: 000000000100000002000000030000000000000001000000i
+  kineticParts:
+  - id: kin_b23_whip_antenna_l
+    mesh: {fileID: -2432090755550338912, guid: aa99e5afc901287449fdf95a0f7580dc, type: 3}
+    defaultMaterials:
+    - {fileID: 2100000, guid: c0899bfcd17fe3c4096c91229112978b, type: 2}
+    - {fileID: 2100000, guid: 5b54e8a04171b4449b8850cab3d2e5fe, type: 2}
+    - {fileID: 2100000, guid: 6550d48c443e1594abea4f1d64c8be04, type: 2}
+    - {fileID: 2100000, guid: a2ffa3fd1ab45704f929deb91f515ae4, type: 2}
+    - {fileID: 2100000, guid: 54727828d9e9f6647be343d4d488d5de, type: 2}
+    - {fileID: 2100000, guid: 682bdebc9746d81499a4d203b2e1d7be, type: 2}
+    submeshBuckets: 000000000100000002000000030000000100000003000000i
+    localPosition: {x: -0.159421, y: -0.160679, z: -0.036265}
+    motionType: 1
+    localAxis: {x: -1, y: 0, z: 0}
+    idleSpeed: 4.8
+    idleAmplitude: 12
+    combatAmplitude: 26
+    phaseOffset: 0
+    reactTrigger: 0
+    clampPositive: 0
+  - id: kin_b23_whip_antenna_r
+    mesh: {fileID: -2432090755550338912, guid: a31846807865a2e46bbae37feffca201, type: 3}
+    defaultMaterials:
+    - {fileID: 2100000, guid: c0899bfcd17fe3c4096c91229112978b, type: 2}
+    - {fileID: 2100000, guid: 5b54e8a04171b4449b8850cab3d2e5fe, type: 2}
+    - {fileID: 2100000, guid: 6550d48c443e1594abea4f1d64c8be04, type: 2}
+    - {fileID: 2100000, guid: a2ffa3fd1ab45704f929deb91f515ae4, type: 2}
+    - {fileID: 2100000, guid: 54727828d9e9f6647be343d4d488d5de, type: 2}
+    - {fileID: 2100000, guid: 682bdebc9746d81499a4d203b2e1d7be, type: 2}
+    submeshBuckets: 000000000100000002000000030000000100000003000000i
+    localPosition: {x: 0.159443, y: -0.15808, z: -0.038412}
+    motionType: 1
+    localAxis: {x: -1, y: 0, z: 0}
+    idleSpeed: 4.8
+    idleAmplitude: 12
+    combatAmplitude: 26
+    phaseOffset: 1.8
+    reactTrigger: 0
+    clampPositive: 0

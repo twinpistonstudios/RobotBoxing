@@ -18,6 +18,12 @@ MonoBehaviour:
   slot: 5
   rarity: 1
   brand: 0
+  series: 0
+  isBlackMarket: 0
+  requiredPilotLevel: 1
+  requiredWins: 0
+  contrabandPerk: 
+  contrabandDrawback: 
   mesh: {fileID: -2432090755550338912, guid: 2412d4d126d52ee4388ae4b78561e9cd, type: 3}
   icon: {fileID: 21300000, guid: 12427978913fa104fbfaafa22f9766ba, type: 3}
   baseStats:
@@ -32,3 +38,11 @@ MonoBehaviour:
   upgradeBaseScrap: 105
   upgradeBaseShards: 7
   meshScale: {x: 1, y: 1, z: 1}
+  defaultMaterials:
+  - {fileID: 2100000, guid: 236503211095d394983c9f3a24f145ba, type: 2}
+  - {fileID: 2100000, guid: fcc06b53076a5b24d9553fcc0ad849e4, type: 2}
+  - {fileID: 2100000, guid: 0f1f9568c79c92544bb976616469283f, type: 2}
+  - {fileID: 2100000, guid: 302efd953882a0e47b6e948aebcb3903, type: 2}
+  - {fileID: 2100000, guid: 18e87a8e5f4474a4f9a154b886598aa7, type: 2}
+  submeshBuckets: 0000000001000000020000000300000001000000i
+  kineticParts: []

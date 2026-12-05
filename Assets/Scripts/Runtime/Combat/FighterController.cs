@@ -15,16 +15,36 @@ namespace IronKnuckle.Combat
         public RobotStats Stats { get; private set; }
         public WeightClass RigWeightClass { get; private set; }
 
+        public const float CombatHpPacingMultiplier = 1.65f;
+
         public float CurrentHp { get; private set; }
-        public float MaxHp => Mathf.Max(1f, Stats.maxHp * Mathf.Max(1f, SkillModifiers.maxHpMult));
+        public float MaxHp
+        {
+            get
+            {
+                float mutMult = ActiveMutator == UndergroundMutator.IronEndurance ? 1.25f : 1f;
+                return Mathf.Max(1f, Stats.maxHp * CombatHpPacingMultiplier * Mathf.Max(1f, SkillModifiers.maxHpMult) * mutMult);
+            }
+        }
         public float CurrentStamina { get; private set; }
         public float MaxStamina => Mathf.Max(20f, Stats.stamina);
         public float GuardStability { get; private set; }
-        public float MaxGuardStability => (RigWeightClass == WeightClass.Heavy ? 115f : 100f) + SkillModifiers.guardStabilityBonus;
+        public float MaxGuardStability
+        {
+            get
+            {
+                float baseG = (RigWeightClass == WeightClass.Heavy ? 115f : 100f) + SkillModifiers.guardStabilityBonus;
+                return ActiveMutator == UndergroundMutator.NoGuardBrawl ? baseG * 0.45f : baseG;
+            }
+        }
         public float Overdrive { get; private set; }
         public int ComboCount { get; private set; }
         public int KnockdownCount { get; private set; }
         public bool IsOverheated { get; private set; }
+
+        public FusionCalibrationInfo FusionInfo { get; private set; } = new FusionCalibrationInfo { speedMultiplier = 1f, dodgeMultiplier = 1f, staminaRegenMultiplier = 1f };
+        public bool IsAcrobaticRig => FusionInfo.allowsAcrobaticRoll;
+        public UndergroundMutator ActiveMutator { get; set; } = UndergroundMutator.None;
 
         // Localized Chassis Armor Integrity (0..100%)
         public float HeadArmor { get; private set; } = 100f;
@@ -185,6 +205,17 @@ namespace IronKnuckle.Combat
             if (Visuals != null && signature != null)
             {
                 Visuals.SetActiveSignature(signature.effectKind);
+            }
+        }
+
+        public void ConfigureFusionCalibration(FusionCalibrationInfo fusion)
+        {
+            FusionInfo = fusion.speedMultiplier > 0f
+                ? fusion
+                : new FusionCalibrationInfo { speedMultiplier = 1f, dodgeMultiplier = 1f, staminaRegenMultiplier = 1f };
+            if (Visuals != null)
+            {
+                Visuals.IsAcrobaticRig = FusionInfo.allowsAcrobaticRoll;
             }
         }
 
@@ -361,12 +392,16 @@ namespace IronKnuckle.Combat
         public bool TrySlip(bool left)
         {
             if (IsOverheated || (!CanAct() && State != FighterState.Guarding)) return false;
-            if (CurrentStamina < 10f) return false;
+            float stamCost = IsAcrobaticRig ? 8f : 10f;
+            if (CurrentStamina < stamCost) return false;
 
             wantGuardHeld = false;
             rapidChainCount = 0;
-            CurrentStamina -= 10f;
-            SetState(left ? FighterState.SlipLeft : FighterState.SlipRight, 0.34f);
+            CurrentStamina -= stamCost;
+            float baseDur = IsAcrobaticRig ? 0.42f : 0.34f;
+            float dodgeScale = FusionInfo.dodgeMultiplier > 0.1f ? (1f / Mathf.Clamp(FusionInfo.dodgeMultiplier, 0.55f, 1.15f)) : 1f;
+            SetState(left ? FighterState.SlipLeft : FighterState.SlipRight, Mathf.Clamp(baseDur * (IsAcrobaticRig ? 1f : dodgeScale), 0.28f, 0.48f));
+            if (IsAcrobaticRig) OnFighterDashed?.Invoke(this);
             return true;
         }
 
@@ -485,9 +520,12 @@ namespace IronKnuckle.Combat
             }
             else if (State == FighterState.Idle || State == FighterState.Guarding || State == FighterState.Recovery)
             {
+                float mutStam = ActiveMutator == UndergroundMutator.TurboAgility ? 1.22f : 1f;
                 float regen = (18f + (PassiveMod != null ? PassiveMod.passiveStaminaRegenBonus : 0f) + roundStamRegenBonus)
                     * SkillModifiers.staminaRegenMult
                     * HypeStaminaRegenMult
+                    * Mathf.Max(0.5f, FusionInfo.staminaRegenMultiplier)
+                    * mutStam
                     * (State == FighterState.Guarding ? 0.32f : (State == FighterState.Recovery ? 0.45f : 1f));
                 CurrentStamina = Mathf.Min(MaxStamina, CurrentStamina + regen * dt);
                 if (State == FighterState.Idle)
@@ -605,11 +643,13 @@ namespace IronKnuckle.Combat
 
             Vector3 prevPos = transform.position;
             Vector3 pos = prevPos;
-            float weightFactor = RigWeightClass == WeightClass.Light ? 1.08f : (RigWeightClass == WeightClass.Heavy ? 0.90f : 1.0f);
-            float baseSpeed = (1.76f + Mathf.Clamp(Stats.speed, 0f, 90f) * 0.011f)
+            float weightFactor = IsAcrobaticRig ? 1.18f : (RigWeightClass == WeightClass.Light ? 1.08f : (RigWeightClass == WeightClass.Heavy ? 0.90f : 1.0f));
+            float mutSpeed = ActiveMutator == UndergroundMutator.TurboAgility ? 1.22f : 1f;
+            float baseSpeed = (1.76f + Mathf.Clamp(Stats.speed, 0f, 110f) * 0.011f)
                 * MovementSpeedMultiplier
                 * SkillModifiers.moveSpeedMult
-                * weightFactor;
+                * weightFactor
+                * mutSpeed;
             float moveScale = State == FighterState.Idle ? 1f : (State == FighterState.Guarding ? 0.42f : (State == FighterState.Recovery ? 0.25f : 0f));
 
             Vector2 clampedInput = Vector2.ClampMagnitude(MoveInput, 1f);
@@ -623,7 +663,7 @@ namespace IronKnuckle.Combat
             if (dashTimer > 0f)
             {
                 dashTimer = Mathf.Max(0f, dashTimer - dt);
-                pos += dashDir * (6.2f * dt);
+                pos += dashDir * ((IsAcrobaticRig ? 7.2f : 6.2f) * dt);
                 currentMoveVelocity = dashDir * baseSpeed;
             }
             else
@@ -665,13 +705,17 @@ namespace IronKnuckle.Combat
                 ? new Vector2(Vector3.Dot(currentMoveVelocity, oppRight), Vector3.Dot(currentMoveVelocity, oppForward)) / baseSpeed
                 : Vector2.zero;
 
-            if (State == FighterState.SlipLeft) pos -= oppRight * (1.75f * dt);
-            else if (State == FighterState.SlipRight) pos += oppRight * (1.75f * dt);
+            float slipLatSpeed = IsAcrobaticRig ? 3.25f : 1.75f;
+            if (State == FighterState.SlipLeft) pos -= oppRight * (slipLatSpeed * dt);
+            else if (State == FighterState.SlipRight) pos += oppRight * (slipLatSpeed * dt);
 
-            if ((State == FighterState.Windup || (State == FighterState.StrikeActive && StateProgress < 0.45f)) && dist > 1.55f && dist < 3.75f)
+            if ((State == FighterState.Windup || (State == FighterState.StrikeActive && StateProgress < 0.45f)) && dist > 1.55f && dist < 3.95f)
             {
-                float lungeMult = (ActivePunch == PunchType.PartSignature && EquippedSignature != null && EquippedSignature.effectKind == SignatureEffectKind.LeapHook)
-                    ? 2.85f : 1.65f;
+                bool leapSig = ActivePunch == PunchType.PartSignature && EquippedSignature != null && (
+                    EquippedSignature.effectKind == SignatureEffectKind.LeapHook
+                    || EquippedSignature.effectKind == SignatureEffectKind.AeroDiveKick
+                    || EquippedSignature.effectKind == SignatureEffectKind.TurboOverboost);
+                float lungeMult = leapSig ? 3.15f : ((ActivePunch == PunchType.Special1 || ActivePunch == PunchType.Special2) ? 2.25f : 1.65f);
                 pos += oppForward * (lungeMult * dt);
             }
 
@@ -714,7 +758,8 @@ namespace IronKnuckle.Combat
                 knockbackVelocity = Vector3.zero;
             }
             transform.position = clamped;
-            float slamDmg = Mathf.Round(18f * (1f + SkillModifiers.wallSlamBonus));
+            float voltageMult = ActiveMutator == UndergroundMutator.HighVoltageRing ? 1.5f : 1f;
+            float slamDmg = Mathf.Round(18f * (1f + SkillModifiers.wallSlamBonus) * voltageMult);
             CurrentHp = Mathf.Max(1f, CurrentHp - slamDmg);
             Visuals?.SetHitReaction(HitDirection.Center, 1.35f);
             SetState(FighterState.Stunned, 0.78f);

@@ -33,6 +33,8 @@ namespace IronKnuckle.UI
         public Button quickSparButton;
         public Button workshopButton;
         public Button skillLabButton;
+        public Button blackMarketButton;
+        public Button undergroundButton;
         public Button settingsButton;
 
         [Header("Modals")]
@@ -40,6 +42,8 @@ namespace IronKnuckle.UI
         public TournamentUI tournamentModal;
         public StoryDialogueUI storyModal;
         public SkillTreeUI skillTreeModal;
+        public BlackMarketUI blackMarketModal;
+        public UndergroundStadiumUI undergroundModal;
         public GraphicsSettingsUI settingsModal;
 
         public static int RequestedGarageTabOnOpen = -1;
@@ -100,6 +104,18 @@ namespace IronKnuckle.UI
                 }
             });
 
+            blackMarketButton?.onClick.AddListener(() =>
+            {
+                AudioManager.Instance?.PlaySFX("sfx_ui_click");
+                blackMarketModal?.Open(RefreshShowcaseAndHeader);
+            });
+
+            undergroundButton?.onClick.AddListener(() =>
+            {
+                AudioManager.Instance?.PlaySFX("sfx_ui_click");
+                undergroundModal?.Open(RefreshShowcaseAndHeader);
+            });
+
             claimDailyButton?.onClick.AddListener(OnClaimDaily);
             if (contractButtons != null)
             {
@@ -125,6 +141,8 @@ namespace IronKnuckle.UI
             if (tournamentModal != null) tournamentModal.gameObject.SetActive(false);
             if (storyModal != null) storyModal.gameObject.SetActive(false);
             if (skillTreeModal != null) skillTreeModal.gameObject.SetActive(false);
+            if (blackMarketModal != null) blackMarketModal.gameObject.SetActive(false);
+            if (undergroundModal != null) undergroundModal.gameObject.SetActive(false);
         }
 
         public void RefreshShowcaseAndHeader()

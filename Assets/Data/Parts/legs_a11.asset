@@ -18,6 +18,12 @@ MonoBehaviour:
   slot: 4
   rarity: 2
   brand: 1
+  series: 0
+  isBlackMarket: 0
+  requiredPilotLevel: 3
+  requiredWins: 4
+  contrabandPerk: 
+  contrabandDrawback: 
   mesh: {fileID: -2432090755550338912, guid: abb282fd0cec8bd41835deeb35d5b642, type: 3}
   icon: {fileID: 21300000, guid: 276fa91b07d00b747b0d827a0ff740c2, type: 3}
   baseStats:
@@ -28,7 +34,52 @@ MonoBehaviour:
     stamina: 24
     critChance: 0.05
     overdriveGain: 7
-  buyCostScrap: 490
-  upgradeBaseScrap: 160
-  upgradeBaseShards: 10
+  buyCostScrap: 720
+  upgradeBaseScrap: 185
+  upgradeBaseShards: 11
   meshScale: {x: 1, y: 1, z: 1}
+  defaultMaterials:
+  - {fileID: 2100000, guid: dc0b137000bcf4444864bf2235fed8ee, type: 2}
+  - {fileID: 2100000, guid: 98bf39b89a6c8844cbceea111f56848a, type: 2}
+  - {fileID: 2100000, guid: 40670439d1480cf42abde328e57c37ef, type: 2}
+  - {fileID: 2100000, guid: 54036b46c6896b2439cb621c0a482799, type: 2}
+  - {fileID: 2100000, guid: 7abbff4c09a8402459d3b69ff257eb6d, type: 2}
+  - {fileID: 2100000, guid: 4a07feff88255014293d73ab83c3064f, type: 2}
+  - {fileID: 2100000, guid: 0c4709c4940accb44915bb76a9e8b76e, type: 2}
+  - {fileID: 2100000, guid: 7da8c3b6979e4624fbb4571a7eacc034, type: 2}
+  submeshBuckets: 0000000001000000020000000300000000000000000000000100000001000000i
+  kineticParts:
+  - id: kin_a11_thigh_spring
+    mesh: {fileID: -2432090755550338912, guid: 93b01db8e755eef448ccd88e95df6e94, type: 3}
+    defaultMaterials:
+    - {fileID: 2100000, guid: 4b320a2311c3c0649886676e4529c21a, type: 2}
+    - {fileID: 2100000, guid: e5e4b36e2e6a20a4b8ae2e263ceb07d7, type: 2}
+    - {fileID: 2100000, guid: 40670439d1480cf42abde328e57c37ef, type: 2}
+    - {fileID: 2100000, guid: 3c9080fc8bf79be42ae84218007de872, type: 2}
+    submeshBuckets: 00000000010000000200000003000000i
+    localPosition: {x: -0.041347, y: -0.076525, z: 0.038552}
+    motionType: 3
+    localAxis: {x: -0, y: 1, z: 0}
+    idleSpeed: 3
+    idleAmplitude: 0.07
+    combatAmplitude: 0.22
+    phaseOffset: 0
+    reactTrigger: 5
+    clampPositive: 0
+  - id: kin_a11_calf_spring
+    mesh: {fileID: -2432090755550338912, guid: f118200ccfe58064d9c8c54e25bb51e9, type: 3}
+    defaultMaterials:
+    - {fileID: 2100000, guid: 4b320a2311c3c0649886676e4529c21a, type: 2}
+    - {fileID: 2100000, guid: e5e4b36e2e6a20a4b8ae2e263ceb07d7, type: 2}
+    - {fileID: 2100000, guid: 40670439d1480cf42abde328e57c37ef, type: 2}
+    - {fileID: 2100000, guid: 3c9080fc8bf79be42ae84218007de872, type: 2}
+    submeshBuckets: 00000000010000000200000003000000i
+    localPosition: {x: -0.074539, y: -0.50093, z: 0.044395}
+    motionType: 3
+    localAxis: {x: -0, y: 1, z: 0}
+    idleSpeed: 3
+    idleAmplitude: 0.07
+    combatAmplitude: 0.22
+    phaseOffset: 0.5
+    reactTrigger: 5
+    clampPositive: 0

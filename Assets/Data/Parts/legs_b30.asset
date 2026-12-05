@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3e875e127b9d7b4cad6815e43cc0eed, type: 3}
+  m_Name: legs_b30
+  m_EditorClassIdentifier: IronKnuckle.Runtime::IronKnuckle.Data.RobotPartData
+  id: legs_b30
+  displayName: B-30 Sand-Skimmer Zero Striders
+  description: Wind Phantom acrobatic thrusters engineered for floor-roll slips.
+  slot: 4
+  rarity: 3
+  brand: 6
+  series: 1
+  isBlackMarket: 0
+  requiredPilotLevel: 9
+  requiredWins: 14
+  contrabandPerk: 
+  contrabandDrawback: 
+  mesh: {fileID: -2432090755550338912, guid: d603f7844b663c141ae84a2ba3bba73e, type: 3}
+  icon: {fileID: 21300000, guid: 1cc772e8efea7f243bb231d1f87b0301, type: 3}
+  baseStats:
+    maxHp: 25
+    attack: 4
+    speed: 31
+    defense: 7
+    stamina: 33
+    critChance: 0.092
+    overdriveGain: 9
+  buyCostScrap: 1474
+  upgradeBaseScrap: 314
+  upgradeBaseShards: 19
+  meshScale: {x: 1, y: 1, z: 1}
+  defaultMaterials:
+  - {fileID: 2100000, guid: 33a56033614464240a154b63496ddaa5, type: 2}
+  - {fileID: 2100000, guid: 8ccb03700f7768d4297c9be812e654fa, type: 2}
+  - {fileID: 2100000, guid: 513b677aee056a44da975a8cf26bbcbb, type: 2}
+  - {fileID: 2100000, guid: 5b4272df4cd76d24f8011ab0b556937e, type: 2}
+  - {fileID: 2100000, guid: 5beee32dd5682d04196844fa6b06e4e8, type: 2}
+  - {fileID: 2100000, guid: 333748e6bf032b34383bae48573f1346, type: 2}
+  - {fileID: 2100000, guid: 0f8228edea01ff64e937d2759976d1a0, type: 2}
+  submeshBuckets: 00000000010000000200000003000000000000000100000001000000i
+  kineticParts: []

@@ -16,8 +16,12 @@ MonoBehaviour:
   displayName: A-08 Riveted Helmet
   tagline: Bolted heavy-dome wasteland pit contender.
   archetype: Bruiser
-  buyCostScrap: 1360
+  buyCostScrap: 2380
   isStarter: 0
+  series: 0
+  isBlackMarket: 0
+  requiredPilotLevel: 1
+  requiredWins: 0
   skeletonId: skel_a08
   headPartId: head_a08
   torsoPartId: torso_a08
@@ -25,4 +29,4 @@ MonoBehaviour:
   rightArmPartId: rarm_a08
   legsPartId: legs_a08
   corePartId: core_a08
-  defaultColorSchemeId: color_cobalt
+  defaultColorSchemeId: color_asset_default

@@ -14,8 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: IronKnuckle.Runtime::IronKnuckle.Data.ColorSchemeData
   id: color_neon_cyan
   displayName: Verdigris Oxide
-  primaryColor: {r: 0.24, g: 0.58, b: 0.52, a: 1}
-  secondaryColor: {r: 0.16, g: 0.15, b: 0.14, a: 1}
-  accentColor: {r: 0.92, g: 0.44, b: 0.16, a: 1}
-  visorColor: {r: 0.32, g: 0.92, b: 0.78, a: 1}
+  primaryColor: {r: 0.14, g: 0.74, b: 0.7, a: 1}
+  secondaryColor: {r: 0.16, g: 0.17, b: 0.18, a: 1}
+  accentColor: {r: 0.94, g: 0.48, b: 0.18, a: 1}
+  visorColor: {r: 0.32, g: 0.96, b: 0.84, a: 1}
   unlockCostScrap: 120
+  useAssetDefaultMaterials: 0

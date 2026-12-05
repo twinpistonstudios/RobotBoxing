@@ -14,8 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: IronKnuckle.Runtime::IronKnuckle.Data.ColorSchemeData
   id: color_wasteland_ochre
   displayName: Seri-A Desert Ochre
-  primaryColor: {r: 0.68, g: 0.38, b: 0.16, a: 1}
-  secondaryColor: {r: 0.18, g: 0.17, b: 0.17, a: 1}
-  accentColor: {r: 0.86, g: 0.68, b: 0.34, a: 1}
+  primaryColor: {r: 0.76, g: 0.44, b: 0.16, a: 1}
+  secondaryColor: {r: 0.2, g: 0.19, b: 0.19, a: 1}
+  accentColor: {r: 0.9, g: 0.7, b: 0.32, a: 1}
   visorColor: {r: 1, g: 0.56, b: 0.12, a: 1}
   unlockCostScrap: 0
+  useAssetDefaultMaterials: 0

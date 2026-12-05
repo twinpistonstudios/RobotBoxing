@@ -14,8 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: IronKnuckle.Runtime::IronKnuckle.Data.ColorSchemeData
   id: color_magma
   displayName: Furnace Slag
-  primaryColor: {r: 0.24, g: 0.16, b: 0.14, a: 1}
-  secondaryColor: {r: 0.12, g: 0.09, b: 0.08, a: 1}
-  accentColor: {r: 1, g: 0.36, b: 0.08, a: 1}
-  visorColor: {r: 1, g: 0.48, b: 0.12, a: 1}
+  primaryColor: {r: 0.28, g: 0.18, b: 0.16, a: 1}
+  secondaryColor: {r: 0.14, g: 0.11, b: 0.1, a: 1}
+  accentColor: {r: 1, g: 0.38, b: 0.08, a: 1}
+  visorColor: {r: 1, g: 0.5, b: 0.12, a: 1}
   unlockCostScrap: 180
+  useAssetDefaultMaterials: 0

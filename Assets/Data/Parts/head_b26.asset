@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3e875e127b9d7b4cad6815e43cc0eed, type: 3}
+  m_Name: head_b26
+  m_EditorClassIdentifier: IronKnuckle.Runtime::IronKnuckle.Data.RobotPartData
+  id: head_b26
+  displayName: B-26 Whip-Cable Helm
+  description: Cable Lasher nimble sensor head tuned for evasion & critical tracking.
+  slot: 0
+  rarity: 2
+  brand: 3
+  series: 1
+  isBlackMarket: 0
+  requiredPilotLevel: 6
+  requiredWins: 9
+  contrabandPerk: 
+  contrabandDrawback: 
+  mesh: {fileID: -2432090755550338912, guid: e755e472ff9fbb041b678262b5933c1c, type: 3}
+  icon: {fileID: 21300000, guid: 19eb68a75ffa7c345ae2d41f7a99f584, type: 3}
+  baseStats:
+    maxHp: 21
+    attack: 3
+    speed: 16
+    defense: 3
+    stamina: 9
+    critChance: 0.104
+    overdriveGain: 8
+  buyCostScrap: 659
+  upgradeBaseScrap: 245
+  upgradeBaseShards: 15
+  meshScale: {x: 1, y: 1, z: 1}
+  defaultMaterials:
+  - {fileID: 2100000, guid: 3baa22c3dffd4494bb465b30a27926ee, type: 2}
+  - {fileID: 2100000, guid: 59fd3bafb9138bb408ebea55c6f7e04b, type: 2}
+  - {fileID: 2100000, guid: f61afcedd499d1e46906fd65ee8c9070, type: 2}
+  - {fileID: 2100000, guid: d4cb4ffcd07083c43b5447c97a47ccc6, type: 2}
+  - {fileID: 2100000, guid: 69fd1613547b0c24fad1a1452fd2c9df, type: 2}
+  submeshBuckets: 0000000001000000020000000300000001000000i
+  kineticParts: []

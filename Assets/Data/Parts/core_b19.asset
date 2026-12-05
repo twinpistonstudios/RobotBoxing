@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3e875e127b9d7b4cad6815e43cc0eed, type: 3}
+  m_Name: core_b19
+  m_EditorClassIdentifier: IronKnuckle.Runtime::IronKnuckle.Data.RobotPartData
+  id: core_b19
+  displayName: B-19 Aero-Curve Core
+  description: Vent Sprinter high-RPM dorsal gyro & overdrive pack.
+  slot: 5
+  rarity: 1
+  brand: 6
+  series: 1
+  isBlackMarket: 0
+  requiredPilotLevel: 2
+  requiredWins: 2
+  contrabandPerk: 
+  contrabandDrawback: 
+  mesh: {fileID: -2432090755550338912, guid: c7fc649d516d6fc48b9cd890a023957e, type: 3}
+  icon: {fileID: 21300000, guid: 8e138e7ab9b48af48bbfad9292e71fca, type: 3}
+  baseStats:
+    maxHp: 12
+    attack: 2
+    speed: 13
+    defense: 3
+    stamina: 24
+    critChance: 0.038
+    overdriveGain: 10
+  buyCostScrap: 189
+  upgradeBaseScrap: 141
+  upgradeBaseShards: 9
+  meshScale: {x: 1, y: 1, z: 1}
+  defaultMaterials:
+  - {fileID: 2100000, guid: 23a0bd1a1a8292b4782ca527259fbb07, type: 2}
+  - {fileID: 2100000, guid: 2d2464594e1ff2942b89aaa72ae02e63, type: 2}
+  - {fileID: 2100000, guid: acd00f302d03d50499e63a10cf1318b3, type: 2}
+  - {fileID: 2100000, guid: b8baff04cf3d28b449b643842594c2d6, type: 2}
+  submeshBuckets: 00000000010000000200000003000000i
+  kineticParts: []

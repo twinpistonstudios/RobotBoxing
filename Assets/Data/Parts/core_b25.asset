@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3e875e127b9d7b4cad6815e43cc0eed, type: 3}
+  m_Name: core_b25
+  m_EditorClassIdentifier: IronKnuckle.Runtime::IronKnuckle.Data.RobotPartData
+  id: core_b25
+  displayName: B-25 Turbo Impeller Core
+  description: Turbo Acrobat high-RPM dorsal gyro & overdrive pack.
+  slot: 5
+  rarity: 2
+  brand: 1
+  series: 1
+  isBlackMarket: 0
+  requiredPilotLevel: 5
+  requiredWins: 8
+  contrabandPerk: 
+  contrabandDrawback: 
+  mesh: {fileID: -2432090755550338912, guid: 11779a11030efd648a0f10841728c217, type: 3}
+  icon: {fileID: 21300000, guid: cf8604cc13c9e5a43bd071666cc89f39, type: 3}
+  baseStats:
+    maxHp: 15
+    attack: 3
+    speed: 18
+    defense: 3
+    stamina: 30
+    critChance: 0.062
+    overdriveGain: 16
+  buyCostScrap: 565
+  upgradeBaseScrap: 237
+  upgradeBaseShards: 15
+  meshScale: {x: 1, y: 1, z: 1}
+  defaultMaterials:
+  - {fileID: 2100000, guid: 2c7a9f8e68dd02e46ae44e2e53395fab, type: 2}
+  - {fileID: 2100000, guid: 53cff4e05d23e424cab1a8ec79345e78, type: 2}
+  - {fileID: 2100000, guid: 97035a5f68b43ca43b5db7c8f1a9c556, type: 2}
+  - {fileID: 2100000, guid: e25ee8b3bf223b04e83eb8170c4c973c, type: 2}
+  - {fileID: 2100000, guid: 5712e07c794f0c146a25efef92396802, type: 2}
+  - {fileID: 2100000, guid: bf5af6657379bc949b409b1530539fa5, type: 2}
+  - {fileID: 2100000, guid: 7121f8ea4262ac9408add6d5e3bf14bf, type: 2}
+  - {fileID: 2100000, guid: e93bc4cec4744c54eb542dc8bbec6860, type: 2}
+  - {fileID: 2100000, guid: 625c05443e173b54d97eaea42fe295b0, type: 2}
+  submeshBuckets: 000000000100000002000000030000000000000000000000000000000000000001000000i
+  kineticParts:
+  - id: kin_b25_turbo_impeller
+    mesh: {fileID: -2432090755550338912, guid: 838ccd7744fa7c24eb78ba026e52cd94, type: 3}
+    defaultMaterials:
+    - {fileID: 2100000, guid: 5712e07c794f0c146a25efef92396802, type: 2}
+    - {fileID: 2100000, guid: 3c4387ad78bb09846931dabf3909eaa3, type: 2}
+    - {fileID: 2100000, guid: 97035a5f68b43ca43b5db7c8f1a9c556, type: 2}
+    - {fileID: 2100000, guid: e25ee8b3bf223b04e83eb8170c4c973c, type: 2}
+    submeshBuckets: 00000000010000000200000003000000i
+    localPosition: {x: -0.29608, y: -0.042537, z: -0.13831}
+    motionType: 0
+    localAxis: {x: -0, y: 0, z: 1}
+    idleSpeed: 140
+    idleAmplitude: 1
+    combatAmplitude: 420
+    phaseOffset: 0
+    reactTrigger: 1
+    clampPositive: 0

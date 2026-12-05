@@ -1,0 +1,72 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5434e96c847a4e0419ba1442c7858a35, type: 3}
+  m_Name: skel_b25
+  m_EditorClassIdentifier: IronKnuckle.Runtime::IronKnuckle.Data.RobotSkeletonData
+  id: skel_b25
+  displayName: B-25 Turbo-Impeller Rig
+  archetype: Forced-Induction
+  description: Turbocharged dorsal air-frame sustaining endless high-tempo evasion.
+  rarity: 2
+  brand: 1
+  series: 1
+  isBlackMarket: 0
+  requiredPilotLevel: 5
+  requiredWins: 8
+  contrabandPerk: 
+  contrabandDrawback: 
+  pelvisMesh: {fileID: -2432090755550338912, guid: f75b58340c88e18468dfb8b4c7c3f89e, type: 3}
+  shoulderMesh: {fileID: -2432090755550338912, guid: f7e8f610ec1da1e4daa44ff560a7b9d3, type: 3}
+  upperArmMesh: {fileID: -2432090755550338912, guid: 58d1265c38cf06d4eb0b2dde663ddc50, type: 3}
+  icon: {fileID: 21300000, guid: ae4896c13f3656b45bf1a146fade1548, type: 3}
+  pelvisDefaultMaterials:
+  - {fileID: 2100000, guid: 5712e07c794f0c146a25efef92396802, type: 2}
+  - {fileID: 2100000, guid: 3c4387ad78bb09846931dabf3909eaa3, type: 2}
+  - {fileID: 2100000, guid: 97035a5f68b43ca43b5db7c8f1a9c556, type: 2}
+  - {fileID: 2100000, guid: e25ee8b3bf223b04e83eb8170c4c973c, type: 2}
+  - {fileID: 2100000, guid: e93bc4cec4744c54eb542dc8bbec6860, type: 2}
+  - {fileID: 2100000, guid: da730abb37771e34fbaf135656610624, type: 2}
+  - {fileID: 2100000, guid: a0cc1d2c7b57a664b90acccb25e26c8f, type: 2}
+  - {fileID: 2100000, guid: 625c05443e173b54d97eaea42fe295b0, type: 2}
+  - {fileID: 2100000, guid: 53cff4e05d23e424cab1a8ec79345e78, type: 2}
+  pelvisSubmeshBuckets: 000000000100000002000000030000000000000000000000000000000100000001000000i
+  shoulderDefaultMaterials:
+  - {fileID: 2100000, guid: da730abb37771e34fbaf135656610624, type: 2}
+  - {fileID: 2100000, guid: 53cff4e05d23e424cab1a8ec79345e78, type: 2}
+  - {fileID: 2100000, guid: 97035a5f68b43ca43b5db7c8f1a9c556, type: 2}
+  - {fileID: 2100000, guid: e25ee8b3bf223b04e83eb8170c4c973c, type: 2}
+  - {fileID: 2100000, guid: e93bc4cec4744c54eb542dc8bbec6860, type: 2}
+  shoulderSubmeshBuckets: 0000000001000000020000000300000000000000i
+  upperArmDefaultMaterials:
+  - {fileID: 2100000, guid: a0cc1d2c7b57a664b90acccb25e26c8f, type: 2}
+  - {fileID: 2100000, guid: 625c05443e173b54d97eaea42fe295b0, type: 2}
+  - {fileID: 2100000, guid: 97035a5f68b43ca43b5db7c8f1a9c556, type: 2}
+  - {fileID: 2100000, guid: a4644b2b28d47e04abb44878d821c181, type: 2}
+  upperArmSubmeshBuckets: 00000000010000000200000003000000i
+  pelvisHeight: 0.96
+  shoulderWidth: 0.42
+  shoulderHeight: 0.5
+  upperArmLength: 0.34
+  legSpacing: 0.22
+  headHeight: 0.68
+  overallScale: 0.98
+  baseStats:
+    maxHp: 46
+    attack: 9
+    speed: 29
+    defense: 6
+    stamina: 30
+    critChance: 0.1
+    overdriveGain: 15
+  buyCostScrap: 1680
+  upgradeBaseScrap: 245
+  upgradeBaseShards: 16

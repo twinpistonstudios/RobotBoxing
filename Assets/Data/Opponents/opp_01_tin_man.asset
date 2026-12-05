@@ -18,6 +18,10 @@ MonoBehaviour:
   leagueIndex: 0
   matchIndex: 0
   isBoss: 0
+  isUnderground: 0
+  preferredArenaTheme: 0
+  mutator: 0
+  entryFeeScrap: 0
   aiStyle: 0
   aiDifficulty: 0.2
   skeletonId: skel_a02
@@ -28,8 +32,8 @@ MonoBehaviour:
   legsPartId: legs_a02
   corePartId: core_a02
   partLevel: 1
-  colorSchemeId: color_hazard
+  colorSchemeId: color_asset_default
   specialAbilityId: ability_rocket_upper
-  rewardScrap: 130
-  rewardShards: 7
+  rewardScrap: 140
+  rewardShards: 8
   quote: Hope your bolts are tightened!

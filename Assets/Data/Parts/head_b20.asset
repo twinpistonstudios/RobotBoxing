@@ -1,0 +1,68 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3e875e127b9d7b4cad6815e43cc0eed, type: 3}
+  m_Name: head_b20
+  m_EditorClassIdentifier: IronKnuckle.Runtime::IronKnuckle.Data.RobotPartData
+  id: head_b20
+  displayName: B-20 Twin-Visor Scout Helm
+  description: Recon Dasher nimble sensor head tuned for evasion & critical tracking.
+  slot: 0
+  rarity: 1
+  brand: 3
+  series: 1
+  isBlackMarket: 0
+  requiredPilotLevel: 2
+  requiredWins: 3
+  contrabandPerk: 
+  contrabandDrawback: 
+  mesh: {fileID: -2432090755550338912, guid: ebc0b13d56dfaf149a7cbbd354da4d2d, type: 3}
+  icon: {fileID: 21300000, guid: 701d5a92494b64b46ae376cf0ddd2329, type: 3}
+  baseStats:
+    maxHp: 17
+    attack: 3
+    speed: 12
+    defense: 3
+    stamina: 9
+    critChance: 0.068
+    overdriveGain: 5
+  buyCostScrap: 200
+  upgradeBaseScrap: 149
+  upgradeBaseShards: 9
+  meshScale: {x: 1, y: 1, z: 1}
+  defaultMaterials:
+  - {fileID: 2100000, guid: 5bfd30afa82cd234a90dc0d051016ed9, type: 2}
+  - {fileID: 2100000, guid: 91c917d8354f94242be8f7e40f486e9b, type: 2}
+  - {fileID: 2100000, guid: 8431d1e02fdb5de4db0362daf3f881bc, type: 2}
+  - {fileID: 2100000, guid: 6a01c448726313c498fcf5b2696bce43, type: 2}
+  - {fileID: 2100000, guid: c8efd3504cf34a9448803367bb599e29, type: 2}
+  - {fileID: 2100000, guid: 3d4840b5f7e1605489b596a350390889, type: 2}
+  - {fileID: 2100000, guid: ec41bbb16ae915c43a028257d61e73b6, type: 2}
+  - {fileID: 2100000, guid: 807e9c664ba03be4c8bad07ae9a5dcd3, type: 2}
+  submeshBuckets: 0000000001000000020000000300000000000000010000000100000002000000i
+  kineticParts:
+  - id: kin_b20_scout_fin
+    mesh: {fileID: -2432090755550338912, guid: 0248f1bfad73b8849815406e33135ce8, type: 3}
+    defaultMaterials:
+    - {fileID: 2100000, guid: 5bfd30afa82cd234a90dc0d051016ed9, type: 2}
+    - {fileID: 2100000, guid: f028d484bcac57848a4cc824de04ccdb, type: 2}
+    - {fileID: 2100000, guid: c64e48e733eff524cb5c4fa5bd8b008f, type: 2}
+    - {fileID: 2100000, guid: 7fd6b2b12aea3e944a71adf791ab7dbc, type: 2}
+    submeshBuckets: 00000000010000000200000003000000i
+    localPosition: {x: -0, y: 0.286101, z: -0.021052}
+    motionType: 1
+    localAxis: {x: -1, y: 0, z: 0}
+    idleSpeed: 3
+    idleAmplitude: 7
+    combatAmplitude: 18
+    phaseOffset: 0
+    reactTrigger: 0
+    clampPositive: 0

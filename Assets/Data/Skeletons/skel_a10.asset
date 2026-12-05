@@ -18,10 +18,41 @@ MonoBehaviour:
   description: Hardened steel hip-drum chassis anchoring crushing counters.
   rarity: 2
   brand: 2
+  series: 0
+  isBlackMarket: 0
+  requiredPilotLevel: 4
+  requiredWins: 5
+  contrabandPerk: 
+  contrabandDrawback: 
   pelvisMesh: {fileID: -2432090755550338912, guid: 0264170d498def04ebe26db7987a9115, type: 3}
   shoulderMesh: {fileID: -2432090755550338912, guid: 636322e878ad7a24187e559bea1992ad, type: 3}
   upperArmMesh: {fileID: -2432090755550338912, guid: f2c46f2efd360404da97a36778da50f9, type: 3}
   icon: {fileID: 21300000, guid: 4c6d812e47ff46a4d880007cad83adaf, type: 3}
+  pelvisDefaultMaterials:
+  - {fileID: 2100000, guid: a96650ba99a4ac040be0be26e0431c7d, type: 2}
+  - {fileID: 2100000, guid: 09c3bb0d32f1a95479950cbafcf5f5fd, type: 2}
+  - {fileID: 2100000, guid: 7bd41a0af81558c429626195ead27d6f, type: 2}
+  - {fileID: 2100000, guid: 15682f97654ed2e488fe8004f2758eaf, type: 2}
+  - {fileID: 2100000, guid: ad8d0020c1bd6d64ca1c5cecceb681fb, type: 2}
+  - {fileID: 2100000, guid: a48e0faa7c52460428901c9ef2b31407, type: 2}
+  - {fileID: 2100000, guid: 1195b9b888acebd489684a927a50ee75, type: 2}
+  pelvisSubmeshBuckets: 00000000010000000200000003000000000000000100000003000000i
+  shoulderDefaultMaterials:
+  - {fileID: 2100000, guid: ad8d0020c1bd6d64ca1c5cecceb681fb, type: 2}
+  - {fileID: 2100000, guid: a48e0faa7c52460428901c9ef2b31407, type: 2}
+  - {fileID: 2100000, guid: 7bd41a0af81558c429626195ead27d6f, type: 2}
+  - {fileID: 2100000, guid: 1195b9b888acebd489684a927a50ee75, type: 2}
+  - {fileID: 2100000, guid: a96650ba99a4ac040be0be26e0431c7d, type: 2}
+  - {fileID: 2100000, guid: 09c3bb0d32f1a95479950cbafcf5f5fd, type: 2}
+  - {fileID: 2100000, guid: 15682f97654ed2e488fe8004f2758eaf, type: 2}
+  shoulderSubmeshBuckets: 00000000010000000200000003000000000000000100000003000000i
+  upperArmDefaultMaterials:
+  - {fileID: 2100000, guid: a96650ba99a4ac040be0be26e0431c7d, type: 2}
+  - {fileID: 2100000, guid: a48e0faa7c52460428901c9ef2b31407, type: 2}
+  - {fileID: 2100000, guid: 7bd41a0af81558c429626195ead27d6f, type: 2}
+  - {fileID: 2100000, guid: 15682f97654ed2e488fe8004f2758eaf, type: 2}
+  - {fileID: 2100000, guid: 09c3bb0d32f1a95479950cbafcf5f5fd, type: 2}
+  upperArmSubmeshBuckets: 0000000001000000020000000300000001000000i
   pelvisHeight: 0.96
   shoulderWidth: 0.44
   shoulderHeight: 0.52
@@ -37,6 +68,6 @@ MonoBehaviour:
     stamina: 18
     critChance: 0.06
     overdriveGain: 7
-  buyCostScrap: 460
-  upgradeBaseScrap: 155
-  upgradeBaseShards: 10
+  buyCostScrap: 1120
+  upgradeBaseScrap: 195
+  upgradeBaseShards: 13

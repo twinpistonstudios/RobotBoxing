@@ -1,0 +1,70 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5434e96c847a4e0419ba1442c7858a35, type: 3}
+  m_Name: skel_b20
+  m_EditorClassIdentifier: IronKnuckle.Runtime::IronKnuckle.Data.RobotSkeletonData
+  id: skel_b20
+  displayName: B-20 Twin-Visor Rig
+  archetype: Recon Dasher
+  description: Balanced recon gyro rig reading opponent hooks before rolling cleanly clear.
+  rarity: 1
+  brand: 3
+  series: 1
+  isBlackMarket: 0
+  requiredPilotLevel: 2
+  requiredWins: 3
+  contrabandPerk: 
+  contrabandDrawback: 
+  pelvisMesh: {fileID: -2432090755550338912, guid: 1d610cd322d999b4ebc8444a5f4301e0, type: 3}
+  shoulderMesh: {fileID: -2432090755550338912, guid: 276bab42271674a43bf32812c216f3e3, type: 3}
+  upperArmMesh: {fileID: -2432090755550338912, guid: e34941e3bb3824a448d28a20274c8c09, type: 3}
+  icon: {fileID: 21300000, guid: 942f07e4bc237904888cb7001c4e81d8, type: 3}
+  pelvisDefaultMaterials:
+  - {fileID: 2100000, guid: 5bfd30afa82cd234a90dc0d051016ed9, type: 2}
+  - {fileID: 2100000, guid: 3d4840b5f7e1605489b596a350390889, type: 2}
+  - {fileID: 2100000, guid: c64e48e733eff524cb5c4fa5bd8b008f, type: 2}
+  - {fileID: 2100000, guid: 7fd6b2b12aea3e944a71adf791ab7dbc, type: 2}
+  - {fileID: 2100000, guid: ec41bbb16ae915c43a028257d61e73b6, type: 2}
+  pelvisSubmeshBuckets: 0000000001000000020000000300000001000000i
+  shoulderDefaultMaterials:
+  - {fileID: 2100000, guid: 5bfd30afa82cd234a90dc0d051016ed9, type: 2}
+  - {fileID: 2100000, guid: 91c917d8354f94242be8f7e40f486e9b, type: 2}
+  - {fileID: 2100000, guid: c64e48e733eff524cb5c4fa5bd8b008f, type: 2}
+  - {fileID: 2100000, guid: 6a01c448726313c498fcf5b2696bce43, type: 2}
+  - {fileID: 2100000, guid: 3d4840b5f7e1605489b596a350390889, type: 2}
+  - {fileID: 2100000, guid: ec41bbb16ae915c43a028257d61e73b6, type: 2}
+  shoulderSubmeshBuckets: 000000000100000002000000030000000100000001000000i
+  upperArmDefaultMaterials:
+  - {fileID: 2100000, guid: 0573deaf302d90c48b36c7994c142228, type: 2}
+  - {fileID: 2100000, guid: 3d4840b5f7e1605489b596a350390889, type: 2}
+  - {fileID: 2100000, guid: c64e48e733eff524cb5c4fa5bd8b008f, type: 2}
+  - {fileID: 2100000, guid: 7fd6b2b12aea3e944a71adf791ab7dbc, type: 2}
+  - {fileID: 2100000, guid: ec41bbb16ae915c43a028257d61e73b6, type: 2}
+  upperArmSubmeshBuckets: 0000000001000000020000000300000001000000i
+  pelvisHeight: 0.96
+  shoulderWidth: 0.42
+  shoulderHeight: 0.5
+  upperArmLength: 0.34
+  legSpacing: 0.22
+  headHeight: 0.68
+  overallScale: 0.97
+  baseStats:
+    maxHp: 38
+    attack: 7
+    speed: 21
+    defense: 5
+    stamina: 22
+    critChance: 0.09
+    overdriveGain: 9
+  buyCostScrap: 690
+  upgradeBaseScrap: 155
+  upgradeBaseShards: 10

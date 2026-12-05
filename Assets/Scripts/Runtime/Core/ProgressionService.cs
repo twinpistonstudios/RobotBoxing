@@ -5,6 +5,20 @@ using UnityEngine;
 
 namespace IronKnuckle.Core
 {
+    public struct FusionCalibrationInfo
+    {
+        public bool hasSeriBComponent;
+        public bool isPureSeriB;
+        public bool hasBlackMarketComponent;
+        public int seriBSlotCount;
+        public int mismatchedSlotCount;
+        public float speedMultiplier;
+        public float dodgeMultiplier;
+        public float staminaRegenMultiplier;
+        public bool allowsAcrobaticRoll;
+        public string statusLabel;
+    }
+
     public class ProgressionService
     {
         public const int MaxPartLevel = 5;
@@ -16,6 +30,96 @@ namespace IronKnuckle.Core
         {
             Database = database;
             Save = save ?? SaveSystem.CreateDefaultSave();
+        }
+
+        public FusionCalibrationInfo EvaluatePlayerFusionCalibration()
+        {
+            return EvaluateFusionCalibration(
+                Save.equippedSkeletonId,
+                Save.equippedHeadId,
+                Save.equippedTorsoId,
+                Save.equippedLeftArmId,
+                Save.equippedRightArmId,
+                Save.equippedLegsId,
+                Save.equippedCoreId);
+        }
+
+        public FusionCalibrationInfo EvaluateFusionCalibration(
+            string skeletonId, string headId, string torsoId, string lArmId, string rArmId, string legsId, string coreId)
+        {
+            var info = new FusionCalibrationInfo
+            {
+                speedMultiplier = 1f,
+                dodgeMultiplier = 1f,
+                staminaRegenMultiplier = 1f,
+                statusLabel = "STANDARD CALIBRATION"
+            };
+
+            if (Database == null) return info;
+
+            int totalSlots = 0;
+            int seriBCount = 0;
+            bool skelIsSeriB = false;
+
+            string resolvedSkel = !string.IsNullOrEmpty(skeletonId) ? skeletonId : Save.equippedSkeletonId;
+            var skel = Database.GetSkeleton(resolvedSkel);
+            if (skel != null)
+            {
+                totalSlots++;
+                if (skel.series == RobotSeries.SeriB)
+                {
+                    seriBCount++;
+                    skelIsSeriB = true;
+                }
+                if (skel.isBlackMarket || skel.series == RobotSeries.BlackMarket)
+                    info.hasBlackMarketComponent = true;
+            }
+
+            string[] partIds = { headId, torsoId, lArmId, rArmId, legsId, coreId };
+            foreach (string id in partIds)
+            {
+                var part = Database.GetPart(id);
+                if (part == null) continue;
+                totalSlots++;
+                if (part.series == RobotSeries.SeriB)
+                    seriBCount++;
+                if (part.isBlackMarket || part.series == RobotSeries.BlackMarket)
+                    info.hasBlackMarketComponent = true;
+            }
+
+            info.seriBSlotCount = seriBCount;
+            info.hasSeriBComponent = seriBCount > 0;
+            if (!info.hasSeriBComponent)
+            {
+                if (info.hasBlackMarketComponent)
+                    info.statusLabel = "CONTRABAND HYBRID RIG";
+                return info;
+            }
+
+            int mismatches = Mathf.Max(0, totalSlots - seriBCount);
+            info.mismatchedSlotCount = mismatches;
+            info.isPureSeriB = skelIsSeriB && mismatches == 0 && totalSlots >= 6;
+
+            if (info.isPureSeriB)
+            {
+                info.speedMultiplier = 1.12f;
+                info.dodgeMultiplier = 1.18f;
+                info.staminaRegenMultiplier = 1.12f;
+                info.allowsAcrobaticRoll = true;
+                info.statusLabel = "PURE SERI-B: +12% SPD & ACROBATIC ROLL";
+            }
+            else
+            {
+                // Finely balanced Seri B gyro chassis suffers sharp Speed & Agility calibration loss when mixed with non-Seri-B parts
+                info.speedMultiplier = Mathf.Max(0.45f, 1.0f - 0.14f * mismatches);
+                info.dodgeMultiplier = Mathf.Max(0.50f, 1.0f - 0.12f * mismatches);
+                info.staminaRegenMultiplier = Mathf.Max(0.62f, 1.0f - 0.08f * mismatches);
+                info.allowsAcrobaticRoll = skelIsSeriB && mismatches <= 1;
+                int pctLoss = Mathf.RoundToInt((1f - info.speedMultiplier) * 100f);
+                info.statusLabel = $"FUSION DEBUFF: -{pctLoss}% SPD ({mismatches} MISMATCH)";
+            }
+
+            return info;
         }
 
         public RobotStats ComputePlayerTotalStats()
@@ -42,7 +146,7 @@ namespace IronKnuckle.Core
 
         public static int GetXpRequiredForNextLevel(int currentLevel)
         {
-            return 100 + Mathf.Max(0, currentLevel - 1) * 65;
+            return 100 + Mathf.Max(0, currentLevel - 1) * 75;
         }
 
         public static string GetPilotTitle(int level)
@@ -95,6 +199,17 @@ namespace IronKnuckle.Core
                     total.overdriveGain += passive.passiveOverdriveBonus;
                 }
             }
+
+            var fusion = EvaluateFusionCalibration(resolvedSkelId, headId, torsoId, lArmId, rArmId, legsId, coreId);
+            if (fusion.hasSeriBComponent)
+            {
+                total.speed = Mathf.Max(6f, Mathf.Round(total.speed * fusion.speedMultiplier));
+                if (fusion.isPureSeriB)
+                {
+                    total.critChance = Mathf.Min(0.55f, total.critChance + 0.03f);
+                }
+            }
+
             return total;
         }
 
@@ -156,9 +271,37 @@ namespace IronKnuckle.Core
                         bonus.attack += fullSet ? 40 : 18;
                         bonus.speed += fullSet ? 15 : 0;
                         break;
+                    case RobotBrand.NomadAero:
+                        bonus.speed += fullSet ? 28 : 14;
+                        bonus.stamina += fullSet ? 38 : 18;
+                        bonus.critChance += fullSet ? 0.10f : 0.04f;
+                        break;
+                    case RobotBrand.SyndicateBlack:
+                        bonus.attack += fullSet ? 38 : 16;
+                        bonus.critChance += fullSet ? 0.15f : 0.06f;
+                        bonus.overdriveGain += fullSet ? 24 : 10;
+                        break;
                 }
             }
             return bonus;
+        }
+
+        public bool IsTierGateMet(int requiredPilotLevel, int requiredWins, out string reason)
+        {
+            int curLvl = Mathf.Max(1, Save.pilotLevel);
+            int curWins = Mathf.Max(0, Save.totalWins);
+            if (curLvl < requiredPilotLevel)
+            {
+                reason = $"REQ LV.{requiredPilotLevel}";
+                return false;
+            }
+            if (curWins < requiredWins)
+            {
+                reason = $"REQ {requiredWins}W";
+                return false;
+            }
+            reason = string.Empty;
+            return true;
         }
 
         public bool IsSkeletonOwned(string skeletonId) => Save.ownedSkeletonIds != null && Save.ownedSkeletonIds.Contains(skeletonId);
@@ -263,13 +406,18 @@ namespace IronKnuckle.Core
         {
             var skel = Database.GetSkeleton(skeletonId);
             if (skel == null || skel.id != skeletonId || IsSkeletonOwned(skeletonId)) return false;
+            if (!IsTierGateMet(skel.requiredPilotLevel, skel.requiredWins, out _)) return false;
             if (Save.scrapCredits < skel.buyCostScrap) return false;
 
             Save.scrapCredits -= skel.buyCostScrap;
             if (Save.ownedSkeletonIds == null) Save.ownedSkeletonIds = new List<string>();
             Save.ownedSkeletonIds.Add(skeletonId);
             Save.SetPartLevel(skeletonId, 1);
-            if (autoEquip) Save.equippedSkeletonId = skeletonId;
+            if (autoEquip)
+            {
+                Save.equippedSkeletonId = skeletonId;
+                Save.equippedColorId = "color_asset_default";
+            }
             return true;
         }
 
@@ -278,6 +426,7 @@ namespace IronKnuckle.Core
             var skel = Database.GetSkeleton(skeletonId);
             if (skel == null || skel.id != skeletonId || !IsSkeletonOwned(skeletonId)) return false;
             Save.equippedSkeletonId = skeletonId;
+            Save.equippedColorId = "color_asset_default";
             return true;
         }
 
@@ -303,6 +452,7 @@ namespace IronKnuckle.Core
         {
             var part = Database.GetPart(partId);
             if (part == null || IsPartOwned(partId)) return false;
+            if (!IsTierGateMet(part.requiredPilotLevel, part.requiredWins, out _)) return false;
             if (Save.scrapCredits < part.buyCostScrap) return false;
 
             Save.scrapCredits -= part.buyCostScrap;
@@ -368,6 +518,7 @@ namespace IronKnuckle.Core
         {
             var preset = Database.GetPreset(presetId);
             if (preset == null || IsPresetOwned(presetId)) return false;
+            if (!IsTierGateMet(preset.requiredPilotLevel, preset.requiredWins, out _)) return false;
             if (Save.scrapCredits < preset.buyCostScrap) return false;
 
             Save.scrapCredits -= preset.buyCostScrap;
@@ -422,6 +573,14 @@ namespace IronKnuckle.Core
             {
                 Save.equippedColorId = preset.defaultColorSchemeId;
             }
+            return true;
+        }
+
+        public bool TryPayUndergroundEntry(int entryFee)
+        {
+            if (entryFee <= 0) return true;
+            if (Save.scrapCredits < entryFee) return false;
+            Save.scrapCredits -= entryFee;
             return true;
         }
 
@@ -576,6 +735,18 @@ namespace IronKnuckle.Core
         public bool IsOpponentUnlocked(OpponentData opp)
         {
             if (opp == null) return false;
+            if (opp.isUnderground)
+            {
+                if (opp.matchIndex == 0) return true;
+                var allUg = Database.GetUndergroundOpponents();
+                for (int i = 0; i < allUg.Count; i++)
+                {
+                    if (allUg[i].matchIndex == opp.matchIndex - 1)
+                        return Save.completedUndergroundIds != null && Save.completedUndergroundIds.Contains(allUg[i].id);
+                }
+                return true;
+            }
+
             if (opp.leagueIndex == 0 && opp.matchIndex == 0) return true;
 
             var allInLeague = Database.GetOpponentsInLeague(opp.leagueIndex);
@@ -632,37 +803,51 @@ namespace IronKnuckle.Core
                     Save.contractKOsScored++;
                 }
 
-                float streakMult = 1f + Mathf.Min(Save.winStreak - 1, 5) * 0.1f;
-                int baseScrap = opponent != null ? opponent.rewardScrap : 110;
-                int baseShards = opponent != null ? opponent.rewardShards : 6;
-                int koBonus = byKO ? Mathf.RoundToInt(baseScrap * 0.25f) : 0;
-                int skillBonusScrap = sweetSpotsLanded * 10 + countersLanded * 15;
+                float streakMult = 1f + Mathf.Min(Save.winStreak - 1, 5) * 0.08f;
+                int baseScrap = opponent != null ? opponent.rewardScrap : 100;
+                int baseShards = opponent != null ? opponent.rewardShards : 5;
+                if (opponent != null && opponent.isUnderground && opponent.mutator == UndergroundMutator.DoubleStakes)
+                {
+                    baseScrap *= 2;
+                    baseShards = Mathf.RoundToInt(baseShards * 1.5f);
+                }
+                int koBonus = byKO ? Mathf.RoundToInt(baseScrap * 0.22f) : 0;
+                int skillBonusScrap = sweetSpotsLanded * 10 + countersLanded * 14;
 
                 summary.scrapEarned = Mathf.RoundToInt((baseScrap + koBonus) * streakMult) + skillBonusScrap;
                 summary.shardsEarned = baseShards + (byKO ? 2 : 0) + (countersLanded >= 2 ? 1 : 0);
-                summary.xpEarned = (opponent != null ? (45 + opponent.leagueIndex * 22) : 38)
-                    + (byKO ? 24 : 0) + sweetSpotsLanded * 6 + countersLanded * 9;
+                summary.xpEarned = (opponent != null ? (45 + opponent.leagueIndex * 24) : 40)
+                    + (byKO ? 25 : 0) + sweetSpotsLanded * 6 + countersLanded * 9;
 
                 if (opponent != null)
                 {
-                    if (!Save.completedOpponentIds.Contains(opponent.id))
-                        Save.completedOpponentIds.Add(opponent.id);
+                    if (opponent.isUnderground)
+                    {
+                        if (Save.completedUndergroundIds == null) Save.completedUndergroundIds = new List<string>();
+                        if (!Save.completedUndergroundIds.Contains(opponent.id))
+                            Save.completedUndergroundIds.Add(opponent.id);
+                        Save.undergroundWins++;
+                    }
+                    else
+                    {
+                        if (!Save.completedOpponentIds.Contains(opponent.id))
+                            Save.completedOpponentIds.Add(opponent.id);
+                    }
                     Save.SetOpponentStars(opponent.id, stars);
                 }
             }
             else
             {
                 Save.winStreak = 0;
-                summary.scrapEarned = (opponent != null ? Mathf.Max(40, opponent.rewardScrap / 4) : 45)
+                summary.scrapEarned = (opponent != null ? Mathf.Max(35, opponent.rewardScrap / 5) : 40)
                     + sweetSpotsLanded * 6 + countersLanded * 8;
                 summary.shardsEarned = 2;
-                summary.xpEarned = 22 + sweetSpotsLanded * 4 + countersLanded * 6;
+                summary.xpEarned = 24 + sweetSpotsLanded * 4 + countersLanded * 6;
             }
 
             Save.scrapCredits += summary.scrapEarned;
             Save.gearShards += summary.shardsEarned;
 
-            // Pilot Rank XP & Level-Up (+2% HP / +1.5% ATK per Pilot Level above 1)
             int prevLvl = Mathf.Max(1, Save.pilotLevel);
             Save.pilotLevel = prevLvl;
             Save.pilotXp += summary.xpEarned;
@@ -674,14 +859,14 @@ namespace IronKnuckle.Core
             summary.leveledUp = Save.pilotLevel > prevLvl;
             summary.newPilotLevel = Save.pilotLevel;
 
-            // Post-Match Salvage Crate: award an unowned Common/Rare part on decisive wins or milestones
             bool triggerSalvage = playerWon && (byKO || stars >= 3 || (Save.totalWins % 3 == 0));
             if (triggerSalvage && Database != null && Database.parts != null)
             {
                 RobotPartData dropCandidate = null;
                 foreach (var p in Database.parts)
                 {
-                    if (p == null || IsPartOwned(p.id)) continue;
+                    if (p == null || p.isBlackMarket || IsPartOwned(p.id)) continue;
+                    if (!IsTierGateMet(p.requiredPilotLevel, p.requiredWins, out _)) continue;
                     if (p.rarity == PartRarity.Common || p.rarity == PartRarity.Rare)
                     {
                         dropCandidate = p;
@@ -695,10 +880,10 @@ namespace IronKnuckle.Core
                 }
                 else
                 {
-                    int bonusScrap = 75;
+                    int bonusScrap = 65;
                     Save.scrapCredits += bonusScrap;
                     summary.scrapEarned += bonusScrap;
-                    summary.salvageHeadline = "SALVAGE CRATE: +75 DUPLICATE PART SCRAP!";
+                    summary.salvageHeadline = "SALVAGE CRATE: +65 DUPLICATE PART SCRAP!";
                 }
             }
 
@@ -767,7 +952,6 @@ namespace IronKnuckle.Core
             else if (index == 1) Save.contract2Claimed = true;
             else Save.contract3Claimed = true;
 
-            // Advance to next contract tier once all 3 contracts in current tier are claimed
             if (Save.contract1Claimed && Save.contract2Claimed && Save.contract3Claimed)
             {
                 Save.contractTier++;

@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3e875e127b9d7b4cad6815e43cc0eed, type: 3}
+  m_Name: larm_b19
+  m_EditorClassIdentifier: IronKnuckle.Runtime::IronKnuckle.Data.RobotPartData
+  id: larm_b19
+  displayName: B-19 Aero-Curve Gauntlet L
+  description: Vent Sprinter rapid-snap striker forearm.
+  slot: 2
+  rarity: 1
+  brand: 6
+  series: 1
+  isBlackMarket: 0
+  requiredPilotLevel: 2
+  requiredWins: 2
+  contrabandPerk: 
+  contrabandDrawback: 
+  mesh: {fileID: -2432090755550338912, guid: 318c6a7e6e3cf7a42a3f782b5710ad36, type: 3}
+  icon: {fileID: 21300000, guid: 00d318ac07d79ed4b8457f1d3ea386b3, type: 3}
+  baseStats:
+    maxHp: 10
+    attack: 7
+    speed: 12
+    defense: 2
+    stamina: 8
+    critChance: 0.049999997
+    overdriveGain: 4
+  buyCostScrap: 164
+  upgradeBaseScrap: 133
+  upgradeBaseShards: 8
+  meshScale: {x: 1, y: 1, z: 1}
+  defaultMaterials:
+  - {fileID: 2100000, guid: 23a0bd1a1a8292b4782ca527259fbb07, type: 2}
+  - {fileID: 2100000, guid: 2d2464594e1ff2942b89aaa72ae02e63, type: 2}
+  - {fileID: 2100000, guid: acd00f302d03d50499e63a10cf1318b3, type: 2}
+  - {fileID: 2100000, guid: 5e727f8276cb96d4880e245426d270cc, type: 2}
+  - {fileID: 2100000, guid: 54a39f40dcb9a22458ef2d9f93854909, type: 2}
+  - {fileID: 2100000, guid: a3ca4ae7ef862e947b67ac19521992af, type: 2}
+  submeshBuckets: 000000000100000002000000030000000100000001000000i
+  kineticParts: []

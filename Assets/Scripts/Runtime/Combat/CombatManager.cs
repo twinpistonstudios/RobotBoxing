@@ -36,7 +36,7 @@ namespace IronKnuckle.Combat
         public FightHUD fightHUD;
 
         public int CurrentRound { get; private set; } = 1;
-        public float RoundTimer { get; private set; } = 60f;
+        public float RoundTimer { get; private set; } = 90f;
         public bool MatchActive { get; private set; }
         public bool IsPaused { get; private set; }
         public float CrowdHype { get; private set; }
@@ -90,10 +90,13 @@ namespace IronKnuckle.Combat
             var sp2 = db.GetAbility(save.equippedSpecial2Id);
             var passive = db.GetAbility(save.equippedPassiveId);
 
+            var pFusion = gm.Progression.EvaluatePlayerFusionCalibration();
+            playerFighter.ActiveMutator = gm.IsUndergroundMatch ? gm.ActiveMutator : UndergroundMutator.None;
             playerFighter.InitializeFighter("IRON CHALLENGER", true, pStats, sp1, sp2, passive);
             playerFighter.ConfigurePartSignatureAndSkills(
                 gm.Progression.GetActiveEquippedSignature(),
                 gm.Progression.ComputeCombatSkillModifiers());
+            playerFighter.ConfigureFusionCalibration(pFusion);
             playerFighter.MovementSpeedMultiplier = 1f;
             playerFighter.Opponent = opponentFighter;
 
@@ -113,21 +116,30 @@ namespace IronKnuckle.Combat
                     activeOpponentData.legsPartId, activeOpponentData.corePartId,
                     activeOpponentData.partLevel, null, activeOpponentData.skeletonId);
 
+                var oFusion = gm.Progression.EvaluateFusionCalibration(
+                    activeOpponentData.skeletonId, activeOpponentData.headPartId, activeOpponentData.torsoPartId,
+                    activeOpponentData.leftArmPartId, activeOpponentData.rightArmPartId,
+                    activeOpponentData.legsPartId, activeOpponentData.corePartId);
+
                 var oSpecial = db.GetAbility(activeOpponentData.specialAbilityId);
+                opponentFighter.ActiveMutator = gm.IsUndergroundMatch ? gm.ActiveMutator : UndergroundMutator.None;
                 opponentFighter.InitializeFighter(activeOpponentData.fighterName.ToUpperInvariant(), false, oStats, oSpecial, null, null);
                 var oppSig = SeriASignatureCatalog.ResolveBestSignatureForLoadout(
                     activeOpponentData.headPartId, activeOpponentData.torsoPartId,
                     activeOpponentData.leftArmPartId, activeOpponentData.rightArmPartId,
                     activeOpponentData.legsPartId, activeOpponentData.corePartId, null);
                 opponentFighter.ConfigurePartSignatureAndSkills(oppSig, CombatSkillModifiers.Identity);
+                opponentFighter.ConfigureFusionCalibration(oFusion);
                 enemyAI.Configure(activeOpponentData.aiStyle, activeOpponentData.aiDifficulty, false);
             }
             else
             {
                 var sparStats = pStats;
                 sparStats.maxHp = Mathf.Max(260f, pStats.maxHp);
+                opponentFighter.ActiveMutator = UndergroundMutator.None;
                 opponentFighter.InitializeFighter("SPARRING BOT", false, sparStats, null, null, null);
                 opponentFighter.ConfigurePartSignatureAndSkills(null, CombatSkillModifiers.Identity);
+                opponentFighter.ConfigureFusionCalibration(new FusionCalibrationInfo { speedMultiplier = 1f, dodgeMultiplier = 1f, staminaRegenMultiplier = 1f });
                 enemyAI.Configure(AIStyle.OutBoxer, 0.25f, true);
             }
 
@@ -195,9 +207,12 @@ namespace IronKnuckle.Combat
             enemyAI.aiEnabled = false;
 
             CurrentRound = 1;
-            RoundTimer = 60f;
-            fightHUD?.ShowBanner($"ROUND {CurrentRound}", 1.1f);
-            yield return new WaitForSeconds(1.1f);
+            RoundTimer = 90f;
+            string mutBanner = (GameManager.Instance != null && GameManager.Instance.IsUndergroundMatch && GameManager.Instance.ActiveMutator != UndergroundMutator.None)
+                ? $"\n[{GameDatabase.GetMutatorDisplayName(GameManager.Instance.ActiveMutator)}]"
+                : "";
+            fightHUD?.ShowBanner($"ROUND {CurrentRound}{mutBanner}", 1.25f);
+            yield return new WaitForSeconds(1.25f);
 
             AudioManager.Instance?.PlaySFX("sfx_bell_single", 1f, 0.02f);
             fightHUD?.ShowBanner("FIGHT!", 0.85f);
@@ -327,11 +342,12 @@ namespace IronKnuckle.Combat
             }
 
             bool isSig = punch == PunchType.PartSignature && attacker.EquippedSignature != null;
-            bool isHeavy = hasFinisher || isSig || res.wasCrit || res.wasCounter || punch == PunchType.Uppercut || punch == PunchType.Special1 || punch == PunchType.Special2;
-            AudioManager.Instance?.PlayLayeredImpact(isHeavy, res.wasCrit || hasFinisher || isSig);
+            bool isSpec = punch == PunchType.Special1 || punch == PunchType.Special2;
+            bool isHeavy = hasFinisher || isSig || isSpec || res.wasCrit || res.wasCounter || punch == PunchType.Uppercut;
+            AudioManager.Instance?.PlayLayeredImpact(isHeavy, res.wasCrit || hasFinisher || isSig || isSpec);
 
-            Color sparkCol = isSig
-                ? new Color(0.22f, 0.96f, 1.0f)
+            Color sparkCol = (isSig || isSpec)
+                ? (isSpec ? new Color(1.0f, 0.56f, 0.12f) : new Color(0.22f, 0.96f, 1.0f))
                 : (hasFinisher
                     ? new Color(1f, 0.72f, 0.12f)
                     : (res.wasCrit
@@ -341,27 +357,33 @@ namespace IronKnuckle.Combat
                             : (res.wasWrongSlipGraze
                                 ? new Color(1f, 0.42f, 0.28f)
                                 : (res.wasSweetSpot ? new Color(1f, 0.92f, 0.32f) : new Color(1f, 0.55f, 0.15f))))));
-            vfxManager?.SpawnImpactSparks(hitPos, sparkCol, isHeavy ? 26 : (res.wasSweetSpot ? 20 : 14));
+            vfxManager?.SpawnImpactSparks(hitPos, sparkCol, (isSig || isSpec) ? 34 : (isHeavy ? 26 : (res.wasSweetSpot ? 20 : 14)));
 
             if (isHeavy || res.wasSweetSpot)
             {
-                vfxManager?.SpawnShockwaveRing(hitPos, sparkCol, hasFinisher || isSig ? 2.9f : (isHeavy ? 2.4f : 1.75f));
-                crowdController?.TriggerExcitement(isSig || hasFinisher ? 0.85f : 0.45f);
+                vfxManager?.SpawnShockwaveRing(hitPos, sparkCol, (hasFinisher || isSig || isSpec) ? 3.2f : (isHeavy ? 2.4f : 1.75f));
+                if (isSig || isSpec)
+                {
+                    vfxManager?.SpawnShockwaveRing(hitPos + Vector3.up * 0.15f, Color.white, 1.95f);
+                }
+                crowdController?.TriggerExcitement((isSig || isSpec || hasFinisher) ? 0.90f : 0.45f);
             }
 
             string label = $"-{Mathf.RoundToInt(res.finalDamage)}";
             if (isSig) label = $"{attacker.EquippedSignature.shortLabel}! {label}";
+            else if (isSpec) label = $"{(punch == PunchType.Special1 ? "OVERDRIVE SPECIAL!" : "ULTRA BARRAGE!")} {label}";
             else if (hasFinisher) label = $"{res.comboFinisherName} {label}";
             else if (res.wasWrongSlipGraze) label = $"GRAZED! {label}";
             else if (res.wasCounter) label = $"COUNTER! {label}";
             else if (res.wasCrit) label = $"CRIT! {label}";
             else if (res.wasSweetSpot) label = $"SWEET SPOT! {label}";
-            vfxManager?.SpawnFloatingText(hitPos, label, sparkCol, (hasFinisher || isSig) ? 1.40f : (isHeavy ? 1.28f : (res.wasSweetSpot ? 1.12f : 0.95f)));
+            vfxManager?.SpawnFloatingText(hitPos, label, sparkCol, (hasFinisher || isSig || isSpec) ? 1.44f : (isHeavy ? 1.28f : (res.wasSweetSpot ? 1.12f : 0.95f)));
 
             if (isHeavy)
             {
-                vfxManager?.TriggerHitstop(hasFinisher || res.wasCrit ? 0.09f : 0.06f, 0.07f);
-                cameraController?.AddDirectionalKick(punchDir, hasFinisher ? 0.65f : 0.55f, hasFinisher ? 5.2f : 4.5f);
+                float hitstopDur = (isSig || isSpec) ? 0.125f : ((hasFinisher || res.wasCrit) ? 0.09f : 0.06f);
+                vfxManager?.TriggerHitstop(hitstopDur, 0.06f);
+                cameraController?.AddDirectionalKick(punchDir, (isSig || isSpec || hasFinisher) ? 0.72f : 0.55f, (isSig || isSpec) ? 6.2f : (hasFinisher ? 5.2f : 4.5f));
             }
             else
             {
@@ -558,7 +580,7 @@ namespace IronKnuckle.Combat
                 }
 
                 CurrentRound++;
-                RoundTimer = 60f;
+                RoundTimer = 90f;
                 fightHUD?.ShowBanner($"ROUND {CurrentRound}", 1.0f);
                 yield return new WaitForSeconds(1.0f);
                 AudioManager.Instance?.PlaySFX("sfx_bell_single");

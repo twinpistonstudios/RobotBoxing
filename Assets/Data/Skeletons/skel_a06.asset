@@ -18,10 +18,37 @@ MonoBehaviour:
   description: Salvaged loader chassis balanced for asymmetric hook & jab pressure.
   rarity: 1
   brand: 4
+  series: 0
+  isBlackMarket: 0
+  requiredPilotLevel: 1
+  requiredWins: 0
+  contrabandPerk: 
+  contrabandDrawback: 
   pelvisMesh: {fileID: -2432090755550338912, guid: 2396e46450ef6254d81e32d158646136, type: 3}
   shoulderMesh: {fileID: -2432090755550338912, guid: 664203131b151c04191126a7f0dfa878, type: 3}
   upperArmMesh: {fileID: -2432090755550338912, guid: 95d6716be84802b4d953f598b254cee3, type: 3}
   icon: {fileID: 21300000, guid: c89ad6cc05bda5e47986085cad444493, type: 3}
+  pelvisDefaultMaterials:
+  - {fileID: 2100000, guid: e8f6432c95832744294d4e180432c669, type: 2}
+  - {fileID: 2100000, guid: 73af39edc289e9f46a3584278fe50478, type: 2}
+  - {fileID: 2100000, guid: df9f7cbb6c7c9d04d931804648c31207, type: 2}
+  - {fileID: 2100000, guid: 3fe46235b95fa3347ae323ca47271554, type: 2}
+  - {fileID: 2100000, guid: 617856e7ee2fe7440ab6426a609e2c85, type: 2}
+  - {fileID: 2100000, guid: 78d2f4d24e86e1140815bf9a03651bb0, type: 2}
+  pelvisSubmeshBuckets: 000000000100000002000000030000000000000001000000i
+  shoulderDefaultMaterials:
+  - {fileID: 2100000, guid: e8f6432c95832744294d4e180432c669, type: 2}
+  - {fileID: 2100000, guid: 78d2f4d24e86e1140815bf9a03651bb0, type: 2}
+  - {fileID: 2100000, guid: df9f7cbb6c7c9d04d931804648c31207, type: 2}
+  - {fileID: 2100000, guid: 3fe46235b95fa3347ae323ca47271554, type: 2}
+  shoulderSubmeshBuckets: 00000000010000000200000003000000i
+  upperArmDefaultMaterials:
+  - {fileID: 2100000, guid: 648873f290633a64ca144cd3038fec34, type: 2}
+  - {fileID: 2100000, guid: 78d2f4d24e86e1140815bf9a03651bb0, type: 2}
+  - {fileID: 2100000, guid: df9f7cbb6c7c9d04d931804648c31207, type: 2}
+  - {fileID: 2100000, guid: 3fe46235b95fa3347ae323ca47271554, type: 2}
+  - {fileID: 2100000, guid: 73af39edc289e9f46a3584278fe50478, type: 2}
+  upperArmSubmeshBuckets: 0000000001000000020000000300000001000000i
   pelvisHeight: 0.96
   shoulderWidth: 0.44
   shoulderHeight: 0.52
@@ -37,6 +64,6 @@ MonoBehaviour:
     stamina: 16
     critChance: 0.06
     overdriveGain: 7
-  buyCostScrap: 270
-  upgradeBaseScrap: 115
-  upgradeBaseShards: 7
+  buyCostScrap: 480
+  upgradeBaseScrap: 135
+  upgradeBaseShards: 9

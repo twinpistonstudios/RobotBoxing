@@ -28,7 +28,31 @@ namespace IronKnuckle.Robot
         public float BasePelvisHeight { get; private set; } = 0.96f;
         public float BaseRigScale { get; private set; } = 1.0f;
 
+        public class KineticPartInstance
+        {
+            public Transform transform;
+            public MeshRenderer renderer;
+            public KineticPartSpec spec;
+            public PartSlot slot;
+            public bool isMirrored;
+            public Vector3 baseLocalPos;
+            public Quaternion baseLocalRot;
+            public Vector3 baseLocalScale;
+            public float spinAngle;
+            public float smoothedDrive;
+        }
+
         private readonly List<Renderer> partRenderers = new List<Renderer>();
+        private readonly List<KineticPartInstance> activeKineticParts = new List<KineticPartInstance>();
+        private readonly Dictionary<MeshFilter, List<KineticPartInstance>> slotKineticMap = new Dictionary<MeshFilter, List<KineticPartInstance>>();
+        private readonly Dictionary<MeshRenderer, Material[]> rendererDefaultMats = new Dictionary<MeshRenderer, Material[]>();
+        private readonly Dictionary<MeshRenderer, int[]> rendererBuckets = new Dictionary<MeshRenderer, int[]>();
+        private readonly Dictionary<MeshRenderer, Mesh> rendererMeshes = new Dictionary<MeshRenderer, Mesh>();
+        private readonly Dictionary<Material, Material> defaultFinishMatCache = new Dictionary<Material, Material>();
+        private bool usingDefaultAssetMaterials = true;
+        private int activeFinishIndex;
+
+        public IReadOnlyList<KineticPartInstance> ActiveKineticParts => activeKineticParts;
 
         private MeshFilter pelvisFilter;
         private MeshFilter leftShoulderPadFilter;
@@ -63,6 +87,16 @@ namespace IronKnuckle.Robot
         private static readonly int SpecSmoothnessId = Shader.PropertyToID("_SpecSmoothness");
         private static readonly int MetallicSpecId = Shader.PropertyToID("_MetallicSpec");
         private static readonly int EdgeWearBoostId = Shader.PropertyToID("_EdgeWearBoost");
+        private static readonly int UseTriplanarId = Shader.PropertyToID("_UseTriplanar");
+        private static readonly int FinishTilingId = Shader.PropertyToID("_FinishTiling");
+        private static readonly int RustAmountId = Shader.PropertyToID("_RustAmount");
+        private static readonly int OriginalMapId = Shader.PropertyToID("_OriginalMap");
+        private static readonly int OriginalColorId = Shader.PropertyToID("_OriginalColor");
+        private static readonly int OriginalBlendId = Shader.PropertyToID("_OriginalBlend");
+        private static readonly int ShadeTintId = Shader.PropertyToID("_ShadeTint");
+        private static readonly int TopTintId = Shader.PropertyToID("_TopTint");
+        private static readonly int BottomTintId = Shader.PropertyToID("_BottomTint");
+        private static readonly int GradStrengthId = Shader.PropertyToID("_GradStrength");
         private MaterialPropertyBlock flashMpb;
 
         private void OnDestroy()
@@ -77,6 +111,8 @@ namespace IronKnuckle.Robot
             SafeDestroyMat(gunmetalMat);
             SafeDestroyMat(emissiveMat);
             SafeDestroyMat(trimMat);
+            foreach (var m in defaultFinishMatCache.Values) SafeDestroyMat(m);
+            defaultFinishMatCache.Clear();
             if (LeftGloveTrail != null) SafeDestroyMat(LeftGloveTrail.sharedMaterial);
             if (RightGloveTrail != null) SafeDestroyMat(RightGloveTrail.sharedMaterial);
             if (swapSparkPs != null)
@@ -89,6 +125,11 @@ namespace IronKnuckle.Robot
         private void ClearChildrenImmediate()
         {
             partRenderers.Clear();
+            activeKineticParts.Clear();
+            slotKineticMap.Clear();
+            rendererDefaultMats.Clear();
+            rendererBuckets.Clear();
+            rendererMeshes.Clear();
             for (int i = transform.childCount - 1; i >= 0; i--)
             {
                 var child = transform.GetChild(i).gameObject;
@@ -187,8 +228,13 @@ namespace IronKnuckle.Robot
             ApplyPart(db.GetPart(coreId), coreFilter, Vector3.one);
 
             var scheme = db.GetColorScheme(colorSchemeId);
+            activeFinishIndex = Mathf.Clamp(finishIndex, 0, 9);
+            usingDefaultAssetMaterials = (scheme != null && scheme.useAssetDefaultMaterials)
+                || string.IsNullOrEmpty(colorSchemeId)
+                || colorSchemeId == "color_asset_default";
             ApplyColorScheme(scheme);
-            ApplySurfaceFinish(db, finishIndex, scheme);
+            ApplySurfaceFinish(db, activeFinishIndex, scheme);
+            RebindAllRendererMaterials();
         }
 
         public void ApplySkeleton(RobotSkeletonData skel)
@@ -196,11 +242,11 @@ namespace IronKnuckle.Robot
             if (skel == null) return;
             if (PelvisPivot == null) BuildSeriASkeleton(null);
 
-            ApplySkeletonMesh(skel.pelvisMesh, pelvisFilter, Vector3.one);
-            ApplySkeletonMesh(skel.shoulderMesh, leftShoulderPadFilter, Vector3.one);
-            ApplySkeletonMesh(skel.shoulderMesh, rightShoulderPadFilter, new Vector3(-1f, 1f, 1f));
-            ApplySkeletonMesh(skel.upperArmMesh, leftUpperArmFilter, Vector3.one);
-            ApplySkeletonMesh(skel.upperArmMesh, rightUpperArmFilter, new Vector3(-1f, 1f, 1f));
+            ApplySkeletonMesh(skel.pelvisMesh, pelvisFilter, Vector3.one, skel.pelvisDefaultMaterials, skel.pelvisSubmeshBuckets);
+            ApplySkeletonMesh(skel.shoulderMesh, leftShoulderPadFilter, Vector3.one, skel.shoulderDefaultMaterials, skel.shoulderSubmeshBuckets);
+            ApplySkeletonMesh(skel.shoulderMesh, rightShoulderPadFilter, new Vector3(-1f, 1f, 1f), skel.shoulderDefaultMaterials, skel.shoulderSubmeshBuckets);
+            ApplySkeletonMesh(skel.upperArmMesh, leftUpperArmFilter, Vector3.one, skel.upperArmDefaultMaterials, skel.upperArmSubmeshBuckets);
+            ApplySkeletonMesh(skel.upperArmMesh, rightUpperArmFilter, new Vector3(-1f, 1f, 1f), skel.upperArmDefaultMaterials, skel.upperArmSubmeshBuckets);
 
             BasePelvisHeight = skel.pelvisHeight > 0.1f ? skel.pelvisHeight : 0.96f;
             BaseRigScale = skel.overallScale > 0.1f ? skel.overallScale : 1.0f;
@@ -217,26 +263,44 @@ namespace IronKnuckle.Robot
             transform.localScale = Vector3.one * BaseRigScale;
         }
 
-        private void ApplySkeletonMesh(Mesh mesh, MeshFilter filter, Vector3 mirror)
+        private void ApplySkeletonMesh(Mesh mesh, MeshFilter filter, Vector3 mirror, Material[] defaultMats = null, int[] buckets = null)
         {
             if (filter == null || mesh == null) return;
             filter.sharedMesh = mesh;
             filter.transform.localScale = mirror;
-            BindSubmeshMaterials(filter.GetComponent<MeshRenderer>(), mesh);
+            var mr = filter.GetComponent<MeshRenderer>();
+            CacheAndBindMaterials(mr, mesh, defaultMats, buckets);
         }
 
         public void ApplyColorScheme(ColorSchemeData scheme)
         {
             if (scheme == null) return;
+            Color shadeNeutral = new Color(0.48f, 0.48f, 0.52f, 1f);
+            Color topNeutral = new Color(1.06f, 1.04f, 1.02f, 1f);
+            Color botNeutral = new Color(0.74f, 0.74f, 0.78f, 1f);
+
             if (primaryMat != null)
             {
                 primaryMat.SetColor(BaseColorId, scheme.primaryColor);
                 primaryMat.SetColor(RimColorId, scheme.visorColor);
+                primaryMat.SetColor(ShadeTintId, shadeNeutral);
+                primaryMat.SetColor(TopTintId, topNeutral);
+                primaryMat.SetColor(BottomTintId, botNeutral);
+                primaryMat.SetFloat(GradStrengthId, 0.25f);
+                primaryMat.SetFloat(OriginalBlendId, 0f);
             }
             if (gunmetalMat != null)
             {
                 gunmetalMat.SetColor(BaseColorId, scheme.secondaryColor);
                 gunmetalMat.SetColor(RimColorId, scheme.visorColor * 0.55f);
+                gunmetalMat.SetColor(ShadeTintId, shadeNeutral);
+                gunmetalMat.SetColor(TopTintId, topNeutral);
+                gunmetalMat.SetColor(BottomTintId, botNeutral);
+                gunmetalMat.SetFloat(GradStrengthId, 0.25f);
+                gunmetalMat.SetFloat(UseTriplanarId, 1f);
+                gunmetalMat.SetFloat(FinishTilingId, 2.4f);
+                gunmetalMat.SetFloat(RustAmountId, 0.10f);
+                gunmetalMat.SetFloat(OriginalBlendId, 0f);
             }
             baseEmissiveColor = scheme.visorColor;
             if (emissiveMat != null)
@@ -244,13 +308,22 @@ namespace IronKnuckle.Robot
                 emissiveMat.SetColor(BaseColorId, scheme.accentColor);
                 emissiveMat.SetColor(RimColorId, Color.white);
                 emissiveMat.SetColor(EmissionColorId, baseEmissiveColor * 1.65f);
+                emissiveMat.SetFloat(OriginalBlendId, 0f);
             }
             if (trimMat != null)
             {
                 trimMat.SetColor(BaseColorId, Color.Lerp(scheme.accentColor, Color.white, 0.22f));
                 trimMat.SetColor(RimColorId, scheme.visorColor);
+                trimMat.SetColor(ShadeTintId, shadeNeutral);
+                trimMat.SetColor(TopTintId, topNeutral);
+                trimMat.SetColor(BottomTintId, botNeutral);
+                trimMat.SetFloat(GradStrengthId, 0.22f);
                 trimMat.SetFloat(MetallicSpecId, 1.35f);
                 trimMat.SetFloat(SpecSmoothnessId, 0.78f);
+                trimMat.SetFloat(UseTriplanarId, 1f);
+                trimMat.SetFloat(FinishTilingId, 2.6f);
+                trimMat.SetFloat(RustAmountId, 0.08f);
+                trimMat.SetFloat(OriginalBlendId, 0f);
             }
 
             UpdateTrailColor(LeftGloveTrail, scheme.accentColor);
@@ -259,84 +332,181 @@ namespace IronKnuckle.Robot
 
         public void SetVisorExpressionColor(Color exprColor, float intensity = 1.85f)
         {
-            if (emissiveMat == null) return;
-            emissiveMat.SetColor(BaseColorId, exprColor);
-            emissiveMat.SetColor(EmissionColorId, exprColor * intensity);
+            if (emissiveMat != null)
+            {
+                emissiveMat.SetColor(BaseColorId, exprColor);
+                emissiveMat.SetColor(EmissionColorId, exprColor * intensity);
+            }
+            if (usingDefaultAssetMaterials)
+            {
+                if (flashMpb == null) flashMpb = new MaterialPropertyBlock();
+                flashMpb.SetColor(EmissionColorId, exprColor * intensity);
+                for (int i = 0; i < partRenderers.Count; i++)
+                {
+                    var mr = partRenderers[i] as MeshRenderer;
+                    if (mr == null || !rendererBuckets.TryGetValue(mr, out var buckets)) continue;
+                    for (int s = 0; s < buckets.Length && s < mr.sharedMaterials.Length; s++)
+                    {
+                        if (buckets[s] == 2) mr.SetPropertyBlock(flashMpb, s);
+                    }
+                }
+            }
         }
 
         public void RestoreBaseVisorColor()
         {
-            if (emissiveMat == null) return;
-            emissiveMat.SetColor(BaseColorId, baseEmissiveColor);
-            emissiveMat.SetColor(EmissionColorId, baseEmissiveColor * 1.65f);
+            if (emissiveMat != null)
+            {
+                emissiveMat.SetColor(BaseColorId, baseEmissiveColor);
+                emissiveMat.SetColor(EmissionColorId, baseEmissiveColor * 1.65f);
+            }
+            if (usingDefaultAssetMaterials)
+            {
+                for (int i = 0; i < partRenderers.Count; i++)
+                {
+                    var mr = partRenderers[i] as MeshRenderer;
+                    if (mr == null || !rendererBuckets.TryGetValue(mr, out var buckets)) continue;
+                    for (int s = 0; s < buckets.Length && s < mr.sharedMaterials.Length; s++)
+                    {
+                        if (buckets[s] == 2) mr.SetPropertyBlock(null, s);
+                    }
+                }
+            }
         }
 
         public void ApplySurfaceFinish(GameDatabase db, int finishIndex, ColorSchemeData scheme)
         {
             if (db == null || primaryMat == null) return;
+            activeFinishIndex = Mathf.Clamp(finishIndex, 0, 9);
+            ConfigureFinishProperties(primaryMat, db, activeFinishIndex, scheme, false);
+
+            foreach (var overlayMat in defaultFinishMatCache.Values)
+            {
+                if (overlayMat == null) continue;
+                ConfigureFinishProperties(overlayMat, db, activeFinishIndex, scheme, true);
+            }
+        }
+
+        private void ConfigureFinishProperties(Material target, GameDatabase db, int finishIndex, ColorSchemeData scheme, bool isDefaultOverlay)
+        {
+            if (target == null || db == null) return;
             var tex = db.GetFinishTexture(finishIndex);
             var norm = db.GetFinishNormalMap(finishIndex);
             var mask = db.GetFinishMaskMap(finishIndex);
-            if (tex != null) primaryMat.SetTexture(BaseMapId, tex);
-            if (norm != null) primaryMat.SetTexture(BumpMapId, norm);
-            if (mask != null) primaryMat.SetTexture(MaskMapId, mask);
+            if (tex != null) target.SetTexture(BaseMapId, tex);
+            if (norm != null) target.SetTexture(BumpMapId, norm);
+            if (mask != null) target.SetTexture(MaskMapId, mask);
 
             Color glow = scheme != null ? scheme.visorColor : new Color(1.0f, 0.55f, 0.14f);
-            primaryMat.SetColor(EmissionColorId, Color.black);
-            primaryMat.SetColor(PatternEmissionColorId, Color.black);
-            primaryMat.SetFloat(EdgeWearBoostId, 0.52f);
+            target.SetFloat(UseTriplanarId, 1f);
+            target.SetColor(EmissionColorId, Color.black);
+            target.SetColor(PatternEmissionColorId, Color.black);
+            target.SetFloat(EdgeWearBoostId, 0.45f);
+            target.SetFloat(RustAmountId, 0.08f);
+            target.SetColor(ShadeTintId, new Color(0.48f, 0.48f, 0.52f, 1f));
+            target.SetColor(TopTintId, new Color(1.06f, 1.04f, 1.02f, 1f));
+            target.SetColor(BottomTintId, new Color(0.74f, 0.74f, 0.78f, 1f));
+            target.SetFloat(GradStrengthId, 0.25f);
 
-            switch ((SurfaceFinish)Mathf.Clamp(finishIndex, 0, 9))
+            if (isDefaultOverlay)
+            {
+                target.SetColor(BaseColorId, Color.white);
+                target.SetFloat(OriginalBlendId, 1f);
+            }
+            else
+            {
+                target.SetFloat(OriginalBlendId, 0f);
+            }
+
+            switch ((SurfaceFinish)finishIndex)
             {
                 case SurfaceFinish.BrushedChrome:
-                    primaryMat.SetFloat(MetallicSpecId, 1.95f);
-                    primaryMat.SetFloat(SpecSmoothnessId, 0.76f);
-                    primaryMat.SetFloat(EdgeWearBoostId, 0.58f);
+                    target.SetFloat(FinishTilingId, 2.4f);
+                    target.SetFloat(RustAmountId, 0.04f);
+                    target.SetFloat(MetallicSpecId, 1.95f);
+                    target.SetFloat(SpecSmoothnessId, 0.76f);
+                    target.SetFloat(EdgeWearBoostId, 0.58f);
                     break;
                 case SurfaceFinish.CarbonFiber:
-                    primaryMat.SetFloat(MetallicSpecId, 1.25f);
-                    primaryMat.SetFloat(SpecSmoothnessId, 0.87f);
+                    target.SetFloat(FinishTilingId, 3.2f);
+                    target.SetFloat(RustAmountId, 0.04f);
+                    target.SetFloat(MetallicSpecId, 1.25f);
+                    target.SetFloat(SpecSmoothnessId, 0.87f);
                     break;
                 case SurfaceFinish.HazardIndustrial:
-                    primaryMat.SetFloat(MetallicSpecId, 0.70f);
-                    primaryMat.SetFloat(SpecSmoothnessId, 0.86f);
-                    primaryMat.SetFloat(EdgeWearBoostId, 0.50f);
+                    target.SetFloat(FinishTilingId, 2.2f);
+                    target.SetFloat(RustAmountId, 0.10f);
+                    target.SetFloat(MetallicSpecId, 0.75f);
+                    target.SetFloat(SpecSmoothnessId, 0.86f);
+                    target.SetFloat(EdgeWearBoostId, 0.50f);
                     break;
                 case SurfaceFinish.NeonCircuit:
-                    primaryMat.SetFloat(MetallicSpecId, 1.15f);
-                    primaryMat.SetFloat(SpecSmoothnessId, 0.84f);
-                    primaryMat.SetColor(PatternEmissionColorId, glow * 1.45f);
+                    target.SetFloat(FinishTilingId, 2.4f);
+                    target.SetFloat(RustAmountId, 0.05f);
+                    target.SetFloat(MetallicSpecId, 1.15f);
+                    target.SetFloat(SpecSmoothnessId, 0.84f);
+                    target.SetColor(PatternEmissionColorId, glow * 1.85f);
                     break;
                 case SurfaceFinish.BattleScarred:
-                    primaryMat.SetFloat(MetallicSpecId, 1.40f);
-                    primaryMat.SetFloat(SpecSmoothnessId, 0.82f);
-                    primaryMat.SetFloat(EdgeWearBoostId, 0.75f);
+                    target.SetFloat(FinishTilingId, 2.2f);
+                    target.SetFloat(RustAmountId, 0.34f);
+                    target.SetFloat(MetallicSpecId, 1.40f);
+                    target.SetFloat(SpecSmoothnessId, 0.82f);
+                    target.SetFloat(EdgeWearBoostId, 0.78f);
                     break;
                 case SurfaceFinish.HexStealth:
-                    primaryMat.SetFloat(MetallicSpecId, 1.35f);
-                    primaryMat.SetFloat(SpecSmoothnessId, 0.84f);
+                    target.SetFloat(FinishTilingId, 3.0f);
+                    target.SetFloat(RustAmountId, 0.06f);
+                    target.SetFloat(MetallicSpecId, 1.35f);
+                    target.SetFloat(SpecSmoothnessId, 0.84f);
                     break;
                 case SurfaceFinish.DamascusShogun:
-                    primaryMat.SetFloat(MetallicSpecId, 1.65f);
-                    primaryMat.SetFloat(SpecSmoothnessId, 0.80f);
-                    primaryMat.SetFloat(EdgeWearBoostId, 0.45f);
+                    target.SetFloat(FinishTilingId, 2.4f);
+                    target.SetFloat(RustAmountId, 0.05f);
+                    target.SetFloat(MetallicSpecId, 1.65f);
+                    target.SetFloat(SpecSmoothnessId, 0.80f);
+                    target.SetFloat(EdgeWearBoostId, 0.45f);
                     break;
                 case SurfaceFinish.MagmaCracked:
-                    primaryMat.SetFloat(MetallicSpecId, 0.75f);
-                    primaryMat.SetFloat(SpecSmoothnessId, 0.88f);
-                    primaryMat.SetColor(PatternEmissionColorId, new Color(1.0f, 0.36f, 0.06f) * 2.1f);
+                    target.SetFloat(FinishTilingId, 2.2f);
+                    target.SetFloat(RustAmountId, 0.12f);
+                    target.SetFloat(MetallicSpecId, 0.80f);
+                    target.SetFloat(SpecSmoothnessId, 0.86f);
+                    target.SetColor(PatternEmissionColorId, new Color(1.0f, 0.34f, 0.05f) * 2.5f);
                     break;
                 case SurfaceFinish.ChampCarbonGold:
-                    primaryMat.SetFloat(MetallicSpecId, 1.80f);
-                    primaryMat.SetFloat(SpecSmoothnessId, 0.78f);
-                    primaryMat.SetFloat(EdgeWearBoostId, 0.55f);
-                    primaryMat.SetColor(PatternEmissionColorId, new Color(1.0f, 0.78f, 0.22f) * 0.95f);
+                    target.SetFloat(FinishTilingId, 3.0f);
+                    target.SetFloat(RustAmountId, 0.04f);
+                    target.SetFloat(MetallicSpecId, 1.80f);
+                    target.SetFloat(SpecSmoothnessId, 0.78f);
+                    target.SetFloat(EdgeWearBoostId, 0.55f);
+                    target.SetColor(PatternEmissionColorId, new Color(1.0f, 0.80f, 0.22f) * 1.35f);
                     break;
-                default:
-                    primaryMat.SetFloat(MetallicSpecId, 0.85f);
-                    primaryMat.SetFloat(SpecSmoothnessId, 0.86f);
+                default: // PaintedMatte
+                    target.SetFloat(FinishTilingId, 2.0f);
+                    target.SetFloat(RustAmountId, 0.06f);
+                    target.SetFloat(MetallicSpecId, 0.85f);
+                    target.SetFloat(SpecSmoothnessId, 0.86f);
                     break;
             }
+        }
+
+        private Material GetOrCreateDefaultFinishMaterial(Material defMat)
+        {
+            if (defMat == null || primaryMat == null) return defMat;
+            if (!defaultFinishMatCache.TryGetValue(defMat, out var overlayMat) || overlayMat == null)
+            {
+                overlayMat = new Material(primaryMat);
+                overlayMat.name = defMat.name + "_FinishOverlay";
+                overlayMat.SetColor(BaseColorId, Color.white);
+                overlayMat.SetFloat(OriginalBlendId, 1f);
+                Texture origTex = defMat.HasProperty(BaseMapId) ? defMat.GetTexture(BaseMapId) : null;
+                overlayMat.SetTexture(OriginalMapId, origTex != null ? origTex : Texture2D.whiteTexture);
+                Color origCol = defMat.HasProperty(BaseColorId) ? defMat.GetColor(BaseColorId) : Color.white;
+                overlayMat.SetColor(OriginalColorId, origCol);
+                defaultFinishMatCache[defMat] = overlayMat;
+            }
+            return overlayMat;
         }
 
         public void PlaySwapSparks(PartSlot? slot = null)
@@ -392,6 +562,14 @@ namespace IronKnuckle.Robot
                 if (r == null) continue;
                 r.GetPropertyBlock(flashMpb);
                 flashMpb.SetFloat(HitFlashId, amount);
+                if (usingDefaultAssetMaterials && activeFinishIndex == 0)
+                {
+                    if (amount > 0.01f)
+                        flashMpb.SetColor(EmissionColorId, new Color(1.0f, 0.90f, 0.72f) * (amount * 1.15f));
+                    else
+                        r.SetPropertyBlock(null);
+                    if (amount <= 0.01f) continue;
+                }
                 r.SetPropertyBlock(flashMpb);
             }
         }
@@ -402,30 +580,151 @@ namespace IronKnuckle.Robot
             if (RightGloveTrail != null) RightGloveTrail.emitting = right;
         }
 
+        private void ClearKineticPartsForFilter(MeshFilter filter)
+        {
+            if (filter == null) return;
+            if (!slotKineticMap.TryGetValue(filter, out var list) || list == null) return;
+            for (int i = 0; i < list.Count; i++)
+            {
+                var inst = list[i];
+                if (inst == null) continue;
+                activeKineticParts.Remove(inst);
+                if (inst.renderer != null)
+                {
+                    partRenderers.Remove(inst.renderer);
+                    rendererMeshes.Remove(inst.renderer);
+                    rendererDefaultMats.Remove(inst.renderer);
+                    rendererBuckets.Remove(inst.renderer);
+                }
+                if (inst.transform != null)
+                {
+                    var go = inst.transform.gameObject;
+                    go.SetActive(false);
+                    if (Application.isPlaying) Destroy(go);
+                    else DestroyImmediate(go);
+                }
+            }
+            list.Clear();
+        }
+
         private void ApplyPart(RobotPartData part, MeshFilter filter, Vector3 mirror)
         {
             if (filter == null || part == null) return;
+            ClearKineticPartsForFilter(filter);
             if (part.mesh != null)
             {
                 filter.sharedMesh = part.mesh;
                 var mr = filter.GetComponent<MeshRenderer>();
-                BindSubmeshMaterials(mr, part.mesh);
+                CacheAndBindMaterials(mr, part.mesh, part.defaultMaterials, part.submeshBuckets);
             }
             Vector3 s = part.meshScale == Vector3.zero ? Vector3.one : part.meshScale;
             filter.transform.localScale = Vector3.Scale(s, mirror);
+
+            if (part.kineticParts != null && part.kineticParts.Length > 0)
+            {
+                if (!slotKineticMap.TryGetValue(filter, out var slotList))
+                {
+                    slotList = new List<KineticPartInstance>();
+                    slotKineticMap[filter] = slotList;
+                }
+                bool isMirrored = mirror.x < 0f;
+                for (int i = 0; i < part.kineticParts.Length; i++)
+                {
+                    var spec = part.kineticParts[i];
+                    if (spec == null || spec.mesh == null) continue;
+
+                    var kGo = new GameObject($"Kin_{spec.id}");
+                    kGo.transform.SetParent(filter.transform, false);
+                    kGo.transform.localPosition = spec.localPosition;
+                    kGo.transform.localRotation = Quaternion.identity;
+                    kGo.transform.localScale = Vector3.one;
+
+                    var kmf = kGo.AddComponent<MeshFilter>();
+                    kmf.sharedMesh = spec.mesh;
+                    var kmr = kGo.AddComponent<MeshRenderer>();
+                    kmr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.On;
+                    kmr.receiveShadows = true;
+                    partRenderers.Add(kmr);
+                    CacheAndBindMaterials(kmr, spec.mesh, spec.defaultMaterials, spec.submeshBuckets);
+
+                    var inst = new KineticPartInstance
+                    {
+                        transform = kGo.transform,
+                        renderer = kmr,
+                        spec = spec,
+                        slot = part.slot,
+                        isMirrored = isMirrored,
+                        baseLocalPos = spec.localPosition,
+                        baseLocalRot = Quaternion.identity,
+                        baseLocalScale = Vector3.one,
+                        spinAngle = (spec.phaseOffset * 57.29578f) % 360f,
+                        smoothedDrive = 0f
+                    };
+                    activeKineticParts.Add(inst);
+                    slotList.Add(inst);
+                }
+            }
+        }
+
+        private void CacheAndBindMaterials(MeshRenderer mr, Mesh mesh, Material[] defaultMats, int[] buckets)
+        {
+            if (mr == null) return;
+            rendererMeshes[mr] = mesh;
+            if (defaultMats != null && defaultMats.Length > 0) rendererDefaultMats[mr] = defaultMats;
+            if (buckets != null && buckets.Length > 0) rendererBuckets[mr] = buckets;
+            BindSubmeshMaterials(mr, mesh);
+        }
+
+        private void RebindAllRendererMaterials()
+        {
+            for (int i = 0; i < partRenderers.Count; i++)
+            {
+                var mr = partRenderers[i] as MeshRenderer;
+                if (mr == null) continue;
+                rendererMeshes.TryGetValue(mr, out var mesh);
+                BindSubmeshMaterials(mr, mesh);
+            }
         }
 
         private void BindSubmeshMaterials(MeshRenderer mr, Mesh mesh)
         {
             if (mr == null) return;
-            if (mesh != null && mesh.subMeshCount >= 4)
-                mr.sharedMaterials = new[] { primaryMat, gunmetalMat, emissiveMat, trimMat };
-            else if (mesh != null && mesh.subMeshCount == 3)
-                mr.sharedMaterials = new[] { primaryMat, gunmetalMat, emissiveMat };
-            else if (mesh != null && mesh.subMeshCount == 2)
-                mr.sharedMaterials = new[] { primaryMat, gunmetalMat };
-            else
-                mr.sharedMaterials = new[] { primaryMat };
+            int subCount = mesh != null ? Mathf.Max(1, mesh.subMeshCount) : 4;
+            rendererBuckets.TryGetValue(mr, out var buckets);
+
+            if (usingDefaultAssetMaterials &&
+                rendererDefaultMats.TryGetValue(mr, out var defMats) &&
+                defMats != null && defMats.Length > 0)
+            {
+                if (activeFinishIndex == 0 && defMats.Length == subCount)
+                {
+                    mr.sharedMaterials = defMats;
+                    return;
+                }
+                var sized = new Material[subCount];
+                for (int i = 0; i < subCount; i++)
+                {
+                    Material dm = i < defMats.Length ? defMats[i] : defMats[0];
+                    if (activeFinishIndex > 0)
+                    {
+                        int bIdx = (buckets != null && i < buckets.Length) ? Mathf.Clamp(buckets[i], 0, 3) : (i % 4);
+                        if (bIdx == 0 || bIdx == 3)
+                            dm = GetOrCreateDefaultFinishMaterial(dm);
+                    }
+                    sized[i] = dm != null ? dm : primaryMat;
+                }
+                mr.sharedMaterials = sized;
+                return;
+            }
+
+            Material[] palette = { primaryMat, gunmetalMat, emissiveMat, trimMat };
+            var mats = new Material[subCount];
+            for (int i = 0; i < subCount; i++)
+            {
+                int bIdx = (buckets != null && i < buckets.Length) ? Mathf.Clamp(buckets[i], 0, 3) : (i % 4);
+                mats[i] = palette[bIdx];
+            }
+            mr.sharedMaterials = mats;
         }
 
         private Transform CreateNode(string nodeName, Transform parent, Vector3 localPos)

@@ -18,10 +18,36 @@ MonoBehaviour:
   description: Towering heavy hydraulic frame dwarfing lighter wasteland bots.
   rarity: 3
   brand: 2
+  series: 0
+  isBlackMarket: 0
+  requiredPilotLevel: 7
+  requiredWins: 10
+  contrabandPerk: 
+  contrabandDrawback: 
   pelvisMesh: {fileID: -2432090755550338912, guid: 43965a9f53f460d458cf4b54cf806a8f, type: 3}
   shoulderMesh: {fileID: -2432090755550338912, guid: 5a75840f9dbb9da43ba7b1b75de47331, type: 3}
   upperArmMesh: {fileID: -2432090755550338912, guid: bf24d3d266aa40a49a0197b0d605de23, type: 3}
   icon: {fileID: 21300000, guid: 698e0cd466e2a324f879e5fd23217898, type: 3}
+  pelvisDefaultMaterials:
+  - {fileID: 2100000, guid: c493e8fc2b85cc64f948243bdafdabea, type: 2}
+  - {fileID: 2100000, guid: abf4ee4176b157a45b8ca209629a6c05, type: 2}
+  - {fileID: 2100000, guid: 220f9d1b65879b64581d76d64efdc604, type: 2}
+  - {fileID: 2100000, guid: dfe908caad59ab44fb3546b01df76bfb, type: 2}
+  - {fileID: 2100000, guid: 531c87a2b505ab249a7952b11f4e1d11, type: 2}
+  pelvisSubmeshBuckets: 0000000001000000020000000300000001000000i
+  shoulderDefaultMaterials:
+  - {fileID: 2100000, guid: c493e8fc2b85cc64f948243bdafdabea, type: 2}
+  - {fileID: 2100000, guid: abf4ee4176b157a45b8ca209629a6c05, type: 2}
+  - {fileID: 2100000, guid: 220f9d1b65879b64581d76d64efdc604, type: 2}
+  - {fileID: 2100000, guid: 2e95e4348e390a44c9bafd4323eac6b0, type: 2}
+  - {fileID: 2100000, guid: 531c87a2b505ab249a7952b11f4e1d11, type: 2}
+  shoulderSubmeshBuckets: 0000000001000000020000000300000001000000i
+  upperArmDefaultMaterials:
+  - {fileID: 2100000, guid: 41649710ae673524197c2cc09d66ab42, type: 2}
+  - {fileID: 2100000, guid: abf4ee4176b157a45b8ca209629a6c05, type: 2}
+  - {fileID: 2100000, guid: 220f9d1b65879b64581d76d64efdc604, type: 2}
+  - {fileID: 2100000, guid: a43565938aa0a554db22320b0fc9ba10, type: 2}
+  upperArmSubmeshBuckets: 00000000010000000200000003000000i
   pelvisHeight: 0.96
   shoulderWidth: 0.44
   shoulderHeight: 0.52
@@ -37,6 +63,6 @@ MonoBehaviour:
     stamina: 22
     critChance: 0.06
     overdriveGain: 8
-  buyCostScrap: 740
-  upgradeBaseScrap: 200
-  upgradeBaseShards: 14
+  buyCostScrap: 2600
+  upgradeBaseScrap: 310
+  upgradeBaseShards: 20

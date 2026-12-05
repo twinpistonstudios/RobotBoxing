@@ -18,10 +18,37 @@ MonoBehaviour:
   description: Supreme desert warlord endoskeleton tuning speed, power & Overdrive.
   rarity: 3
   brand: 5
+  series: 0
+  isBlackMarket: 0
+  requiredPilotLevel: 8
+  requiredWins: 12
+  contrabandPerk: 
+  contrabandDrawback: 
   pelvisMesh: {fileID: -2432090755550338912, guid: c6a54a71d1464c04eb9b8326a9a54681, type: 3}
   shoulderMesh: {fileID: -2432090755550338912, guid: e788614e39fb7f24fb1349f03eddc52b, type: 3}
   upperArmMesh: {fileID: -2432090755550338912, guid: 01b0eb4ced646644d8ae183d576ede89, type: 3}
   icon: {fileID: 21300000, guid: 9f958af4401831f49878776e6838e2af, type: 3}
+  pelvisDefaultMaterials:
+  - {fileID: 2100000, guid: 7a5492188b5230746be7a1607667419b, type: 2}
+  - {fileID: 2100000, guid: 23e820c9c6e2fcf4796d8e142f2d315a, type: 2}
+  - {fileID: 2100000, guid: 2b84e462bf3a4b54d838d4f559b19ffb, type: 2}
+  - {fileID: 2100000, guid: 42f696d0b818ea9429dc5e08aebf370d, type: 2}
+  - {fileID: 2100000, guid: 3e883b46622225c46afac9d3911eb96b, type: 2}
+  - {fileID: 2100000, guid: 4f3a74845e315a2459863308735d72d4, type: 2}
+  pelvisSubmeshBuckets: 000000000100000002000000030000000000000001000000i
+  shoulderDefaultMaterials:
+  - {fileID: 2100000, guid: 7a5492188b5230746be7a1607667419b, type: 2}
+  - {fileID: 2100000, guid: 23e820c9c6e2fcf4796d8e142f2d315a, type: 2}
+  - {fileID: 2100000, guid: 2b84e462bf3a4b54d838d4f559b19ffb, type: 2}
+  - {fileID: 2100000, guid: 376bda5ade93d624aa7fb762b91ba71a, type: 2}
+  - {fileID: 2100000, guid: 3e883b46622225c46afac9d3911eb96b, type: 2}
+  shoulderSubmeshBuckets: 0000000001000000020000000300000000000000i
+  upperArmDefaultMaterials:
+  - {fileID: 2100000, guid: 6a9c3033463894b419440302bbd1b59b, type: 2}
+  - {fileID: 2100000, guid: 4f3a74845e315a2459863308735d72d4, type: 2}
+  - {fileID: 2100000, guid: 2b84e462bf3a4b54d838d4f559b19ffb, type: 2}
+  - {fileID: 2100000, guid: 42f696d0b818ea9429dc5e08aebf370d, type: 2}
+  upperArmSubmeshBuckets: 00000000010000000200000003000000i
   pelvisHeight: 0.96
   shoulderWidth: 0.44
   shoulderHeight: 0.52
@@ -37,6 +64,6 @@ MonoBehaviour:
     stamina: 26
     critChance: 0.1
     overdriveGain: 13
-  buyCostScrap: 880
-  upgradeBaseScrap: 220
-  upgradeBaseShards: 15
+  buyCostScrap: 3400
+  upgradeBaseScrap: 360
+  upgradeBaseShards: 24

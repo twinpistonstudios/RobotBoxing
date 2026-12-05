@@ -506,6 +506,176 @@ namespace IronKnuckle.Data
                     damageMultiplier = 1.98f, windupSec = 0.28f, activeSec = 0.28f, recoverySec = 0.26f,
                     reachMeters = 3.00f, knockbackForce = 2.35f, guardDamage = 56f, stunDuration = 0.60f,
                     armorShred = 38f, selfOverdriveGain = 18f
+                },
+                // ---- SERI B & BLACK MARKET SIGNATURES ----
+                new PartSignatureDef
+                {
+                    id = "sig_b16_jackal_rush", requiredPartId = "legs_b16", modelCode = "b16",
+                    displayName = "JACKAL DUST BLITZ", shortLabel = "ÇAKAL ATILIMI",
+                    description = "Seri-B16 Çakal: Low-profile sprint lunge ending in a razor counter-snap.",
+                    effectKind = SignatureEffectKind.SidestepFlurry,
+                    costSkillPoints = 1, costScrap = 240,
+                    overdriveCost = 20f, staminaCost = 14f, cooldown = 4.4f,
+                    damageMultiplier = 1.54f, windupSec = 0.22f, activeSec = 0.22f, recoverySec = 0.20f,
+                    reachMeters = 3.10f, knockbackForce = 1.45f, guardDamage = 28f, stunDuration = 0.40f, armorShred = 22f
+                },
+                new PartSignatureDef
+                {
+                    id = "sig_b17_windbreaker", requiredPartId = "rarm_b17", modelCode = "b17",
+                    displayName = "WINDBREAKER BLADE CLEAVE", shortLabel = "RÜZGAR BIÇAĞI",
+                    description = "Kaçak B-17 Rüzgar Kırıcı: Extends high-frequency gauntlet blade, shredding 55% armor & slicing guard.",
+                    effectKind = SignatureEffectKind.WindbreakerSlash,
+                    costSkillPoints = 2, costScrap = 450,
+                    overdriveCost = 24f, staminaCost = 16f, cooldown = 4.8f,
+                    damageMultiplier = 1.94f, windupSec = 0.24f, activeSec = 0.20f, recoverySec = 0.22f,
+                    reachMeters = 3.20f, knockbackForce = 1.85f, guardDamage = 64f, stunDuration = 0.55f, armorShred = 55f
+                },
+                new PartSignatureDef
+                {
+                    id = "sig_b18_scorpion_lash", requiredPartId = "core_b18", modelCode = "b18",
+                    displayName = "SCORPION TAIL STINGER", shortLabel = "AKREP İĞNESİ",
+                    description = "Seri-B18 Akrep: Overhead articulated stinger whip that inflicts lethal shock stun.",
+                    effectKind = SignatureEffectKind.ScorpionTailLash,
+                    costSkillPoints = 1, costScrap = 280,
+                    overdriveCost = 24f, staminaCost = 16f, cooldown = 5.0f,
+                    damageMultiplier = 1.72f, windupSec = 0.26f, activeSec = 0.22f, recoverySec = 0.24f,
+                    reachMeters = 3.30f, knockbackForce = 1.65f, guardDamage = 38f, stunDuration = 0.72f, armorShred = 34f
+                },
+                new PartSignatureDef
+                {
+                    id = "sig_b19_curved_slice", requiredPartId = "torso_b19", modelCode = "b19",
+                    displayName = "AERO-RADIATOR COUNTER", shortLabel = "ISI AKIŞI",
+                    description = "Seri-B19 Kavisli: Vents back radiator fins to trigger +20 Overdrive & Guard restoration.",
+                    effectKind = SignatureEffectKind.SteamOverclock,
+                    costSkillPoints = 1, costScrap = 310,
+                    overdriveCost = 20f, staminaCost = 15f, cooldown = 4.9f,
+                    damageMultiplier = 1.56f, windupSec = 0.24f, activeSec = 0.20f, recoverySec = 0.22f,
+                    reachMeters = 2.80f, knockbackForce = 1.9f, guardDamage = 34f, stunDuration = 0.45f,
+                    armorShred = 24f, selfOverdriveGain = 16f, selfGuardRestore = 25f
+                },
+                new PartSignatureDef
+                {
+                    id = "sig_b20_optic_snipe", requiredPartId = "head_b20", modelCode = "b20",
+                    displayName = "TWIN-VISOR PINPOINT", shortLabel = "NİŞAN DARBESİ",
+                    description = "Seri-B20 İzcilik: Locks micro-fractures in enemy plating for a razor precision cross.",
+                    effectKind = SignatureEffectKind.OpticalSnipe,
+                    costSkillPoints = 1, costScrap = 340,
+                    overdriveCost = 22f, staminaCost = 16f, cooldown = 4.8f,
+                    damageMultiplier = 1.78f, windupSec = 0.24f, activeSec = 0.18f, recoverySec = 0.22f,
+                    reachMeters = 3.05f, knockbackForce = 1.85f, guardDamage = 40f, stunDuration = 0.50f, armorShred = 44f
+                },
+                new PartSignatureDef
+                {
+                    id = "sig_b21_rally_blitz", requiredPartId = "torso_b21", modelCode = "b21",
+                    displayName = "RALLY HEADLAMP DAZZLE", shortLabel = "FAR BASKINI",
+                    description = "Seri-B21 Rallici: Blinding dual-lamp flash lunge staggering foes wide open.",
+                    effectKind = SignatureEffectKind.OpticalSnipe,
+                    costSkillPoints = 2, costScrap = 380,
+                    overdriveCost = 24f, staminaCost = 16f, cooldown = 5.0f,
+                    damageMultiplier = 1.72f, windupSec = 0.24f, activeSec = 0.20f, recoverySec = 0.22f,
+                    reachMeters = 3.10f, knockbackForce = 1.95f, guardDamage = 44f, stunDuration = 0.68f, armorShred = 30f
+                },
+                new PartSignatureDef
+                {
+                    id = "sig_b22_blade_cyclone", requiredPartId = "rarm_b22", modelCode = "b22",
+                    displayName = "TWIN BLADE CYCLONE", shortLabel = "BIÇAK KASIRGASI",
+                    description = "Seri-B22 Bıçak Kollu: Spinning twin-forearm blade whirlwind carving through defense.",
+                    effectKind = SignatureEffectKind.BladeCyclone,
+                    costSkillPoints = 2, costScrap = 430,
+                    overdriveCost = 26f, staminaCost = 18f, cooldown = 4.9f,
+                    damageMultiplier = 1.88f, windupSec = 0.25f, activeSec = 0.26f, recoverySec = 0.22f,
+                    reachMeters = 3.00f, knockbackForce = 2.0f, guardDamage = 58f, stunDuration = 0.55f, armorShred = 48f
+                },
+                new PartSignatureDef
+                {
+                    id = "sig_b23_signal_disrupt", requiredPartId = "core_b23", modelCode = "b23",
+                    displayName = "PULSE WHIP DISRUPTOR", shortLabel = "SİNYAL ŞOKU",
+                    description = "Seri-B23 Antenli: Twin whip-antennas arc electromagnetic pulse, breaking guard cleanly.",
+                    effectKind = SignatureEffectKind.AirCannon,
+                    costSkillPoints = 2, costScrap = 460,
+                    overdriveCost = 25f, staminaCost = 16f, cooldown = 5.1f,
+                    damageMultiplier = 1.66f, windupSec = 0.26f, activeSec = 0.20f, recoverySec = 0.24f,
+                    reachMeters = 3.45f, knockbackForce = 2.55f, guardDamage = 56f, stunDuration = 0.62f, armorShred = 28f
+                },
+                new PartSignatureDef
+                {
+                    id = "sig_b24_fox_step", requiredPartId = "legs_b24", modelCode = "b24",
+                    displayName = "DESERT FOX DASH-STRIKE", shortLabel = "TİLKİ SIÇRAYIŞI",
+                    description = "Seri-B24 Çöl Tilkisi: Ultra-agile low-gravity pounce landing fast twin counters.",
+                    effectKind = SignatureEffectKind.AeroDiveKick,
+                    costSkillPoints = 2, costScrap = 500,
+                    overdriveCost = 24f, staminaCost = 16f, cooldown = 4.5f,
+                    damageMultiplier = 1.76f, windupSec = 0.24f, activeSec = 0.22f, recoverySec = 0.20f,
+                    reachMeters = 3.35f, knockbackForce = 2.1f, guardDamage = 38f, stunDuration = 0.50f, armorShred = 30f
+                },
+                new PartSignatureDef
+                {
+                    id = "sig_b25_turbo_overboost", requiredPartId = "core_b25", modelCode = "b25",
+                    displayName = "TURBO IMPELLER OVERBOOST", shortLabel = "TURBO BOOST",
+                    description = "Seri-B25 Turbo: Spools dorsal compressor fan to supersonic RPM for +22 Overdrive & jet strike.",
+                    effectKind = SignatureEffectKind.TurboOverboost,
+                    costSkillPoints = 2, costScrap = 560,
+                    overdriveCost = 26f, staminaCost = 16f, cooldown = 5.0f,
+                    damageMultiplier = 1.84f, windupSec = 0.24f, activeSec = 0.22f, recoverySec = 0.22f,
+                    reachMeters = 3.25f, knockbackForce = 2.35f, guardDamage = 46f, stunDuration = 0.54f,
+                    armorShred = 34f, selfOverdriveGain = 22f
+                },
+                new PartSignatureDef
+                {
+                    id = "sig_b26_whip_snare", requiredPartId = "rarm_b26", modelCode = "b26",
+                    displayName = "HYDRAULIC WHIP SNARE", shortLabel = "KIRBAÇ ÇEKİŞ",
+                    description = "Seri-B26 Kırbaç Kablolu: Lashes armored hydraulic cable at 3.5m to yank & stun opponents.",
+                    effectKind = SignatureEffectKind.WhipSnare,
+                    costSkillPoints = 2, costScrap = 610,
+                    overdriveCost = 28f, staminaCost = 18f, cooldown = 5.2f,
+                    damageMultiplier = 1.82f, windupSec = 0.28f, activeSec = 0.22f, recoverySec = 0.24f,
+                    reachMeters = 3.50f, knockbackForce = -2.35f, guardDamage = 48f, stunDuration = 0.80f, armorShred = 32f
+                },
+                new PartSignatureDef
+                {
+                    id = "sig_b27_aero_dive", requiredPartId = "core_b27", modelCode = "b27",
+                    displayName = "V-WING SUPERSONIC DIVE", shortLabel = "KANAT DALIŞI",
+                    description = "Seri-B27 V-Kanatlı: Snaps V-spoiler wings into dive configuration for an explosive flying impact.",
+                    effectKind = SignatureEffectKind.AeroDiveKick,
+                    costSkillPoints = 3, costScrap = 680,
+                    overdriveCost = 28f, staminaCost = 18f, cooldown = 5.0f,
+                    damageMultiplier = 1.94f, windupSec = 0.26f, activeSec = 0.24f, recoverySec = 0.24f,
+                    reachMeters = 3.45f, knockbackForce = 2.65f, guardDamage = 52f, stunDuration = 0.65f, armorShred = 36f
+                },
+                new PartSignatureDef
+                {
+                    id = "sig_b28_lens_sniper", requiredPartId = "head_b28", modelCode = "b28",
+                    displayName = "TELEPHOTO WEAKPOINT LOCK", shortLabel = "LENS KİLİDİ",
+                    description = "Seri-B28 Çift Lensli: Twin rotating telephoto optics lock micro-gaps for devastating armor shred.",
+                    effectKind = SignatureEffectKind.OpticalSnipe,
+                    costSkillPoints = 3, costScrap = 740,
+                    overdriveCost = 28f, staminaCost = 18f, cooldown = 5.0f,
+                    damageMultiplier = 1.96f, windupSec = 0.26f, activeSec = 0.20f, recoverySec = 0.24f,
+                    reachMeters = 3.15f, knockbackForce = 2.15f, guardDamage = 54f, stunDuration = 0.60f, armorShred = 58f
+                },
+                new PartSignatureDef
+                {
+                    id = "sig_b29_acrobat_tempest", requiredPartId = "torso_b29", modelCode = "b29",
+                    displayName = "SCALE-ARMOR TEMPEST", shortLabel = "AKROBAT FIRTINA",
+                    description = "Seri-B29 İnce Akrobat: Unchains whirlwind acrobat strikes while recovering stamina & guard.",
+                    effectKind = SignatureEffectKind.BladeCyclone,
+                    costSkillPoints = 3, costScrap = 800,
+                    overdriveCost = 30f, staminaCost = 16f, cooldown = 5.0f,
+                    damageMultiplier = 1.92f, windupSec = 0.24f, activeSec = 0.28f, recoverySec = 0.22f,
+                    reachMeters = 3.15f, knockbackForce = 2.25f, guardDamage = 56f, stunDuration = 0.58f,
+                    armorShred = 42f, selfGuardRestore = 30f
+                },
+                new PartSignatureDef
+                {
+                    id = "sig_b30_sandskimmer_apex", requiredPartId = "legs_b30", modelCode = "b30",
+                    displayName = "SAND-SKIMMER OVERDRIVE", shortLabel = "KUM KAYICI",
+                    description = "Seri-B30 Kum Kayıcı: Apex Seri-B high-speed thruster skate barrage across the entire ring!",
+                    effectKind = SignatureEffectKind.TurboOverboost,
+                    costSkillPoints = 3, costScrap = 880,
+                    overdriveCost = 32f, staminaCost = 18f, cooldown = 5.2f,
+                    damageMultiplier = 2.02f, windupSec = 0.26f, activeSec = 0.26f, recoverySec = 0.24f,
+                    reachMeters = 3.55f, knockbackForce = 2.70f, guardDamage = 60f, stunDuration = 0.65f,
+                    armorShred = 46f, selfOverdriveGain = 20f
                 }
             };
         }

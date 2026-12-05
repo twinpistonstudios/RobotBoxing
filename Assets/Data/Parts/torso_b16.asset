@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3e875e127b9d7b4cad6815e43cc0eed, type: 3}
+  m_Name: torso_b16
+  m_EditorClassIdentifier: IronKnuckle.Runtime::IronKnuckle.Data.RobotPartData
+  id: torso_b16
+  displayName: B-16 Jackal Evader Hull
+  description: Agile Scout featherweight gyro carapace for ground-roll flexibility.
+  slot: 1
+  rarity: 0
+  brand: 6
+  series: 1
+  isBlackMarket: 0
+  requiredPilotLevel: 1
+  requiredWins: 0
+  contrabandPerk: 
+  contrabandDrawback: 
+  mesh: {fileID: -2432090755550338912, guid: 7cb61e2a7490ed74cb4d9636573ffcef, type: 3}
+  icon: {fileID: 21300000, guid: 0fa0c0f7af4b29b458f56656ff13242f, type: 3}
+  baseStats:
+    maxHp: 36
+    attack: 3
+    speed: 10
+    defense: 4
+    stamina: 16
+    critChance: 0.03
+    overdriveGain: 5
+  buyCostScrap: 126
+  upgradeBaseScrap: 111
+  upgradeBaseShards: 7
+  meshScale: {x: 1, y: 1, z: 1}
+  defaultMaterials:
+  - {fileID: 2100000, guid: 2bec1c525c560b348a7dddc7a521f60f, type: 2}
+  - {fileID: 2100000, guid: 88c845d43131bba4ab2096fe120ca68a, type: 2}
+  - {fileID: 2100000, guid: cb6cadfda0598ee48b5002d23afe220c, type: 2}
+  - {fileID: 2100000, guid: 9e51ffd78a6a37e469491de01aa2eb9d, type: 2}
+  - {fileID: 2100000, guid: 991c4067e3bca0b46baf68ff944d4cd8, type: 2}
+  - {fileID: 2100000, guid: 902df96bdc14df5489dd54ed61003d15, type: 2}
+  - {fileID: 2100000, guid: dae8b4267e4d06842a7b5d3ced358848, type: 2}
+  submeshBuckets: 00000000010000000200000003000000000000000000000001000000i
+  kineticParts: []

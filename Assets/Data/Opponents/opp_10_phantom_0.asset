@@ -18,6 +18,10 @@ MonoBehaviour:
   leagueIndex: 3
   matchIndex: 0
   isBoss: 0
+  isUnderground: 0
+  preferredArenaTheme: 3
+  mutator: 0
+  entryFeeScrap: 0
   aiStyle: 3
   aiDifficulty: 0.85
   skeletonId: skel_a10
@@ -28,8 +32,8 @@ MonoBehaviour:
   legsPartId: legs_a10
   corePartId: core_a10
   partLevel: 4
-  colorSchemeId: color_violet
+  colorSchemeId: color_asset_default
   specialAbilityId: ability_hydraulic_flurry
-  rewardScrap: 780
-  rewardShards: 38
+  rewardScrap: 880
+  rewardShards: 42
   quote: Every opening is mine.

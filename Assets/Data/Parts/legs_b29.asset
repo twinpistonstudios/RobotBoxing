@@ -1,0 +1,68 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3e875e127b9d7b4cad6815e43cc0eed, type: 3}
+  m_Name: legs_b29
+  m_EditorClassIdentifier: IronKnuckle.Runtime::IronKnuckle.Data.RobotPartData
+  id: legs_b29
+  displayName: B-29 Scale-Acrobat Striders
+  description: Apex Acrobat acrobatic thrusters engineered for floor-roll slips.
+  slot: 4
+  rarity: 3
+  brand: 6
+  series: 1
+  isBlackMarket: 0
+  requiredPilotLevel: 8
+  requiredWins: 12
+  contrabandPerk: 
+  contrabandDrawback: 
+  mesh: {fileID: -2432090755550338912, guid: b6fa3ef56af40a446b143d45a0810bd2, type: 3}
+  icon: {fileID: 21300000, guid: 8e1b96792d1985648b34c6bade112471, type: 3}
+  baseStats:
+    maxHp: 24
+    attack: 3
+    speed: 29
+    defense: 7
+    stamina: 32
+    critChance: 0.088
+    overdriveGain: 9
+  buyCostScrap: 1211
+  upgradeBaseScrap: 298
+  upgradeBaseShards: 18
+  meshScale: {x: 1, y: 1, z: 1}
+  defaultMaterials:
+  - {fileID: 2100000, guid: c8e914358ce574146ba42e26827c9199, type: 2}
+  - {fileID: 2100000, guid: ed7702849e55e29429b6312be4dec405, type: 2}
+  - {fileID: 2100000, guid: 9bc5663dfcb56da45964372c3797710a, type: 2}
+  - {fileID: 2100000, guid: d5d4011fbf9abe84e98b35f55f58dd44, type: 2}
+  - {fileID: 2100000, guid: 87509b8358dd298408610779e1fdfb09, type: 2}
+  - {fileID: 2100000, guid: 03f809f4b90c07548b872d3d742a82d8, type: 2}
+  - {fileID: 2100000, guid: 6d8e0dacaeca42c449d6db5ad9ed16d2, type: 2}
+  - {fileID: 2100000, guid: e6b00078ca06d9247868dce13ca91ab8, type: 2}
+  submeshBuckets: 0000000001000000020000000300000000000000010000000100000001000000i
+  kineticParts:
+  - id: kin_b29_calf_pistons
+    mesh: {fileID: -2432090755550338912, guid: aee75c388e7cef54886f22426a593c7c, type: 3}
+    defaultMaterials:
+    - {fileID: 2100000, guid: 26298fa76fdb30b418bbc5297db3f3b4, type: 2}
+    - {fileID: 2100000, guid: e6b00078ca06d9247868dce13ca91ab8, type: 2}
+    - {fileID: 2100000, guid: 9bc5663dfcb56da45964372c3797710a, type: 2}
+    - {fileID: 2100000, guid: 4cbd2d1b629e99c4abbe3f6e9d439296, type: 2}
+    submeshBuckets: 00000000010000000200000003000000i
+    localPosition: {x: -0.066497, y: -0.672973, z: 0.010874}
+    motionType: 2
+    localAxis: {x: -0, y: 1, z: 0}
+    idleSpeed: 3.8
+    idleAmplitude: 0.008
+    combatAmplitude: 0.032
+    phaseOffset: 0
+    reactTrigger: 5
+    clampPositive: 0

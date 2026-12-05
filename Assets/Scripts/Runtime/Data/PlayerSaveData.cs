@@ -21,7 +21,7 @@ namespace IronKnuckle.Data
         public string rightArmId = "rarm_a01";
         public string legsId = "legs_a01";
         public string coreId = "core_a01";
-        public string colorId = "color_wasteland_ochre";
+        public string colorId = "color_asset_default";
         public int finishIndex = 0;
     }
 
@@ -46,7 +46,7 @@ namespace IronKnuckle.Data
         public string equippedRightArmId = "rarm_a01";
         public string equippedLegsId = "legs_a01";
         public string equippedCoreId = "core_a01";
-        public string equippedColorId = "color_wasteland_ochre";
+        public string equippedColorId = "color_asset_default";
         public int equippedFinishIndex = 0;
 
         public List<CustomLoadoutSlot> savedLoadouts = new List<CustomLoadoutSlot>();
@@ -91,6 +91,11 @@ namespace IronKnuckle.Data
         public List<string> completedTournamentIds = new List<string>();
         public int endlessCurrentStreak = 0;
         public int endlessBestStreak = 0;
+
+        // Underground Stadium & Arena Preference
+        public List<string> completedUndergroundIds = new List<string>();
+        public int undergroundWins = 0;
+        public int selectedSparArenaIndex = 0;
 
         public int currentStoryQuestIndex = 0;
         public List<string> storyCompletedQuestIds = new List<string>();

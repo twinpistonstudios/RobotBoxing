@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d9f952a64bf6e8b4891269eecad1567f, type: 3}
+  m_Name: preset_b25
+  m_EditorClassIdentifier: IronKnuckle.Runtime::IronKnuckle.Data.RobotPresetData
+  id: preset_b25
+  displayName: B-25 Turbo Impeller
+  tagline: Dorsal turbofan high-tempo boxer.
+  archetype: Turbo Acrobat
+  buyCostScrap: 3850
+  isStarter: 0
+  series: 1
+  isBlackMarket: 0
+  requiredPilotLevel: 5
+  requiredWins: 8
+  skeletonId: skel_b25
+  headPartId: head_b25
+  torsoPartId: torso_b25
+  leftArmPartId: larm_b25
+  rightArmPartId: rarm_b25
+  legsPartId: legs_b25
+  corePartId: core_b25
+  defaultColorSchemeId: color_asset_default

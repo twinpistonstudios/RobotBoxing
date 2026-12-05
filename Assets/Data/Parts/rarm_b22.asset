@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3e875e127b9d7b4cad6815e43cc0eed, type: 3}
+  m_Name: rarm_b22
+  m_EditorClassIdentifier: IronKnuckle.Runtime::IronKnuckle.Data.RobotPartData
+  id: rarm_b22
+  displayName: B-22 Forearm-Blade Gauntlet R
+  description: Blade Acrobat rapid-snap striker forearm.
+  slot: 3
+  rarity: 2
+  brand: 3
+  series: 1
+  isBlackMarket: 0
+  requiredPilotLevel: 4
+  requiredWins: 5
+  contrabandPerk: 
+  contrabandDrawback: 
+  mesh: {fileID: -2432090755550338912, guid: ea28e0ae4bfb2c34ba576c1bce995599, type: 3}
+  icon: {fileID: 21300000, guid: 9a1a3602bbc5fcd42b2efaba6e9228ff, type: 3}
+  baseStats:
+    maxHp: 12
+    attack: 9
+    speed: 14
+    defense: 3
+    stamina: 8
+    critChance: 0.074999996
+    overdriveGain: 5
+  buyCostScrap: 312
+  upgradeBaseScrap: 181
+  upgradeBaseShards: 11
+  meshScale: {x: 1, y: 1, z: 1}
+  defaultMaterials:
+  - {fileID: 2100000, guid: 34cf3d3629b899740be8cee0908172f3, type: 2}
+  - {fileID: 2100000, guid: ab21fc363f7500c4a8f2678ad97749ec, type: 2}
+  - {fileID: 2100000, guid: 243aec9dd92545f4abb25297a363fe83, type: 2}
+  - {fileID: 2100000, guid: bd0dfd28d7f834c4a903cb0e961e8027, type: 2}
+  - {fileID: 2100000, guid: 860c8bad89a5580489681c4077644c3f, type: 2}
+  - {fileID: 2100000, guid: 75a0ca2f1aaead14fa1806e96af37938, type: 2}
+  - {fileID: 2100000, guid: ac9a01b383b34e0489645395cc6f101c, type: 2}
+  - {fileID: 2100000, guid: 640526859c66e3143b8a13b5c871a39b, type: 2}
+  submeshBuckets: 0000000001000000020000000300000000000000010000000100000001000000i
+  kineticParts:
+  - id: kin_b22_forearm_blade_r
+    mesh: {fileID: -2432090755550338912, guid: f00e8f03f82f3174b8e0e4c0255080d4, type: 3}
+    defaultMaterials:
+    - {fileID: 2100000, guid: 45436f6e3d97b654ca309ae938795d9d, type: 2}
+    - {fileID: 2100000, guid: 77aa383366030d8469abff7a31b2fe6c, type: 2}
+    - {fileID: 2100000, guid: 243aec9dd92545f4abb25297a363fe83, type: 2}
+    - {fileID: 2100000, guid: da8760eea32875949a18c50dfb97d628, type: 2}
+    - {fileID: 2100000, guid: bd0dfd28d7f834c4a903cb0e961e8027, type: 2}
+    submeshBuckets: 0000000001000000020000000300000003000000i
+    localPosition: {x: 0.039732, y: 0.012779, z: 0.282153}
+    motionType: 2
+    localAxis: {x: -0, y: 0, z: 1}
+    idleSpeed: 3.4
+    idleAmplitude: 0.009
+    combatAmplitude: 0.115
+    phaseOffset: 0
+    reactTrigger: 3
+    clampPositive: 1

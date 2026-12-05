@@ -18,6 +18,12 @@ MonoBehaviour:
   slot: 1
   rarity: 0
   brand: 0
+  series: 0
+  isBlackMarket: 0
+  requiredPilotLevel: 1
+  requiredWins: 0
+  contrabandPerk: 
+  contrabandDrawback: 
   mesh: {fileID: -2432090755550338912, guid: 32d3f8e959611fd4c93838d1b3ae3f2c, type: 3}
   icon: {fileID: 21300000, guid: c2d6d3cd944261744bb0442daafe3f67, type: 3}
   baseStats:
@@ -32,3 +38,33 @@ MonoBehaviour:
   upgradeBaseScrap: 80
   upgradeBaseShards: 5
   meshScale: {x: 1, y: 1, z: 1}
+  defaultMaterials:
+  - {fileID: 2100000, guid: 72732cbab5f27e04ababc9ca4b169858, type: 2}
+  - {fileID: 2100000, guid: a30a6d98d172b5a4f8288363d1970cda, type: 2}
+  - {fileID: 2100000, guid: 0cfd3b3f6d3767c4486719a57392fd3f, type: 2}
+  - {fileID: 2100000, guid: 25d993a4cb70640429c89ada9b9839e9, type: 2}
+  - {fileID: 2100000, guid: e76c3e0624469764eaeba697ec2965f9, type: 2}
+  - {fileID: 2100000, guid: 433df2b787ce6d94295cdf50217bebce, type: 2}
+  - {fileID: 2100000, guid: 5918fa69f5631244e9fbfe94c6111b6f, type: 2}
+  - {fileID: 2100000, guid: 25c57a262eab35946b15165d2b4f3366, type: 2}
+  submeshBuckets: 0000000001000000020000000300000000000000000000000100000003000000i
+  kineticParts:
+  - id: kin_a01_valve_wheel
+    mesh: {fileID: -2432090755550338912, guid: 513d42cfae179194aa6820782c0e7655, type: 3}
+    defaultMaterials:
+    - {fileID: 2100000, guid: 7bd77874adb2bf9488124b0fb29530b6, type: 2}
+    - {fileID: 2100000, guid: 340a1e4cf0841c14e8db5b81d91c083a, type: 2}
+    - {fileID: 2100000, guid: 0cfd3b3f6d3767c4486719a57392fd3f, type: 2}
+    - {fileID: 2100000, guid: c48c2511abe875f43b003439295c429f, type: 2}
+    - {fileID: 2100000, guid: e76c3e0624469764eaeba697ec2965f9, type: 2}
+    - {fileID: 2100000, guid: 72732cbab5f27e04ababc9ca4b169858, type: 2}
+    submeshBuckets: 000000000100000002000000030000000000000000000000i
+    localPosition: {x: -0, y: 0.26836, z: 0.185668}
+    motionType: 0
+    localAxis: {x: -0, y: 0, z: 1}
+    idleSpeed: 65
+    idleAmplitude: 1
+    combatAmplitude: 240
+    phaseOffset: 0
+    reactTrigger: 1
+    clampPositive: 0

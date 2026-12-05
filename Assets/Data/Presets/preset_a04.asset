@@ -16,8 +16,12 @@ MonoBehaviour:
   displayName: A-04 Ironclad Arena
   tagline: Chain-belted slate-and-sienna pit gladiator.
   archetype: Arena Veteran
-  buyCostScrap: 720
+  buyCostScrap: 1040
   isStarter: 0
+  series: 0
+  isBlackMarket: 0
+  requiredPilotLevel: 1
+  requiredWins: 1
   skeletonId: skel_a04
   headPartId: head_a04
   torsoPartId: torso_a04
@@ -25,4 +29,4 @@ MonoBehaviour:
   rightArmPartId: rarm_a04
   legsPartId: legs_a04
   corePartId: core_a04
-  defaultColorSchemeId: color_crimson
+  defaultColorSchemeId: color_asset_default

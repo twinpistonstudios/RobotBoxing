@@ -18,7 +18,9 @@ namespace IronKnuckle.Core
         public bool IsQuickSparring { get; set; }
         public bool IsTournamentMatch { get; set; }
         public bool IsEndlessMatch { get; set; }
+        public bool IsUndergroundMatch { get; set; }
         public ArenaTheme SelectedArenaTheme { get; set; } = ArenaTheme.RustpitCage;
+        public UndergroundMutator ActiveMutator { get; set; } = UndergroundMutator.None;
         public int QuickSparDifficultyLevel { get; set; } = 1;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
@@ -103,21 +105,53 @@ namespace IronKnuckle.Core
             IsQuickSparring = false;
             IsTournamentMatch = false;
             IsEndlessMatch = false;
+            IsUndergroundMatch = false;
+            ActiveMutator = UndergroundMutator.None;
             var opp = Database != null ? Database.GetOpponent(opponentId) : null;
-            SelectedArenaTheme = opp != null ? (ArenaTheme)Mathf.Clamp(opp.leagueIndex, 0, 3) : theme;
+            if (opp != null)
+            {
+                SelectedArenaTheme = opp.preferredArenaTheme != ArenaTheme.RustpitCage || opp.leagueIndex == 0
+                    ? opp.preferredArenaTheme
+                    : (ArenaTheme)Mathf.Clamp(opp.leagueIndex, 0, 6);
+            }
+            else
+            {
+                SelectedArenaTheme = theme;
+            }
             Time.timeScale = 1f;
             SceneManager.LoadScene("Arena");
         }
 
-        public void StartQuickSparring(ArenaTheme theme = ArenaTheme.RustpitCage)
+        public void StartQuickSparring(ArenaTheme? themeOverride = null)
         {
             IsQuickSparring = true;
             IsTournamentMatch = false;
             IsEndlessMatch = false;
+            IsUndergroundMatch = false;
+            ActiveMutator = UndergroundMutator.None;
             SelectedOpponentId = "";
-            SelectedArenaTheme = theme;
+            int idx = themeOverride.HasValue ? (int)themeOverride.Value : Mathf.Clamp(SaveData != null ? SaveData.selectedSparArenaIndex : 0, 0, 6);
+            SelectedArenaTheme = (ArenaTheme)idx;
             Time.timeScale = 1f;
             SceneManager.LoadScene("Arena");
+        }
+
+        public bool StartUndergroundBout(OpponentData opp)
+        {
+            if (opp == null || Progression == null) return false;
+            if (!Progression.TryPayUndergroundEntry(opp.entryFeeScrap)) return false;
+            PersistSave();
+
+            SelectedOpponentId = opp.id;
+            IsQuickSparring = false;
+            IsTournamentMatch = false;
+            IsEndlessMatch = false;
+            IsUndergroundMatch = true;
+            ActiveMutator = opp.mutator;
+            SelectedArenaTheme = opp.preferredArenaTheme;
+            Time.timeScale = 1f;
+            SceneManager.LoadScene("Arena");
+            return true;
         }
 
         public bool StartTournamentNextMatch()
@@ -131,6 +165,8 @@ namespace IronKnuckle.Core
             IsQuickSparring = false;
             IsTournamentMatch = true;
             IsEndlessMatch = t.isEndless;
+            IsUndergroundMatch = false;
+            ActiveMutator = UndergroundMutator.None;
             SelectedArenaTheme = t.arenaTheme;
             Time.timeScale = 1f;
             SceneManager.LoadScene("Arena");
@@ -148,8 +184,19 @@ namespace IronKnuckle.Core
 
             if (Database.opponents.Count > 0)
             {
-                int idx = Mathf.Clamp(SaveData.completedOpponentIds.Count, 0, Database.opponents.Count - 1);
-                return Database.opponents[idx];
+                int count = 0;
+                for (int i = 0; i < Database.opponents.Count; i++)
+                {
+                    if (Database.opponents[i] != null && !Database.opponents[i].isUnderground) count++;
+                }
+                int idx = Mathf.Clamp(SaveData.completedOpponentIds.Count, 0, Mathf.Max(0, count - 1));
+                int seen = 0;
+                for (int i = 0; i < Database.opponents.Count; i++)
+                {
+                    if (Database.opponents[i] == null || Database.opponents[i].isUnderground) continue;
+                    if (seen == idx) return Database.opponents[i];
+                    seen++;
+                }
             }
             return null;
         }

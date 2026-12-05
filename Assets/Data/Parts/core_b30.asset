@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3e875e127b9d7b4cad6815e43cc0eed, type: 3}
+  m_Name: core_b30
+  m_EditorClassIdentifier: IronKnuckle.Runtime::IronKnuckle.Data.RobotPartData
+  id: core_b30
+  displayName: B-30 Sand-Skimmer Zero Core
+  description: Wind Phantom high-RPM dorsal gyro & overdrive pack.
+  slot: 5
+  rarity: 3
+  brand: 6
+  series: 1
+  isBlackMarket: 0
+  requiredPilotLevel: 9
+  requiredWins: 14
+  contrabandPerk: 
+  contrabandDrawback: 
+  mesh: {fileID: -2432090755550338912, guid: 74b4cd9884b744c4586835a9e0ae3e44, type: 3}
+  icon: {fileID: 21300000, guid: 7d68dacfb6926bf4095284fc4a8e6931, type: 3}
+  baseStats:
+    maxHp: 18
+    attack: 4
+    speed: 24
+    defense: 3
+    stamina: 35
+    critChance: 0.082
+    overdriveGain: 21
+  buyCostScrap: 1484
+  upgradeBaseScrap: 317
+  upgradeBaseShards: 20
+  meshScale: {x: 1, y: 1, z: 1}
+  defaultMaterials:
+  - {fileID: 2100000, guid: 5beee32dd5682d04196844fa6b06e4e8, type: 2}
+  - {fileID: 2100000, guid: 8ccb03700f7768d4297c9be812e654fa, type: 2}
+  - {fileID: 2100000, guid: 513b677aee056a44da975a8cf26bbcbb, type: 2}
+  - {fileID: 2100000, guid: d49198bb3a7c9cd4aae609e5cf903a74, type: 2}
+  submeshBuckets: 00000000010000000200000003000000i
+  kineticParts: []

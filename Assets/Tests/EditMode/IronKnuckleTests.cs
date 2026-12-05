@@ -1,7 +1,9 @@
 using System.IO;
+using System.Linq;
 using IronKnuckle.Combat;
 using IronKnuckle.Core;
 using IronKnuckle.Data;
+using IronKnuckle.Robot;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEditor.SceneManagement;
@@ -26,13 +28,16 @@ namespace IronKnuckle.Tests
         public void Database_Contains96CustomItemsWith4SubmeshMeshesAnd10Finishes()
         {
             var db = LoadDb();
-            Assert.AreEqual(15, db.skeletons.Count, "Expected 15 Seri A robot skeleton frames");
-            Assert.AreEqual(90, db.parts.Count, "Expected 90 modular Seri A robot parts (15 per slot)");
-            Assert.GreaterOrEqual(db.skeletons.Count + db.parts.Count, 60, "Catalog must contain at least 60 robot/part products");
-            Assert.AreEqual(15, db.presets.Count, "Expected 15 Seri A pre-made robot presets");
+            Assert.AreEqual(29, db.skeletons.Count, "Expected 29 robot skeleton frames (15 Seri A + 14 Seri B)");
+            Assert.AreEqual(180, db.parts.Count, "Expected 180 modular robot parts (90 Seri A + 84 Seri B + rarm_b17 + 5 Black Market)");
+            Assert.GreaterOrEqual(db.skeletons.Count + db.parts.Count, 180, "Catalog must contain at least 180 robot/part products");
+            Assert.AreEqual(29, db.presets.Count, "Expected 29 pre-made robot presets (15 Seri A + 14 Seri B)");
             Assert.AreEqual(10, db.abilities.Count, "Expected 10 combat abilities (6 active + 4 passive)");
-            Assert.AreEqual(12, db.colorSchemes.Count, "Expected 12 color schemes");
-            Assert.AreEqual(12, db.opponents.Count, "Expected 12 career opponents across 4 leagues");
+            Assert.GreaterOrEqual(db.colorSchemes.Count, 12, "Expected at least 12 color schemes plus default asset scheme");
+            var defScheme = db.GetColorScheme("color_asset_default");
+            Assert.IsNotNull(defScheme, "Expected color_asset_default scheme");
+            Assert.IsTrue(defScheme.useAssetDefaultMaterials, "color_asset_default must enable original GLB materials");
+            Assert.AreEqual(18, db.opponents.Count, "Expected 18 opponents (12 career across 4 leagues + 6 underground)");
             Assert.AreEqual(10, db.surfaceFinishTextures.Length, "Expected 10 surface finish albedo textures");
             Assert.AreEqual(10, db.surfaceFinishNormalMaps.Length, "Expected 10 surface finish normal maps");
             Assert.AreEqual(10, db.surfaceFinishMaskMaps.Length, "Expected 10 surface finish mask maps");
@@ -66,14 +71,18 @@ namespace IronKnuckle.Tests
                 Assert.IsNotNull(p, "Part entry null");
                 Assert.IsNotNull(p.icon, $"Part {p.id} missing visual thumbnail icon");
                 Assert.IsNotNull(p.mesh, $"Part {p.id} missing mesh");
-                Assert.GreaterOrEqual(p.mesh.subMeshCount, 4, $"Part {p.id} must have 4 submeshes (Armor/Gunmetal/Emissive/Trim)");
+                Assert.GreaterOrEqual(p.mesh.subMeshCount, 4, $"Part {p.id} must have >= 4 submeshes");
                 Assert.Greater(p.mesh.uv.Length, 0, $"Part {p.id} missing UVs");
                 Assert.Greater(p.mesh.normals.Length, 0, $"Part {p.id} missing normals");
+                Assert.IsNotNull(p.defaultMaterials, $"Part {p.id} missing defaultMaterials");
+                Assert.GreaterOrEqual(p.defaultMaterials.Length, p.mesh.subMeshCount, $"Part {p.id} defaultMaterials must match subMeshCount");
+                Assert.IsNotNull(p.defaultMaterials[0], $"Part {p.id} primary defaultMaterial is null");
             }
 
             foreach (var preset in db.presets)
             {
                 Assert.IsNotNull(db.GetSkeleton(preset.skeletonId), $"Preset {preset.id} invalid skeleton");
+                Assert.AreEqual("color_asset_default", preset.defaultColorSchemeId, $"Preset {preset.id} must default to original GLB asset colors");
                 Assert.IsNotNull(db.GetPart(preset.headPartId), $"Preset {preset.id} invalid head");
                 Assert.IsNotNull(db.GetPart(preset.torsoPartId), $"Preset {preset.id} invalid torso");
                 Assert.IsNotNull(db.GetPart(preset.leftArmPartId), $"Preset {preset.id} invalid leftArm");
@@ -139,8 +148,10 @@ namespace IronKnuckle.Tests
         {
             var db = LoadDb();
             var save = SaveSystem.CreateDefaultSave();
-            save.scrapCredits = 3000;
-            save.gearShards = 80;
+            save.scrapCredits = 6500;
+            save.gearShards = 120;
+            save.pilotLevel = 8;
+            save.totalWins = 12;
             var svc = new ProgressionService(db, save);
 
             int basePower = svc.ComputePlayerTotalStats().ComputePowerRating();
@@ -588,7 +599,8 @@ namespace IronKnuckle.Tests
             EditorSceneManager.OpenScene("Assets/Scenes/Arena.unity", OpenSceneMode.Single);
             var stage = Object.FindAnyObjectByType<ArenaStageController>();
             Assert.IsNotNull(stage);
-            Assert.AreEqual(4, stage.themeFloorMaterials.Length);
+            Assert.AreEqual(7, stage.themeFloorMaterials.Length, "ArenaStageController must hold 7 ArenaTheme floor materials");
+            Assert.AreEqual(7, stage.themeStageGroups.Length, "ArenaStageController must hold 7 ArenaTheme stage groups");
             var hud = Object.FindAnyObjectByType<IronKnuckle.UI.FightHUD>(FindObjectsInactive.Include);
             Assert.IsNotNull(hud.dashButton);
             Assert.IsNotNull(hud.lockOnButton);
@@ -677,7 +689,7 @@ namespace IronKnuckle.Tests
         {
             var db = LoadDb();
             Assert.AreEqual(15, SkillTreeCatalog.All.Count, "SkillTreeCatalog must contain 15 skills across 3 branches");
-            Assert.AreEqual(15, SeriASignatureCatalog.All.Count, "SeriASignatureCatalog must map all 15 Seri A models");
+            Assert.AreEqual(30, SeriASignatureCatalog.All.Count, "SeriASignatureCatalog must map all 15 Seri A + 15 Seri B / Black Market models");
             foreach (var sig in SeriASignatureCatalog.All)
             {
                 Assert.IsNotNull(db.GetPart(sig.requiredPartId), $"Signature {sig.id} references missing part {sig.requiredPartId}");
@@ -735,30 +747,412 @@ namespace IronKnuckle.Tests
                 Assert.IsNotNull(AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Art/UI/" + sp), sp + " must exist as a Sprite");
             }
 
-            // Reload GameDatabase after scene opens & verify optimized Seri A triangle budgets
+            // Reload GameDatabase after scene opens & verify full original Seri A face counts + default asset materials
             var db = LoadDb();
+            int a01Tris = 0;
             for (int i = 1; i <= 15; i++)
             {
                 string sl = $"a{i:00}";
-                var rGo = new GameObject("BudgetCheck_" + sl);
+                var rGo = new GameObject("OrigMeshCheck_" + sl);
                 try
                 {
                     var rb = rGo.AddComponent<IronKnuckle.Robot.RobotBuilder>();
-                    rb.ApplyLoadout(db, $"head_{sl}", $"torso_{sl}", $"larm_{sl}", $"rarm_{sl}", $"legs_{sl}", $"core_{sl}", "color_wasteland_ochre", 0, $"skel_{sl}");
+                    rb.ApplyLoadout(db, $"head_{sl}", $"torso_{sl}", $"larm_{sl}", $"rarm_{sl}", $"legs_{sl}", $"core_{sl}", "color_asset_default", 0, $"skel_{sl}");
                     int totalTris = 0;
                     foreach (var mf in rGo.GetComponentsInChildren<MeshFilter>(true))
                     {
                         Assert.IsNotNull(mf.sharedMesh);
-                        Assert.GreaterOrEqual(mf.sharedMesh.subMeshCount, 4, $"{sl}/{mf.name} dropped below 4 submeshes after optimization");
+                        Assert.GreaterOrEqual(mf.sharedMesh.subMeshCount, 4, $"{sl}/{mf.name} dropped below 4 submeshes");
                         totalTris += mf.sharedMesh.triangles.Length / 3;
                     }
-                    Assert.LessOrEqual(totalTris, 16000, $"Assembled Seri A {sl} exceeded 16k tri optimization budget ({totalTris} tris)");
+                    if (sl == "a01") a01Tris = totalTris;
+                    var torsoGo = rb.TorsoPivot.Find("TorsoMesh");
+                    Assert.IsNotNull(torsoGo);
+                    var torsoMr = torsoGo.GetComponent<MeshRenderer>();
+                    var torsoPart = db.GetPart($"torso_{sl}");
+                    Assert.AreEqual(torsoPart.defaultMaterials[0], torsoMr.sharedMaterials[0], $"Seri A {sl} must render original GLB asset materials when color_asset_default is active");
                 }
                 finally
                 {
                     Object.DestroyImmediate(rGo);
                 }
             }
+            Assert.Greater(a01Tris, 30000, $"Expected full original un-decimated polygon count on a01 (got {a01Tris} tris)");
+        }
+
+        [Test]
+        public void KineticParts_All15SeriAModels_ExtractBindAndAnimateCleanly()
+        {
+            var db = LoadDb();
+            string customColorId = db.colorSchemes.First(c => c != null && !c.useAssetDefaultMaterials && c.id != "color_asset_default").id;
+
+            RobotBuilder.KineticPartInstance FindKin(RobotBuilder rb, string kinId, bool mirrored = false) =>
+                rb.ActiveKineticParts.FirstOrDefault(k => k != null && k.spec != null && k.spec.id == kinId && k.isMirrored == mirrored);
+
+            // 1. Every Seri A model a01..a15 must spawn >= 1 valid kinetic sub-part with >=4 submeshes and GLB materials
+            for (int i = 1; i <= 15; i++)
+            {
+                string sl = $"a{i:00}";
+                var go = new GameObject($"KinCheck_{sl}");
+                try
+                {
+                    var rb = go.AddComponent<RobotBuilder>();
+                    rb.ApplyLoadout(db, $"head_{sl}", $"torso_{sl}", $"larm_{sl}", $"rarm_{sl}", $"legs_{sl}", $"core_{sl}", "color_asset_default", 0, $"skel_{sl}");
+                    Assert.GreaterOrEqual(rb.ActiveKineticParts.Count, 1, $"Seri A {sl} must expose at least 1 modular kinetic sub-part");
+
+                    foreach (var k in rb.ActiveKineticParts)
+                    {
+                        Assert.IsNotNull(k.transform);
+                        Assert.IsNotNull(k.renderer);
+                        Assert.IsNotNull(k.spec.mesh);
+                        Assert.GreaterOrEqual(k.spec.mesh.subMeshCount, 4, $"{k.spec.id} mesh must keep >=4 submeshes for paint/finish compatibility");
+                        Assert.IsNotNull(k.spec.defaultMaterials);
+                        Assert.AreEqual(k.spec.defaultMaterials[0], k.renderer.sharedMaterials[0], $"{k.spec.id} must bind GLB default material under color_asset_default");
+                    }
+
+                    // Custom colorway rebind test on kinetic child renderers
+                    rb.ApplyLoadout(db, $"head_{sl}", $"torso_{sl}", $"larm_{sl}", $"rarm_{sl}", $"legs_{sl}", $"core_{sl}", customColorId, 1, $"skel_{sl}");
+                    foreach (var k in rb.ActiveKineticParts)
+                    {
+                        Assert.AreNotEqual(k.spec.defaultMaterials[0], k.renderer.sharedMaterials[0], $"{k.spec.id} must rebind custom paint material under {customColorId}");
+                    }
+                }
+                finally
+                {
+                    Object.DestroyImmediate(go);
+                }
+            }
+
+            // 2. Signature motion types, cleanup on swap, and deterministic UpdateKineticParts stepping
+            var animGo = new GameObject("KineticAnimCheck");
+            try
+            {
+                var rb = animGo.AddComponent<RobotBuilder>();
+                var vis = animGo.AddComponent<RobotVisualController>();
+                vis.Initialize(false);
+
+                // Check a01 Valve Wheel spin + a06 Tow Hook pivot + a14 Jack-Fist piston & screw + a11 mirrored Coil Springs
+                rb.ApplyLoadout(db, "head_a10", "torso_a01", "larm_a14", "rarm_a06", "legs_a11", "core_a09", "color_asset_default", 0, "skel_a01");
+
+                var valve = FindKin(rb, "kin_a01_valve_wheel");
+                var hook = FindKin(rb, "kin_a06_tow_hook");
+                var jackScrew = FindKin(rb, "kin_a14_jack_screw_l");
+                var jackFist = FindKin(rb, "kin_a14_jack_fist_l");
+                var jaw = FindKin(rb, "kin_a10_chisel_jaw");
+                var topValve = FindKin(rb, "kin_a09_top_valve");
+                var thighL = FindKin(rb, "kin_a11_thigh_spring", false);
+                var thighR = FindKin(rb, "kin_a11_thigh_spring", true);
+
+                Assert.IsNotNull(valve);
+                Assert.AreEqual(KineticMotionType.Spin, valve.spec.motionType);
+                Assert.IsNotNull(hook);
+                Assert.AreEqual(KineticMotionType.HingeFlutter, hook.spec.motionType);
+                Assert.IsNotNull(jackScrew);
+                Assert.AreEqual(KineticMotionType.Spin, jackScrew.spec.motionType);
+                Assert.IsNotNull(jackFist);
+                Assert.AreEqual(KineticMotionType.PistonPump, jackFist.spec.motionType);
+                Assert.IsNotNull(jaw);
+                Assert.IsNotNull(topValve);
+                Assert.IsNotNull(thighL);
+                Assert.IsNotNull(thighR);
+                Assert.AreEqual(KineticMotionType.CoilCompress, thighL.spec.motionType);
+                Assert.AreEqual(4, rb.ActiveKineticParts.Count(k => k.spec.motionType == KineticMotionType.CoilCompress), "legs_a11 should spawn 4 CoilCompress springs (L+R thigh & calf)");
+
+                Quaternion vRot0 = valve.transform.localRotation;
+                Quaternion hRot0 = hook.transform.localRotation;
+                Vector3 jPos0 = jackFist.transform.localPosition;
+                Vector3 sScale0 = thighL.transform.localScale;
+
+                vis.SetMoveSpeed(0.9f);
+                vis.SetCombatPose(FighterState.StrikeActive, PunchType.LeftJab, 0.5f, 0.25f);
+                vis.UpdateKineticParts(0.15f);
+
+                Assert.Greater(Quaternion.Angle(vRot0, valve.transform.localRotation), 5f, "a01 chest valve wheel must rotate");
+                Assert.Greater(Vector3.Distance(jPos0, jackFist.transform.localPosition), 0.01f, "a14 jack-fist head must extend on LeftJab StrikeActive");
+                Assert.Greater(Vector3.Distance(sScale0, thighL.transform.localScale), 0.005f, "a11 coil spring must compress during movement");
+
+                vis.SetCombatPose(FighterState.StrikeActive, PunchType.RightHook, 0.5f, 0.30f);
+                vis.UpdateKineticParts(0.15f);
+                Assert.Greater(Quaternion.Angle(hRot0, hook.transform.localRotation), 2f, "a06 forged tow hook must pivot on RightHook StrikeActive");
+
+                // Swapping torso_a01 -> torso_a02 must destroy kin_a01_valve_wheel cleanly
+                rb.ApplyLoadout(db, "head_a10", "torso_a02", "larm_a14", "rarm_a06", "legs_a11", "core_a09", "color_asset_default", 0, "skel_a01");
+                Assert.IsNull(FindKin(rb, "kin_a01_valve_wheel"), "Swapping out torso_a01 must remove kin_a01_valve_wheel cleanly");
+                Assert.IsNull(rb.TorsoPivot.Find("TorsoMesh/Kin_kin_a01_valve_wheel"), "Swapping out torso_a01 must not leave orphaned child GameObject");
+            }
+            finally
+            {
+                Object.DestroyImmediate(animGo);
+            }
+        }
+
+        [Test]
+        public void PaintAndFinish_TriplanarTextures_DefaultOverlay_And_CustomColorways_Work()
+        {
+            var db = LoadDb();
+
+            // 1. All 10 surface finish texture triplets must be wired with Repeat wrap mode
+            for (int f = 0; f < 10; f++)
+            {
+                var alb = db.GetFinishTexture(f);
+                var nrm = db.GetFinishNormalMap(f);
+                var msk = db.GetFinishMaskMap(f);
+                Assert.IsNotNull(alb, $"Finish {f} albedo missing");
+                Assert.IsNotNull(nrm, $"Finish {f} normal missing");
+                Assert.IsNotNull(msk, $"Finish {f} mask missing");
+                Assert.AreEqual(TextureWrapMode.Repeat, alb.wrapMode, $"Finish {f} albedo must Repeat");
+            }
+
+            // 2. Shader exposes Triplanar & Original-Asset overlay uniforms
+            var toonShader = Shader.Find("IronKnuckle/StylizedRobotToon");
+            Assert.IsNotNull(toonShader);
+            Assert.IsTrue(toonShader.isSupported, "StylizedRobotToon shader must compile cleanly without errors");
+
+            var torsoPart = db.GetPart("torso_a01");
+            Assert.IsNotNull(torsoPart);
+            var cobalt = db.GetColorScheme("color_cobalt");
+            Assert.IsNotNull(cobalt);
+
+            var go = new GameObject("PaintAndFinishCheck");
+            try
+            {
+                var rb = go.AddComponent<RobotBuilder>();
+
+                // Case A: Default GLB colors + finishIndex 0 -> pure GLB URP/Lit material
+                rb.ApplyLoadout(db, "head_a01", "torso_a01", "larm_a01", "rarm_a01", "legs_a01", "core_a01", "color_asset_default", 0, "skel_a01");
+                var torsoMr = rb.TorsoPivot.Find("TorsoMesh").GetComponent<MeshRenderer>();
+                Assert.AreEqual(torsoPart.defaultMaterials[0], torsoMr.sharedMaterials[0]);
+
+                // Case B: Default GLB colors + finishIndex 2 (Carbon Fiber) -> Triplanar overlay material with _OriginalBlend == 1
+                rb.ApplyLoadout(db, "head_a01", "torso_a01", "larm_a01", "rarm_a01", "legs_a01", "core_a01", "color_asset_default", 2, "skel_a01");
+                var carbonMat = torsoMr.sharedMaterials[0];
+                Assert.AreEqual(toonShader, carbonMat.shader);
+                Assert.AreEqual(1f, carbonMat.GetFloat("_OriginalBlend"), 0.001f);
+                Assert.AreEqual(1f, carbonMat.GetFloat("_UseTriplanar"), 0.001f);
+                Assert.AreEqual(db.GetFinishTexture(2), carbonMat.GetTexture("_BaseMap"));
+
+                // Switch to finishIndex 3 (Hazard) on default asset colors -> overlay texture updates live
+                rb.ApplyLoadout(db, "head_a01", "torso_a01", "larm_a01", "rarm_a01", "legs_a01", "core_a01", "color_asset_default", 3, "skel_a01");
+                var hazardMat = torsoMr.sharedMaterials[0];
+                Assert.AreEqual(toonShader, hazardMat.shader);
+                Assert.AreEqual(db.GetFinishTexture(3), hazardMat.GetTexture("_BaseMap"));
+
+                // Case C: Custom colorway (Cobalt) + finishIndex 4 (Neon Circuit) on torso & kinetic valve wheel
+                rb.ApplyLoadout(db, "head_a01", "torso_a01", "larm_a01", "rarm_a01", "legs_a01", "core_a01", "color_cobalt", 4, "skel_a01");
+                var customMat = torsoMr.sharedMaterials[0];
+                Assert.AreEqual(toonShader, customMat.shader);
+                Assert.AreEqual(0f, customMat.GetFloat("_OriginalBlend"), 0.001f);
+                Assert.AreEqual(1f, customMat.GetFloat("_UseTriplanar"), 0.001f);
+                Assert.AreEqual(db.GetFinishTexture(4), customMat.GetTexture("_BaseMap"));
+                var actualCol = customMat.GetColor("_BaseColor");
+                Assert.AreEqual(cobalt.primaryColor.r, actualCol.r, 0.005f);
+                Assert.AreEqual(cobalt.primaryColor.g, actualCol.g, 0.005f);
+                Assert.AreEqual(cobalt.primaryColor.b, actualCol.b, 0.005f);
+                Assert.Greater(customMat.GetColor("_PatternEmissionColor").maxColorComponent, 0.5f);
+
+                var valveKin = rb.TorsoPivot.Find("TorsoMesh/Kin_kin_a01_valve_wheel")?.GetComponent<MeshRenderer>();
+                Assert.IsNotNull(valveKin, "Kinetic valve wheel must be present on torso_a01");
+                Assert.AreEqual(toonShader, valveKin.sharedMaterials[0].shader);
+                Assert.AreEqual(0f, valveKin.sharedMaterials[0].GetFloat("_OriginalBlend"), 0.001f);
+            }
+            finally
+            {
+                Object.DestroyImmediate(go);
+            }
+        }
+
+        [Test]
+        public void SeriB_Assets_Balance_And_KineticParts_AreValid()
+        {
+            var db = LoadDb();
+            var save = SaveSystem.CreateDefaultSave();
+            var svc = new ProgressionService(db, save);
+
+            string[] seriBSlugs = { "b16", "b18", "b19", "b20", "b21", "b22", "b23", "b24", "b25", "b26", "b27", "b28", "b29", "b30" };
+            foreach (string sl in seriBSlugs)
+            {
+                var preset = db.GetPreset($"preset_{sl}");
+                Assert.IsNotNull(preset, $"Missing Seri B preset_{sl}");
+                Assert.AreEqual(RobotSeries.SeriB, preset.series);
+
+                var go = new GameObject($"SeriBCheck_{sl}");
+                try
+                {
+                    var rb = go.AddComponent<RobotBuilder>();
+                    rb.ApplyLoadout(db, $"head_{sl}", $"torso_{sl}", $"larm_{sl}", $"rarm_{sl}", $"legs_{sl}", $"core_{sl}", "color_asset_default", 0, $"skel_{sl}");
+                    var mfs = go.GetComponentsInChildren<MeshFilter>(true);
+                    Assert.GreaterOrEqual(mfs.Length, 10, $"Seri B {sl} must assemble all modular meshes");
+                    foreach (var mf in mfs)
+                    {
+                        if (mf.sharedMesh == null) continue;
+                        Assert.GreaterOrEqual(mf.sharedMesh.subMeshCount, 4, $"Seri B {sl}/{mf.name} dropped below 4 submeshes");
+                    }
+                    foreach (var k in rb.ActiveKineticParts)
+                    {
+                        Assert.IsNotNull(k.spec.mesh, $"Kinetic mesh null on {sl}");
+                        Assert.GreaterOrEqual(k.spec.mesh.subMeshCount, 4, $"Kinetic {k.spec.id} must keep >=4 submeshes");
+                    }
+                }
+                finally
+                {
+                    Object.DestroyImmediate(go);
+                }
+            }
+
+            // Seri B vs Seri A identity: much faster, lower HP and attack
+            var statsA01 = svc.ComputeStatsForLoadout("head_a01", "torso_a01", "larm_a01", "rarm_a01", "legs_a01", "core_a01", 1, null, "skel_a01");
+            var statsB16 = svc.ComputeStatsForLoadout("head_b16", "torso_b16", "larm_b16", "rarm_b16", "legs_b16", "core_b16", 1, null, "skel_b16");
+            Assert.Greater(statsB16.speed, statsA01.speed, "Seri B-16 must be strictly faster than Seri A-01");
+            Assert.Less(statsB16.maxHp, statsA01.maxHp, "Seri B-16 must have lower HP than Seri A-01");
+            Assert.Less(statsB16.attack, statsA01.attack, "Seri B-16 must have lower punch ATK than Seri A-01");
+
+            var statsA15 = svc.ComputeStatsForLoadout("head_a15", "torso_a15", "larm_a15", "rarm_a15", "legs_a15", "core_a15", 1, null, "skel_a15");
+            var statsB30 = svc.ComputeStatsForLoadout("head_b30", "torso_b30", "larm_b30", "rarm_b30", "legs_b30", "core_b30", 1, null, "skel_b30");
+            Assert.Greater(statsB30.speed, statsA15.speed, "Seri B-30 must outspeed Seri A-15");
+            Assert.Less(statsB30.maxHp, statsA15.maxHp, "Seri B-30 must have lower max HP than Seri A-15");
+        }
+
+        [Test]
+        public void SeriB_FusionCalibration_PureBonus_MixedDebuff_And_AcrobaticRoll_Work()
+        {
+            var db = LoadDb();
+            var save = SaveSystem.CreateDefaultSave();
+            var svc = new ProgressionService(db, save);
+
+            var pureB = svc.EvaluateFusionCalibration("skel_b16", "head_b16", "torso_b16", "larm_b16", "rarm_b16", "legs_b16", "core_b16");
+            Assert.IsTrue(pureB.isPureSeriB);
+            Assert.IsTrue(pureB.allowsAcrobaticRoll);
+            Assert.AreEqual(1.12f, pureB.speedMultiplier, 0.001f);
+            Assert.Greater(pureB.dodgeMultiplier, 1.0f);
+
+            var mixedB = svc.EvaluateFusionCalibration("skel_b16", "head_b16", "torso_a01", "larm_b16", "rarm_a06", "legs_b16", "core_b16");
+            Assert.IsFalse(mixedB.isPureSeriB);
+            Assert.IsTrue(mixedB.hasSeriBComponent);
+            Assert.IsFalse(mixedB.allowsAcrobaticRoll);
+            Assert.GreaterOrEqual(mixedB.mismatchedSlotCount, 2);
+            Assert.Less(mixedB.speedMultiplier, 0.80f, "Mixing Seri B with Seri A must inflict severe speed calibration debuff");
+
+            var pureBStats = svc.ComputeStatsForLoadout("head_b16", "torso_b16", "larm_b16", "rarm_b16", "legs_b16", "core_b16", 1, null, "skel_b16");
+            var mixedBStats = svc.ComputeStatsForLoadout("head_b16", "torso_a01", "larm_b16", "rarm_a06", "legs_b16", "core_b16", 1, null, "skel_b16");
+            Assert.Less(mixedBStats.speed, pureBStats.speed * 0.80f, "Final computed Speed must reflect Fusion Debuff");
+
+            var pureA = svc.EvaluateFusionCalibration("skel_a01", "head_a01", "torso_a01", "larm_a01", "rarm_a01", "legs_a01", "core_a01");
+            Assert.IsFalse(pureA.hasSeriBComponent);
+            Assert.AreEqual(1f, pureA.speedMultiplier, 0.001f);
+            Assert.IsFalse(pureA.allowsAcrobaticRoll);
+
+            // Acrobatic ground-roll check on RobotVisualController
+            var go = new GameObject("AcroRollCheck");
+            try
+            {
+                var rb = go.AddComponent<RobotBuilder>();
+                rb.ApplyLoadout(db, "head_b16", "torso_b16", "larm_b16", "rarm_b16", "legs_b16", "core_b16", "color_asset_default", 0, "skel_b16");
+                var vis = go.AddComponent<RobotVisualController>();
+                vis.Initialize(false);
+                vis.IsAcrobaticRig = pureB.allowsAcrobaticRoll;
+                vis.SetCombatPose(FighterState.SlipLeft, PunchType.LeftJab, 0.5f, 0.42f);
+                var lateUpdateMi = typeof(RobotVisualController).GetMethod(
+                    "LateUpdate",
+                    System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+                Assert.IsNotNull(lateUpdateMi, "RobotVisualController.LateUpdate method must exist");
+                lateUpdateMi.Invoke(vis, null);
+                float zRot = rb.PelvisPivot.localEulerAngles.z;
+                Assert.Greater(zRot, 90f, $"Acrobatic SlipLeft at mid-roll must rotate pelvis through ground roll (got z={zRot})");
+            }
+            finally
+            {
+                Object.DestroyImmediate(go);
+            }
+        }
+
+        [Test]
+        public void Progression_ExponentialGates_BlackMarket_And_UndergroundStadium_Work()
+        {
+            var db = LoadDb();
+            var save = SaveSystem.CreateDefaultSave();
+            save.scrapCredits = 999999;
+            save.pilotLevel = 1;
+            save.totalWins = 0;
+            var svc = new ProgressionService(db, save);
+
+            // Apex frames locked at Lv 1 / 0 Wins regardless of Scrap
+            Assert.IsFalse(svc.TryBuySkeleton("skel_a15"), "skel_a15 must be locked at Pilot Lv 1 / 0 wins");
+            Assert.IsFalse(svc.TryBuySkeleton("skel_b30"), "skel_b30 must be locked at Pilot Lv 1 / 0 wins");
+
+            // Unlock after meeting required pilot level & wins
+            save.pilotLevel = 10;
+            save.totalWins = 15;
+            Assert.IsTrue(svc.TryBuySkeleton("skel_a15"), "skel_a15 must unlock at Pilot Lv 10 / 15 wins");
+            Assert.IsTrue(svc.TryBuySkeleton("skel_b30"), "skel_b30 must unlock at Pilot Lv 10 / 15 wins");
+
+            // Black Market Contraband
+            var bmParts = db.GetBlackMarketParts();
+            Assert.AreEqual(6, bmParts.Count, "Expected 6 Black Market parts (rarm_b17 + 5 contraband modules)");
+            foreach (var p in bmParts)
+            {
+                Assert.IsFalse(string.IsNullOrEmpty(p.contrabandPerk), $"{p.id} missing contrabandPerk");
+                Assert.IsFalse(string.IsNullOrEmpty(p.contrabandDrawback), $"{p.id} missing contrabandDrawback");
+            }
+
+            // Underground Stadium Opponents & Exclusion from Career Leagues
+            var ugOpps = db.GetUndergroundOpponents();
+            Assert.AreEqual(6, ugOpps.Count, "Expected 6 Underground Stadium opponents");
+            foreach (var opp in ugOpps)
+            {
+                Assert.IsTrue(opp.isUnderground);
+                Assert.Greater(opp.entryFeeScrap, 0, $"{opp.id} missing entryFeeScrap");
+                Assert.AreNotEqual(UndergroundMutator.None, opp.mutator, $"{opp.id} missing UndergroundMutator");
+            }
+            for (int league = 0; league < 4; league++)
+            {
+                foreach (var careerOpp in db.GetOpponentsInLeague(league))
+                {
+                    Assert.IsFalse(careerOpp.isUnderground, $"League {league} leaked underground boss {careerOpp.id}");
+                }
+            }
+
+            int beforeFee = save.scrapCredits;
+            Assert.IsTrue(svc.TryPayUndergroundEntry(300));
+            Assert.AreEqual(beforeFee - 300, save.scrapCredits);
+            save.scrapCredits = 50;
+            Assert.IsFalse(svc.TryPayUndergroundEntry(300));
+        }
+
+        [Test]
+        public void CombatPacing_Specials_And_UI_ScrollPreservation_Work()
+        {
+            Assert.AreEqual(1.65f, FighterController.CombatHpPacingMultiplier, 0.001f);
+
+            EditorSceneManager.OpenScene("Assets/Scenes/Arena.unity", OpenSceneMode.Single);
+            var cm = Object.FindAnyObjectByType<CombatManager>();
+            Assert.IsNotNull(cm);
+            Assert.GreaterOrEqual(cm.RoundTimer, 90f, "RoundTimer must start at >= 90s for tactical match pacing");
+            var stage = Object.FindAnyObjectByType<ArenaStageController>();
+            Assert.IsNotNull(stage);
+            Assert.AreEqual(7, stage.themeFloorMaterials.Length);
+            Assert.AreEqual(7, stage.themeStageGroups.Length);
+
+            EditorSceneManager.OpenScene("Assets/Scenes/MainMenu.unity", OpenSceneMode.Single);
+            var mm = Object.FindAnyObjectByType<IronKnuckle.UI.MainMenuUI>();
+            Assert.IsNotNull(mm);
+            Assert.IsNotNull(mm.blackMarketButton);
+            Assert.IsNotNull(mm.undergroundButton);
+            Assert.IsNotNull(mm.blackMarketModal);
+            Assert.IsNotNull(mm.undergroundModal);
+            Assert.IsNotNull(mm.blackMarketModal.scrollRect);
+            Assert.IsNotNull(mm.undergroundModal.scrollRect);
+
+            EditorSceneManager.OpenScene("Assets/Scenes/Garage.unity", OpenSceneMode.Single);
+            var gu = Object.FindAnyObjectByType<IronKnuckle.UI.GarageUI>();
+            Assert.IsNotNull(gu);
+            Assert.IsNotNull(gu.blackMarketButton);
+            Assert.IsNotNull(gu.blackMarketModal);
+            Assert.IsNotNull(gu.seriesFilterButtons);
+            Assert.AreEqual(4, gu.seriesFilterButtons.Length);
+            Assert.IsNotNull(gu.gridScrollRect);
+            Assert.IsNotNull(gu.catalogScrollRect);
+            Assert.IsNotNull(gu.skillTreeModal);
+            Assert.IsNotNull(gu.skillTreeModal.scrollRect);
         }
     }
 }

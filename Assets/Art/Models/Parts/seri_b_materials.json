@@ -1,0 +1,8205 @@
+{
+  "materials": [
+    {
+      "name": "m_b16_0",
+      "slug": "b16",
+      "bucket": 1,
+      "baseColor": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.88,
+      "smoothness": 0.68,
+      "albedoTexPath": "Assets/Art/Textures/SeriB/seri_b16_t0.png",
+      "previewRgb": [
+        154,
+        163,
+        172
+      ]
+    },
+    {
+      "name": "m_b16_1",
+      "slug": "b16",
+      "bucket": 0,
+      "baseColor": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.36,
+      "smoothness": 0.32,
+      "albedoTexPath": "Assets/Art/Textures/SeriB/seri_b16_t3.png",
+      "previewRgb": [
+        146,
+        53,
+        30
+      ]
+    },
+    {
+      "name": "m_b16_2",
+      "slug": "b16",
+      "bucket": 0,
+      "baseColor": [
+        0.827,
+        0.4752,
+        0.3883
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.3,
+      "smoothness": 0.26,
+      "albedoTexPath": "Assets/Art/Textures/SeriB/seri_b16_t3.png",
+      "previewRgb": [
+        121,
+        25,
+        11
+      ]
+    },
+    {
+      "name": "m_b16_3",
+      "slug": "b16",
+      "bucket": 1,
+      "baseColor": [
+        0.2124,
+        0.2339,
+        0.2664
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.92,
+      "smoothness": 0.75,
+      "albedoTexPath": "",
+      "previewRgb": [
+        54,
+        59,
+        67
+      ]
+    },
+    {
+      "name": "m_b16_4",
+      "slug": "b16",
+      "bucket": 3,
+      "baseColor": [
+        0.835,
+        0.863,
+        0.895
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.96,
+      "smoothness": 0.86,
+      "albedoTexPath": "",
+      "previewRgb": [
+        212,
+        220,
+        228
+      ]
+    },
+    {
+      "name": "m_b16_5",
+      "slug": "b16",
+      "bucket": 0,
+      "baseColor": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.35,
+      "smoothness": 0.36,
+      "albedoTexPath": "Assets/Art/Textures/SeriB/seri_b16_t6.png",
+      "previewRgb": [
+        155,
+        68,
+        45
+      ]
+    },
+    {
+      "name": "m_b16_6",
+      "slug": "b16",
+      "bucket": 2,
+      "baseColor": [
+        0.9595,
+        0.614,
+        0.075
+      ],
+      "emissive": [
+        0.8991,
+        0.4905,
+        0.0981
+      ],
+      "metallic": 0.2,
+      "smoothness": 0.84,
+      "albedoTexPath": "",
+      "previewRgb": [
+        244,
+        156,
+        19
+      ]
+    },
+    {
+      "name": "m_b16_fb_Armor",
+      "slug": "b16",
+      "bucket": 0,
+      "baseColor": [
+        0.55,
+        0.42,
+        0.28
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.55,
+      "smoothness": 0.42,
+      "albedoTexPath": "",
+      "previewRgb": [
+        140,
+        107,
+        71
+      ]
+    },
+    {
+      "name": "m_b16_fb_Emissive",
+      "slug": "b16",
+      "bucket": 2,
+      "baseColor": [
+        1.0,
+        0.5,
+        0.12
+      ],
+      "emissive": [
+        1.0,
+        0.45,
+        0.08
+      ],
+      "metallic": 0.1,
+      "smoothness": 0.8,
+      "albedoTexPath": "",
+      "previewRgb": [
+        255,
+        128,
+        31
+      ]
+    },
+    {
+      "name": "m_b16_fb_Gunmetal",
+      "slug": "b16",
+      "bucket": 1,
+      "baseColor": [
+        0.2,
+        0.21,
+        0.23
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.78,
+      "smoothness": 0.48,
+      "albedoTexPath": "",
+      "previewRgb": [
+        51,
+        54,
+        59
+      ]
+    },
+    {
+      "name": "m_b16_fb_Trim",
+      "slug": "b16",
+      "bucket": 3,
+      "baseColor": [
+        0.74,
+        0.74,
+        0.76
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.9,
+      "smoothness": 0.68,
+      "albedoTexPath": "",
+      "previewRgb": [
+        189,
+        189,
+        194
+      ]
+    },
+    {
+      "name": "m_b17_0",
+      "slug": "b17",
+      "bucket": 1,
+      "baseColor": [
+        0.5984,
+        0.6374,
+        0.6922
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.94,
+      "smoothness": 0.84,
+      "albedoTexPath": "",
+      "previewRgb": [
+        152,
+        162,
+        176
+      ]
+    },
+    {
+      "name": "m_b17_1",
+      "slug": "b17",
+      "bucket": 0,
+      "baseColor": [
+        0.7792,
+        0.5674,
+        0.2231
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.68,
+      "smoothness": 0.64,
+      "albedoTexPath": "",
+      "previewRgb": [
+        198,
+        144,
+        56
+      ]
+    },
+    {
+      "name": "m_b17_2",
+      "slug": "b17",
+      "bucket": 0,
+      "baseColor": [
+        0.4259,
+        0.4638,
+        0.525
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.86,
+      "smoothness": 0.72,
+      "albedoTexPath": "",
+      "previewRgb": [
+        108,
+        118,
+        133
+      ]
+    },
+    {
+      "name": "m_b17_3",
+      "slug": "b17",
+      "bucket": 1,
+      "baseColor": [
+        0.1285,
+        0.1457,
+        0.1771
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.56,
+      "smoothness": 0.48,
+      "albedoTexPath": "",
+      "previewRgb": [
+        32,
+        37,
+        45
+      ]
+    },
+    {
+      "name": "m_b17_4",
+      "slug": "b17",
+      "bucket": 1,
+      "baseColor": [
+        0.1666,
+        0.1911,
+        0.2303
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.36,
+      "smoothness": 0.38,
+      "albedoTexPath": "",
+      "previewRgb": [
+        42,
+        48,
+        58
+      ]
+    },
+    {
+      "name": "m_b17_5",
+      "slug": "b17",
+      "bucket": 1,
+      "baseColor": [
+        0.1048,
+        0.1183,
+        0.1457
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.62,
+      "smoothness": 0.56,
+      "albedoTexPath": "",
+      "previewRgb": [
+        26,
+        30,
+        37
+      ]
+    },
+    {
+      "name": "m_b17_6",
+      "slug": "b17",
+      "bucket": 3,
+      "baseColor": [
+        0.8469,
+        0.6608,
+        0.3029
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.78,
+      "smoothness": 0.72,
+      "albedoTexPath": "",
+      "previewRgb": [
+        215,
+        168,
+        77
+      ]
+    },
+    {
+      "name": "m_b17_7",
+      "slug": "b17",
+      "bucket": 3,
+      "baseColor": [
+        0.708,
+        0.7396,
+        0.7911
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.92,
+      "smoothness": 0.76,
+      "albedoTexPath": "",
+      "previewRgb": [
+        180,
+        188,
+        201
+      ]
+    },
+    {
+      "name": "m_b17_fb_Armor",
+      "slug": "b17",
+      "bucket": 0,
+      "baseColor": [
+        0.55,
+        0.42,
+        0.28
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.55,
+      "smoothness": 0.42,
+      "albedoTexPath": "",
+      "previewRgb": [
+        140,
+        107,
+        71
+      ]
+    },
+    {
+      "name": "m_b17_fb_Emissive",
+      "slug": "b17",
+      "bucket": 2,
+      "baseColor": [
+        1.0,
+        0.5,
+        0.12
+      ],
+      "emissive": [
+        1.0,
+        0.45,
+        0.08
+      ],
+      "metallic": 0.1,
+      "smoothness": 0.8,
+      "albedoTexPath": "",
+      "previewRgb": [
+        255,
+        128,
+        31
+      ]
+    },
+    {
+      "name": "m_b17_fb_Gunmetal",
+      "slug": "b17",
+      "bucket": 1,
+      "baseColor": [
+        0.2,
+        0.21,
+        0.23
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.78,
+      "smoothness": 0.48,
+      "albedoTexPath": "",
+      "previewRgb": [
+        51,
+        54,
+        59
+      ]
+    },
+    {
+      "name": "m_b17_fb_Trim",
+      "slug": "b17",
+      "bucket": 3,
+      "baseColor": [
+        0.74,
+        0.74,
+        0.76
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.9,
+      "smoothness": 0.68,
+      "albedoTexPath": "",
+      "previewRgb": [
+        189,
+        189,
+        194
+      ]
+    },
+    {
+      "name": "m_b18_0",
+      "slug": "b18",
+      "bucket": 1,
+      "baseColor": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.72,
+      "smoothness": 0.54,
+      "albedoTexPath": "Assets/Art/Textures/SeriB/seri_b18_t1.png",
+      "previewRgb": [
+        36,
+        40,
+        47
+      ]
+    },
+    {
+      "name": "m_b18_1",
+      "slug": "b18",
+      "bucket": 0,
+      "baseColor": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.34,
+      "smoothness": 0.56,
+      "albedoTexPath": "Assets/Art/Textures/SeriB/seri_b18_t4.png",
+      "previewRgb": [
+        192,
+        79,
+        28
+      ]
+    },
+    {
+      "name": "m_b18_2",
+      "slug": "b18",
+      "bucket": 1,
+      "baseColor": [
+        0.1115,
+        0.1183,
+        0.132
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.22,
+      "smoothness": 0.22,
+      "albedoTexPath": "",
+      "previewRgb": [
+        28,
+        30,
+        33
+      ]
+    },
+    {
+      "name": "m_b18_3",
+      "slug": "b18",
+      "bucket": 1,
+      "baseColor": [
+        0.5984,
+        0.6335,
+        0.6726
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.94,
+      "smoothness": 0.81,
+      "albedoTexPath": "",
+      "previewRgb": [
+        152,
+        161,
+        171
+      ]
+    },
+    {
+      "name": "m_b18_4",
+      "slug": "b18",
+      "bucket": 2,
+      "baseColor": [
+        0.9595,
+        0.614,
+        0.075
+      ],
+      "emissive": [
+        0.8469,
+        0.4638,
+        0.0568
+      ],
+      "metallic": 0.1,
+      "smoothness": 0.88,
+      "albedoTexPath": "",
+      "previewRgb": [
+        244,
+        156,
+        19
+      ]
+    },
+    {
+      "name": "m_b18_fb_Armor",
+      "slug": "b18",
+      "bucket": 0,
+      "baseColor": [
+        0.55,
+        0.42,
+        0.28
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.55,
+      "smoothness": 0.42,
+      "albedoTexPath": "",
+      "previewRgb": [
+        140,
+        107,
+        71
+      ]
+    },
+    {
+      "name": "m_b18_fb_Emissive",
+      "slug": "b18",
+      "bucket": 2,
+      "baseColor": [
+        1.0,
+        0.5,
+        0.12
+      ],
+      "emissive": [
+        1.0,
+        0.45,
+        0.08
+      ],
+      "metallic": 0.1,
+      "smoothness": 0.8,
+      "albedoTexPath": "",
+      "previewRgb": [
+        255,
+        128,
+        31
+      ]
+    },
+    {
+      "name": "m_b18_fb_Gunmetal",
+      "slug": "b18",
+      "bucket": 1,
+      "baseColor": [
+        0.2,
+        0.21,
+        0.23
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.78,
+      "smoothness": 0.48,
+      "albedoTexPath": "",
+      "previewRgb": [
+        51,
+        54,
+        59
+      ]
+    },
+    {
+      "name": "m_b18_fb_Trim",
+      "slug": "b18",
+      "bucket": 3,
+      "baseColor": [
+        0.74,
+        0.74,
+        0.76
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.9,
+      "smoothness": 0.68,
+      "albedoTexPath": "",
+      "previewRgb": [
+        189,
+        189,
+        194
+      ]
+    },
+    {
+      "name": "m_b19_0",
+      "slug": "b19",
+      "bucket": 1,
+      "baseColor": [
+        0.2231,
+        0.2411,
+        0.2664
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.86,
+      "smoothness": 0.66,
+      "albedoTexPath": "",
+      "previewRgb": [
+        56,
+        61,
+        67
+      ]
+    },
+    {
+      "name": "m_b19_1",
+      "slug": "b19",
+      "bucket": 1,
+      "baseColor": [
+        0.1285,
+        0.132,
+        0.1423
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.08,
+      "smoothness": 0.16,
+      "albedoTexPath": "",
+      "previewRgb": [
+        32,
+        33,
+        36
+      ]
+    },
+    {
+      "name": "m_b19_2",
+      "slug": "b19",
+      "bucket": 3,
+      "baseColor": [
+        0.5481,
+        0.579,
+        0.614
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.94,
+      "smoothness": 0.78,
+      "albedoTexPath": "",
+      "previewRgb": [
+        139,
+        147,
+        156
+      ]
+    },
+    {
+      "name": "m_b19_3",
+      "slug": "b19",
+      "bucket": 0,
+      "baseColor": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.28,
+      "smoothness": 0.44,
+      "albedoTexPath": "Assets/Art/Textures/SeriB/seri_b19_t3.png",
+      "previewRgb": [
+        172,
+        145,
+        104
+      ]
+    },
+    {
+      "name": "m_b19_4",
+      "slug": "b19",
+      "bucket": 0,
+      "baseColor": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.28,
+      "smoothness": 0.44,
+      "albedoTexPath": "Assets/Art/Textures/SeriB/seri_b19_t6.png",
+      "previewRgb": [
+        176,
+        148,
+        107
+      ]
+    },
+    {
+      "name": "m_b19_5",
+      "slug": "b19",
+      "bucket": 0,
+      "baseColor": [
+        0.6374,
+        0.5442,
+        0.4033
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.32,
+      "smoothness": 0.38,
+      "albedoTexPath": "",
+      "previewRgb": [
+        162,
+        138,
+        102
+      ]
+    },
+    {
+      "name": "m_b19_6",
+      "slug": "b19",
+      "bucket": 1,
+      "baseColor": [
+        0.4033,
+        0.4259,
+        0.4562
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.9,
+      "smoothness": 0.72,
+      "albedoTexPath": "",
+      "previewRgb": [
+        102,
+        108,
+        116
+      ]
+    },
+    {
+      "name": "m_b19_7",
+      "slug": "b19",
+      "bucket": 2,
+      "baseColor": [
+        0.9393,
+        0.6101,
+        0.2303
+      ],
+      "emissive": [
+        0.8469,
+        0.4638,
+        0.1217
+      ],
+      "metallic": 0.25,
+      "smoothness": 0.82,
+      "albedoTexPath": "",
+      "previewRgb": [
+        239,
+        155,
+        58
+      ]
+    },
+    {
+      "name": "m_b19_fb_Armor",
+      "slug": "b19",
+      "bucket": 0,
+      "baseColor": [
+        0.55,
+        0.42,
+        0.28
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.55,
+      "smoothness": 0.42,
+      "albedoTexPath": "",
+      "previewRgb": [
+        140,
+        107,
+        71
+      ]
+    },
+    {
+      "name": "m_b19_fb_Emissive",
+      "slug": "b19",
+      "bucket": 2,
+      "baseColor": [
+        1.0,
+        0.5,
+        0.12
+      ],
+      "emissive": [
+        1.0,
+        0.45,
+        0.08
+      ],
+      "metallic": 0.1,
+      "smoothness": 0.8,
+      "albedoTexPath": "",
+      "previewRgb": [
+        255,
+        128,
+        31
+      ]
+    },
+    {
+      "name": "m_b19_fb_Gunmetal",
+      "slug": "b19",
+      "bucket": 1,
+      "baseColor": [
+        0.2,
+        0.21,
+        0.23
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.78,
+      "smoothness": 0.48,
+      "albedoTexPath": "",
+      "previewRgb": [
+        51,
+        54,
+        59
+      ]
+    },
+    {
+      "name": "m_b19_fb_Trim",
+      "slug": "b19",
+      "bucket": 3,
+      "baseColor": [
+        0.74,
+        0.74,
+        0.76
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.9,
+      "smoothness": 0.68,
+      "albedoTexPath": "",
+      "previewRgb": [
+        189,
+        189,
+        194
+      ]
+    },
+    {
+      "name": "m_b20_0",
+      "slug": "b20",
+      "bucket": 1,
+      "baseColor": [
+        0.1388,
+        0.1526,
+        0.1735
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.78,
+      "smoothness": 0.56,
+      "albedoTexPath": "",
+      "previewRgb": [
+        35,
+        38,
+        44
+      ]
+    },
+    {
+      "name": "m_b20_1",
+      "slug": "b20",
+      "bucket": 1,
+      "baseColor": [
+        0.3621,
+        0.3958,
+        0.4448
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.92,
+      "smoothness": 0.78,
+      "albedoTexPath": "",
+      "previewRgb": [
+        92,
+        100,
+        113
+      ]
+    },
+    {
+      "name": "m_b20_2",
+      "slug": "b20",
+      "bucket": 3,
+      "baseColor": [
+        0.7159,
+        0.7554,
+        0.803
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.96,
+      "smoothness": 0.84,
+      "albedoTexPath": "",
+      "previewRgb": [
+        182,
+        192,
+        204
+      ]
+    },
+    {
+      "name": "m_b20_3",
+      "slug": "b20",
+      "bucket": 1,
+      "baseColor": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.84,
+      "smoothness": 0.66,
+      "albedoTexPath": "Assets/Art/Textures/SeriB/seri_b20_t1.png",
+      "previewRgb": [
+        46,
+        51,
+        59
+      ]
+    },
+    {
+      "name": "m_b20_4",
+      "slug": "b20",
+      "bucket": 0,
+      "baseColor": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.25,
+      "smoothness": 0.36,
+      "albedoTexPath": "Assets/Art/Textures/SeriB/seri_b20_t4.png",
+      "previewRgb": [
+        161,
+        103,
+        32
+      ]
+    },
+    {
+      "name": "m_b20_5",
+      "slug": "b20",
+      "bucket": 2,
+      "baseColor": [
+        0.0914,
+        1.0,
+        0.3995
+      ],
+      "emissive": [
+        0.1048,
+        0.9595,
+        0.4071
+      ],
+      "metallic": 0.05,
+      "smoothness": 0.82,
+      "albedoTexPath": "",
+      "previewRgb": [
+        23,
+        255,
+        101
+      ]
+    },
+    {
+      "name": "m_b20_6",
+      "slug": "b20",
+      "bucket": 2,
+      "baseColor": [
+        0.0914,
+        0.7198,
+        0.502
+      ],
+      "emissive": [
+        0.0523,
+        0.5829,
+        0.4108
+      ],
+      "metallic": 0.05,
+      "smoothness": 0.92,
+      "albedoTexPath": "",
+      "previewRgb": [
+        23,
+        183,
+        128
+      ]
+    },
+    {
+      "name": "m_b20_7",
+      "slug": "b20",
+      "bucket": 0,
+      "baseColor": [
+        0.5481,
+        0.3435,
+        0.1183
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.34,
+      "smoothness": 0.42,
+      "albedoTexPath": "",
+      "previewRgb": [
+        139,
+        87,
+        30
+      ]
+    },
+    {
+      "name": "m_b20_fb_Armor",
+      "slug": "b20",
+      "bucket": 0,
+      "baseColor": [
+        0.55,
+        0.42,
+        0.28
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.55,
+      "smoothness": 0.42,
+      "albedoTexPath": "",
+      "previewRgb": [
+        140,
+        107,
+        71
+      ]
+    },
+    {
+      "name": "m_b20_fb_Emissive",
+      "slug": "b20",
+      "bucket": 2,
+      "baseColor": [
+        1.0,
+        0.5,
+        0.12
+      ],
+      "emissive": [
+        1.0,
+        0.45,
+        0.08
+      ],
+      "metallic": 0.1,
+      "smoothness": 0.8,
+      "albedoTexPath": "",
+      "previewRgb": [
+        255,
+        128,
+        31
+      ]
+    },
+    {
+      "name": "m_b20_fb_Gunmetal",
+      "slug": "b20",
+      "bucket": 1,
+      "baseColor": [
+        0.2,
+        0.21,
+        0.23
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.78,
+      "smoothness": 0.48,
+      "albedoTexPath": "",
+      "previewRgb": [
+        51,
+        54,
+        59
+      ]
+    },
+    {
+      "name": "m_b20_fb_Trim",
+      "slug": "b20",
+      "bucket": 3,
+      "baseColor": [
+        0.74,
+        0.74,
+        0.76
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.9,
+      "smoothness": 0.68,
+      "albedoTexPath": "",
+      "previewRgb": [
+        189,
+        189,
+        194
+      ]
+    },
+    {
+      "name": "m_b21_0",
+      "slug": "b21",
+      "bucket": 1,
+      "baseColor": [
+        0.1388,
+        0.1526,
+        0.17
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.88,
+      "smoothness": 0.76,
+      "albedoTexPath": "",
+      "previewRgb": [
+        35,
+        38,
+        43
+      ]
+    },
+    {
+      "name": "m_b21_1",
+      "slug": "b21",
+      "bucket": 0,
+      "baseColor": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.72,
+      "smoothness": 0.56,
+      "albedoTexPath": "Assets/Art/Textures/SeriB/seri_b21_t1.png",
+      "previewRgb": [
+        59,
+        65,
+        73
+      ]
+    },
+    {
+      "name": "m_b21_10",
+      "slug": "b21",
+      "bucket": 0,
+      "baseColor": [
+        1.0,
+        0.9716,
+        0.9192
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.92,
+      "albedoTexPath": "",
+      "previewRgb": [
+        255,
+        247,
+        234
+      ]
+    },
+    {
+      "name": "m_b21_11",
+      "slug": "b21",
+      "bucket": 1,
+      "baseColor": [
+        0.1631,
+        0.1806,
+        0.2018
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.82,
+      "smoothness": 0.66,
+      "albedoTexPath": "",
+      "previewRgb": [
+        41,
+        46,
+        51
+      ]
+    },
+    {
+      "name": "m_b21_2",
+      "slug": "b21",
+      "bucket": 3,
+      "baseColor": [
+        0.6844,
+        0.5135,
+        0.2883
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.9,
+      "smoothness": 0.74,
+      "albedoTexPath": "",
+      "previewRgb": [
+        174,
+        130,
+        73
+      ]
+    },
+    {
+      "name": "m_b21_3",
+      "slug": "b21",
+      "bucket": 0,
+      "baseColor": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.22,
+      "smoothness": 0.28,
+      "albedoTexPath": "Assets/Art/Textures/SeriB/seri_b21_t4.png",
+      "previewRgb": [
+        163,
+        72,
+        40
+      ]
+    },
+    {
+      "name": "m_b21_4",
+      "slug": "b21",
+      "bucket": 0,
+      "baseColor": [
+        0.4829,
+        0.2124,
+        0.1285
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.25,
+      "smoothness": 0.22,
+      "albedoTexPath": "",
+      "previewRgb": [
+        123,
+        54,
+        32
+      ]
+    },
+    {
+      "name": "m_b21_5",
+      "slug": "b21",
+      "bucket": 2,
+      "baseColor": [
+        1.0,
+        0.6962,
+        0.2846
+      ],
+      "emissive": [
+        1.0,
+        0.6101,
+        0.1947
+      ],
+      "metallic": 0.1,
+      "smoothness": 0.82,
+      "albedoTexPath": "",
+      "previewRgb": [
+        255,
+        177,
+        72
+      ]
+    },
+    {
+      "name": "m_b21_6",
+      "slug": "b21",
+      "bucket": 1,
+      "baseColor": [
+        0.3398,
+        0.3733,
+        0.4071
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.65,
+      "smoothness": 0.52,
+      "albedoTexPath": "",
+      "previewRgb": [
+        86,
+        95,
+        103
+      ]
+    },
+    {
+      "name": "m_b21_7",
+      "slug": "b21",
+      "bucket": 0,
+      "baseColor": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.22,
+      "smoothness": 0.3,
+      "albedoTexPath": "Assets/Art/Textures/SeriB/seri_b21_t7.png",
+      "previewRgb": [
+        155,
+        75,
+        47
+      ]
+    },
+    {
+      "name": "m_b21_8",
+      "slug": "b21",
+      "bucket": 3,
+      "baseColor": [
+        0.8469,
+        0.867,
+        0.887
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.96,
+      "smoothness": 0.88,
+      "albedoTexPath": "",
+      "previewRgb": [
+        215,
+        221,
+        226
+      ]
+    },
+    {
+      "name": "m_b21_9",
+      "slug": "b21",
+      "bucket": 2,
+      "baseColor": [
+        1.0,
+        0.891,
+        0.704
+      ],
+      "emissive": [
+        1.0,
+        0.6962,
+        0.2846
+      ],
+      "metallic": 0.1,
+      "smoothness": 0.8,
+      "albedoTexPath": "",
+      "previewRgb": [
+        255,
+        227,
+        179
+      ]
+    },
+    {
+      "name": "m_b21_fb_Armor",
+      "slug": "b21",
+      "bucket": 0,
+      "baseColor": [
+        0.55,
+        0.42,
+        0.28
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.55,
+      "smoothness": 0.42,
+      "albedoTexPath": "",
+      "previewRgb": [
+        140,
+        107,
+        71
+      ]
+    },
+    {
+      "name": "m_b21_fb_Emissive",
+      "slug": "b21",
+      "bucket": 2,
+      "baseColor": [
+        1.0,
+        0.5,
+        0.12
+      ],
+      "emissive": [
+        1.0,
+        0.45,
+        0.08
+      ],
+      "metallic": 0.1,
+      "smoothness": 0.8,
+      "albedoTexPath": "",
+      "previewRgb": [
+        255,
+        128,
+        31
+      ]
+    },
+    {
+      "name": "m_b21_fb_Gunmetal",
+      "slug": "b21",
+      "bucket": 1,
+      "baseColor": [
+        0.2,
+        0.21,
+        0.23
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.78,
+      "smoothness": 0.48,
+      "albedoTexPath": "",
+      "previewRgb": [
+        51,
+        54,
+        59
+      ]
+    },
+    {
+      "name": "m_b21_fb_Trim",
+      "slug": "b21",
+      "bucket": 3,
+      "baseColor": [
+        0.74,
+        0.74,
+        0.76
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.9,
+      "smoothness": 0.68,
+      "albedoTexPath": "",
+      "previewRgb": [
+        189,
+        189,
+        194
+      ]
+    },
+    {
+      "name": "m_b22_0",
+      "slug": "b22",
+      "bucket": 1,
+      "baseColor": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.82,
+      "smoothness": 0.62,
+      "albedoTexPath": "Assets/Art/Textures/SeriB/seri_b22_t1.png",
+      "previewRgb": [
+        54,
+        57,
+        59
+      ]
+    },
+    {
+      "name": "m_b22_1",
+      "slug": "b22",
+      "bucket": 0,
+      "baseColor": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.42,
+      "smoothness": 0.42,
+      "albedoTexPath": "Assets/Art/Textures/SeriB/seri_b22_t4.png",
+      "previewRgb": [
+        171,
+        132,
+        87
+      ]
+    },
+    {
+      "name": "m_b22_2",
+      "slug": "b22",
+      "bucket": 0,
+      "baseColor": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.48,
+      "smoothness": 0.48,
+      "albedoTexPath": "Assets/Art/Textures/SeriB/seri_b22_t7.png",
+      "previewRgb": [
+        135,
+        105,
+        67
+      ]
+    },
+    {
+      "name": "m_b22_3",
+      "slug": "b22",
+      "bucket": 1,
+      "baseColor": [
+        0.3398,
+        0.3658,
+        0.4033
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.92,
+      "smoothness": 0.74,
+      "albedoTexPath": "",
+      "previewRgb": [
+        86,
+        93,
+        102
+      ]
+    },
+    {
+      "name": "m_b22_4",
+      "slug": "b22",
+      "bucket": 1,
+      "baseColor": [
+        0.5945,
+        0.4829,
+        0.3435
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.86,
+      "smoothness": 0.72,
+      "albedoTexPath": "",
+      "previewRgb": [
+        151,
+        123,
+        87
+      ]
+    },
+    {
+      "name": "m_b22_5",
+      "slug": "b22",
+      "bucket": 1,
+      "baseColor": [
+        0.1285,
+        0.1354,
+        0.1526
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.88,
+      "smoothness": 0.66,
+      "albedoTexPath": "",
+      "previewRgb": [
+        32,
+        34,
+        38
+      ]
+    },
+    {
+      "name": "m_b22_6",
+      "slug": "b22",
+      "bucket": 3,
+      "baseColor": [
+        0.7673,
+        0.7991,
+        0.835
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.96,
+      "smoothness": 0.8,
+      "albedoTexPath": "",
+      "previewRgb": [
+        195,
+        203,
+        212
+      ]
+    },
+    {
+      "name": "m_b22_7",
+      "slug": "b22",
+      "bucket": 2,
+      "baseColor": [
+        0.1048,
+        0.1115,
+        0.1217
+      ],
+      "emissive": [
+        0.1205,
+        0.1282,
+        0.14
+      ],
+      "metallic": 0.84,
+      "smoothness": 0.76,
+      "albedoTexPath": "",
+      "previewRgb": [
+        26,
+        28,
+        31
+      ]
+    },
+    {
+      "name": "m_b22_8",
+      "slug": "b22",
+      "bucket": 2,
+      "baseColor": [
+        0.9071,
+        0.5365,
+        0.1596
+      ],
+      "emissive": [
+        0.7633,
+        0.3696,
+        0.0717
+      ],
+      "metallic": 0.22,
+      "smoothness": 0.9,
+      "albedoTexPath": "",
+      "previewRgb": [
+        231,
+        136,
+        40
+      ]
+    },
+    {
+      "name": "m_b22_9",
+      "slug": "b22",
+      "bucket": 3,
+      "baseColor": [
+        0.9192,
+        0.9434,
+        0.9716
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.98,
+      "smoothness": 0.91,
+      "albedoTexPath": "",
+      "previewRgb": [
+        234,
+        240,
+        247
+      ]
+    },
+    {
+      "name": "m_b22_fb_Armor",
+      "slug": "b22",
+      "bucket": 0,
+      "baseColor": [
+        0.55,
+        0.42,
+        0.28
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.55,
+      "smoothness": 0.42,
+      "albedoTexPath": "",
+      "previewRgb": [
+        140,
+        107,
+        71
+      ]
+    },
+    {
+      "name": "m_b22_fb_Emissive",
+      "slug": "b22",
+      "bucket": 2,
+      "baseColor": [
+        1.0,
+        0.5,
+        0.12
+      ],
+      "emissive": [
+        1.0,
+        0.45,
+        0.08
+      ],
+      "metallic": 0.1,
+      "smoothness": 0.8,
+      "albedoTexPath": "",
+      "previewRgb": [
+        255,
+        128,
+        31
+      ]
+    },
+    {
+      "name": "m_b22_fb_Gunmetal",
+      "slug": "b22",
+      "bucket": 1,
+      "baseColor": [
+        0.2,
+        0.21,
+        0.23
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.78,
+      "smoothness": 0.48,
+      "albedoTexPath": "",
+      "previewRgb": [
+        51,
+        54,
+        59
+      ]
+    },
+    {
+      "name": "m_b22_fb_Trim",
+      "slug": "b22",
+      "bucket": 3,
+      "baseColor": [
+        0.74,
+        0.74,
+        0.76
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.9,
+      "smoothness": 0.68,
+      "albedoTexPath": "",
+      "previewRgb": [
+        189,
+        189,
+        194
+      ]
+    },
+    {
+      "name": "m_b23_0",
+      "slug": "b23",
+      "bucket": 0,
+      "baseColor": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.24,
+      "smoothness": 0.08,
+      "albedoTexPath": "Assets/Art/Textures/SeriB/seri_b23_t1.png",
+      "previewRgb": [
+        170,
+        83,
+        36
+      ]
+    },
+    {
+      "name": "m_b23_1",
+      "slug": "b23",
+      "bucket": 1,
+      "baseColor": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.84,
+      "smoothness": 0.15,
+      "albedoTexPath": "Assets/Art/Textures/SeriB/seri_b23_t4.png",
+      "previewRgb": [
+        49,
+        53,
+        59
+      ]
+    },
+    {
+      "name": "m_b23_2",
+      "slug": "b23",
+      "bucket": 1,
+      "baseColor": [
+        0.2411,
+        0.2664,
+        0.2993
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.92,
+      "smoothness": 0.74,
+      "albedoTexPath": "",
+      "previewRgb": [
+        61,
+        67,
+        76
+      ]
+    },
+    {
+      "name": "m_b23_3",
+      "slug": "b23",
+      "bucket": 2,
+      "baseColor": [
+        1.0,
+        0.6218,
+        0.2018
+      ],
+      "emissive": [
+        0.8469,
+        0.4184,
+        0.17
+      ],
+      "metallic": 0.15,
+      "smoothness": 0.86,
+      "albedoTexPath": "",
+      "previewRgb": [
+        255,
+        158,
+        51
+      ]
+    },
+    {
+      "name": "m_b23_4",
+      "slug": "b23",
+      "bucket": 0,
+      "baseColor": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.24,
+      "smoothness": 0.1,
+      "albedoTexPath": "Assets/Art/Textures/SeriB/seri_b23_t7.png",
+      "previewRgb": [
+        169,
+        86,
+        40
+      ]
+    },
+    {
+      "name": "m_b23_5",
+      "slug": "b23",
+      "bucket": 3,
+      "baseColor": [
+        0.525,
+        0.5635,
+        0.6062
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.92,
+      "smoothness": 0.76,
+      "albedoTexPath": "",
+      "previewRgb": [
+        133,
+        143,
+        154
+      ]
+    },
+    {
+      "name": "m_b23_6",
+      "slug": "b23",
+      "bucket": 0,
+      "baseColor": [
+        0.819,
+        0.7911,
+        0.7356
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.06,
+      "smoothness": 0.66,
+      "albedoTexPath": "",
+      "previewRgb": [
+        208,
+        201,
+        187
+      ]
+    },
+    {
+      "name": "m_b23_7",
+      "slug": "b23",
+      "bucket": 3,
+      "baseColor": [
+        0.7633,
+        0.4752,
+        0.2519
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.88,
+      "smoothness": 0.72,
+      "albedoTexPath": "",
+      "previewRgb": [
+        194,
+        121,
+        64
+      ]
+    },
+    {
+      "name": "m_b23_8",
+      "slug": "b23",
+      "bucket": 3,
+      "baseColor": [
+        0.6922,
+        0.7238,
+        0.7554
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.95,
+      "smoothness": 0.82,
+      "albedoTexPath": "",
+      "previewRgb": [
+        176,
+        184,
+        192
+      ]
+    },
+    {
+      "name": "m_b23_fb_Armor",
+      "slug": "b23",
+      "bucket": 0,
+      "baseColor": [
+        0.55,
+        0.42,
+        0.28
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.55,
+      "smoothness": 0.42,
+      "albedoTexPath": "",
+      "previewRgb": [
+        140,
+        107,
+        71
+      ]
+    },
+    {
+      "name": "m_b23_fb_Emissive",
+      "slug": "b23",
+      "bucket": 2,
+      "baseColor": [
+        1.0,
+        0.5,
+        0.12
+      ],
+      "emissive": [
+        1.0,
+        0.45,
+        0.08
+      ],
+      "metallic": 0.1,
+      "smoothness": 0.8,
+      "albedoTexPath": "",
+      "previewRgb": [
+        255,
+        128,
+        31
+      ]
+    },
+    {
+      "name": "m_b23_fb_Gunmetal",
+      "slug": "b23",
+      "bucket": 1,
+      "baseColor": [
+        0.2,
+        0.21,
+        0.23
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.78,
+      "smoothness": 0.48,
+      "albedoTexPath": "",
+      "previewRgb": [
+        51,
+        54,
+        59
+      ]
+    },
+    {
+      "name": "m_b23_fb_Trim",
+      "slug": "b23",
+      "bucket": 3,
+      "baseColor": [
+        0.74,
+        0.74,
+        0.76
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.9,
+      "smoothness": 0.68,
+      "albedoTexPath": "",
+      "previewRgb": [
+        189,
+        189,
+        194
+      ]
+    },
+    {
+      "name": "m_b24_0",
+      "slug": "b24",
+      "bucket": 1,
+      "baseColor": [
+        0.1285,
+        0.1354,
+        0.1492
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.78,
+      "smoothness": 0.56,
+      "albedoTexPath": "",
+      "previewRgb": [
+        32,
+        34,
+        38
+      ]
+    },
+    {
+      "name": "m_b24_1",
+      "slug": "b24",
+      "bucket": 1,
+      "baseColor": [
+        0.4071,
+        0.4297,
+        0.4676
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.92,
+      "smoothness": 0.76,
+      "albedoTexPath": "",
+      "previewRgb": [
+        103,
+        109,
+        119
+      ]
+    },
+    {
+      "name": "m_b24_2",
+      "slug": "b24",
+      "bucket": 1,
+      "baseColor": [
+        0.1806,
+        0.1911,
+        0.2089
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.86,
+      "smoothness": 0.66,
+      "albedoTexPath": "",
+      "previewRgb": [
+        46,
+        48,
+        53
+      ]
+    },
+    {
+      "name": "m_b24_3",
+      "slug": "b24",
+      "bucket": 0,
+      "baseColor": [
+        0.6452,
+        0.5096,
+        0.3398
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.25,
+      "smoothness": 0.46,
+      "albedoTexPath": "",
+      "previewRgb": [
+        164,
+        129,
+        86
+      ]
+    },
+    {
+      "name": "m_b24_4",
+      "slug": "b24",
+      "bucket": 0,
+      "baseColor": [
+        0.7673,
+        0.6335,
+        0.4524
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.18,
+      "smoothness": 0.38,
+      "albedoTexPath": "Assets/Art/Textures/SeriB/seri_b24_t7.png",
+      "previewRgb": [
+        186,
+        152,
+        106
+      ]
+    },
+    {
+      "name": "m_b24_5",
+      "slug": "b24",
+      "bucket": 2,
+      "baseColor": [
+        1.0,
+        0.4146,
+        0.1048
+      ],
+      "emissive": [
+        1.0,
+        0.4146,
+        0.1048
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.55,
+      "albedoTexPath": "",
+      "previewRgb": [
+        255,
+        105,
+        26
+      ]
+    },
+    {
+      "name": "m_b24_6",
+      "slug": "b24",
+      "bucket": 2,
+      "baseColor": [
+        1.0,
+        0.5442,
+        0.2664
+      ],
+      "emissive": [
+        1.15,
+        0.6258,
+        0.3064
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.88,
+      "albedoTexPath": "",
+      "previewRgb": [
+        255,
+        138,
+        67
+      ]
+    },
+    {
+      "name": "m_b24_7",
+      "slug": "b24",
+      "bucket": 1,
+      "baseColor": [
+        0.2411,
+        0.2124,
+        0.1841
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.06,
+      "smoothness": 0.16,
+      "albedoTexPath": "",
+      "previewRgb": [
+        61,
+        54,
+        46
+      ]
+    },
+    {
+      "name": "m_b24_8",
+      "slug": "b24",
+      "bucket": 1,
+      "baseColor": [
+        0.479,
+        0.4981,
+        0.5327
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.94,
+      "smoothness": 0.78,
+      "albedoTexPath": "",
+      "previewRgb": [
+        122,
+        127,
+        135
+      ]
+    },
+    {
+      "name": "m_b24_fb_Armor",
+      "slug": "b24",
+      "bucket": 0,
+      "baseColor": [
+        0.55,
+        0.42,
+        0.28
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.55,
+      "smoothness": 0.42,
+      "albedoTexPath": "",
+      "previewRgb": [
+        140,
+        107,
+        71
+      ]
+    },
+    {
+      "name": "m_b24_fb_Emissive",
+      "slug": "b24",
+      "bucket": 2,
+      "baseColor": [
+        1.0,
+        0.5,
+        0.12
+      ],
+      "emissive": [
+        1.0,
+        0.45,
+        0.08
+      ],
+      "metallic": 0.1,
+      "smoothness": 0.8,
+      "albedoTexPath": "",
+      "previewRgb": [
+        255,
+        128,
+        31
+      ]
+    },
+    {
+      "name": "m_b24_fb_Gunmetal",
+      "slug": "b24",
+      "bucket": 1,
+      "baseColor": [
+        0.2,
+        0.21,
+        0.23
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.78,
+      "smoothness": 0.48,
+      "albedoTexPath": "",
+      "previewRgb": [
+        51,
+        54,
+        59
+      ]
+    },
+    {
+      "name": "m_b24_fb_Trim",
+      "slug": "b24",
+      "bucket": 3,
+      "baseColor": [
+        0.74,
+        0.74,
+        0.76
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.9,
+      "smoothness": 0.68,
+      "albedoTexPath": "",
+      "previewRgb": [
+        189,
+        189,
+        194
+      ]
+    },
+    {
+      "name": "m_b25_0",
+      "slug": "b25",
+      "bucket": 1,
+      "baseColor": [
+        0.1876,
+        0.2018,
+        0.2231
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.72,
+      "smoothness": 0.42,
+      "albedoTexPath": "",
+      "previewRgb": [
+        47,
+        51,
+        56
+      ]
+    },
+    {
+      "name": "m_b25_1",
+      "slug": "b25",
+      "bucket": 1,
+      "baseColor": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.88,
+      "smoothness": 0.68,
+      "albedoTexPath": "Assets/Art/Textures/SeriB/seri_b25_t0.png",
+      "previewRgb": [
+        53,
+        57,
+        63
+      ]
+    },
+    {
+      "name": "m_b25_10",
+      "slug": "b25",
+      "bucket": 0,
+      "baseColor": [
+        0.5558,
+        0.5058,
+        0.46
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.88,
+      "smoothness": 0.64,
+      "albedoTexPath": "",
+      "previewRgb": [
+        141,
+        128,
+        117
+      ]
+    },
+    {
+      "name": "m_b25_11",
+      "slug": "b25",
+      "bucket": 0,
+      "baseColor": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.72,
+      "smoothness": 0.08,
+      "albedoTexPath": "Assets/Art/Textures/SeriB/seri_b25_t15.png",
+      "previewRgb": [
+        94,
+        72,
+        60
+      ]
+    },
+    {
+      "name": "m_b25_12",
+      "slug": "b25",
+      "bucket": 2,
+      "baseColor": [
+        0.2411,
+        0.1183,
+        0.0473
+      ],
+      "emissive": [
+        0.8469,
+        0.3958,
+        0.075
+      ],
+      "metallic": 0.22,
+      "smoothness": 0.72,
+      "albedoTexPath": "",
+      "previewRgb": [
+        61,
+        30,
+        12
+      ]
+    },
+    {
+      "name": "m_b25_13",
+      "slug": "b25",
+      "bucket": 1,
+      "baseColor": [
+        0.1561,
+        0.1631,
+        0.1735
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.04,
+      "smoothness": 0.1,
+      "albedoTexPath": "",
+      "previewRgb": [
+        39,
+        41,
+        44
+      ]
+    },
+    {
+      "name": "m_b25_2",
+      "slug": "b25",
+      "bucket": 0,
+      "baseColor": [
+        0.883,
+        0.8991,
+        0.9152
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.78,
+      "smoothness": 0.66,
+      "albedoTexPath": "Assets/Art/Textures/SeriB/seri_b25_t2.png",
+      "previewRgb": [
+        123,
+        130,
+        138
+      ]
+    },
+    {
+      "name": "m_b25_3",
+      "slug": "b25",
+      "bucket": 1,
+      "baseColor": [
+        0.3621,
+        0.392,
+        0.4297
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.94,
+      "smoothness": 0.78,
+      "albedoTexPath": "",
+      "previewRgb": [
+        92,
+        99,
+        109
+      ]
+    },
+    {
+      "name": "m_b25_4",
+      "slug": "b25",
+      "bucket": 3,
+      "baseColor": [
+        0.8429,
+        0.867,
+        0.891
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.96,
+      "smoothness": 0.81,
+      "albedoTexPath": "",
+      "previewRgb": [
+        214,
+        221,
+        227
+      ]
+    },
+    {
+      "name": "m_b25_5",
+      "slug": "b25",
+      "bucket": 0,
+      "baseColor": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.3,
+      "smoothness": 0.08,
+      "albedoTexPath": "Assets/Art/Textures/SeriB/seri_b25_t5.png",
+      "previewRgb": [
+        125,
+        52,
+        24
+      ]
+    },
+    {
+      "name": "m_b25_6",
+      "slug": "b25",
+      "bucket": 0,
+      "baseColor": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.62,
+      "smoothness": 0.08,
+      "albedoTexPath": "Assets/Art/Textures/SeriB/seri_b25_t2.png",
+      "previewRgb": [
+        140,
+        145,
+        151
+      ]
+    },
+    {
+      "name": "m_b25_7",
+      "slug": "b25",
+      "bucket": 0,
+      "baseColor": [
+        0.8469,
+        0.7554,
+        0.7159
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.36,
+      "smoothness": 0.08,
+      "albedoTexPath": "Assets/Art/Textures/SeriB/seri_b25_t5.png",
+      "previewRgb": [
+        106,
+        39,
+        17
+      ]
+    },
+    {
+      "name": "m_b25_8",
+      "slug": "b25",
+      "bucket": 0,
+      "baseColor": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.28,
+      "smoothness": 0.08,
+      "albedoTexPath": "Assets/Art/Textures/SeriB/seri_b25_t10.png",
+      "previewRgb": [
+        132,
+        68,
+        41
+      ]
+    },
+    {
+      "name": "m_b25_9",
+      "slug": "b25",
+      "bucket": 0,
+      "baseColor": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.8,
+      "smoothness": 0.16,
+      "albedoTexPath": "Assets/Art/Textures/SeriB/seri_b25_t12.png",
+      "previewRgb": [
+        140,
+        142,
+        145
+      ]
+    },
+    {
+      "name": "m_b25_fb_Armor",
+      "slug": "b25",
+      "bucket": 0,
+      "baseColor": [
+        0.55,
+        0.42,
+        0.28
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.55,
+      "smoothness": 0.42,
+      "albedoTexPath": "",
+      "previewRgb": [
+        140,
+        107,
+        71
+      ]
+    },
+    {
+      "name": "m_b25_fb_Emissive",
+      "slug": "b25",
+      "bucket": 2,
+      "baseColor": [
+        1.0,
+        0.5,
+        0.12
+      ],
+      "emissive": [
+        1.0,
+        0.45,
+        0.08
+      ],
+      "metallic": 0.1,
+      "smoothness": 0.8,
+      "albedoTexPath": "",
+      "previewRgb": [
+        255,
+        128,
+        31
+      ]
+    },
+    {
+      "name": "m_b25_fb_Gunmetal",
+      "slug": "b25",
+      "bucket": 1,
+      "baseColor": [
+        0.2,
+        0.21,
+        0.23
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.78,
+      "smoothness": 0.48,
+      "albedoTexPath": "",
+      "previewRgb": [
+        51,
+        54,
+        59
+      ]
+    },
+    {
+      "name": "m_b25_fb_Trim",
+      "slug": "b25",
+      "bucket": 3,
+      "baseColor": [
+        0.74,
+        0.74,
+        0.76
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.9,
+      "smoothness": 0.68,
+      "albedoTexPath": "",
+      "previewRgb": [
+        189,
+        189,
+        194
+      ]
+    },
+    {
+      "name": "m_b26_0",
+      "slug": "b26",
+      "bucket": 1,
+      "baseColor": [
+        0.3547,
+        0.3883,
+        0.4297
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.9,
+      "smoothness": 0.76,
+      "albedoTexPath": "",
+      "previewRgb": [
+        90,
+        99,
+        109
+      ]
+    },
+    {
+      "name": "m_b26_1",
+      "slug": "b26",
+      "bucket": 1,
+      "baseColor": [
+        0.1457,
+        0.1561,
+        0.1771
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.2,
+      "smoothness": 0.26,
+      "albedoTexPath": "",
+      "previewRgb": [
+        37,
+        39,
+        45
+      ]
+    },
+    {
+      "name": "m_b26_2",
+      "slug": "b26",
+      "bucket": 3,
+      "baseColor": [
+        0.831,
+        0.8589,
+        0.891
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.96,
+      "smoothness": 0.88,
+      "albedoTexPath": "",
+      "previewRgb": [
+        211,
+        219,
+        227
+      ]
+    },
+    {
+      "name": "m_b26_3",
+      "slug": "b26",
+      "bucket": 0,
+      "baseColor": [
+        0.7159,
+        0.4524,
+        0.1771
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.28,
+      "smoothness": 0.44,
+      "albedoTexPath": "Assets/Art/Textures/SeriB/seri_b26_t2.png",
+      "previewRgb": [
+        181,
+        114,
+        44
+      ]
+    },
+    {
+      "name": "m_b26_4",
+      "slug": "b26",
+      "bucket": 2,
+      "baseColor": [
+        0.9474,
+        0.6452,
+        0.2124
+      ],
+      "emissive": [
+        0.887,
+        0.5173,
+        0.1183
+      ],
+      "metallic": 0.2,
+      "smoothness": 0.88,
+      "albedoTexPath": "",
+      "previewRgb": [
+        241,
+        164,
+        54
+      ]
+    },
+    {
+      "name": "m_b26_5",
+      "slug": "b26",
+      "bucket": 0,
+      "baseColor": [
+        0.7159,
+        0.4524,
+        0.1771
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.28,
+      "smoothness": 0.46,
+      "albedoTexPath": "Assets/Art/Textures/SeriB/seri_b26_t3.png",
+      "previewRgb": [
+        138,
+        87,
+        34
+      ]
+    },
+    {
+      "name": "m_b26_6",
+      "slug": "b26",
+      "bucket": 3,
+      "baseColor": [
+        0.7633,
+        0.5558,
+        0.2267
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.92,
+      "smoothness": 0.78,
+      "albedoTexPath": "",
+      "previewRgb": [
+        194,
+        141,
+        57
+      ]
+    },
+    {
+      "name": "m_b26_7",
+      "slug": "b26",
+      "bucket": 3,
+      "baseColor": [
+        0.1285,
+        0.1423,
+        0.1631
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.58,
+      "smoothness": 0.6,
+      "albedoTexPath": "",
+      "previewRgb": [
+        32,
+        36,
+        41
+      ]
+    },
+    {
+      "name": "m_b26_fb_Armor",
+      "slug": "b26",
+      "bucket": 0,
+      "baseColor": [
+        0.55,
+        0.42,
+        0.28
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.55,
+      "smoothness": 0.42,
+      "albedoTexPath": "",
+      "previewRgb": [
+        140,
+        107,
+        71
+      ]
+    },
+    {
+      "name": "m_b26_fb_Emissive",
+      "slug": "b26",
+      "bucket": 2,
+      "baseColor": [
+        1.0,
+        0.5,
+        0.12
+      ],
+      "emissive": [
+        1.0,
+        0.45,
+        0.08
+      ],
+      "metallic": 0.1,
+      "smoothness": 0.8,
+      "albedoTexPath": "",
+      "previewRgb": [
+        255,
+        128,
+        31
+      ]
+    },
+    {
+      "name": "m_b26_fb_Gunmetal",
+      "slug": "b26",
+      "bucket": 1,
+      "baseColor": [
+        0.2,
+        0.21,
+        0.23
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.78,
+      "smoothness": 0.48,
+      "albedoTexPath": "",
+      "previewRgb": [
+        51,
+        54,
+        59
+      ]
+    },
+    {
+      "name": "m_b26_fb_Trim",
+      "slug": "b26",
+      "bucket": 3,
+      "baseColor": [
+        0.74,
+        0.74,
+        0.76
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.9,
+      "smoothness": 0.68,
+      "albedoTexPath": "",
+      "previewRgb": [
+        189,
+        189,
+        194
+      ]
+    },
+    {
+      "name": "m_b27_0",
+      "slug": "b27",
+      "bucket": 0,
+      "baseColor": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.72,
+      "smoothness": 0.56,
+      "albedoTexPath": "Assets/Art/Textures/SeriB/seri_b27_t1.png",
+      "previewRgb": [
+        70,
+        78,
+        87
+      ]
+    },
+    {
+      "name": "m_b27_1",
+      "slug": "b27",
+      "bucket": 0,
+      "baseColor": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.38,
+      "smoothness": 0.32,
+      "albedoTexPath": "Assets/Art/Textures/SeriB/seri_b27_t4.png",
+      "previewRgb": [
+        126,
+        42,
+        27
+      ]
+    },
+    {
+      "name": "m_b27_2",
+      "slug": "b27",
+      "bucket": 1,
+      "baseColor": [
+        0.1666,
+        0.1841,
+        0.2053
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.88,
+      "smoothness": 0.7,
+      "albedoTexPath": "",
+      "previewRgb": [
+        42,
+        46,
+        52
+      ]
+    },
+    {
+      "name": "m_b27_3",
+      "slug": "b27",
+      "bucket": 3,
+      "baseColor": [
+        0.6374,
+        0.6687,
+        0.704
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.94,
+      "smoothness": 0.76,
+      "albedoTexPath": "",
+      "previewRgb": [
+        162,
+        170,
+        179
+      ]
+    },
+    {
+      "name": "m_b27_4",
+      "slug": "b27",
+      "bucket": 1,
+      "baseColor": [
+        0.132,
+        0.1457,
+        0.1596
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.68,
+      "smoothness": 0.45,
+      "albedoTexPath": "",
+      "previewRgb": [
+        33,
+        37,
+        40
+      ]
+    },
+    {
+      "name": "m_b27_5",
+      "slug": "b27",
+      "bucket": 0,
+      "baseColor": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.36,
+      "smoothness": 0.36,
+      "albedoTexPath": "Assets/Art/Textures/SeriB/seri_b27_t7.png",
+      "previewRgb": [
+        129,
+        71,
+        61
+      ]
+    },
+    {
+      "name": "m_b27_6",
+      "slug": "b27",
+      "bucket": 2,
+      "baseColor": [
+        0.132,
+        0.1048,
+        0.0914
+      ],
+      "emissive": [
+        0.8469,
+        0.4829,
+        0.1596
+      ],
+      "metallic": 0.85,
+      "smoothness": 0.86,
+      "albedoTexPath": "",
+      "previewRgb": [
+        33,
+        26,
+        23
+      ]
+    },
+    {
+      "name": "m_b27_fb_Armor",
+      "slug": "b27",
+      "bucket": 0,
+      "baseColor": [
+        0.55,
+        0.42,
+        0.28
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.55,
+      "smoothness": 0.42,
+      "albedoTexPath": "",
+      "previewRgb": [
+        140,
+        107,
+        71
+      ]
+    },
+    {
+      "name": "m_b27_fb_Emissive",
+      "slug": "b27",
+      "bucket": 2,
+      "baseColor": [
+        1.0,
+        0.5,
+        0.12
+      ],
+      "emissive": [
+        1.0,
+        0.45,
+        0.08
+      ],
+      "metallic": 0.1,
+      "smoothness": 0.8,
+      "albedoTexPath": "",
+      "previewRgb": [
+        255,
+        128,
+        31
+      ]
+    },
+    {
+      "name": "m_b27_fb_Gunmetal",
+      "slug": "b27",
+      "bucket": 1,
+      "baseColor": [
+        0.2,
+        0.21,
+        0.23
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.78,
+      "smoothness": 0.48,
+      "albedoTexPath": "",
+      "previewRgb": [
+        51,
+        54,
+        59
+      ]
+    },
+    {
+      "name": "m_b27_fb_Trim",
+      "slug": "b27",
+      "bucket": 3,
+      "baseColor": [
+        0.74,
+        0.74,
+        0.76
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.9,
+      "smoothness": 0.68,
+      "albedoTexPath": "",
+      "previewRgb": [
+        189,
+        189,
+        194
+      ]
+    },
+    {
+      "name": "m_b28_0",
+      "slug": "b28",
+      "bucket": 1,
+      "baseColor": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.82,
+      "smoothness": 0.58,
+      "albedoTexPath": "Assets/Art/Textures/SeriB/seri_b28_t0.png",
+      "previewRgb": [
+        30,
+        34,
+        41
+      ]
+    },
+    {
+      "name": "m_b28_1",
+      "slug": "b28",
+      "bucket": 0,
+      "baseColor": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.22,
+      "smoothness": 0.22,
+      "albedoTexPath": "Assets/Art/Textures/SeriB/seri_b28_t3.png",
+      "previewRgb": [
+        166,
+        129,
+        84
+      ]
+    },
+    {
+      "name": "m_b28_10",
+      "slug": "b28",
+      "bucket": 0,
+      "baseColor": [
+        0.1354,
+        0.3733,
+        0.4562
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.1,
+      "smoothness": 0.92,
+      "albedoTexPath": "",
+      "previewRgb": [
+        34,
+        95,
+        116
+      ]
+    },
+    {
+      "name": "m_b28_11",
+      "slug": "b28",
+      "bucket": 1,
+      "baseColor": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.55,
+      "smoothness": 0.55,
+      "albedoTexPath": "Assets/Art/Textures/SeriB/seri_b28_t15.png",
+      "previewRgb": [
+        43,
+        44,
+        47
+      ]
+    },
+    {
+      "name": "m_b28_12",
+      "slug": "b28",
+      "bucket": 0,
+      "baseColor": [
+        0.4752,
+        0.3103,
+        0.1388
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.12,
+      "smoothness": 0.92,
+      "albedoTexPath": "",
+      "previewRgb": [
+        121,
+        79,
+        35
+      ]
+    },
+    {
+      "name": "m_b28_13",
+      "slug": "b28",
+      "bucket": 1,
+      "baseColor": [
+        0.1251,
+        0.132,
+        0.1457
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.05,
+      "smoothness": 0.08,
+      "albedoTexPath": "",
+      "previewRgb": [
+        31,
+        33,
+        37
+      ]
+    },
+    {
+      "name": "m_b28_2",
+      "slug": "b28",
+      "bucket": 0,
+      "baseColor": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.28,
+      "smoothness": 0.3,
+      "albedoTexPath": "Assets/Art/Textures/SeriB/seri_b28_t6.png",
+      "previewRgb": [
+        124,
+        98,
+        64
+      ]
+    },
+    {
+      "name": "m_b28_3",
+      "slug": "b28",
+      "bucket": 3,
+      "baseColor": [
+        0.6296,
+        0.6687,
+        0.7159
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.94,
+      "smoothness": 0.78,
+      "albedoTexPath": "",
+      "previewRgb": [
+        160,
+        170,
+        182
+      ]
+    },
+    {
+      "name": "m_b28_4",
+      "slug": "b28",
+      "bucket": 1,
+      "baseColor": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.86,
+      "smoothness": 0.66,
+      "albedoTexPath": "Assets/Art/Textures/SeriB/seri_b28_t8.png",
+      "previewRgb": [
+        49,
+        56,
+        65
+      ]
+    },
+    {
+      "name": "m_b28_5",
+      "slug": "b28",
+      "bucket": 3,
+      "baseColor": [
+        0.708,
+        0.5211,
+        0.2919
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.88,
+      "smoothness": 0.72,
+      "albedoTexPath": "",
+      "previewRgb": [
+        180,
+        132,
+        74
+      ]
+    },
+    {
+      "name": "m_b28_6",
+      "slug": "b28",
+      "bucket": 0,
+      "baseColor": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.22,
+      "smoothness": 0.24,
+      "albedoTexPath": "Assets/Art/Textures/SeriB/seri_b28_t11.png",
+      "previewRgb": [
+        156,
+        124,
+        84
+      ]
+    },
+    {
+      "name": "m_b28_7",
+      "slug": "b28",
+      "bucket": 1,
+      "baseColor": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.52,
+      "smoothness": 0.54,
+      "albedoTexPath": "Assets/Art/Textures/SeriB/seri_b28_t13.png",
+      "previewRgb": [
+        44,
+        45,
+        48
+      ]
+    },
+    {
+      "name": "m_b28_8",
+      "slug": "b28",
+      "bucket": 2,
+      "baseColor": [
+        0.0782,
+        0.1149,
+        0.1354
+      ],
+      "emissive": [
+        0.1423,
+        0.3696,
+        0.4448
+      ],
+      "metallic": 0.85,
+      "smoothness": 0.88,
+      "albedoTexPath": "",
+      "previewRgb": [
+        19,
+        29,
+        34
+      ]
+    },
+    {
+      "name": "m_b28_9",
+      "slug": "b28",
+      "bucket": 1,
+      "baseColor": [
+        0.1666,
+        0.1841,
+        0.2089
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.88,
+      "smoothness": 0.68,
+      "albedoTexPath": "",
+      "previewRgb": [
+        42,
+        46,
+        53
+      ]
+    },
+    {
+      "name": "m_b28_fb_Armor",
+      "slug": "b28",
+      "bucket": 0,
+      "baseColor": [
+        0.55,
+        0.42,
+        0.28
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.55,
+      "smoothness": 0.42,
+      "albedoTexPath": "",
+      "previewRgb": [
+        140,
+        107,
+        71
+      ]
+    },
+    {
+      "name": "m_b28_fb_Emissive",
+      "slug": "b28",
+      "bucket": 2,
+      "baseColor": [
+        1.0,
+        0.5,
+        0.12
+      ],
+      "emissive": [
+        1.0,
+        0.45,
+        0.08
+      ],
+      "metallic": 0.1,
+      "smoothness": 0.8,
+      "albedoTexPath": "",
+      "previewRgb": [
+        255,
+        128,
+        31
+      ]
+    },
+    {
+      "name": "m_b28_fb_Gunmetal",
+      "slug": "b28",
+      "bucket": 1,
+      "baseColor": [
+        0.2,
+        0.21,
+        0.23
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.78,
+      "smoothness": 0.48,
+      "albedoTexPath": "",
+      "previewRgb": [
+        51,
+        54,
+        59
+      ]
+    },
+    {
+      "name": "m_b28_fb_Trim",
+      "slug": "b28",
+      "bucket": 3,
+      "baseColor": [
+        0.74,
+        0.74,
+        0.76
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.9,
+      "smoothness": 0.68,
+      "albedoTexPath": "",
+      "previewRgb": [
+        189,
+        189,
+        194
+      ]
+    },
+    {
+      "name": "m_b29_0",
+      "slug": "b29",
+      "bucket": 1,
+      "baseColor": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.7,
+      "smoothness": 0.44,
+      "albedoTexPath": "Assets/Art/Textures/SeriB/seri_b29_t1.png",
+      "previewRgb": [
+        54,
+        57,
+        64
+      ]
+    },
+    {
+      "name": "m_b29_1",
+      "slug": "b29",
+      "bucket": 1,
+      "baseColor": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.88,
+      "smoothness": 0.7,
+      "albedoTexPath": "Assets/Art/Textures/SeriB/seri_b29_t3.png",
+      "previewRgb": [
+        51,
+        55,
+        61
+      ]
+    },
+    {
+      "name": "m_b29_2",
+      "slug": "b29",
+      "bucket": 0,
+      "baseColor": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.34,
+      "smoothness": 0.32,
+      "albedoTexPath": "Assets/Art/Textures/SeriB/seri_b29_t6.png",
+      "previewRgb": [
+        123,
+        55,
+        34
+      ]
+    },
+    {
+      "name": "m_b29_3",
+      "slug": "b29",
+      "bucket": 1,
+      "baseColor": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.76,
+      "smoothness": 0.52,
+      "albedoTexPath": "Assets/Art/Textures/SeriB/seri_b29_t9.png",
+      "previewRgb": [
+        44,
+        48,
+        54
+      ]
+    },
+    {
+      "name": "m_b29_4",
+      "slug": "b29",
+      "bucket": 0,
+      "baseColor": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.24,
+      "smoothness": 0.22,
+      "albedoTexPath": "Assets/Art/Textures/SeriB/seri_b29_t12.png",
+      "previewRgb": [
+        133,
+        61,
+        40
+      ]
+    },
+    {
+      "name": "m_b29_5",
+      "slug": "b29",
+      "bucket": 1,
+      "baseColor": [
+        0.4335,
+        0.4638,
+        0.5135
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.92,
+      "smoothness": 0.76,
+      "albedoTexPath": "",
+      "previewRgb": [
+        110,
+        118,
+        130
+      ]
+    },
+    {
+      "name": "m_b29_6",
+      "slug": "b29",
+      "bucket": 3,
+      "baseColor": [
+        0.6374,
+        0.6687,
+        0.7159
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.9,
+      "smoothness": 0.74,
+      "albedoTexPath": "",
+      "previewRgb": [
+        162,
+        170,
+        182
+      ]
+    },
+    {
+      "name": "m_b29_7",
+      "slug": "b29",
+      "bucket": 2,
+      "baseColor": [
+        0.1947,
+        0.1251,
+        0.0848
+      ],
+      "emissive": [
+        0.7832,
+        0.3883,
+        0.1596
+      ],
+      "metallic": 0.18,
+      "smoothness": 0.86,
+      "albedoTexPath": "",
+      "previewRgb": [
+        49,
+        31,
+        21
+      ]
+    },
+    {
+      "name": "m_b29_fb_Armor",
+      "slug": "b29",
+      "bucket": 0,
+      "baseColor": [
+        0.55,
+        0.42,
+        0.28
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.55,
+      "smoothness": 0.42,
+      "albedoTexPath": "",
+      "previewRgb": [
+        140,
+        107,
+        71
+      ]
+    },
+    {
+      "name": "m_b29_fb_Emissive",
+      "slug": "b29",
+      "bucket": 2,
+      "baseColor": [
+        1.0,
+        0.5,
+        0.12
+      ],
+      "emissive": [
+        1.0,
+        0.45,
+        0.08
+      ],
+      "metallic": 0.1,
+      "smoothness": 0.8,
+      "albedoTexPath": "",
+      "previewRgb": [
+        255,
+        128,
+        31
+      ]
+    },
+    {
+      "name": "m_b29_fb_Gunmetal",
+      "slug": "b29",
+      "bucket": 1,
+      "baseColor": [
+        0.2,
+        0.21,
+        0.23
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.78,
+      "smoothness": 0.48,
+      "albedoTexPath": "",
+      "previewRgb": [
+        51,
+        54,
+        59
+      ]
+    },
+    {
+      "name": "m_b29_fb_Trim",
+      "slug": "b29",
+      "bucket": 3,
+      "baseColor": [
+        0.74,
+        0.74,
+        0.76
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.9,
+      "smoothness": 0.68,
+      "albedoTexPath": "",
+      "previewRgb": [
+        189,
+        189,
+        194
+      ]
+    },
+    {
+      "name": "m_b30_0",
+      "slug": "b30",
+      "bucket": 1,
+      "baseColor": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.76,
+      "smoothness": 0.64,
+      "albedoTexPath": "Assets/Art/Textures/SeriB/seri_b30_t0.png",
+      "previewRgb": [
+        43,
+        46,
+        51
+      ]
+    },
+    {
+      "name": "m_b30_1",
+      "slug": "b30",
+      "bucket": 0,
+      "baseColor": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.32,
+      "smoothness": 0.44,
+      "albedoTexPath": "Assets/Art/Textures/SeriB/seri_b30_t3.png",
+      "previewRgb": [
+        131,
+        80,
+        27
+      ]
+    },
+    {
+      "name": "m_b30_2",
+      "slug": "b30",
+      "bucket": 0,
+      "baseColor": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.28,
+      "smoothness": 0.38,
+      "albedoTexPath": "Assets/Art/Textures/SeriB/seri_b30_t6.png",
+      "previewRgb": [
+        164,
+        107,
+        39
+      ]
+    },
+    {
+      "name": "m_b30_3",
+      "slug": "b30",
+      "bucket": 1,
+      "baseColor": [
+        0.3621,
+        0.392,
+        0.4297
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.92,
+      "smoothness": 0.78,
+      "albedoTexPath": "",
+      "previewRgb": [
+        92,
+        99,
+        109
+      ]
+    },
+    {
+      "name": "m_b30_4",
+      "slug": "b30",
+      "bucket": 3,
+      "baseColor": [
+        0.6452,
+        0.6844,
+        0.7317
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.96,
+      "smoothness": 0.86,
+      "albedoTexPath": "",
+      "previewRgb": [
+        164,
+        174,
+        186
+      ]
+    },
+    {
+      "name": "m_b30_5",
+      "slug": "b30",
+      "bucket": 0,
+      "baseColor": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.26,
+      "smoothness": 0.42,
+      "albedoTexPath": "Assets/Art/Textures/SeriB/seri_b30_t8.png",
+      "previewRgb": [
+        132,
+        89,
+        40
+      ]
+    },
+    {
+      "name": "m_b30_6",
+      "slug": "b30",
+      "bucket": 1,
+      "baseColor": [
+        0.1388,
+        0.1457,
+        0.1596
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.52,
+      "smoothness": 0.22,
+      "albedoTexPath": "",
+      "previewRgb": [
+        35,
+        37,
+        40
+      ]
+    },
+    {
+      "name": "m_b30_7",
+      "slug": "b30",
+      "bucket": 1,
+      "baseColor": [
+        0.0914,
+        0.0981,
+        0.1082
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.85,
+      "smoothness": 0.88,
+      "albedoTexPath": "",
+      "previewRgb": [
+        23,
+        25,
+        27
+      ]
+    },
+    {
+      "name": "m_b30_8",
+      "slug": "b30",
+      "bucket": 2,
+      "baseColor": [
+        1.0,
+        0.7159,
+        0.3066
+      ],
+      "emissive": [
+        0.9595,
+        0.614,
+        0.075
+      ],
+      "metallic": 0.15,
+      "smoothness": 0.86,
+      "albedoTexPath": "",
+      "previewRgb": [
+        255,
+        182,
+        78
+      ]
+    },
+    {
+      "name": "m_b30_fb_Armor",
+      "slug": "b30",
+      "bucket": 0,
+      "baseColor": [
+        0.55,
+        0.42,
+        0.28
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.55,
+      "smoothness": 0.42,
+      "albedoTexPath": "",
+      "previewRgb": [
+        140,
+        107,
+        71
+      ]
+    },
+    {
+      "name": "m_b30_fb_Emissive",
+      "slug": "b30",
+      "bucket": 2,
+      "baseColor": [
+        1.0,
+        0.5,
+        0.12
+      ],
+      "emissive": [
+        1.0,
+        0.45,
+        0.08
+      ],
+      "metallic": 0.1,
+      "smoothness": 0.8,
+      "albedoTexPath": "",
+      "previewRgb": [
+        255,
+        128,
+        31
+      ]
+    },
+    {
+      "name": "m_b30_fb_Gunmetal",
+      "slug": "b30",
+      "bucket": 1,
+      "baseColor": [
+        0.2,
+        0.21,
+        0.23
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.78,
+      "smoothness": 0.48,
+      "albedoTexPath": "",
+      "previewRgb": [
+        51,
+        54,
+        59
+      ]
+    },
+    {
+      "name": "m_b30_fb_Trim",
+      "slug": "b30",
+      "bucket": 3,
+      "baseColor": [
+        0.74,
+        0.74,
+        0.76
+      ],
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "metallic": 0.9,
+      "smoothness": 0.68,
+      "albedoTexPath": "",
+      "previewRgb": [
+        189,
+        189,
+        194
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "objKey": "skel_b16_pelvis",
+      "materialNames": [
+        "m_b16_1",
+        "m_b16_0",
+        "m_b16_fb_Emissive",
+        "m_b16_fb_Trim",
+        "m_b16_2",
+        "m_b16_3"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        1
+      ]
+    },
+    {
+      "objKey": "skel_b16_shoulder",
+      "materialNames": [
+        "m_b16_1",
+        "m_b16_3",
+        "m_b16_fb_Emissive",
+        "m_b16_fb_Trim",
+        "m_b16_0"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        1
+      ]
+    },
+    {
+      "objKey": "skel_b16_upperarm",
+      "materialNames": [
+        "m_b16_fb_Armor",
+        "m_b16_0",
+        "m_b16_fb_Emissive",
+        "m_b16_fb_Trim",
+        "m_b16_3"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        1
+      ]
+    },
+    {
+      "objKey": "head_b16",
+      "materialNames": [
+        "m_b16_1",
+        "m_b16_3",
+        "m_b16_6",
+        "m_b16_4",
+        "m_b16_2",
+        "m_b16_0"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        1
+      ]
+    },
+    {
+      "objKey": "torso_b16",
+      "materialNames": [
+        "m_b16_1",
+        "m_b16_3",
+        "m_b16_fb_Emissive",
+        "m_b16_4",
+        "m_b16_2",
+        "m_b16_5",
+        "m_b16_0"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "objKey": "larm_b16",
+      "materialNames": [
+        "m_b16_1",
+        "m_b16_3",
+        "m_b16_fb_Emissive",
+        "m_b16_4",
+        "m_b16_2",
+        "m_b16_0"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        1
+      ]
+    },
+    {
+      "objKey": "rarm_b16",
+      "materialNames": [
+        "m_b16_1",
+        "m_b16_3",
+        "m_b16_fb_Emissive",
+        "m_b16_4",
+        "m_b16_2",
+        "m_b16_0"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        1
+      ]
+    },
+    {
+      "objKey": "legs_b16",
+      "materialNames": [
+        "m_b16_1",
+        "m_b16_3",
+        "m_b16_fb_Emissive",
+        "m_b16_4",
+        "m_b16_2",
+        "m_b16_0"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        1
+      ]
+    },
+    {
+      "objKey": "core_b16",
+      "materialNames": [
+        "m_b16_1",
+        "m_b16_0",
+        "m_b16_fb_Emissive",
+        "m_b16_fb_Trim"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "objKey": "skel_b18_pelvis",
+      "materialNames": [
+        "m_b18_1",
+        "m_b18_3",
+        "m_b18_fb_Emissive",
+        "m_b18_fb_Trim",
+        "m_b18_2",
+        "m_b18_0"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        1,
+        1
+      ]
+    },
+    {
+      "objKey": "skel_b18_shoulder",
+      "materialNames": [
+        "m_b18_fb_Armor",
+        "m_b18_fb_Gunmetal",
+        "m_b18_fb_Emissive",
+        "m_b18_fb_Trim"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "objKey": "skel_b18_upperarm",
+      "materialNames": [
+        "m_b18_fb_Armor",
+        "m_b18_fb_Gunmetal",
+        "m_b18_fb_Emissive",
+        "m_b18_fb_Trim"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "objKey": "head_b18",
+      "materialNames": [
+        "m_b18_1",
+        "m_b18_0",
+        "m_b18_4",
+        "m_b18_fb_Trim",
+        "m_b18_3",
+        "m_b18_2"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        1,
+        1
+      ]
+    },
+    {
+      "objKey": "torso_b18",
+      "materialNames": [
+        "m_b18_1",
+        "m_b18_3",
+        "m_b18_fb_Emissive",
+        "m_b18_fb_Trim",
+        "m_b18_2",
+        "m_b18_0"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        1,
+        1
+      ]
+    },
+    {
+      "objKey": "larm_b18",
+      "materialNames": [
+        "m_b18_1",
+        "m_b18_3",
+        "m_b18_fb_Emissive",
+        "m_b18_fb_Trim",
+        "m_b18_0",
+        "m_b18_2"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        1,
+        1
+      ]
+    },
+    {
+      "objKey": "rarm_b18",
+      "materialNames": [
+        "m_b18_1",
+        "m_b18_3",
+        "m_b18_fb_Emissive",
+        "m_b18_fb_Trim",
+        "m_b18_0",
+        "m_b18_2"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        1,
+        1
+      ]
+    },
+    {
+      "objKey": "legs_b18",
+      "materialNames": [
+        "m_b18_1",
+        "m_b18_3",
+        "m_b18_fb_Emissive",
+        "m_b18_fb_Trim",
+        "m_b18_2",
+        "m_b18_0"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        1,
+        1
+      ]
+    },
+    {
+      "objKey": "core_b18",
+      "materialNames": [
+        "m_b18_1",
+        "m_b18_fb_Gunmetal",
+        "m_b18_fb_Emissive",
+        "m_b18_fb_Trim"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "objKey": "skel_b19_pelvis",
+      "materialNames": [
+        "m_b19_fb_Armor",
+        "m_b19_1",
+        "m_b19_fb_Emissive",
+        "m_b19_fb_Trim",
+        "m_b19_6"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        1
+      ]
+    },
+    {
+      "objKey": "skel_b19_shoulder",
+      "materialNames": [
+        "m_b19_4",
+        "m_b19_6",
+        "m_b19_fb_Emissive",
+        "m_b19_fb_Trim"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "objKey": "skel_b19_upperarm",
+      "materialNames": [
+        "m_b19_5",
+        "m_b19_0",
+        "m_b19_fb_Emissive",
+        "m_b19_fb_Trim",
+        "m_b19_6"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        1
+      ]
+    },
+    {
+      "objKey": "head_b19",
+      "materialNames": [
+        "m_b19_4",
+        "m_b19_6",
+        "m_b19_7",
+        "m_b19_fb_Trim",
+        "m_b19_5",
+        "m_b19_0"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        1
+      ]
+    },
+    {
+      "objKey": "torso_b19",
+      "materialNames": [
+        "m_b19_4",
+        "m_b19_6",
+        "m_b19_fb_Emissive",
+        "m_b19_2",
+        "m_b19_5",
+        "m_b19_3",
+        "m_b19_0",
+        "m_b19_1"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "objKey": "larm_b19",
+      "materialNames": [
+        "m_b19_4",
+        "m_b19_6",
+        "m_b19_fb_Emissive",
+        "m_b19_2",
+        "m_b19_0",
+        "m_b19_1"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        1,
+        1
+      ]
+    },
+    {
+      "objKey": "rarm_b19",
+      "materialNames": [
+        "m_b19_4",
+        "m_b19_6",
+        "m_b19_fb_Emissive",
+        "m_b19_2",
+        "m_b19_0",
+        "m_b19_1"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        1,
+        1
+      ]
+    },
+    {
+      "objKey": "legs_b19",
+      "materialNames": [
+        "m_b19_4",
+        "m_b19_6",
+        "m_b19_fb_Emissive",
+        "m_b19_2",
+        "m_b19_5",
+        "m_b19_0",
+        "m_b19_1"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "objKey": "core_b19",
+      "materialNames": [
+        "m_b19_4",
+        "m_b19_6",
+        "m_b19_fb_Emissive",
+        "m_b19_fb_Trim"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "objKey": "skel_b20_pelvis",
+      "materialNames": [
+        "m_b20_4",
+        "m_b20_0",
+        "m_b20_fb_Emissive",
+        "m_b20_fb_Trim",
+        "m_b20_3"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        1
+      ]
+    },
+    {
+      "objKey": "skel_b20_shoulder",
+      "materialNames": [
+        "m_b20_4",
+        "m_b20_1",
+        "m_b20_fb_Emissive",
+        "m_b20_2",
+        "m_b20_0",
+        "m_b20_3"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        1,
+        1
+      ]
+    },
+    {
+      "objKey": "skel_b20_upperarm",
+      "materialNames": [
+        "m_b20_fb_Armor",
+        "m_b20_0",
+        "m_b20_fb_Emissive",
+        "m_b20_fb_Trim",
+        "m_b20_3"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        1
+      ]
+    },
+    {
+      "objKey": "head_b20",
+      "materialNames": [
+        "m_b20_4",
+        "m_b20_1",
+        "m_b20_5",
+        "m_b20_2",
+        "m_b20_7",
+        "m_b20_0",
+        "m_b20_3",
+        "m_b20_6"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "objKey": "torso_b20",
+      "materialNames": [
+        "m_b20_4",
+        "m_b20_1",
+        "m_b20_fb_Emissive",
+        "m_b20_2",
+        "m_b20_7",
+        "m_b20_0",
+        "m_b20_3"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "objKey": "larm_b20",
+      "materialNames": [
+        "m_b20_4",
+        "m_b20_3",
+        "m_b20_fb_Emissive",
+        "m_b20_fb_Trim",
+        "m_b20_7",
+        "m_b20_1",
+        "m_b20_0"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "objKey": "rarm_b20",
+      "materialNames": [
+        "m_b20_4",
+        "m_b20_3",
+        "m_b20_fb_Emissive",
+        "m_b20_fb_Trim",
+        "m_b20_7",
+        "m_b20_1",
+        "m_b20_0"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "objKey": "legs_b20",
+      "materialNames": [
+        "m_b20_4",
+        "m_b20_1",
+        "m_b20_fb_Emissive",
+        "m_b20_2",
+        "m_b20_7",
+        "m_b20_0",
+        "m_b20_3"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "objKey": "core_b20",
+      "materialNames": [
+        "m_b20_4",
+        "m_b20_0",
+        "m_b20_fb_Emissive",
+        "m_b20_fb_Trim",
+        "m_b20_3"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        1
+      ]
+    },
+    {
+      "objKey": "skel_b21_pelvis",
+      "materialNames": [
+        "m_b21_fb_Armor",
+        "m_b21_0",
+        "m_b21_fb_Emissive",
+        "m_b21_fb_Trim"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "objKey": "skel_b21_shoulder",
+      "materialNames": [
+        "m_b21_1",
+        "m_b21_0",
+        "m_b21_fb_Emissive",
+        "m_b21_2",
+        "m_b21_3"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        0
+      ]
+    },
+    {
+      "objKey": "skel_b21_upperarm",
+      "materialNames": [
+        "m_b21_4",
+        "m_b21_fb_Gunmetal",
+        "m_b21_fb_Emissive",
+        "m_b21_fb_Trim",
+        "m_b21_1"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        0
+      ]
+    },
+    {
+      "objKey": "head_b21",
+      "materialNames": [
+        "m_b21_1",
+        "m_b21_0",
+        "m_b21_5",
+        "m_b21_2",
+        "m_b21_3",
+        "m_b21_4",
+        "m_b21_6"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "objKey": "torso_b21",
+      "materialNames": [
+        "m_b21_1",
+        "m_b21_6",
+        "m_b21_fb_Emissive",
+        "m_b21_2",
+        "m_b21_3",
+        "m_b21_4",
+        "m_b21_7",
+        "m_b21_0"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "objKey": "larm_b21",
+      "materialNames": [
+        "m_b21_3",
+        "m_b21_0",
+        "m_b21_fb_Emissive",
+        "m_b21_fb_Trim",
+        "m_b21_1",
+        "m_b21_6"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        1
+      ]
+    },
+    {
+      "objKey": "rarm_b21",
+      "materialNames": [
+        "m_b21_3",
+        "m_b21_0",
+        "m_b21_fb_Emissive",
+        "m_b21_fb_Trim",
+        "m_b21_1",
+        "m_b21_6"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        1
+      ]
+    },
+    {
+      "objKey": "legs_b21",
+      "materialNames": [
+        "m_b21_3",
+        "m_b21_0",
+        "m_b21_fb_Emissive",
+        "m_b21_2",
+        "m_b21_1",
+        "m_b21_4",
+        "m_b21_6"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "objKey": "core_b21",
+      "materialNames": [
+        "m_b21_fb_Armor",
+        "m_b21_0",
+        "m_b21_fb_Emissive",
+        "m_b21_fb_Trim",
+        "m_b21_6"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        1
+      ]
+    },
+    {
+      "objKey": "skel_b22_pelvis",
+      "materialNames": [
+        "m_b22_2",
+        "m_b22_4",
+        "m_b22_fb_Emissive",
+        "m_b22_fb_Trim",
+        "m_b22_1",
+        "m_b22_3",
+        "m_b22_5",
+        "m_b22_0"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "objKey": "skel_b22_shoulder",
+      "materialNames": [
+        "m_b22_1",
+        "m_b22_3",
+        "m_b22_fb_Emissive",
+        "m_b22_fb_Trim",
+        "m_b22_2",
+        "m_b22_4",
+        "m_b22_0"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "objKey": "skel_b22_upperarm",
+      "materialNames": [
+        "m_b22_1",
+        "m_b22_5",
+        "m_b22_fb_Emissive",
+        "m_b22_fb_Trim"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "objKey": "head_b22",
+      "materialNames": [
+        "m_b22_1",
+        "m_b22_3",
+        "m_b22_8",
+        "m_b22_fb_Trim",
+        "m_b22_2",
+        "m_b22_4",
+        "m_b22_0",
+        "m_b22_5",
+        "m_b22_7"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "objKey": "torso_b22",
+      "materialNames": [
+        "m_b22_2",
+        "m_b22_4",
+        "m_b22_fb_Emissive",
+        "m_b22_6",
+        "m_b22_1",
+        "m_b22_3",
+        "m_b22_5",
+        "m_b22_0"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "objKey": "larm_b22",
+      "materialNames": [
+        "m_b22_1",
+        "m_b22_3",
+        "m_b22_fb_Emissive",
+        "m_b22_9",
+        "m_b22_2",
+        "m_b22_0",
+        "m_b22_4",
+        "m_b22_5"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "objKey": "rarm_b22",
+      "materialNames": [
+        "m_b22_1",
+        "m_b22_3",
+        "m_b22_fb_Emissive",
+        "m_b22_9",
+        "m_b22_2",
+        "m_b22_0",
+        "m_b22_4",
+        "m_b22_5"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "objKey": "legs_b22",
+      "materialNames": [
+        "m_b22_1",
+        "m_b22_3",
+        "m_b22_fb_Emissive",
+        "m_b22_6",
+        "m_b22_2",
+        "m_b22_4",
+        "m_b22_0",
+        "m_b22_5"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "objKey": "core_b22",
+      "materialNames": [
+        "m_b22_1",
+        "m_b22_3",
+        "m_b22_fb_Emissive",
+        "m_b22_fb_Trim",
+        "m_b22_0"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        1
+      ]
+    },
+    {
+      "objKey": "skel_b23_pelvis",
+      "materialNames": [
+        "m_b23_0",
+        "m_b23_2",
+        "m_b23_fb_Emissive",
+        "m_b23_8",
+        "m_b23_1"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        1
+      ]
+    },
+    {
+      "objKey": "skel_b23_shoulder",
+      "materialNames": [
+        "m_b23_0",
+        "m_b23_1",
+        "m_b23_fb_Emissive",
+        "m_b23_fb_Trim",
+        "m_b23_4"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        0
+      ]
+    },
+    {
+      "objKey": "skel_b23_upperarm",
+      "materialNames": [
+        "m_b23_0",
+        "m_b23_1",
+        "m_b23_fb_Emissive",
+        "m_b23_fb_Trim"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "objKey": "head_b23",
+      "materialNames": [
+        "m_b23_0",
+        "m_b23_2",
+        "m_b23_3",
+        "m_b23_fb_Trim",
+        "m_b23_1"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        1
+      ]
+    },
+    {
+      "objKey": "torso_b23",
+      "materialNames": [
+        "m_b23_0",
+        "m_b23_2",
+        "m_b23_fb_Emissive",
+        "m_b23_8",
+        "m_b23_4",
+        "m_b23_1"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        1
+      ]
+    },
+    {
+      "objKey": "larm_b23",
+      "materialNames": [
+        "m_b23_0",
+        "m_b23_1",
+        "m_b23_fb_Emissive",
+        "m_b23_8",
+        "m_b23_2"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        1
+      ]
+    },
+    {
+      "objKey": "rarm_b23",
+      "materialNames": [
+        "m_b23_0",
+        "m_b23_1",
+        "m_b23_fb_Emissive",
+        "m_b23_8",
+        "m_b23_2"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        1
+      ]
+    },
+    {
+      "objKey": "legs_b23",
+      "materialNames": [
+        "m_b23_0",
+        "m_b23_2",
+        "m_b23_fb_Emissive",
+        "m_b23_8",
+        "m_b23_1"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        1
+      ]
+    },
+    {
+      "objKey": "core_b23",
+      "materialNames": [
+        "m_b23_0",
+        "m_b23_1",
+        "m_b23_fb_Emissive",
+        "m_b23_fb_Trim",
+        "m_b23_4",
+        "m_b23_2"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        1
+      ]
+    },
+    {
+      "objKey": "skel_b24_pelvis",
+      "materialNames": [
+        "m_b24_4",
+        "m_b24_1",
+        "m_b24_fb_Emissive",
+        "m_b24_fb_Trim",
+        "m_b24_2"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        1
+      ]
+    },
+    {
+      "objKey": "skel_b24_shoulder",
+      "materialNames": [
+        "m_b24_4",
+        "m_b24_1",
+        "m_b24_fb_Emissive",
+        "m_b24_fb_Trim",
+        "m_b24_2"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        1
+      ]
+    },
+    {
+      "objKey": "skel_b24_upperarm",
+      "materialNames": [
+        "m_b24_fb_Armor",
+        "m_b24_0",
+        "m_b24_fb_Emissive",
+        "m_b24_fb_Trim"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "objKey": "head_b24",
+      "materialNames": [
+        "m_b24_4",
+        "m_b24_1",
+        "m_b24_6",
+        "m_b24_fb_Trim",
+        "m_b24_3",
+        "m_b24_2",
+        "m_b24_5"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "objKey": "torso_b24",
+      "materialNames": [
+        "m_b24_4",
+        "m_b24_1",
+        "m_b24_5",
+        "m_b24_fb_Trim",
+        "m_b24_3",
+        "m_b24_2",
+        "m_b24_0"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "objKey": "larm_b24",
+      "materialNames": [
+        "m_b24_4",
+        "m_b24_2",
+        "m_b24_fb_Emissive",
+        "m_b24_fb_Trim",
+        "m_b24_3",
+        "m_b24_1",
+        "m_b24_0"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "objKey": "rarm_b24",
+      "materialNames": [
+        "m_b24_4",
+        "m_b24_2",
+        "m_b24_fb_Emissive",
+        "m_b24_fb_Trim",
+        "m_b24_3",
+        "m_b24_1",
+        "m_b24_0"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "objKey": "legs_b24",
+      "materialNames": [
+        "m_b24_4",
+        "m_b24_1",
+        "m_b24_fb_Emissive",
+        "m_b24_fb_Trim",
+        "m_b24_3",
+        "m_b24_2",
+        "m_b24_7",
+        "m_b24_0",
+        "m_b24_8"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "objKey": "core_b24",
+      "materialNames": [
+        "m_b24_3",
+        "m_b24_2",
+        "m_b24_fb_Emissive",
+        "m_b24_fb_Trim"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "objKey": "skel_b25_pelvis",
+      "materialNames": [
+        "m_b25_2",
+        "m_b25_3",
+        "m_b25_fb_Emissive",
+        "m_b25_4",
+        "m_b25_6",
+        "m_b25_5",
+        "m_b25_7",
+        "m_b25_0",
+        "m_b25_1"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "objKey": "skel_b25_shoulder",
+      "materialNames": [
+        "m_b25_5",
+        "m_b25_1",
+        "m_b25_fb_Emissive",
+        "m_b25_4",
+        "m_b25_6"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        0
+      ]
+    },
+    {
+      "objKey": "skel_b25_upperarm",
+      "materialNames": [
+        "m_b25_7",
+        "m_b25_0",
+        "m_b25_fb_Emissive",
+        "m_b25_fb_Trim"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "objKey": "head_b25",
+      "materialNames": [
+        "m_b25_6",
+        "m_b25_1",
+        "m_b25_12",
+        "m_b25_4",
+        "m_b25_7",
+        "m_b25_5",
+        "m_b25_2",
+        "m_b25_0"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "objKey": "torso_b25",
+      "materialNames": [
+        "m_b25_2",
+        "m_b25_3",
+        "m_b25_fb_Emissive",
+        "m_b25_4",
+        "m_b25_6",
+        "m_b25_5",
+        "m_b25_7",
+        "m_b25_8",
+        "m_b25_1",
+        "m_b25_0"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "objKey": "larm_b25",
+      "materialNames": [
+        "m_b25_6",
+        "m_b25_3",
+        "m_b25_fb_Emissive",
+        "m_b25_4",
+        "m_b25_5",
+        "m_b25_7",
+        "m_b25_2",
+        "m_b25_1",
+        "m_b25_0"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "objKey": "rarm_b25",
+      "materialNames": [
+        "m_b25_6",
+        "m_b25_3",
+        "m_b25_fb_Emissive",
+        "m_b25_4",
+        "m_b25_5",
+        "m_b25_7",
+        "m_b25_2",
+        "m_b25_1",
+        "m_b25_0"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "objKey": "legs_b25",
+      "materialNames": [
+        "m_b25_6",
+        "m_b25_1",
+        "m_b25_fb_Emissive",
+        "m_b25_4",
+        "m_b25_5",
+        "m_b25_7",
+        "m_b25_3",
+        "m_b25_0",
+        "m_b25_13"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        0,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "objKey": "core_b25",
+      "materialNames": [
+        "m_b25_11",
+        "m_b25_1",
+        "m_b25_fb_Emissive",
+        "m_b25_4",
+        "m_b25_2",
+        "m_b25_9",
+        "m_b25_10",
+        "m_b25_6",
+        "m_b25_0"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "objKey": "skel_b26_pelvis",
+      "materialNames": [
+        "m_b26_3",
+        "m_b26_1",
+        "m_b26_fb_Emissive",
+        "m_b26_fb_Trim",
+        "m_b26_0"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        1
+      ]
+    },
+    {
+      "objKey": "skel_b26_shoulder",
+      "materialNames": [
+        "m_b26_3",
+        "m_b26_0",
+        "m_b26_fb_Emissive",
+        "m_b26_fb_Trim",
+        "m_b26_1"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        1
+      ]
+    },
+    {
+      "objKey": "skel_b26_upperarm",
+      "materialNames": [
+        "m_b26_3",
+        "m_b26_1",
+        "m_b26_fb_Emissive",
+        "m_b26_2"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "objKey": "head_b26",
+      "materialNames": [
+        "m_b26_3",
+        "m_b26_0",
+        "m_b26_4",
+        "m_b26_2",
+        "m_b26_1"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        1
+      ]
+    },
+    {
+      "objKey": "torso_b26",
+      "materialNames": [
+        "m_b26_3",
+        "m_b26_1",
+        "m_b26_fb_Emissive",
+        "m_b26_2",
+        "m_b26_5",
+        "m_b26_0"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        1
+      ]
+    },
+    {
+      "objKey": "larm_b26",
+      "materialNames": [
+        "m_b26_3",
+        "m_b26_0",
+        "m_b26_fb_Emissive",
+        "m_b26_6",
+        "m_b26_1"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        1
+      ]
+    },
+    {
+      "objKey": "rarm_b26",
+      "materialNames": [
+        "m_b26_3",
+        "m_b26_0",
+        "m_b26_fb_Emissive",
+        "m_b26_6",
+        "m_b26_1"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        1
+      ]
+    },
+    {
+      "objKey": "legs_b26",
+      "materialNames": [
+        "m_b26_3",
+        "m_b26_0",
+        "m_b26_fb_Emissive",
+        "m_b26_2",
+        "m_b26_1"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        1
+      ]
+    },
+    {
+      "objKey": "core_b26",
+      "materialNames": [
+        "m_b26_3",
+        "m_b26_1",
+        "m_b26_fb_Emissive",
+        "m_b26_fb_Trim",
+        "m_b26_0"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        1
+      ]
+    },
+    {
+      "objKey": "skel_b27_pelvis",
+      "materialNames": [
+        "m_b27_0",
+        "m_b27_2",
+        "m_b27_fb_Emissive",
+        "m_b27_3",
+        "m_b27_1"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        0
+      ]
+    },
+    {
+      "objKey": "skel_b27_shoulder",
+      "materialNames": [
+        "m_b27_0",
+        "m_b27_fb_Gunmetal",
+        "m_b27_fb_Emissive",
+        "m_b27_3",
+        "m_b27_1"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        0
+      ]
+    },
+    {
+      "objKey": "skel_b27_upperarm",
+      "materialNames": [
+        "m_b27_0",
+        "m_b27_4",
+        "m_b27_fb_Emissive",
+        "m_b27_3"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "objKey": "head_b27",
+      "materialNames": [
+        "m_b27_1",
+        "m_b27_2",
+        "m_b27_6",
+        "m_b27_3",
+        "m_b27_0",
+        "m_b27_4"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        1
+      ]
+    },
+    {
+      "objKey": "torso_b27",
+      "materialNames": [
+        "m_b27_0",
+        "m_b27_2",
+        "m_b27_fb_Emissive",
+        "m_b27_3",
+        "m_b27_1",
+        "m_b27_5",
+        "m_b27_4"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "objKey": "larm_b27",
+      "materialNames": [
+        "m_b27_1",
+        "m_b27_2",
+        "m_b27_fb_Emissive",
+        "m_b27_3",
+        "m_b27_0",
+        "m_b27_4"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        1
+      ]
+    },
+    {
+      "objKey": "rarm_b27",
+      "materialNames": [
+        "m_b27_1",
+        "m_b27_2",
+        "m_b27_fb_Emissive",
+        "m_b27_3",
+        "m_b27_0",
+        "m_b27_4"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        1
+      ]
+    },
+    {
+      "objKey": "legs_b27",
+      "materialNames": [
+        "m_b27_0",
+        "m_b27_2",
+        "m_b27_fb_Emissive",
+        "m_b27_3",
+        "m_b27_1",
+        "m_b27_4"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        1
+      ]
+    },
+    {
+      "objKey": "core_b27",
+      "materialNames": [
+        "m_b27_0",
+        "m_b27_2",
+        "m_b27_fb_Emissive",
+        "m_b27_3"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "objKey": "skel_b28_pelvis",
+      "materialNames": [
+        "m_b28_2",
+        "m_b28_4",
+        "m_b28_fb_Emissive",
+        "m_b28_3",
+        "m_b28_1",
+        "m_b28_0",
+        "m_b28_5"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        3
+      ]
+    },
+    {
+      "objKey": "skel_b28_shoulder",
+      "materialNames": [
+        "m_b28_2",
+        "m_b28_4",
+        "m_b28_fb_Emissive",
+        "m_b28_3",
+        "m_b28_1",
+        "m_b28_0",
+        "m_b28_5"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        3
+      ]
+    },
+    {
+      "objKey": "skel_b28_upperarm",
+      "materialNames": [
+        "m_b28_1",
+        "m_b28_0",
+        "m_b28_fb_Emissive",
+        "m_b28_fb_Trim",
+        "m_b28_4"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        1
+      ]
+    },
+    {
+      "objKey": "head_b28",
+      "materialNames": [
+        "m_b28_10",
+        "m_b28_0",
+        "m_b28_8",
+        "m_b28_5",
+        "m_b28_12",
+        "m_b28_1",
+        "m_b28_2",
+        "m_b28_4",
+        "m_b28_9",
+        "m_b28_3"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        0,
+        0,
+        1,
+        1,
+        3
+      ]
+    },
+    {
+      "objKey": "torso_b28",
+      "materialNames": [
+        "m_b28_1",
+        "m_b28_4",
+        "m_b28_fb_Emissive",
+        "m_b28_3",
+        "m_b28_2",
+        "m_b28_6",
+        "m_b28_0",
+        "m_b28_5"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        0,
+        1,
+        3
+      ]
+    },
+    {
+      "objKey": "larm_b28",
+      "materialNames": [
+        "m_b28_2",
+        "m_b28_4",
+        "m_b28_fb_Emissive",
+        "m_b28_3",
+        "m_b28_1",
+        "m_b28_0",
+        "m_b28_5"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        3
+      ]
+    },
+    {
+      "objKey": "rarm_b28",
+      "materialNames": [
+        "m_b28_2",
+        "m_b28_4",
+        "m_b28_fb_Emissive",
+        "m_b28_3",
+        "m_b28_1",
+        "m_b28_0",
+        "m_b28_5"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        3
+      ]
+    },
+    {
+      "objKey": "legs_b28",
+      "materialNames": [
+        "m_b28_2",
+        "m_b28_4",
+        "m_b28_fb_Emissive",
+        "m_b28_3",
+        "m_b28_1",
+        "m_b28_0",
+        "m_b28_13",
+        "m_b28_5"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        1,
+        3
+      ]
+    },
+    {
+      "objKey": "core_b28",
+      "materialNames": [
+        "m_b28_2",
+        "m_b28_4",
+        "m_b28_fb_Emissive",
+        "m_b28_3"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "objKey": "skel_b29_pelvis",
+      "materialNames": [
+        "m_b29_4",
+        "m_b29_0",
+        "m_b29_fb_Emissive",
+        "m_b29_6",
+        "m_b29_5",
+        "m_b29_1"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        1,
+        1
+      ]
+    },
+    {
+      "objKey": "skel_b29_shoulder",
+      "materialNames": [
+        "m_b29_2",
+        "m_b29_3",
+        "m_b29_fb_Emissive",
+        "m_b29_6",
+        "m_b29_4",
+        "m_b29_1"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        1
+      ]
+    },
+    {
+      "objKey": "skel_b29_upperarm",
+      "materialNames": [
+        "m_b29_4",
+        "m_b29_0",
+        "m_b29_fb_Emissive",
+        "m_b29_fb_Trim"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "objKey": "head_b29",
+      "materialNames": [
+        "m_b29_4",
+        "m_b29_3",
+        "m_b29_7",
+        "m_b29_6",
+        "m_b29_2",
+        "m_b29_1",
+        "m_b29_0"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "objKey": "torso_b29",
+      "materialNames": [
+        "m_b29_2",
+        "m_b29_3",
+        "m_b29_fb_Emissive",
+        "m_b29_6",
+        "m_b29_4",
+        "m_b29_0",
+        "m_b29_5",
+        "m_b29_1"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "objKey": "larm_b29",
+      "materialNames": [
+        "m_b29_4",
+        "m_b29_1",
+        "m_b29_fb_Emissive",
+        "m_b29_6",
+        "m_b29_2",
+        "m_b29_5",
+        "m_b29_0",
+        "m_b29_3"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "objKey": "rarm_b29",
+      "materialNames": [
+        "m_b29_4",
+        "m_b29_1",
+        "m_b29_fb_Emissive",
+        "m_b29_6",
+        "m_b29_2",
+        "m_b29_5",
+        "m_b29_0",
+        "m_b29_3"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "objKey": "legs_b29",
+      "materialNames": [
+        "m_b29_4",
+        "m_b29_3",
+        "m_b29_fb_Emissive",
+        "m_b29_6",
+        "m_b29_2",
+        "m_b29_1",
+        "m_b29_0",
+        "m_b29_5"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "objKey": "core_b29",
+      "materialNames": [
+        "m_b29_4",
+        "m_b29_1",
+        "m_b29_fb_Emissive",
+        "m_b29_6"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "objKey": "skel_b30_pelvis",
+      "materialNames": [
+        "m_b30_2",
+        "m_b30_0",
+        "m_b30_fb_Emissive",
+        "m_b30_4",
+        "m_b30_1",
+        "m_b30_3"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        1
+      ]
+    },
+    {
+      "objKey": "skel_b30_shoulder",
+      "materialNames": [
+        "m_b30_1",
+        "m_b30_0",
+        "m_b30_fb_Emissive",
+        "m_b30_fb_Trim",
+        "m_b30_2"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        0
+      ]
+    },
+    {
+      "objKey": "skel_b30_upperarm",
+      "materialNames": [
+        "m_b30_2",
+        "m_b30_0",
+        "m_b30_fb_Emissive",
+        "m_b30_fb_Trim"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "objKey": "head_b30",
+      "materialNames": [
+        "m_b30_2",
+        "m_b30_0",
+        "m_b30_8",
+        "m_b30_4",
+        "m_b30_1",
+        "m_b30_3",
+        "m_b30_7"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "objKey": "torso_b30",
+      "materialNames": [
+        "m_b30_2",
+        "m_b30_3",
+        "m_b30_fb_Emissive",
+        "m_b30_4",
+        "m_b30_1",
+        "m_b30_5",
+        "m_b30_0",
+        "m_b30_6"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "objKey": "larm_b30",
+      "materialNames": [
+        "m_b30_1",
+        "m_b30_0",
+        "m_b30_fb_Emissive",
+        "m_b30_4",
+        "m_b30_2",
+        "m_b30_6",
+        "m_b30_3"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "objKey": "rarm_b30",
+      "materialNames": [
+        "m_b30_1",
+        "m_b30_0",
+        "m_b30_fb_Emissive",
+        "m_b30_4",
+        "m_b30_2",
+        "m_b30_6",
+        "m_b30_3"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "objKey": "legs_b30",
+      "materialNames": [
+        "m_b30_1",
+        "m_b30_0",
+        "m_b30_fb_Emissive",
+        "m_b30_4",
+        "m_b30_2",
+        "m_b30_3",
+        "m_b30_6"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "objKey": "core_b30",
+      "materialNames": [
+        "m_b30_2",
+        "m_b30_0",
+        "m_b30_fb_Emissive",
+        "m_b30_fb_Trim"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "objKey": "rarm_b17",
+      "materialNames": [
+        "m_b17_1",
+        "m_b17_0",
+        "m_b17_fb_Emissive",
+        "m_b17_7",
+        "m_b17_2",
+        "m_b17_4",
+        "m_b17_3",
+        "m_b17_5",
+        "m_b17_6"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        1,
+        1,
+        3
+      ]
+    }
+  ],
+  "kineticParts": [
+    {
+      "id": "kin_b16_ear_fin_r",
+      "parentObjKey": "head_b16",
+      "objKey": "kin_b16_ear_fin_r",
+      "materialNames": [
+        "m_b16_2",
+        "m_b16_0",
+        "m_b16_fb_Emissive",
+        "m_b16_fb_Trim",
+        "m_b16_1",
+        "m_b16_3"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        1
+      ],
+      "localPosition": [
+        0.105344,
+        0.129766,
+        -0.053496
+      ],
+      "objPivot": [
+        -0.105344,
+        0.129766,
+        -0.053496
+      ],
+      "motionType": "HingeFlutter",
+      "localAxis": [
+        -0.0,
+        0.0,
+        1.0
+      ],
+      "idleSpeed": 4.2,
+      "idleAmplitude": 7.0,
+      "combatAmplitude": 18.0,
+      "phaseOffset": 0.0,
+      "reactTrigger": "Always",
+      "clampPositive": false,
+      "tris": 1182
+    },
+    {
+      "id": "kin_b16_ear_fin_l",
+      "parentObjKey": "head_b16",
+      "objKey": "kin_b16_ear_fin_l",
+      "materialNames": [
+        "m_b16_2",
+        "m_b16_0",
+        "m_b16_fb_Emissive",
+        "m_b16_fb_Trim",
+        "m_b16_1",
+        "m_b16_3"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        1
+      ],
+      "localPosition": [
+        -0.105344,
+        0.129766,
+        -0.053496
+      ],
+      "objPivot": [
+        0.105344,
+        0.129766,
+        -0.053496
+      ],
+      "motionType": "HingeFlutter",
+      "localAxis": [
+        -0.0,
+        0.0,
+        -1.0
+      ],
+      "idleSpeed": 4.2,
+      "idleAmplitude": 7.0,
+      "combatAmplitude": 18.0,
+      "phaseOffset": 1.4,
+      "reactTrigger": "Always",
+      "clampPositive": false,
+      "tris": 1182
+    },
+    {
+      "id": "kin_b18_scorpion_tail",
+      "parentObjKey": "core_b18",
+      "objKey": "kin_b18_scorpion_tail",
+      "materialNames": [
+        "m_b18_1",
+        "m_b18_3",
+        "m_b18_fb_Emissive",
+        "m_b18_fb_Trim",
+        "m_b18_0",
+        "m_b18_2"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        1,
+        1
+      ],
+      "localPosition": [
+        -0.0,
+        -0.38,
+        -0.135844
+      ],
+      "objPivot": [
+        0.0,
+        -0.38,
+        -0.135844
+      ],
+      "motionType": "HingeFlutter",
+      "localAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "idleSpeed": 3.6,
+      "idleAmplitude": 10.0,
+      "combatAmplitude": 38.0,
+      "phaseOffset": 0.0,
+      "reactTrigger": "CombatExertion",
+      "clampPositive": false,
+      "tris": 3282
+    },
+    {
+      "id": "kin_b19_rad_fin_r",
+      "parentObjKey": "torso_b19",
+      "objKey": "kin_b19_rad_fin_r",
+      "materialNames": [
+        "m_b19_fb_Armor",
+        "m_b19_fb_Gunmetal",
+        "m_b19_fb_Emissive",
+        "m_b19_2"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "localPosition": [
+        0.099886,
+        0.393767,
+        -0.168308
+      ],
+      "objPivot": [
+        -0.099886,
+        0.393767,
+        -0.168308
+      ],
+      "motionType": "HingeFlutter",
+      "localAxis": [
+        -0.0,
+        -1.0,
+        0.0
+      ],
+      "idleSpeed": 4.2,
+      "idleAmplitude": 6.0,
+      "combatAmplitude": 22.0,
+      "phaseOffset": 0.0,
+      "reactTrigger": "CombatExertion",
+      "clampPositive": true,
+      "tris": 51
+    },
+    {
+      "id": "kin_b19_rad_fin_l",
+      "parentObjKey": "torso_b19",
+      "objKey": "kin_b19_rad_fin_l",
+      "materialNames": [
+        "m_b19_fb_Armor",
+        "m_b19_fb_Gunmetal",
+        "m_b19_fb_Emissive",
+        "m_b19_2"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "localPosition": [
+        -0.099886,
+        0.393767,
+        -0.168308
+      ],
+      "objPivot": [
+        0.099886,
+        0.393767,
+        -0.168308
+      ],
+      "motionType": "HingeFlutter",
+      "localAxis": [
+        -0.0,
+        1.0,
+        0.0
+      ],
+      "idleSpeed": 4.2,
+      "idleAmplitude": 6.0,
+      "combatAmplitude": 22.0,
+      "phaseOffset": 0.8,
+      "reactTrigger": "CombatExertion",
+      "clampPositive": true,
+      "tris": 51
+    },
+    {
+      "id": "kin_b20_scout_fin",
+      "parentObjKey": "head_b20",
+      "objKey": "kin_b20_scout_fin",
+      "materialNames": [
+        "m_b20_4",
+        "m_b20_fb_Gunmetal",
+        "m_b20_fb_Emissive",
+        "m_b20_fb_Trim"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "localPosition": [
+        -0.0,
+        0.286101,
+        -0.021052
+      ],
+      "objPivot": [
+        0.0,
+        0.286101,
+        -0.021052
+      ],
+      "motionType": "HingeFlutter",
+      "localAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "idleSpeed": 3.0,
+      "idleAmplitude": 7.0,
+      "combatAmplitude": 18.0,
+      "phaseOffset": 0.0,
+      "reactTrigger": "Always",
+      "clampPositive": false,
+      "tris": 47
+    },
+    {
+      "id": "kin_b20_vent_slats",
+      "parentObjKey": "torso_b20",
+      "objKey": "kin_b20_vent_slats",
+      "materialNames": [
+        "m_b20_fb_Armor",
+        "m_b20_fb_Gunmetal",
+        "m_b20_fb_Emissive",
+        "m_b20_2"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "localPosition": [
+        -0.0,
+        0.416751,
+        0.148006
+      ],
+      "objPivot": [
+        0.0,
+        0.416751,
+        0.148006
+      ],
+      "motionType": "HingeFlutter",
+      "localAxis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "idleSpeed": 3.8,
+      "idleAmplitude": 7.0,
+      "combatAmplitude": 22.0,
+      "phaseOffset": 0.0,
+      "reactTrigger": "CombatExertion",
+      "clampPositive": true,
+      "tris": 183
+    },
+    {
+      "id": "kin_b21_rally_lamp_r",
+      "parentObjKey": "torso_b21",
+      "objKey": "kin_b21_rally_lamp_r",
+      "materialNames": [
+        "m_b21_1",
+        "m_b21_11",
+        "m_b21_9",
+        "m_b21_8",
+        "m_b21_10",
+        "m_b21_0",
+        "m_b21_2"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        3
+      ],
+      "localPosition": [
+        0.179413,
+        0.609859,
+        0.118728
+      ],
+      "objPivot": [
+        -0.179413,
+        0.609859,
+        0.118728
+      ],
+      "motionType": "HingeFlutter",
+      "localAxis": [
+        -0.0,
+        1.0,
+        0.0
+      ],
+      "idleSpeed": 2.4,
+      "idleAmplitude": 8.0,
+      "combatAmplitude": 14.0,
+      "phaseOffset": 0.0,
+      "reactTrigger": "Always",
+      "clampPositive": false,
+      "tris": 2852
+    },
+    {
+      "id": "kin_b21_rally_lamp_l",
+      "parentObjKey": "torso_b21",
+      "objKey": "kin_b21_rally_lamp_l",
+      "materialNames": [
+        "m_b21_1",
+        "m_b21_11",
+        "m_b21_9",
+        "m_b21_8",
+        "m_b21_10",
+        "m_b21_0",
+        "m_b21_2"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        3
+      ],
+      "localPosition": [
+        -0.179413,
+        0.609859,
+        0.118728
+      ],
+      "objPivot": [
+        0.179413,
+        0.609859,
+        0.118728
+      ],
+      "motionType": "HingeFlutter",
+      "localAxis": [
+        -0.0,
+        -1.0,
+        0.0
+      ],
+      "idleSpeed": 2.4,
+      "idleAmplitude": 8.0,
+      "combatAmplitude": 14.0,
+      "phaseOffset": 1.5,
+      "reactTrigger": "Always",
+      "clampPositive": false,
+      "tris": 2852
+    },
+    {
+      "id": "kin_b22_sternum_slats",
+      "parentObjKey": "torso_b22",
+      "objKey": "kin_b22_sternum_slats",
+      "materialNames": [
+        "m_b22_fb_Armor",
+        "m_b22_5",
+        "m_b22_fb_Emissive",
+        "m_b22_fb_Trim"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "localPosition": [
+        -0.0,
+        0.391246,
+        0.150174
+      ],
+      "objPivot": [
+        0.0,
+        0.391246,
+        0.150174
+      ],
+      "motionType": "HingeFlutter",
+      "localAxis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "idleSpeed": 4.0,
+      "idleAmplitude": 7.0,
+      "combatAmplitude": 22.0,
+      "phaseOffset": 0.0,
+      "reactTrigger": "CombatExertion",
+      "clampPositive": true,
+      "tris": 115
+    },
+    {
+      "id": "kin_b22_forearm_blade_l",
+      "parentObjKey": "larm_b22",
+      "objKey": "kin_b22_forearm_blade_l",
+      "materialNames": [
+        "m_b22_fb_Armor",
+        "m_b22_fb_Gunmetal",
+        "m_b22_fb_Emissive",
+        "m_b22_6",
+        "m_b22_9"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        3
+      ],
+      "localPosition": [
+        -0.039735,
+        0.01279,
+        0.282153
+      ],
+      "objPivot": [
+        0.039735,
+        0.01279,
+        0.282153
+      ],
+      "motionType": "PistonPump",
+      "localAxis": [
+        -0.0,
+        0.0,
+        1.0
+      ],
+      "idleSpeed": 3.4,
+      "idleAmplitude": 0.009,
+      "combatAmplitude": 0.115,
+      "phaseOffset": 0.0,
+      "reactTrigger": "LeftPunch",
+      "clampPositive": true,
+      "tris": 69
+    },
+    {
+      "id": "kin_b22_forearm_blade_r",
+      "parentObjKey": "rarm_b22",
+      "objKey": "kin_b22_forearm_blade_r",
+      "materialNames": [
+        "m_b22_fb_Armor",
+        "m_b22_fb_Gunmetal",
+        "m_b22_fb_Emissive",
+        "m_b22_6",
+        "m_b22_9"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        3
+      ],
+      "localPosition": [
+        0.039732,
+        0.012779,
+        0.282153
+      ],
+      "objPivot": [
+        -0.039732,
+        0.012779,
+        0.282153
+      ],
+      "motionType": "PistonPump",
+      "localAxis": [
+        -0.0,
+        0.0,
+        1.0
+      ],
+      "idleSpeed": 3.4,
+      "idleAmplitude": 0.009,
+      "combatAmplitude": 0.115,
+      "phaseOffset": 0.0,
+      "reactTrigger": "RightPunch",
+      "clampPositive": true,
+      "tris": 69
+    },
+    {
+      "id": "kin_b23_whip_antenna_l",
+      "parentObjKey": "core_b23",
+      "objKey": "kin_b23_whip_antenna_l",
+      "materialNames": [
+        "m_b23_6",
+        "m_b23_2",
+        "m_b23_fb_Emissive",
+        "m_b23_5",
+        "m_b23_1",
+        "m_b23_7"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        1,
+        3
+      ],
+      "localPosition": [
+        -0.159421,
+        -0.160679,
+        -0.036265
+      ],
+      "objPivot": [
+        0.159421,
+        -0.160679,
+        -0.036265
+      ],
+      "motionType": "HingeFlutter",
+      "localAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "idleSpeed": 4.8,
+      "idleAmplitude": 12.0,
+      "combatAmplitude": 26.0,
+      "phaseOffset": 0.0,
+      "reactTrigger": "Always",
+      "clampPositive": false,
+      "tris": 4517
+    },
+    {
+      "id": "kin_b23_whip_antenna_r",
+      "parentObjKey": "core_b23",
+      "objKey": "kin_b23_whip_antenna_r",
+      "materialNames": [
+        "m_b23_6",
+        "m_b23_2",
+        "m_b23_fb_Emissive",
+        "m_b23_5",
+        "m_b23_1",
+        "m_b23_7"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        1,
+        3
+      ],
+      "localPosition": [
+        0.159443,
+        -0.15808,
+        -0.038412
+      ],
+      "objPivot": [
+        -0.159443,
+        -0.15808,
+        -0.038412
+      ],
+      "motionType": "HingeFlutter",
+      "localAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "idleSpeed": 4.8,
+      "idleAmplitude": 12.0,
+      "combatAmplitude": 26.0,
+      "phaseOffset": 1.8,
+      "reactTrigger": "Always",
+      "clampPositive": false,
+      "tris": 4517
+    },
+    {
+      "id": "kin_b25_vent_slats_b25",
+      "parentObjKey": "torso_b25",
+      "objKey": "kin_b25_vent_slats_b25",
+      "materialNames": [
+        "m_b25_2",
+        "m_b25_fb_Gunmetal",
+        "m_b25_fb_Emissive",
+        "m_b25_fb_Trim"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "localPosition": [
+        -0.0,
+        0.353417,
+        0.177092
+      ],
+      "objPivot": [
+        0.0,
+        0.353417,
+        0.177092
+      ],
+      "motionType": "HingeFlutter",
+      "localAxis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "idleSpeed": 4.2,
+      "idleAmplitude": 6.5,
+      "combatAmplitude": 22.0,
+      "phaseOffset": 0.0,
+      "reactTrigger": "CombatExertion",
+      "clampPositive": true,
+      "tris": 123
+    },
+    {
+      "id": "kin_b25_turbo_impeller",
+      "parentObjKey": "core_b25",
+      "objKey": "kin_b25_turbo_impeller",
+      "materialNames": [
+        "m_b25_2",
+        "m_b25_3",
+        "m_b25_fb_Emissive",
+        "m_b25_4"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "localPosition": [
+        -0.29608,
+        -0.042537,
+        -0.13831
+      ],
+      "objPivot": [
+        0.29608,
+        -0.042537,
+        -0.13831
+      ],
+      "motionType": "Spin",
+      "localAxis": [
+        -0.0,
+        0.0,
+        1.0
+      ],
+      "idleSpeed": 140.0,
+      "idleAmplitude": 1.0,
+      "combatAmplitude": 420.0,
+      "phaseOffset": 0.0,
+      "reactTrigger": "CombatExertion",
+      "clampPositive": false,
+      "tris": 145
+    },
+    {
+      "id": "kin_b26_whip_coil_l",
+      "parentObjKey": "larm_b26",
+      "objKey": "kin_b26_whip_coil_l",
+      "materialNames": [
+        "m_b26_fb_Armor",
+        "m_b26_fb_Gunmetal",
+        "m_b26_fb_Emissive",
+        "m_b26_7"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "localPosition": [
+        0.017869,
+        -0.010805,
+        0.171107
+      ],
+      "objPivot": [
+        -0.017869,
+        -0.010805,
+        0.171107
+      ],
+      "motionType": "CoilCompress",
+      "localAxis": [
+        -0.0,
+        0.0,
+        1.0
+      ],
+      "idleSpeed": 3.6,
+      "idleAmplitude": 0.06,
+      "combatAmplitude": 0.22,
+      "phaseOffset": 0.0,
+      "reactTrigger": "LeftPunch",
+      "clampPositive": false,
+      "tris": 2691
+    },
+    {
+      "id": "kin_b26_whip_coil_r",
+      "parentObjKey": "rarm_b26",
+      "objKey": "kin_b26_whip_coil_r",
+      "materialNames": [
+        "m_b26_fb_Armor",
+        "m_b26_fb_Gunmetal",
+        "m_b26_fb_Emissive",
+        "m_b26_7"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "localPosition": [
+        0.025049,
+        -0.00057,
+        0.169874
+      ],
+      "objPivot": [
+        -0.025049,
+        -0.00057,
+        0.169874
+      ],
+      "motionType": "CoilCompress",
+      "localAxis": [
+        -0.0,
+        0.0,
+        1.0
+      ],
+      "idleSpeed": 3.6,
+      "idleAmplitude": 0.06,
+      "combatAmplitude": 0.22,
+      "phaseOffset": 1.4,
+      "reactTrigger": "RightPunch",
+      "clampPositive": false,
+      "tris": 2691
+    },
+    {
+      "id": "kin_b27_temple_fin_l",
+      "parentObjKey": "head_b27",
+      "objKey": "kin_b27_temple_fin_l",
+      "materialNames": [
+        "m_b27_0",
+        "m_b27_fb_Gunmetal",
+        "m_b27_fb_Emissive",
+        "m_b27_fb_Trim"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "localPosition": [
+        0.119737,
+        0.097415,
+        -0.088948
+      ],
+      "objPivot": [
+        -0.119737,
+        0.097415,
+        -0.088948
+      ],
+      "motionType": "HingeFlutter",
+      "localAxis": [
+        -0.0,
+        0.0,
+        1.0
+      ],
+      "idleSpeed": 3.8,
+      "idleAmplitude": 5.0,
+      "combatAmplitude": 14.0,
+      "phaseOffset": 0.0,
+      "reactTrigger": "Always",
+      "clampPositive": false,
+      "tris": 47
+    },
+    {
+      "id": "kin_b27_temple_fin_r",
+      "parentObjKey": "head_b27",
+      "objKey": "kin_b27_temple_fin_r",
+      "materialNames": [
+        "m_b27_0",
+        "m_b27_fb_Gunmetal",
+        "m_b27_fb_Emissive",
+        "m_b27_fb_Trim"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "localPosition": [
+        -0.122717,
+        0.096295,
+        -0.080001
+      ],
+      "objPivot": [
+        0.122717,
+        0.096295,
+        -0.080001
+      ],
+      "motionType": "HingeFlutter",
+      "localAxis": [
+        -0.0,
+        0.0,
+        -1.0
+      ],
+      "idleSpeed": 3.8,
+      "idleAmplitude": 5.0,
+      "combatAmplitude": 14.0,
+      "phaseOffset": 1.5,
+      "reactTrigger": "Always",
+      "clampPositive": false,
+      "tris": 47
+    },
+    {
+      "id": "kin_b27_spoiler_wing_l",
+      "parentObjKey": "core_b27",
+      "objKey": "kin_b27_spoiler_wing_l",
+      "materialNames": [
+        "m_b27_0",
+        "m_b27_2",
+        "m_b27_fb_Emissive",
+        "m_b27_3",
+        "m_b27_1"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        0
+      ],
+      "localPosition": [
+        0.186946,
+        -0.002616,
+        -0.156162
+      ],
+      "objPivot": [
+        -0.186946,
+        -0.002616,
+        -0.156162
+      ],
+      "motionType": "HingeFlutter",
+      "localAxis": [
+        -0.0,
+        0.0,
+        1.0
+      ],
+      "idleSpeed": 3.6,
+      "idleAmplitude": 5.5,
+      "combatAmplitude": 18.0,
+      "phaseOffset": 0.0,
+      "reactTrigger": "CombatExertion",
+      "clampPositive": false,
+      "tris": 949
+    },
+    {
+      "id": "kin_b27_spoiler_wing_r",
+      "parentObjKey": "core_b27",
+      "objKey": "kin_b27_spoiler_wing_r",
+      "materialNames": [
+        "m_b27_0",
+        "m_b27_2",
+        "m_b27_fb_Emissive",
+        "m_b27_3",
+        "m_b27_1"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        0
+      ],
+      "localPosition": [
+        -0.186946,
+        -0.002616,
+        -0.156162
+      ],
+      "objPivot": [
+        0.186946,
+        -0.002616,
+        -0.156162
+      ],
+      "motionType": "HingeFlutter",
+      "localAxis": [
+        -0.0,
+        0.0,
+        -1.0
+      ],
+      "idleSpeed": 3.6,
+      "idleAmplitude": 5.5,
+      "combatAmplitude": 18.0,
+      "phaseOffset": 0.0,
+      "reactTrigger": "CombatExertion",
+      "clampPositive": false,
+      "tris": 949
+    },
+    {
+      "id": "kin_b28_telephoto_ring",
+      "parentObjKey": "head_b28",
+      "objKey": "kin_b28_telephoto_ring",
+      "materialNames": [
+        "m_b28_fb_Armor",
+        "m_b28_4",
+        "m_b28_fb_Emissive",
+        "m_b28_3",
+        "m_b28_7"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        1
+      ],
+      "localPosition": [
+        -0.062364,
+        0.11038,
+        0.158874
+      ],
+      "objPivot": [
+        0.062364,
+        0.11038,
+        0.158874
+      ],
+      "motionType": "Spin",
+      "localAxis": [
+        -0.0,
+        0.0,
+        1.0
+      ],
+      "idleSpeed": 48.0,
+      "idleAmplitude": 1.0,
+      "combatAmplitude": 180.0,
+      "phaseOffset": 0.0,
+      "reactTrigger": "CombatExertion",
+      "clampPositive": false,
+      "tris": 1642
+    },
+    {
+      "id": "kin_b28_rangefinder_ring",
+      "parentObjKey": "head_b28",
+      "objKey": "kin_b28_rangefinder_ring",
+      "materialNames": [
+        "m_b28_fb_Armor",
+        "m_b28_4",
+        "m_b28_fb_Emissive",
+        "m_b28_3",
+        "m_b28_11"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        1
+      ],
+      "localPosition": [
+        0.084375,
+        0.15899,
+        0.128953
+      ],
+      "objPivot": [
+        -0.084375,
+        0.15899,
+        0.128953
+      ],
+      "motionType": "Spin",
+      "localAxis": [
+        -0.0,
+        0.0,
+        1.0
+      ],
+      "idleSpeed": -62.0,
+      "idleAmplitude": 1.0,
+      "combatAmplitude": -210.0,
+      "phaseOffset": 1.0,
+      "reactTrigger": "CombatExertion",
+      "clampPositive": false,
+      "tris": 1642
+    },
+    {
+      "id": "kin_b29_sensor_fin_l",
+      "parentObjKey": "head_b29",
+      "objKey": "kin_b29_sensor_fin_l",
+      "materialNames": [
+        "m_b29_fb_Armor",
+        "m_b29_3",
+        "m_b29_fb_Emissive",
+        "m_b29_fb_Trim"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "localPosition": [
+        0.103591,
+        0.100363,
+        -0.049748
+      ],
+      "objPivot": [
+        -0.103591,
+        0.100363,
+        -0.049748
+      ],
+      "motionType": "HingeFlutter",
+      "localAxis": [
+        -0.0,
+        0.0,
+        1.0
+      ],
+      "idleSpeed": 4.0,
+      "idleAmplitude": 6.0,
+      "combatAmplitude": 16.0,
+      "phaseOffset": 0.0,
+      "reactTrigger": "Always",
+      "clampPositive": false,
+      "tris": 59
+    },
+    {
+      "id": "kin_b29_sensor_fin_r",
+      "parentObjKey": "head_b29",
+      "objKey": "kin_b29_sensor_fin_r",
+      "materialNames": [
+        "m_b29_fb_Armor",
+        "m_b29_3",
+        "m_b29_fb_Emissive",
+        "m_b29_fb_Trim"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "localPosition": [
+        -0.103591,
+        0.100363,
+        -0.049748
+      ],
+      "objPivot": [
+        0.103591,
+        0.100363,
+        -0.049748
+      ],
+      "motionType": "HingeFlutter",
+      "localAxis": [
+        -0.0,
+        0.0,
+        -1.0
+      ],
+      "idleSpeed": 4.0,
+      "idleAmplitude": 6.0,
+      "combatAmplitude": 16.0,
+      "phaseOffset": 1.4,
+      "reactTrigger": "Always",
+      "clampPositive": false,
+      "tris": 59
+    },
+    {
+      "id": "kin_b29_calf_pistons",
+      "parentObjKey": "legs_b29",
+      "objKey": "kin_b29_calf_pistons",
+      "materialNames": [
+        "m_b29_fb_Armor",
+        "m_b29_5",
+        "m_b29_fb_Emissive",
+        "m_b29_fb_Trim"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "localPosition": [
+        -0.066497,
+        -0.672973,
+        0.010874
+      ],
+      "objPivot": [
+        0.066497,
+        -0.672973,
+        0.010874
+      ],
+      "motionType": "PistonPump",
+      "localAxis": [
+        -0.0,
+        1.0,
+        0.0
+      ],
+      "idleSpeed": 3.8,
+      "idleAmplitude": 0.008,
+      "combatAmplitude": 0.032,
+      "phaseOffset": 0.0,
+      "reactTrigger": "LegLoad",
+      "clampPositive": false,
+      "tris": 83
+    },
+    {
+      "id": "kin_b30_dorsal_fin_l",
+      "parentObjKey": "torso_b30",
+      "objKey": "kin_b30_dorsal_fin_l",
+      "materialNames": [
+        "m_b30_1",
+        "m_b30_fb_Gunmetal",
+        "m_b30_fb_Emissive",
+        "m_b30_fb_Trim"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "localPosition": [
+        0.107575,
+        0.361712,
+        -0.19175
+      ],
+      "objPivot": [
+        -0.107575,
+        0.361712,
+        -0.19175
+      ],
+      "motionType": "HingeFlutter",
+      "localAxis": [
+        -0.0,
+        1.0,
+        0.0
+      ],
+      "idleSpeed": 3.8,
+      "idleAmplitude": 6.0,
+      "combatAmplitude": 18.0,
+      "phaseOffset": 0.0,
+      "reactTrigger": "CombatExertion",
+      "clampPositive": false,
+      "tris": 39
+    },
+    {
+      "id": "kin_b30_dorsal_fin_r",
+      "parentObjKey": "torso_b30",
+      "objKey": "kin_b30_dorsal_fin_r",
+      "materialNames": [
+        "m_b30_1",
+        "m_b30_fb_Gunmetal",
+        "m_b30_fb_Emissive",
+        "m_b30_fb_Trim"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "localPosition": [
+        -0.107575,
+        0.361712,
+        -0.19175
+      ],
+      "objPivot": [
+        0.107575,
+        0.361712,
+        -0.19175
+      ],
+      "motionType": "HingeFlutter",
+      "localAxis": [
+        -0.0,
+        -1.0,
+        0.0
+      ],
+      "idleSpeed": 3.8,
+      "idleAmplitude": 6.0,
+      "combatAmplitude": 18.0,
+      "phaseOffset": 1.2,
+      "reactTrigger": "CombatExertion",
+      "clampPositive": false,
+      "tris": 39
+    },
+    {
+      "id": "kin_b17_gauntlet_blade",
+      "parentObjKey": "rarm_b17",
+      "objKey": "kin_b17_gauntlet_blade",
+      "materialNames": [
+        "m_b17_2",
+        "m_b17_fb_Gunmetal",
+        "m_b17_fb_Emissive",
+        "m_b17_fb_Trim"
+      ],
+      "buckets": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "localPosition": [
+        0.029008,
+        -0.029843,
+        0.240587
+      ],
+      "objPivot": [
+        -0.029008,
+        -0.029843,
+        0.240587
+      ],
+      "motionType": "PistonPump",
+      "localAxis": [
+        -0.0,
+        0.0,
+        1.0
+      ],
+      "idleSpeed": 3.2,
+      "idleAmplitude": 0.01,
+      "combatAmplitude": 0.145,
+      "phaseOffset": 0.0,
+      "reactTrigger": "RightPunch",
+      "clampPositive": true,
+      "tris": 47
+    }
+  ]
+}

@@ -8,7 +8,8 @@ using UnityEngine.UI;
 namespace IronKnuckle.UI
 {
     /// <summary>
-    /// Multi-branch Pilot & Mech Skill Tree + Seri-A Part Signature Skills modal unlockable with XP Skill Points or Scrap Credits.
+    /// Visual Multi-branch Pilot & Mech Skill Tree + Seri A & Seri B Part Signatures (with branch progress bars,
+    /// connected tier links, stat effect chips, 3D part thumbnails, and full scroll preservation).
     /// </summary>
     public class SkillTreeUI : MonoBehaviour
     {
@@ -30,7 +31,7 @@ namespace IronKnuckle.UI
             onChangedCallback = onChanged;
             activeTab = Mathf.Clamp(initialTab, 0, 3);
             gameObject.SetActive(true);
-            Refresh();
+            Refresh(true);
         }
 
         private void Awake()
@@ -51,13 +52,13 @@ namespace IronKnuckle.UI
                     {
                         AudioManager.Instance?.PlaySFX("sfx_ui_click");
                         activeTab = idx;
-                        Refresh();
+                        Refresh(true);
                     });
                 }
             }
         }
 
-        public void Refresh()
+        public void Refresh(bool resetScroll = false)
         {
             var gm = GameManager.Instance;
             if (gm == null || gm.Progression == null) return;
@@ -88,15 +89,26 @@ namespace IronKnuckle.UI
             }
 
             if (listContainer == null) return;
+            float savedScroll = scrollRect != null ? scrollRect.verticalNormalizedPosition : 1f;
+
             for (int i = listContainer.childCount - 1; i >= 0; i--)
-                Destroy(listContainer.GetChild(i).gameObject);
+                DestroyImmediate(listContainer.GetChild(i).gameObject);
 
             if (activeTab < 3)
                 PopulateBranchNodes(gm, (SkillBranch)activeTab);
             else
                 PopulatePartSignatures(gm);
 
-            if (scrollRect != null) scrollRect.verticalNormalizedPosition = 1f;
+            var contentRt = listContainer as RectTransform;
+            if (contentRt != null)
+            {
+                Canvas.ForceUpdateCanvases();
+                LayoutRebuilder.ForceRebuildLayoutImmediate(contentRt);
+            }
+            if (scrollRect != null)
+            {
+                scrollRect.verticalNormalizedPosition = resetScroll ? 1f : Mathf.Clamp01(savedScroll);
+            }
         }
 
         private void PopulateBranchNodes(GameManager gm, SkillBranch branch)
@@ -104,36 +116,126 @@ namespace IronKnuckle.UI
             List<SkillNodeDef> nodes = SkillTreeCatalog.GetByBranch(branch);
             int sp = gm.Progression.GetAvailableSkillPoints();
 
+            int unlockedCnt = 0;
+            for (int i = 0; i < nodes.Count; i++)
+                if (gm.Progression.IsSkillUnlocked(nodes[i].id)) unlockedCnt++;
+
+            Color branchCol = branch == SkillBranch.Demolition
+                ? UIThemeHelper.AccentOrange
+                : (branch == SkillBranch.IronDefense ? UIThemeHelper.PrimaryCyan : UIThemeHelper.AccentGold);
+
+            // Visual Branch Mastery Meter Banner
+            var masteryPanel = UIThemeHelper.CreatePanel("BranchMeter", listContainer, new Color(0.08f, 0.10f, 0.15f, 0.95f), cardSprite);
+            masteryPanel.gameObject.AddComponent<LayoutElement>().preferredHeight = 56f;
+            var mHlg = masteryPanel.gameObject.AddComponent<HorizontalLayoutGroup>();
+            mHlg.padding = new RectOffset(14, 14, 10, 10);
+            mHlg.spacing = 12f;
+            mHlg.childControlWidth = true;
+            mHlg.childControlHeight = true;
+
+            var mLbl = UIThemeHelper.CreateText("Lbl", masteryPanel.transform,
+                $"{branch.ToString().ToUpperInvariant()} MASTERY  ({unlockedCnt}/{nodes.Count})", 17, TextAnchor.MiddleLeft, branchCol);
+            mLbl.gameObject.AddComponent<LayoutElement>().preferredWidth = 280f;
+
+            var barBg = UIThemeHelper.CreatePanel("BarBg", masteryPanel.transform, new Color(0.03f, 0.04f, 0.06f, 1f), null);
+            barBg.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1f;
+            var barFill = UIThemeHelper.CreatePanel("Fill", barBg.transform, branchCol, null);
+            var fRt = barFill.rectTransform;
+            fRt.anchorMin = Vector2.zero;
+            fRt.anchorMax = new Vector2(nodes.Count > 0 ? unlockedCnt / (float)nodes.Count : 0f, 1f);
+            fRt.offsetMin = Vector2.zero;
+            fRt.offsetMax = Vector2.zero;
+
             for (int i = 0; i < nodes.Count; i++)
             {
                 var node = nodes[i];
                 bool unlocked = gm.Progression.IsSkillUnlocked(node.id);
                 bool prereqMet = gm.Progression.AreSkillPrerequisitesMet(node);
 
-                Color border = unlocked ? UIThemeHelper.AccentGreen : (prereqMet ? UIThemeHelper.AccentGold : UIThemeHelper.MutedSlate);
-                var card = CreateCard("SkillNode_" + node.id, border, 152f);
+                // Visual Tree Connector Bar between prerequisite tier and this node
+                if (i > 0)
+                {
+                    var linkRow = UIThemeHelper.CreateUIObject("TreeLink_" + i, listContainer);
+                    linkRow.AddComponent<LayoutElement>().preferredHeight = 20f;
+                    var lineImg = UIThemeHelper.CreatePanel("Connector", linkRow.transform,
+                        prereqMet ? branchCol : new Color(0.24f, 0.28f, 0.34f, 0.85f), null);
+                    var lRt = lineImg.rectTransform;
+                    lRt.anchorMin = new Vector2(0.065f, 0f);
+                    lRt.anchorMax = new Vector2(0.075f, 1f);
+                    lRt.offsetMin = Vector2.zero;
+                    lRt.offsetMax = Vector2.zero;
+                }
 
-                string statusTag = unlocked ? "[UNLOCKED]" : (!prereqMet ? "[REQ PREV TIER]" : $"[TIER {node.tier}]");
-                var title = UIThemeHelper.CreateText("Title", card.transform, $"{node.displayName}   {statusTag}", 20, TextAnchor.MiddleLeft,
-                    unlocked ? UIThemeHelper.AccentGreen : UIThemeHelper.AccentGold);
+                Color border = unlocked ? UIThemeHelper.AccentGreen : (prereqMet ? branchCol : UIThemeHelper.MutedSlate);
+                var card = UIThemeHelper.CreatePanel("SkillNode_" + node.id, listContainer, UIThemeHelper.PanelCard, cardSprite);
+                card.gameObject.AddComponent<LayoutElement>().preferredHeight = 140f;
+                var outline = card.gameObject.AddComponent<Outline>();
+                outline.effectColor = new Color(border.r, border.g, border.b, 0.90f);
+                outline.effectDistance = new Vector2(2f, -2f);
+
+                var row = card.gameObject.AddComponent<HorizontalLayoutGroup>();
+                row.padding = new RectOffset(12, 12, 10, 10);
+                row.spacing = 12f;
+                row.childControlWidth = true;
+                row.childControlHeight = true;
+                row.childForceExpandWidth = false;
+
+                // Left Visual Tier Medallion Badge
+                var badge = UIThemeHelper.CreatePanel("Medallion", card.transform,
+                    unlocked ? new Color(0.10f, 0.34f, 0.16f, 0.96f) : (prereqMet ? new Color(0.18f, 0.14f, 0.08f, 0.96f) : new Color(0.10f, 0.12f, 0.16f, 0.96f)),
+                    cardSprite);
+                badge.gameObject.AddComponent<LayoutElement>().preferredWidth = 96f;
+                var medOut = badge.gameObject.AddComponent<Outline>();
+                medOut.effectColor = border;
+                var medTxt = UIThemeHelper.CreateText("TierNum", badge.transform,
+                    unlocked ? $"★\nT{node.tier}" : (prereqMet ? $"OPEN\nT{node.tier}" : $"LOCK\nT{node.tier}"),
+                    20, TextAnchor.MiddleCenter, border);
+                UIThemeHelper.StretchFull(medTxt.rectTransform, 4f);
+
+                // Right Content Column (Title + Visual Effect Stat Chips + Action Buttons)
+                var col = UIThemeHelper.CreateUIObject("Col", card.transform);
+                col.AddComponent<LayoutElement>().flexibleWidth = 1f;
+                var vlg = col.AddComponent<VerticalLayoutGroup>();
+                vlg.spacing = 6f;
+                vlg.childControlWidth = true;
+                vlg.childControlHeight = true;
+                vlg.childForceExpandWidth = true;
+                vlg.childForceExpandHeight = false;
+
+                var title = UIThemeHelper.CreateText("Title", col.transform, node.displayName, 20, TextAnchor.MiddleLeft,
+                    unlocked ? UIThemeHelper.AccentGreen : branchCol);
                 UIThemeHelper.ConfigureTextBestFit(title, 13, 20);
-                title.gameObject.AddComponent<LayoutElement>().preferredHeight = 28f;
+                title.gameObject.AddComponent<LayoutElement>().preferredHeight = 26f;
 
-                var desc = UIThemeHelper.CreateText("Desc", card.transform, node.description, 15, TextAnchor.UpperLeft, new Color(0.88f, 0.86f, 0.82f), FontStyle.Normal);
-                UIThemeHelper.ConfigureTextBestFit(desc, 11, 15);
-                desc.gameObject.AddComponent<LayoutElement>().preferredHeight = 46f;
+                // Compact visual stat chips row
+                var chipRow = UIThemeHelper.CreateUIObject("StatChips", col.transform);
+                chipRow.AddComponent<LayoutElement>().preferredHeight = 32f;
+                var cHlg = chipRow.AddComponent<HorizontalLayoutGroup>();
+                cHlg.spacing = 6f;
+                cHlg.childControlWidth = true;
+                cHlg.childControlHeight = true;
+                cHlg.childForceExpandWidth = false;
 
-                var btnRow = CreateBtnRow(card.transform);
+                foreach (string chip in ExtractSkillChips(node))
+                {
+                    var chipBg = UIThemeHelper.CreatePanel("Chip", chipRow.transform, new Color(0.12f, 0.18f, 0.28f, 0.95f), null);
+                    chipBg.gameObject.AddComponent<LayoutElement>().preferredWidth = 165f;
+                    var chipTxt = UIThemeHelper.CreateText("T", chipBg.transform, chip, 13, TextAnchor.MiddleCenter, Color.white);
+                    UIThemeHelper.ConfigureTextBestFit(chipTxt, 9, 13);
+                    UIThemeHelper.StretchFull(chipTxt.rectTransform, 3f);
+                }
+
+                var btnRow = CreateBtnRow(col.transform);
                 if (unlocked)
                 {
-                    var doneBtn = UIThemeHelper.CreateButton("Done", btnRow.transform, "ACTIVE PASSIVE BONUS", UIThemeHelper.MutedSlate, 16, buttonSecondarySprite);
+                    var doneBtn = UIThemeHelper.CreateButton("Done", btnRow.transform, "✓ MASTERED BONUS ACTIVE", UIThemeHelper.AccentGreen, 15, buttonSecondarySprite);
                     doneBtn.interactable = false;
                 }
                 else
                 {
                     bool canSp = prereqMet && sp >= node.costSkillPoints;
                     var spBtn = UIThemeHelper.CreateButton("UnlockSP", btnRow.transform,
-                        $"UNLOCK ({node.costSkillPoints} SP)", canSp ? UIThemeHelper.PrimaryCyan : UIThemeHelper.MutedSlate, 16, buttonPrimarySprite);
+                        $"UNLOCK ({node.costSkillPoints} SP)", canSp ? UIThemeHelper.PrimaryCyan : UIThemeHelper.MutedSlate, 15, buttonPrimarySprite);
                     spBtn.interactable = canSp;
                     spBtn.onClick.AddListener(() =>
                     {
@@ -141,14 +243,14 @@ namespace IronKnuckle.UI
                         {
                             gm.PersistSave();
                             AudioManager.Instance?.PlaySFX("sfx_upgrade");
-                            Refresh();
+                            Refresh(false);
                             onChangedCallback?.Invoke();
                         }
                     });
 
                     bool canSc = prereqMet && gm.SaveData.scrapCredits >= node.costScrap;
                     var scBtn = UIThemeHelper.CreateButton("UnlockScrap", btnRow.transform,
-                        $"TRAIN ({node.costScrap} SCRAP)", canSc ? UIThemeHelper.AccentOrange : UIThemeHelper.MutedSlate, 16, buttonPrimarySprite);
+                        $"TRAIN ({node.costScrap} SCRAP)", canSc ? UIThemeHelper.AccentOrange : UIThemeHelper.MutedSlate, 15, buttonPrimarySprite);
                     scBtn.interactable = canSc;
                     scBtn.onClick.AddListener(() =>
                     {
@@ -156,12 +258,34 @@ namespace IronKnuckle.UI
                         {
                             gm.PersistSave();
                             AudioManager.Instance?.PlaySFX("sfx_upgrade");
-                            Refresh();
+                            Refresh(false);
                             onChangedCallback?.Invoke();
                         }
                     });
                 }
             }
+        }
+
+        private static List<string> ExtractSkillChips(SkillNodeDef n)
+        {
+            var list = new List<string>();
+            if (n.damagePct > 0f) list.Add($"+{Mathf.RoundToInt(n.damagePct * 100)}% ATK DMG");
+            if (n.heavyDamagePct > 0f) list.Add($"+{Mathf.RoundToInt(n.heavyDamagePct * 100)}% HEAVY DMG");
+            if (n.guardBreakPct > 0f) list.Add($"+{Mathf.RoundToInt(n.guardBreakPct * 100)}% GUARD BREAK");
+            if (n.knockbackPct > 0f) list.Add($"+{Mathf.RoundToInt(n.knockbackPct * 100)}% KNOCKBACK");
+            if (n.wallSlamBonusPct > 0f) list.Add($"+{Mathf.RoundToInt(n.wallSlamBonusPct * 100)}% WALL SLAM");
+            if (n.maxHpPct > 0f) list.Add($"+{Mathf.RoundToInt(n.maxHpPct * 100)}% MAX HP");
+            if (n.guardStabilityBonus > 0f) list.Add($"+{Mathf.RoundToInt(n.guardStabilityBonus)} GUARD");
+            if (n.parryWindowBonus > 0f) list.Add($"+{n.parryWindowBonus:0.00}s PARRY");
+            if (n.slipCounterBonus > 0f) list.Add($"+{Mathf.RoundToInt(n.slipCounterBonus * 100)}% COUNTER");
+            if (n.staminaRegenPct > 0f) list.Add($"+{Mathf.RoundToInt(n.staminaRegenPct * 100)}% STAM REGEN");
+            if (n.moveSpeedPct > 0f) list.Add($"+{Mathf.RoundToInt(n.moveSpeedPct * 100)}% RING SPD");
+            if (n.dashCooldownPct > 0f) list.Add($"-{Mathf.RoundToInt(n.dashCooldownPct * 100)}% DASH CD");
+            if (n.antiSpamReductionPct > 0f) list.Add($"-{Mathf.RoundToInt(n.antiSpamReductionPct * 100)}% FATIGUE");
+            if (n.lifestealOnCounterPct > 0f) list.Add($"+{Mathf.RoundToInt(n.lifestealOnCounterPct * 100)}% COUNTER HEAL");
+            if (n.overdriveGainPct > 0f) list.Add($"+{Mathf.RoundToInt(n.overdriveGainPct * 100)}% OD GAIN");
+            if (list.Count == 0) list.Add(n.description);
+            return list;
         }
 
         private void PopulatePartSignatures(GameManager gm)
@@ -181,28 +305,76 @@ namespace IronKnuckle.UI
                 Color border = partEquipped && unlocked
                     ? UIThemeHelper.PrimaryCyan
                     : (unlocked ? UIThemeHelper.AccentGreen : (partEquipped ? UIThemeHelper.AccentOrange : UIThemeHelper.MutedSlate));
-                var card = CreateCard("Sig_" + sig.id, border, 162f);
 
-                string eqBadge = partEquipped ? " ★ EQUIPPED PART" : (partOwned ? " [OWNED PART]" : " [PART NOT OWNED]");
+                var card = UIThemeHelper.CreatePanel("Sig_" + sig.id, listContainer, UIThemeHelper.PanelCard, cardSprite);
+                card.gameObject.AddComponent<LayoutElement>().preferredHeight = 160f;
+                var outline = card.gameObject.AddComponent<Outline>();
+                outline.effectColor = new Color(border.r, border.g, border.b, 0.88f);
+                outline.effectDistance = new Vector2(2f, -2f);
+
+                var row = card.gameObject.AddComponent<HorizontalLayoutGroup>();
+                row.padding = new RectOffset(10, 12, 10, 10);
+                row.spacing = 12f;
+                row.childControlWidth = true;
+                row.childControlHeight = true;
+                row.childForceExpandWidth = false;
+
+                // Left 3D Part Thumbnail Icon!
+                var thumbBg = UIThemeHelper.CreatePanel("PartThumb", card.transform, new Color(0.06f, 0.08f, 0.12f, 0.96f), cardSprite);
+                thumbBg.gameObject.AddComponent<LayoutElement>().preferredWidth = 122f;
+                if (reqPart != null && reqPart.icon != null)
+                {
+                    var icGo = UIThemeHelper.CreateUIObject("Icon", thumbBg.transform);
+                    UIThemeHelper.StretchFull(icGo.GetComponent<RectTransform>(), 6f);
+                    var ic = icGo.AddComponent<Image>();
+                    ic.sprite = reqPart.icon;
+                    ic.preserveAspect = true;
+                    ic.raycastTarget = false;
+                }
+                var modelBadge = UIThemeHelper.CreateText("Code", thumbBg.transform, sig.modelCode.ToUpperInvariant(), 13, TextAnchor.LowerCenter, UIThemeHelper.AccentGold);
+                UIThemeHelper.StretchFull(modelBadge.rectTransform, 4f);
+
+                // Right Column
+                var col = UIThemeHelper.CreateUIObject("Right", card.transform);
+                col.AddComponent<LayoutElement>().flexibleWidth = 1f;
+                var vlg = col.AddComponent<VerticalLayoutGroup>();
+                vlg.spacing = 5f;
+                vlg.childControlWidth = true;
+                vlg.childControlHeight = true;
+                vlg.childForceExpandWidth = true;
+                vlg.childForceExpandHeight = false;
+
+                string eqBadge = partEquipped ? " ★ EQUIPPED PART" : (partOwned ? " [OWNED]" : " [NOT OWNED]");
                 string stateTag = unlocked ? " [UNLOCKED]" : " [LOCKED]";
-                var title = UIThemeHelper.CreateText("Title", card.transform,
-                    $"{sig.displayName}  ({sig.modelCode.ToUpperInvariant()}){stateTag}{eqBadge}",
+                var title = UIThemeHelper.CreateText("Title", col.transform,
+                    $"{sig.displayName}{stateTag}{eqBadge}",
                     19, TextAnchor.MiddleLeft, unlocked ? UIThemeHelper.PrimaryCyan : UIThemeHelper.AccentGold);
                 UIThemeHelper.ConfigureTextBestFit(title, 12, 19);
-                title.gameObject.AddComponent<LayoutElement>().preferredHeight = 28f;
+                title.gameObject.AddComponent<LayoutElement>().preferredHeight = 26f;
 
-                string pullOrPush = sig.knockbackForce < 0f ? "PULLS FOE IN" : $"PUSH {sig.knockbackForce:0.0}m";
-                string meta = $"REQ: {partLabel}  |  OD {Mathf.RoundToInt(sig.overdriveCost)}  |  DMG {sig.damageMultiplier:0.0}x  |  {pullOrPush}  |  STUN {sig.stunDuration:0.00}s";
-                var desc = UIThemeHelper.CreateText("Desc", card.transform, $"{sig.description}\n{meta}", 14, TextAnchor.UpperLeft,
-                    new Color(0.88f, 0.86f, 0.82f), FontStyle.Normal);
-                UIThemeHelper.ConfigureTextBestFit(desc, 10, 14);
-                desc.gameObject.AddComponent<LayoutElement>().preferredHeight = 56f;
+                // Visual Power / Guard / Stun Bars Row
+                var meterRow = UIThemeHelper.CreateUIObject("Meters", col.transform);
+                meterRow.AddComponent<LayoutElement>().preferredHeight = 28f;
+                var mHlg = meterRow.AddComponent<HorizontalLayoutGroup>();
+                mHlg.spacing = 8f;
+                mHlg.childControlWidth = true;
+                mHlg.childControlHeight = true;
+                mHlg.childForceExpandWidth = true;
+                AddMiniChip(meterRow.transform, $"DMG {sig.damageMultiplier:0.0}x", UIThemeHelper.AccentOrange);
+                AddMiniChip(meterRow.transform, $"COST {Mathf.RoundToInt(sig.overdriveCost)} OD", UIThemeHelper.PrimaryCyan);
+                AddMiniChip(meterRow.transform, sig.knockbackForce < 0f ? "YANK PULL" : $"PUSH {sig.knockbackForce:0.0}m", UIThemeHelper.AccentGold);
+                AddMiniChip(meterRow.transform, $"STUN {sig.stunDuration:0.00}s", UIThemeHelper.AccentGreen);
 
-                var btnRow = CreateBtnRow(card.transform);
+                var desc = UIThemeHelper.CreateText("Desc", col.transform, $"REQ: {partLabel} — {sig.description}", 13, TextAnchor.MiddleLeft,
+                    new Color(0.86f, 0.85f, 0.82f), FontStyle.Normal);
+                UIThemeHelper.ConfigureTextBestFit(desc, 10, 13);
+                desc.gameObject.AddComponent<LayoutElement>().preferredHeight = 32f;
+
+                var btnRow = CreateBtnRow(col.transform);
                 if (unlocked)
                 {
                     var btn = UIThemeHelper.CreateButton("Ready", btnRow.transform,
-                        partEquipped ? "READY IN ARENA [R]" : $"EQUIP {partLabel} IN GARAGE",
+                        partEquipped ? "✓ READY IN ARENA [R]" : $"EQUIP {partLabel} IN GARAGE",
                         partEquipped ? UIThemeHelper.PrimaryCyan : UIThemeHelper.MutedSlate, 15, buttonSecondarySprite);
                     btn.interactable = false;
                 }
@@ -218,7 +390,7 @@ namespace IronKnuckle.UI
                         {
                             gm.PersistSave();
                             AudioManager.Instance?.PlaySFX("sfx_upgrade");
-                            Refresh();
+                            Refresh(false);
                             onChangedCallback?.Invoke();
                         }
                     });
@@ -233,12 +405,20 @@ namespace IronKnuckle.UI
                         {
                             gm.PersistSave();
                             AudioManager.Instance?.PlaySFX("sfx_upgrade");
-                            Refresh();
+                            Refresh(false);
                             onChangedCallback?.Invoke();
                         }
                     });
                 }
             }
+        }
+
+        private static void AddMiniChip(Transform parent, string label, Color textCol)
+        {
+            var bg = UIThemeHelper.CreatePanel("Chip", parent, new Color(0.10f, 0.14f, 0.22f, 0.95f), null);
+            var txt = UIThemeHelper.CreateText("T", bg.transform, label, 12, TextAnchor.MiddleCenter, textCol);
+            UIThemeHelper.ConfigureTextBestFit(txt, 9, 12);
+            UIThemeHelper.StretchFull(txt.rectTransform, 2f);
         }
 
         private bool IsPartCurrentlyEquipped(PlayerSaveData save, string partId)
@@ -252,31 +432,12 @@ namespace IronKnuckle.UI
                    save.equippedCoreId == partId;
         }
 
-        private Image CreateCard(string cardName, Color borderCol, float height)
-        {
-            var card = UIThemeHelper.CreatePanel(cardName, listContainer, UIThemeHelper.PanelCard, cardSprite);
-            var le = card.gameObject.AddComponent<LayoutElement>();
-            le.preferredHeight = height;
-            le.minHeight = height;
-            var vlg = card.gameObject.AddComponent<VerticalLayoutGroup>();
-            vlg.padding = new RectOffset(14, 14, 10, 10);
-            vlg.spacing = 6f;
-            vlg.childControlWidth = true;
-            vlg.childControlHeight = true;
-            vlg.childForceExpandWidth = true;
-            vlg.childForceExpandHeight = false;
-            var outline = card.gameObject.AddComponent<Outline>();
-            outline.effectColor = new Color(borderCol.r, borderCol.g, borderCol.b, 0.85f);
-            outline.effectDistance = new Vector2(2f, -2f);
-            return card;
-        }
-
         private GameObject CreateBtnRow(Transform parent)
         {
             var row = UIThemeHelper.CreateUIObject("Buttons", parent);
             var le = row.AddComponent<LayoutElement>();
-            le.preferredHeight = 44f;
-            le.minHeight = 40f;
+            le.preferredHeight = 40f;
+            le.minHeight = 36f;
             var hlg = row.AddComponent<HorizontalLayoutGroup>();
             hlg.spacing = 10f;
             hlg.childControlWidth = true;
@@ -286,9 +447,6 @@ namespace IronKnuckle.UI
             return row;
         }
 
-        /// <summary>
-        /// Builds the complete modal GameObject hierarchy inside a Canvas SafeArea root (callable by Editor builder).
-        /// </summary>
         public static SkillTreeUI BuildModal(Transform safeRoot, Sprite panelSp, Sprite panelAcc, Sprite btnPrimary, Sprite btnSecondary)
         {
             var modal = UIThemeHelper.CreatePanel("SkillTreeModal", safeRoot, new Color(0.06f, 0.05f, 0.04f, 0.97f), panelAcc);
@@ -298,8 +456,8 @@ namespace IronKnuckle.UI
             ui.buttonPrimarySprite = btnPrimary;
             ui.buttonSecondarySprite = btnSecondary;
 
-            var hdr = UIThemeHelper.CreateText("Header", modal.transform, "PILOT SKILL TREE & SERI-A PART SIGNATURES", 30, TextAnchor.MiddleLeft, UIThemeHelper.AccentGold);
-            UIThemeHelper.ConfigureTextBestFit(hdr, 16, 30);
+            var hdr = UIThemeHelper.CreateText("Header", modal.transform, "VISUAL SKILL TREE & PART SIGNATURES (SERI A + SERI B)", 28, TextAnchor.MiddleLeft, UIThemeHelper.AccentGold);
+            UIThemeHelper.ConfigureTextBestFit(hdr, 15, 28);
             var hdrRt = hdr.rectTransform;
             hdrRt.anchorMin = new Vector2(0.03f, 0.90f);
             hdrRt.anchorMax = new Vector2(0.80f, 0.98f);
@@ -332,7 +490,7 @@ namespace IronKnuckle.UI
             tHlg.childControlWidth = true;
             tHlg.childControlHeight = true;
 
-            string[] tabLabels = { "DEMOLITION", "IRON DEFENSE", "SCRAP-FU", "SERI-A PART SKILLS (15)" };
+            string[] tabLabels = { "DEMOLITION", "IRON DEFENSE", "SCRAP-FU", "PART SIGNATURES (30)" };
             ui.tabButtons = new Button[4];
             for (int i = 0; i < 4; i++)
             {
@@ -348,30 +506,28 @@ namespace IronKnuckle.UI
             var scroll = scrollGo.gameObject.AddComponent<ScrollRect>();
             scroll.horizontal = false;
             scroll.vertical = true;
-            scroll.scrollSensitivity = 36f;
             scroll.movementType = ScrollRect.MovementType.Clamped;
+            scroll.scrollSensitivity = 36f;
 
             var vp = UIThemeHelper.CreateUIObject("Viewport", scrollGo.transform);
             UIThemeHelper.StretchFull(vp.GetComponent<RectTransform>(), 8f);
             vp.AddComponent<RectMask2D>();
-            scroll.viewport = vp.GetComponent<RectTransform>();
-
             var content = UIThemeHelper.CreateUIObject("Content", vp.transform);
             var cRt = content.GetComponent<RectTransform>();
             cRt.anchorMin = new Vector2(0f, 1f);
             cRt.anchorMax = new Vector2(1f, 1f);
             cRt.pivot = new Vector2(0.5f, 1f);
             cRt.sizeDelta = Vector2.zero;
-            var vlg = content.AddComponent<VerticalLayoutGroup>();
-            vlg.spacing = 10f;
-            vlg.padding = new RectOffset(6, 6, 6, 6);
-            vlg.childControlWidth = true;
-            vlg.childControlHeight = true;
-            vlg.childForceExpandWidth = true;
-            vlg.childForceExpandHeight = false;
-            var fitter = content.AddComponent<ContentSizeFitter>();
-            fitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+            var cVlg = content.AddComponent<VerticalLayoutGroup>();
+            cVlg.padding = new RectOffset(8, 8, 8, 8);
+            cVlg.spacing = 8f;
+            cVlg.childControlWidth = true;
+            cVlg.childControlHeight = true;
+            cVlg.childForceExpandWidth = true;
+            cVlg.childForceExpandHeight = false;
+            content.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
 
+            scroll.viewport = vp.GetComponent<RectTransform>();
             scroll.content = cRt;
             ui.scrollRect = scroll;
             ui.listContainer = content.transform;

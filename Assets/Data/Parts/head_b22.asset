@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3e875e127b9d7b4cad6815e43cc0eed, type: 3}
+  m_Name: head_b22
+  m_EditorClassIdentifier: IronKnuckle.Runtime::IronKnuckle.Data.RobotPartData
+  id: head_b22
+  displayName: B-22 Forearm-Blade Helm
+  description: Blade Acrobat nimble sensor head tuned for evasion & critical tracking.
+  slot: 0
+  rarity: 2
+  brand: 3
+  series: 1
+  isBlackMarket: 0
+  requiredPilotLevel: 4
+  requiredWins: 5
+  contrabandPerk: 
+  contrabandDrawback: 
+  mesh: {fileID: -2432090755550338912, guid: 8b935786317a76846bf91041079f9218, type: 3}
+  icon: {fileID: 21300000, guid: 06340758736ace64a8ab469e4c31ad60, type: 3}
+  baseStats:
+    maxHp: 18
+    attack: 3
+    speed: 13
+    defense: 3
+    stamina: 9
+    critChance: 0.08
+    overdriveGain: 6
+  buyCostScrap: 297
+  upgradeBaseScrap: 181
+  upgradeBaseShards: 11
+  meshScale: {x: 1, y: 1, z: 1}
+  defaultMaterials:
+  - {fileID: 2100000, guid: 34cf3d3629b899740be8cee0908172f3, type: 2}
+  - {fileID: 2100000, guid: ab21fc363f7500c4a8f2678ad97749ec, type: 2}
+  - {fileID: 2100000, guid: e0d25dc4fa99a5a45b257597e16d89f1, type: 2}
+  - {fileID: 2100000, guid: 8abffeaaf2cb9f84e87079160f64ddb8, type: 2}
+  - {fileID: 2100000, guid: 860c8bad89a5580489681c4077644c3f, type: 2}
+  - {fileID: 2100000, guid: ac9a01b383b34e0489645395cc6f101c, type: 2}
+  - {fileID: 2100000, guid: 75a0ca2f1aaead14fa1806e96af37938, type: 2}
+  - {fileID: 2100000, guid: 640526859c66e3143b8a13b5c871a39b, type: 2}
+  - {fileID: 2100000, guid: a2574513cc6b7d943bfd61592c7e5eb0, type: 2}
+  submeshBuckets: 000000000100000002000000030000000000000001000000010000000100000002000000i
+  kineticParts: []

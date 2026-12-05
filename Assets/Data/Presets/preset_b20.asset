@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d9f952a64bf6e8b4891269eecad1567f, type: 3}
+  m_Name: preset_b20
+  m_EditorClassIdentifier: IronKnuckle.Runtime::IronKnuckle.Data.RobotPresetData
+  id: preset_b20
+  displayName: B-20 Twin-Visor Scout
+  tagline: Dual-visor precision dodge boxer.
+  archetype: Recon Dasher
+  buyCostScrap: 1320
+  isStarter: 0
+  series: 1
+  isBlackMarket: 0
+  requiredPilotLevel: 2
+  requiredWins: 3
+  skeletonId: skel_b20
+  headPartId: head_b20
+  torsoPartId: torso_b20
+  leftArmPartId: larm_b20
+  rightArmPartId: rarm_b20
+  legsPartId: legs_b20
+  corePartId: core_b20
+  defaultColorSchemeId: color_asset_default

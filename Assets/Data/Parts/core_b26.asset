@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3e875e127b9d7b4cad6815e43cc0eed, type: 3}
+  m_Name: core_b26
+  m_EditorClassIdentifier: IronKnuckle.Runtime::IronKnuckle.Data.RobotPartData
+  id: core_b26
+  displayName: B-26 Whip-Cable Core
+  description: Cable Lasher high-RPM dorsal gyro & overdrive pack.
+  slot: 5
+  rarity: 2
+  brand: 3
+  series: 1
+  isBlackMarket: 0
+  requiredPilotLevel: 6
+  requiredWins: 9
+  contrabandPerk: 
+  contrabandDrawback: 
+  mesh: {fileID: -2432090755550338912, guid: 7eb77425b6ab68e4db3ee98f7b72076b, type: 3}
+  icon: {fileID: 21300000, guid: 49f10850be01676418b536bce7726c8a, type: 3}
+  baseStats:
+    maxHp: 15
+    attack: 3
+    speed: 19
+    defense: 3
+    stamina: 31
+    critChance: 0.066
+    overdriveGain: 17
+  buyCostScrap: 684
+  upgradeBaseScrap: 253
+  upgradeBaseShards: 16
+  meshScale: {x: 1, y: 1, z: 1}
+  defaultMaterials:
+  - {fileID: 2100000, guid: 3baa22c3dffd4494bb465b30a27926ee, type: 2}
+  - {fileID: 2100000, guid: 69fd1613547b0c24fad1a1452fd2c9df, type: 2}
+  - {fileID: 2100000, guid: 312d460b57b84674d87878a55a03eb78, type: 2}
+  - {fileID: 2100000, guid: 625c6f55834354c4d8b26e1c3021ec5d, type: 2}
+  - {fileID: 2100000, guid: 59fd3bafb9138bb408ebea55c6f7e04b, type: 2}
+  submeshBuckets: 0000000001000000020000000300000001000000i
+  kineticParts: []

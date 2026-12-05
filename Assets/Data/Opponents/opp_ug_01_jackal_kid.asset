@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 495cbf42b9082bd4981a3dc99249760b, type: 3}
+  m_Name: opp_ug_01_jackal_kid
+  m_EditorClassIdentifier: IronKnuckle.Runtime::IronKnuckle.Data.OpponentData
+  id: opp_ug_01_jackal_kid
+  fighterName: Sidewinder 16
+  title: Subway Roll-Rat
+  leagueIndex: 4
+  matchIndex: 0
+  isBoss: 0
+  isUnderground: 1
+  preferredArenaTheme: 5
+  mutator: 3
+  entryFeeScrap: 120
+  aiStyle: 0
+  aiDifficulty: 0.42
+  skeletonId: skel_b16
+  headPartId: head_b16
+  torsoPartId: torso_b16
+  leftArmPartId: larm_b16
+  rightArmPartId: rarm_b16
+  legsPartId: legs_b16
+  corePartId: core_b16
+  partLevel: 2
+  colorSchemeId: color_asset_default
+  specialAbilityId: ability_rocket_upper
+  rewardScrap: 420
+  rewardShards: 22
+  quote: Down in the subway, speed pays the bills!

@@ -18,6 +18,10 @@ MonoBehaviour:
   leagueIndex: 3
   matchIndex: 2
   isBoss: 1
+  isUnderground: 0
+  preferredArenaTheme: 3
+  mutator: 0
+  entryFeeScrap: 0
   aiStyle: 3
   aiDifficulty: 1
   skeletonId: skel_a15
@@ -28,8 +32,8 @@ MonoBehaviour:
   legsPartId: legs_a15
   corePartId: core_a15
   partLevel: 5
-  colorSchemeId: color_gold
+  colorSchemeId: color_asset_default
   specialAbilityId: ability_quantum_overdrive
-  rewardScrap: 1500
-  rewardShards: 70
+  rewardScrap: 1650
+  rewardShards: 75
   quote: Two bots enter, one rolls out!

@@ -16,8 +16,12 @@ MonoBehaviour:
   displayName: A-06 Kanca Hurdaci
   tagline: Asymmetric forged tow-hook scavenger mech.
   archetype: Hook Specialist
-  buyCostScrap: 960
+  buyCostScrap: 1560
   isStarter: 0
+  series: 0
+  isBlackMarket: 0
+  requiredPilotLevel: 2
+  requiredWins: 3
   skeletonId: skel_a06
   headPartId: head_a06
   torsoPartId: torso_a06
@@ -25,4 +29,4 @@ MonoBehaviour:
   rightArmPartId: rarm_a06
   legsPartId: legs_a06
   corePartId: core_a06
-  defaultColorSchemeId: color_wasteland_ochre
+  defaultColorSchemeId: color_asset_default

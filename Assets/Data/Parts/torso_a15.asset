@@ -18,6 +18,12 @@ MonoBehaviour:
   slot: 1
   rarity: 3
   brand: 5
+  series: 0
+  isBlackMarket: 0
+  requiredPilotLevel: 8
+  requiredWins: 12
+  contrabandPerk: 
+  contrabandDrawback: 
   mesh: {fileID: -2432090755550338912, guid: 78c6336dff2ad3746aee53313f78dc42, type: 3}
   icon: {fileID: 21300000, guid: b7b0faff6882fb242afa833b5b61a9f4, type: 3}
   baseStats:
@@ -28,7 +34,53 @@ MonoBehaviour:
     stamina: 25
     critChance: 0.07
     overdriveGain: 11
-  buyCostScrap: 840
-  upgradeBaseScrap: 215
-  upgradeBaseShards: 15
+  buyCostScrap: 2280
+  upgradeBaseScrap: 340
+  upgradeBaseShards: 23
   meshScale: {x: 1, y: 1, z: 1}
+  defaultMaterials:
+  - {fileID: 2100000, guid: 7a5492188b5230746be7a1607667419b, type: 2}
+  - {fileID: 2100000, guid: 23e820c9c6e2fcf4796d8e142f2d315a, type: 2}
+  - {fileID: 2100000, guid: 2b84e462bf3a4b54d838d4f559b19ffb, type: 2}
+  - {fileID: 2100000, guid: 42f696d0b818ea9429dc5e08aebf370d, type: 2}
+  - {fileID: 2100000, guid: 3e883b46622225c46afac9d3911eb96b, type: 2}
+  - {fileID: 2100000, guid: df10520b47757df40982151904bca681, type: 2}
+  - {fileID: 2100000, guid: 4f3a74845e315a2459863308735d72d4, type: 2}
+  - {fileID: 2100000, guid: efb3c0d1e62f52044ac0704dfc9c618b, type: 2}
+  - {fileID: 2100000, guid: 376bda5ade93d624aa7fb762b91ba71a, type: 2}
+  submeshBuckets: 000000000100000002000000030000000000000000000000010000000100000003000000i
+  kineticParts:
+  - id: kin_a15_side_vents_r
+    mesh: {fileID: -2432090755550338912, guid: 55124623ea8e71849998abf7be0c6b3c, type: 3}
+    defaultMaterials:
+    - {fileID: 2100000, guid: 3e883b46622225c46afac9d3911eb96b, type: 2}
+    - {fileID: 2100000, guid: 22228c562c1d20e49bf291fe98f54beb, type: 2}
+    - {fileID: 2100000, guid: 2b84e462bf3a4b54d838d4f559b19ffb, type: 2}
+    - {fileID: 2100000, guid: c28ccf76013692246b464fc937afb64d, type: 2}
+    submeshBuckets: 00000000010000000200000003000000i
+    localPosition: {x: 0.228639, y: 0.355139, z: 0.008674}
+    motionType: 1
+    localAxis: {x: -0, y: -1, z: 0}
+    idleSpeed: 3.8
+    idleAmplitude: 5.5
+    combatAmplitude: 18
+    phaseOffset: 0
+    reactTrigger: 1
+    clampPositive: 1
+  - id: kin_a15_side_vents_l
+    mesh: {fileID: -2432090755550338912, guid: 4ef227ea9fd533b4ca75de8c9551af83, type: 3}
+    defaultMaterials:
+    - {fileID: 2100000, guid: 3e883b46622225c46afac9d3911eb96b, type: 2}
+    - {fileID: 2100000, guid: 22228c562c1d20e49bf291fe98f54beb, type: 2}
+    - {fileID: 2100000, guid: 2b84e462bf3a4b54d838d4f559b19ffb, type: 2}
+    - {fileID: 2100000, guid: c28ccf76013692246b464fc937afb64d, type: 2}
+    submeshBuckets: 00000000010000000200000003000000i
+    localPosition: {x: -0.228639, y: 0.355139, z: 0.008674}
+    motionType: 1
+    localAxis: {x: -0, y: 1, z: 0}
+    idleSpeed: 3.8
+    idleAmplitude: 5.5
+    combatAmplitude: 18
+    phaseOffset: 0.8
+    reactTrigger: 1
+    clampPositive: 1

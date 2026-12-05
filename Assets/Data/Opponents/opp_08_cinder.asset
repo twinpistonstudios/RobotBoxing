@@ -13,23 +13,27 @@ MonoBehaviour:
   m_Name: opp_08_cinder
   m_EditorClassIdentifier: IronKnuckle.Runtime::IronKnuckle.Data.OpponentData
   id: opp_08_cinder
-  fighterName: Cinder
-  title: Radiator Bruiser
+  fighterName: Fennec Mirage
+  title: Salt-Flat Acrobat
   leagueIndex: 2
   matchIndex: 1
   isBoss: 0
+  isUnderground: 0
+  preferredArenaTheme: 4
+  mutator: 0
+  entryFeeScrap: 0
   aiStyle: 0
   aiDifficulty: 0.72
-  skeletonId: skel_a07
-  headPartId: head_a07
-  torsoPartId: torso_a07
-  leftArmPartId: larm_a07
-  rightArmPartId: rarm_a07
-  legsPartId: legs_a07
-  corePartId: core_a07
+  skeletonId: skel_b25
+  headPartId: head_b25
+  torsoPartId: torso_b25
+  leftArmPartId: larm_b25
+  rightArmPartId: rarm_b25
+  legsPartId: legs_b25
+  corePartId: core_b25
   partLevel: 4
-  colorSchemeId: color_sunset
+  colorSchemeId: color_asset_default
   specialAbilityId: ability_magma_haymaker
-  rewardScrap: 540
-  rewardShards: 28
-  quote: The radiator is boiling over!
+  rewardScrap: 620
+  rewardShards: 30
+  quote: You can't hit smoke on the flats!

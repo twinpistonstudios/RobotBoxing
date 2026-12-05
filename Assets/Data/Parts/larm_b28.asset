@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3e875e127b9d7b4cad6815e43cc0eed, type: 3}
+  m_Name: larm_b28
+  m_EditorClassIdentifier: IronKnuckle.Runtime::IronKnuckle.Data.RobotPartData
+  id: larm_b28
+  displayName: B-28 Twin-Lens Observer Gauntlet L
+  description: Sniper Gyro rapid-snap striker forearm.
+  slot: 2
+  rarity: 3
+  brand: 3
+  series: 1
+  isBlackMarket: 0
+  requiredPilotLevel: 7
+  requiredWins: 11
+  contrabandPerk: 
+  contrabandDrawback: 
+  mesh: {fileID: -2432090755550338912, guid: de99e258dcff29e498d33ec503291dec, type: 3}
+  icon: {fileID: 21300000, guid: 5794f7264ec04f949ac1bfd3320ca1e9, type: 3}
+  baseStats:
+    maxHp: 15
+    attack: 10
+    speed: 19
+    defense: 4
+    stamina: 8
+    critChance: 0.095
+    overdriveGain: 7
+  buyCostScrap: 980
+  upgradeBaseScrap: 277
+  upgradeBaseShards: 17
+  meshScale: {x: 1, y: 1, z: 1}
+  defaultMaterials:
+  - {fileID: 2100000, guid: 7f347d041b327104bb644ca39e9c6a04, type: 2}
+  - {fileID: 2100000, guid: 7e7c9ab9dc6f5024186c20c6db45ad66, type: 2}
+  - {fileID: 2100000, guid: 5fcf4d31209e4594598ef2a19934b51f, type: 2}
+  - {fileID: 2100000, guid: ae9abee09c2a2eb48b395200d4392a58, type: 2}
+  - {fileID: 2100000, guid: 207a580e4e12f9d4fbc852bbc42567ef, type: 2}
+  - {fileID: 2100000, guid: 8ebab2a60bd3bd740b36e96cc769a09b, type: 2}
+  - {fileID: 2100000, guid: 104e1f85ce8ce5f49bb55d3672a49cee, type: 2}
+  submeshBuckets: 00000000010000000200000003000000000000000100000003000000i
+  kineticParts: []

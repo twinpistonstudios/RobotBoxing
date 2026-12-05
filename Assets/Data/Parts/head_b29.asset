@@ -1,0 +1,84 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3e875e127b9d7b4cad6815e43cc0eed, type: 3}
+  m_Name: head_b29
+  m_EditorClassIdentifier: IronKnuckle.Runtime::IronKnuckle.Data.RobotPartData
+  id: head_b29
+  displayName: B-29 Scale-Acrobat Helm
+  description: Apex Acrobat nimble sensor head tuned for evasion & critical tracking.
+  slot: 0
+  rarity: 3
+  brand: 6
+  series: 1
+  isBlackMarket: 0
+  requiredPilotLevel: 8
+  requiredWins: 12
+  contrabandPerk: 
+  contrabandDrawback: 
+  mesh: {fileID: -2432090755550338912, guid: 56788694c5c261544a59d69776a076d6, type: 3}
+  icon: {fileID: 21300000, guid: 79e8dbff897b9db4ab7047419739e5c6, type: 3}
+  baseStats:
+    maxHp: 24
+    attack: 3
+    speed: 18
+    defense: 3
+    stamina: 9
+    critChance: 0.122
+    overdriveGain: 10
+  buyCostScrap: 1196
+  upgradeBaseScrap: 293
+  upgradeBaseShards: 18
+  meshScale: {x: 1, y: 1, z: 1}
+  defaultMaterials:
+  - {fileID: 2100000, guid: c8e914358ce574146ba42e26827c9199, type: 2}
+  - {fileID: 2100000, guid: ed7702849e55e29429b6312be4dec405, type: 2}
+  - {fileID: 2100000, guid: e01e832338d203841ad5955b4021e0fa, type: 2}
+  - {fileID: 2100000, guid: d5d4011fbf9abe84e98b35f55f58dd44, type: 2}
+  - {fileID: 2100000, guid: 87509b8358dd298408610779e1fdfb09, type: 2}
+  - {fileID: 2100000, guid: 03f809f4b90c07548b872d3d742a82d8, type: 2}
+  - {fileID: 2100000, guid: 6d8e0dacaeca42c449d6db5ad9ed16d2, type: 2}
+  submeshBuckets: 00000000010000000200000003000000000000000100000001000000i
+  kineticParts:
+  - id: kin_b29_sensor_fin_l
+    mesh: {fileID: -2432090755550338912, guid: ff8222e658b4b534d8215a68340345d4, type: 3}
+    defaultMaterials:
+    - {fileID: 2100000, guid: 26298fa76fdb30b418bbc5297db3f3b4, type: 2}
+    - {fileID: 2100000, guid: ed7702849e55e29429b6312be4dec405, type: 2}
+    - {fileID: 2100000, guid: 9bc5663dfcb56da45964372c3797710a, type: 2}
+    - {fileID: 2100000, guid: 4cbd2d1b629e99c4abbe3f6e9d439296, type: 2}
+    submeshBuckets: 00000000010000000200000003000000i
+    localPosition: {x: 0.103591, y: 0.100363, z: -0.049748}
+    motionType: 1
+    localAxis: {x: -0, y: 0, z: 1}
+    idleSpeed: 4
+    idleAmplitude: 6
+    combatAmplitude: 16
+    phaseOffset: 0
+    reactTrigger: 0
+    clampPositive: 0
+  - id: kin_b29_sensor_fin_r
+    mesh: {fileID: -2432090755550338912, guid: 28d6702071bbbcc43b8d4d72138a5849, type: 3}
+    defaultMaterials:
+    - {fileID: 2100000, guid: 26298fa76fdb30b418bbc5297db3f3b4, type: 2}
+    - {fileID: 2100000, guid: ed7702849e55e29429b6312be4dec405, type: 2}
+    - {fileID: 2100000, guid: 9bc5663dfcb56da45964372c3797710a, type: 2}
+    - {fileID: 2100000, guid: 4cbd2d1b629e99c4abbe3f6e9d439296, type: 2}
+    submeshBuckets: 00000000010000000200000003000000i
+    localPosition: {x: -0.103591, y: 0.100363, z: -0.049748}
+    motionType: 1
+    localAxis: {x: -0, y: 0, z: -1}
+    idleSpeed: 4
+    idleAmplitude: 6
+    combatAmplitude: 16
+    phaseOffset: 1.4
+    reactTrigger: 0
+    clampPositive: 0

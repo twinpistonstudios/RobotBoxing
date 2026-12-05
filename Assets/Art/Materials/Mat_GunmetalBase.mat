@@ -35,30 +35,39 @@ Material:
         m_Texture: {fileID: 2800000, guid: 747f638d8f679174296524f9111091fa, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    - _OriginalMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
     - _AOStrength: 0.88
     - _BumpScale: 1.25
-    - _EdgeWearBoost: 0.52
-    - _GradStrength: 0.45
+    - _EdgeWearBoost: 0.48
+    - _FinishTiling: 2.4
+    - _GradStrength: 0.25
     - _HitFlash: 0
     - _MetallicSpec: 1.45
+    - _OriginalBlend: 0
     - _OutlineWidth: 0.009
     - _RimIntensity: 0.75
     - _RimPower: 3
+    - _RustAmount: 0.1
     - _SpecSmoothness: 0.78
     - _Steps: 4
+    - _UseTriplanar: 1
     m_Colors:
-    - _BaseColor: {r: 0.24, g: 0.21, b: 0.19, a: 1}
-    - _BottomTint: {r: 0.76, g: 0.8, b: 0.92, a: 1}
+    - _BaseColor: {r: 0.24, g: 0.24, b: 0.26, a: 1}
+    - _BottomTint: {r: 0.74, g: 0.74, b: 0.78, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
     - _HorizonSheenColor: {r: 0.92, g: 0.54, b: 0.22, a: 1}
+    - _OriginalColor: {r: 1, g: 1, b: 1, a: 1}
     - _OutlineColor: {r: 0.04, g: 0.049999982, b: 0.079999976, a: 1}
     - _PatternEmissionColor: {r: 0, g: 0, b: 0, a: 1}
     - _RimColor: {r: 0.39999998, g: 0.9, b: 1, a: 1}
     - _RimSecondaryColor: {r: 1, g: 0.52, b: 0.15999997, a: 1}
-    - _ShadeTint: {r: 0.28, g: 0.2, b: 0.16, a: 1}
+    - _ShadeTint: {r: 0.48, g: 0.48, b: 0.52, a: 1}
     - _SpecColor: {r: 1, g: 1, b: 1, a: 1}
-    - _TopTint: {r: 1.06, g: 1.05, b: 1.02, a: 1}
+    - _TopTint: {r: 1.06, g: 1.04, b: 1.02, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

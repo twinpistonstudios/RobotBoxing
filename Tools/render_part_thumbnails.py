@@ -1,3 +1,4 @@
+import json
 import math
 import os
 import time
@@ -5,6 +6,10 @@ from PIL import Image, ImageDraw, ImageFilter
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 PARTS_DIR = os.path.join(ROOT, "Assets", "Art", "Models", "Parts")
+MANIFEST_PATHS = [
+    os.path.join(PARTS_DIR, "seri_a_materials.json"),
+    os.path.join(PARTS_DIR, "seri_b_materials.json"),
+]
 OUT_DIR = os.path.join(ROOT, "Assets", "Art", "UI", "PartIcons")
 os.makedirs(OUT_DIR, exist_ok=True)
 
@@ -14,10 +19,25 @@ MAT_PALETTE = {
     "Emissive": (255, 130, 26),
     "Trim":     (206, 178, 128),
 }
+MAT_COLOR_MAP = {}
+MAT_EMISSIVE_SET = set()
+KINETIC_MAP = {}
 
-SLUGS_SKEL = [
-    (f"a{i:02d}", 0.44, 0.52, 0.34) for i in range(1, 16)
-]
+for mpath in MANIFEST_PATHS:
+    if os.path.exists(mpath):
+        with open(mpath, "r", encoding="utf-8") as mf:
+            mdata = json.load(mf)
+            for md in mdata.get("materials", []):
+                MAT_COLOR_MAP[md["name"]] = tuple(md["previewRgb"])
+                if md.get("bucket") == 2:
+                    MAT_EMISSIVE_SET.add(md["name"])
+            for kd in mdata.get("kineticParts", []):
+                KINETIC_MAP.setdefault(kd["parentObjKey"], []).append(kd)
+
+SLUGS_SKEL = (
+    [(f"a{i:02d}", 0.44, 0.52, 0.34) for i in range(1, 16)]
+    + [(f"b{i:02d}", 0.42, 0.50, 0.34) for i in range(16, 31) if i != 17]
+)
 
 
 def load_obj_tris(path, offset=(0.0, 0.0, 0.0), scale=(1.0, 1.0, 1.0)):
@@ -166,9 +186,9 @@ def render_tris(tris, out_path, yaw_deg=32.0, pitch_deg=-16.0, size=256):
         by0 = max(0, int(math.floor(min(y0, y1, y2))))
         by1 = min(size - 1, int(math.ceil(max(y0, y1, y2))))
 
-        # Stylized 3-band cel shade + rim
-        base_rgb = MAT_PALETTE.get(mat, (160, 180, 210))
-        if mat == "Emissive":
+        # Stylized 3-band cel shade + rim using true GLB default colors
+        base_rgb = MAT_COLOR_MAP.get(mat, MAT_PALETTE.get(mat, (160, 180, 210)))
+        if mat == "Emissive" or mat in MAT_EMISSIVE_SET:
             r, g, b = base_rgb
         else:
             ndotl = (nx * lx + ny * ly + nz * lz) * 0.5 + 0.5
@@ -215,7 +235,16 @@ def render_tris(tris, out_path, yaw_deg=32.0, pitch_deg=-16.0, size=256):
         t = (y - size * 0.68) / (size * 0.32)
         gd.line([(0, y), (size, y)], fill=(8, 12, 22, int(t * 210)))
     comp.alpha_composite(grad)
-    comp.save(out_path)
+    tmp_path = out_path + ".tmp.png"
+    comp.save(tmp_path)
+    for _attempt in range(5):
+        try:
+            os.replace(tmp_path, out_path)
+            break
+        except OSError:
+            time.sleep(0.15)
+    else:
+        comp.save(out_path)
 
 
 def main():
@@ -233,11 +262,11 @@ def main():
         render_tris(all_tris, os.path.join(OUT_DIR, f"icon_skel_{slug}.png"), yaw_deg=152.0, pitch_deg=-12.0)
         count += 1
 
-    # 2) 90 Modular Seri A Part meshes (15 each: head, torso, larm, rarm, legs, core)
+    # 2) 90 Modular Seri A Part meshes (15 each: head, torso, larm, rarm, legs, core) + their kinetic sub-parts
     for fname in sorted(os.listdir(PARTS_DIR)):
         if not fname.endswith(".obj"):
             continue
-        if fname.startswith("skel_"):
+        if fname.startswith("skel_") or fname.startswith("kin_"):
             continue
         stem = fname[:-4]
         if stem.startswith("core_"):
@@ -252,6 +281,11 @@ def main():
             yaw, pitch = 148.0, -14.0
 
         tris = load_obj_tris(os.path.join(PARTS_DIR, fname))
+        for kd in KINETIC_MAP.get(stem, []):
+            kpath = os.path.join(PARTS_DIR, f"{kd['objKey']}.obj")
+            if os.path.exists(kpath):
+                px, py, pz = kd.get("objPivot", [0.0, 0.0, 0.0])
+                tris += load_obj_tris(kpath, offset=(px, py, pz))
         render_tris(tris, os.path.join(OUT_DIR, f"icon_{stem}.png"), yaw_deg=yaw, pitch_deg=pitch)
         count += 1
 

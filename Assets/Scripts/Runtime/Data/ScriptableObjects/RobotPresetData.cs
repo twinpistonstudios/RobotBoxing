@@ -11,6 +11,10 @@ namespace IronKnuckle.Data
         public string archetype;
         public int buyCostScrap = 350;
         public bool isStarter;
+        public RobotSeries series = RobotSeries.SeriA;
+        public bool isBlackMarket;
+        public int requiredPilotLevel = 1;
+        public int requiredWins = 0;
         public string skeletonId = "skel_a01";
         public string headPartId;
         public string torsoPartId;

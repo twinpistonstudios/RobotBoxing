@@ -18,10 +18,44 @@ MonoBehaviour:
   description: Trimmed street frame stripped down for brisk footwork & exhaust burst.
   rarity: 1
   brand: 0
+  series: 0
+  isBlackMarket: 0
+  requiredPilotLevel: 1
+  requiredWins: 0
+  contrabandPerk: 
+  contrabandDrawback: 
   pelvisMesh: {fileID: -2432090755550338912, guid: 17aa4c49c2527764ab2b9dd11d66f927, type: 3}
   shoulderMesh: {fileID: -2432090755550338912, guid: 5724a26ad176ff144b6e05d1d85f5cc5, type: 3}
   upperArmMesh: {fileID: -2432090755550338912, guid: c51e5c1edd85a0d4ebdd47084b4947d3, type: 3}
   icon: {fileID: 21300000, guid: ff803c5380601b04887a533c8fbbd03a, type: 3}
+  pelvisDefaultMaterials:
+  - {fileID: 2100000, guid: 1511462e18064864683947336a11f037, type: 2}
+  - {fileID: 2100000, guid: 18e87a8e5f4474a4f9a154b886598aa7, type: 2}
+  - {fileID: 2100000, guid: 0f1f9568c79c92544bb976616469283f, type: 2}
+  - {fileID: 2100000, guid: 302efd953882a0e47b6e948aebcb3903, type: 2}
+  - {fileID: 2100000, guid: 236503211095d394983c9f3a24f145ba, type: 2}
+  - {fileID: 2100000, guid: 644d67ac7a8b892419d2095955c54917, type: 2}
+  - {fileID: 2100000, guid: af5274a2e79c1534282c4d2282f0ed1f, type: 2}
+  - {fileID: 2100000, guid: fcc06b53076a5b24d9553fcc0ad849e4, type: 2}
+  pelvisSubmeshBuckets: 0000000001000000020000000300000000000000000000000100000001000000i
+  shoulderDefaultMaterials:
+  - {fileID: 2100000, guid: 644d67ac7a8b892419d2095955c54917, type: 2}
+  - {fileID: 2100000, guid: fcc06b53076a5b24d9553fcc0ad849e4, type: 2}
+  - {fileID: 2100000, guid: 0f1f9568c79c92544bb976616469283f, type: 2}
+  - {fileID: 2100000, guid: 29c0777213b3ab745a132a3f9bff8d2f, type: 2}
+  - {fileID: 2100000, guid: 236503211095d394983c9f3a24f145ba, type: 2}
+  - {fileID: 2100000, guid: 1511462e18064864683947336a11f037, type: 2}
+  - {fileID: 2100000, guid: af5274a2e79c1534282c4d2282f0ed1f, type: 2}
+  shoulderSubmeshBuckets: 00000000010000000200000003000000000000000000000001000000i
+  upperArmDefaultMaterials:
+  - {fileID: 2100000, guid: 236503211095d394983c9f3a24f145ba, type: 2}
+  - {fileID: 2100000, guid: af5274a2e79c1534282c4d2282f0ed1f, type: 2}
+  - {fileID: 2100000, guid: 0f1f9568c79c92544bb976616469283f, type: 2}
+  - {fileID: 2100000, guid: 302efd953882a0e47b6e948aebcb3903, type: 2}
+  - {fileID: 2100000, guid: 1511462e18064864683947336a11f037, type: 2}
+  - {fileID: 2100000, guid: fcc06b53076a5b24d9553fcc0ad849e4, type: 2}
+  - {fileID: 2100000, guid: 18e87a8e5f4474a4f9a154b886598aa7, type: 2}
+  upperArmSubmeshBuckets: 00000000010000000200000003000000000000000100000001000000i
   pelvisHeight: 0.96
   shoulderWidth: 0.44
   shoulderHeight: 0.52
@@ -37,6 +71,6 @@ MonoBehaviour:
     stamina: 18
     critChance: 0.05
     overdriveGain: 8
-  buyCostScrap: 220
-  upgradeBaseScrap: 100
-  upgradeBaseShards: 6
+  buyCostScrap: 360
+  upgradeBaseScrap: 120
+  upgradeBaseShards: 8

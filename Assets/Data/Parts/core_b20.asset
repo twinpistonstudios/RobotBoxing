@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3e875e127b9d7b4cad6815e43cc0eed, type: 3}
+  m_Name: core_b20
+  m_EditorClassIdentifier: IronKnuckle.Runtime::IronKnuckle.Data.RobotPartData
+  id: core_b20
+  displayName: B-20 Twin-Visor Scout Core
+  description: Recon Dasher high-RPM dorsal gyro & overdrive pack.
+  slot: 5
+  rarity: 1
+  brand: 3
+  series: 1
+  isBlackMarket: 0
+  requiredPilotLevel: 2
+  requiredWins: 3
+  contrabandPerk: 
+  contrabandDrawback: 
+  mesh: {fileID: -2432090755550338912, guid: 14555da611ac9d24e860b6c0c668f4d1, type: 3}
+  icon: {fileID: 21300000, guid: cf2567859d2a52b4e80032f4315464b2, type: 3}
+  baseStats:
+    maxHp: 12
+    attack: 3
+    speed: 14
+    defense: 3
+    stamina: 25
+    critChance: 0.042
+    overdriveGain: 11
+  buyCostScrap: 225
+  upgradeBaseScrap: 157
+  upgradeBaseShards: 10
+  meshScale: {x: 1, y: 1, z: 1}
+  defaultMaterials:
+  - {fileID: 2100000, guid: 5bfd30afa82cd234a90dc0d051016ed9, type: 2}
+  - {fileID: 2100000, guid: 3d4840b5f7e1605489b596a350390889, type: 2}
+  - {fileID: 2100000, guid: c64e48e733eff524cb5c4fa5bd8b008f, type: 2}
+  - {fileID: 2100000, guid: 7fd6b2b12aea3e944a71adf791ab7dbc, type: 2}
+  - {fileID: 2100000, guid: ec41bbb16ae915c43a028257d61e73b6, type: 2}
+  submeshBuckets: 0000000001000000020000000300000001000000i
+  kineticParts: []

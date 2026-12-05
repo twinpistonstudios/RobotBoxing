@@ -5,8 +5,16 @@ Shader "IronKnuckle/StylizedRobotToon"
         [Header(Base Settings)]
         _BaseMap ("Base Texture", 2D) = "white" {}
         _BaseColor ("Base Color", Color) = (0.58, 0.34, 0.22, 1)
-        _ShadeTint ("Shadow Tint", Color) = (0.34, 0.25, 0.20, 1)
+        _ShadeTint ("Shadow Tint", Color) = (0.48, 0.48, 0.52, 1)
         _Steps ("Shading Steps", Range(1, 5)) = 4
+
+        [Header(Triplanar and Original Overlay)]
+        _UseTriplanar ("Use Triplanar Finish", Float) = 1.0
+        _FinishTiling ("Finish Triplanar Tiling", Range(0.25, 12.0)) = 2.4
+        _RustAmount ("Crevice Rust Amount", Range(0.0, 1.0)) = 0.12
+        _OriginalMap ("Original Asset Albedo", 2D) = "white" {}
+        _OriginalColor ("Original Asset Color", Color) = (1, 1, 1, 1)
+        _OriginalBlend ("Original Asset Blend", Range(0.0, 1.0)) = 0.0
 
         [Header(Normal and Surface Mask Maps)]
         _BumpMap ("Normal Map", 2D) = "bump" {}
@@ -16,9 +24,9 @@ Shader "IronKnuckle/StylizedRobotToon"
         _EdgeWearBoost ("Edge Wear Highlight", Range(0.0, 1.0)) = 0.55
 
         [Header(Vertical Value Gradient)]
-        _TopTint ("Vertical Top Tint", Color) = (1.06, 0.98, 0.90, 1)
-        _BottomTint ("Vertical Bottom Tint", Color) = (0.58, 0.42, 0.32, 1)
-        _GradStrength ("Vertical Gradient Strength", Range(0.0, 1.0)) = 0.48
+        _TopTint ("Vertical Top Tint", Color) = (1.06, 1.04, 1.02, 1)
+        _BottomTint ("Vertical Bottom Tint", Color) = (0.74, 0.74, 0.78, 1)
+        _GradStrength ("Vertical Gradient Strength", Range(0.0, 1.0)) = 0.25
 
         [Header(Stylized Specular and Rim)]
         _SpecColor ("Specular Color", Color) = (1.0, 0.92, 0.80, 1)
@@ -69,11 +77,17 @@ Shader "IronKnuckle/StylizedRobotToon"
 
             CBUFFER_START(UnityPerMaterial)
                 float4 _BaseMap_ST;
+                float4 _OriginalMap_ST;
                 float4 _BumpMap_ST;
                 float4 _MaskMap_ST;
                 half4 _BaseColor;
                 half4 _ShadeTint;
                 float _Steps;
+                float _UseTriplanar;
+                float _FinishTiling;
+                float _RustAmount;
+                half4 _OriginalColor;
+                float _OriginalBlend;
                 float _BumpScale;
                 float _AOStrength;
                 float _EdgeWearBoost;
@@ -140,7 +154,7 @@ Shader "IronKnuckle/StylizedRobotToon"
             HLSLPROGRAM
             #pragma vertex vert
             #pragma fragment frag
-            #pragma target 2.0
+            #pragma target 3.0
 
             #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE
             #pragma multi_compile _ _SHADOWS_SOFT
@@ -150,6 +164,8 @@ Shader "IronKnuckle/StylizedRobotToon"
 
             TEXTURE2D(_BaseMap);
             SAMPLER(sampler_BaseMap);
+            TEXTURE2D(_OriginalMap);
+            SAMPLER(sampler_OriginalMap);
             TEXTURE2D(_BumpMap);
             SAMPLER(sampler_BumpMap);
             TEXTURE2D(_MaskMap);
@@ -157,11 +173,17 @@ Shader "IronKnuckle/StylizedRobotToon"
 
             CBUFFER_START(UnityPerMaterial)
                 float4 _BaseMap_ST;
+                float4 _OriginalMap_ST;
                 float4 _BumpMap_ST;
                 float4 _MaskMap_ST;
                 half4 _BaseColor;
                 half4 _ShadeTint;
                 float _Steps;
+                float _UseTriplanar;
+                float _FinishTiling;
+                float _RustAmount;
+                half4 _OriginalColor;
+                float _OriginalBlend;
                 float _BumpScale;
                 float _AOStrength;
                 float _EdgeWearBoost;
@@ -198,7 +220,8 @@ Shader "IronKnuckle/StylizedRobotToon"
                 float3 normalWS    : TEXCOORD1;
                 float4 tangentWS   : TEXCOORD2;
                 float2 uv          : TEXCOORD3;
-                float  localY      : TEXCOORD4;
+                float3 positionOS  : TEXCOORD4;
+                float3 normalOS    : TEXCOORD5;
             };
 
             Varyings vert(Attributes input)
@@ -211,41 +234,77 @@ Shader "IronKnuckle/StylizedRobotToon"
                 output.normalWS = normalInput.normalWS;
                 real sign = input.tangentOS.w * GetOddNegativeScale();
                 output.tangentWS = float4(normalInput.tangentWS, sign);
-                output.uv = TRANSFORM_TEX(input.uv, _BaseMap);
-                output.localY = input.positionOS.y;
+                output.uv = TRANSFORM_TEX(input.uv, _OriginalMap);
+                output.positionOS = input.positionOS.xyz;
+                output.normalOS = input.normalOS;
                 return output;
             }
 
             half4 frag(Varyings input) : SV_Target
             {
-                half4 tex = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, input.uv);
-                half4 mask = SAMPLE_TEXTURE2D(_MaskMap, sampler_MaskMap, input.uv);
-                half3 albedo = tex.rgb * _BaseColor.rgb;
+                half4 tex;
+                half4 mask;
+                float3 N;
+
+                if (_UseTriplanar > 0.5)
+                {
+                    float3 absN = abs(normalize(input.normalOS));
+                    float3 triW = pow(absN, 6.0);
+                    triW /= max(triW.x + triW.y + triW.z, 1e-4);
+
+                    float2 uvX = input.positionOS.zy * _FinishTiling;
+                    float2 uvY = input.positionOS.xz * _FinishTiling;
+                    float2 uvZ = input.positionOS.xy * _FinishTiling;
+
+                    tex = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, uvX) * triW.x
+                        + SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, uvY) * triW.y
+                        + SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, uvZ) * triW.z;
+
+                    mask = SAMPLE_TEXTURE2D(_MaskMap, sampler_MaskMap, uvX) * triW.x
+                         + SAMPLE_TEXTURE2D(_MaskMap, sampler_MaskMap, uvY) * triW.y
+                         + SAMPLE_TEXTURE2D(_MaskMap, sampler_MaskMap, uvZ) * triW.z;
+
+                    half3 nX = UnpackNormalScale(SAMPLE_TEXTURE2D(_BumpMap, sampler_BumpMap, uvX), _BumpScale);
+                    half3 nY = UnpackNormalScale(SAMPLE_TEXTURE2D(_BumpMap, sampler_BumpMap, uvY), _BumpScale);
+                    half3 nZ = UnpackNormalScale(SAMPLE_TEXTURE2D(_BumpMap, sampler_BumpMap, uvZ), _BumpScale);
+                    float3 objN = normalize(input.normalOS + float3(nY.x + nZ.x, nX.y + nZ.y, nX.x + nY.y) * 0.65);
+                    N = normalize(TransformObjectToWorldNormal(objN));
+                }
+                else
+                {
+                    float2 baseUV = input.uv * _BaseMap_ST.xy + _BaseMap_ST.zw;
+                    tex = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, baseUV);
+                    mask = SAMPLE_TEXTURE2D(_MaskMap, sampler_MaskMap, baseUV);
+                    half4 packedNormal = SAMPLE_TEXTURE2D(_BumpMap, sampler_BumpMap, baseUV);
+                    half3 normalTS = UnpackNormalScale(packedNormal, _BumpScale);
+                    float3 geomN = normalize(input.normalWS);
+                    float3 T = normalize(input.tangentWS.xyz);
+                    float3 B = cross(geomN, T) * input.tangentWS.w;
+                    N = normalize(TransformTangentToWorld(normalTS, half3x3(T, B, geomN)));
+                }
+
+                half4 origTex = SAMPLE_TEXTURE2D(_OriginalMap, sampler_OriginalMap, input.uv);
+                half3 origCol = origTex.rgb * _OriginalColor.rgb;
+                half3 paintTint = lerp(_BaseColor.rgb, origCol, saturate(_OriginalBlend));
+                half3 albedo = tex.rgb * paintTint;
 
                 half ao = lerp(1.0, mask.r, _AOStrength);
                 half specMask = mask.g;
                 half emisMask = mask.b;
                 half wear = mask.a;
 
-                // Crevice iron-oxide rust & oil grime accumulation inside recessed joints/seams
-                half rustWeight = saturate((1.0 - mask.r) * 1.45 + (1.0 - specMask) * 0.25);
-                half3 rustColor = half3(0.26, 0.11, 0.05);
-                albedo = lerp(albedo, lerp(albedo * 0.45, rustColor, 0.72), rustWeight * 0.70);
+                // Subtle controllable crevice oxidation so painted surfaces never turn muddy brown
+                half rustWeight = saturate((1.0 - mask.r) * 1.15);
+                half3 rustColor = half3(0.30, 0.14, 0.06);
+                albedo = lerp(albedo, lerp(albedo * 0.65, rustColor, 0.55), rustWeight * _RustAmount);
 
-                // Subtle hammered scrap-metal micro-grit so flat surfaces never read like smooth plastic
+                // Subtle hammered scrap-metal micro-grit
                 float grit = frac(sin(dot(floor(input.positionWS * 64.0), float3(12.9898, 78.233, 37.719))) * 43758.5453);
-                albedo *= lerp(0.92, 1.07, grit * (1.0 - specMask * 0.55));
+                albedo *= lerp(0.96, 1.04, grit * (1.0 - specMask * 0.55));
 
-                half3 vGrad = lerp(_BottomTint.rgb, _TopTint.rgb, saturate(input.localY * 0.85 + 0.55));
+                half3 vGrad = lerp(_BottomTint.rgb, _TopTint.rgb, saturate(input.positionOS.y * 0.85 + 0.55));
                 albedo *= lerp(half3(1.0, 1.0, 1.0), vGrad, _GradStrength) * ao;
 
-                half4 packedNormal = SAMPLE_TEXTURE2D(_BumpMap, sampler_BumpMap, input.uv);
-                half3 normalTS = UnpackNormalScale(packedNormal, _BumpScale);
-
-                float3 geomN = normalize(input.normalWS);
-                float3 T = normalize(input.tangentWS.xyz);
-                float3 B = cross(geomN, T) * input.tangentWS.w;
-                float3 N = normalize(TransformTangentToWorld(normalTS, half3x3(T, B, geomN)));
                 float3 V = normalize(GetWorldSpaceViewDir(input.positionWS));
 
                 float4 shadowCoord = TransformWorldToShadowCoord(input.positionWS);

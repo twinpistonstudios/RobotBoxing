@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3e875e127b9d7b4cad6815e43cc0eed, type: 3}
+  m_Name: rarm_b17
+  m_EditorClassIdentifier: IronKnuckle.Runtime::IronKnuckle.Data.RobotPartData
+  id: rarm_b17
+  displayName: "B-17 R\xFCzgar K\u0131r\u0131c\u0131 Blade-Arm"
+  description: "Ka\xE7ak tek-kol prototipi: Y\xFCksek frekansl\u0131 uzayan bilek b\u0131\xE7a\u011F\u0131 z\u0131rh\u0131 bi\xE7er ama yan denge z\u0131rh\u0131ndan \xF6d\xFCn verir."
+  slot: 3
+  rarity: 3
+  brand: 7
+  series: 2
+  isBlackMarket: 1
+  requiredPilotLevel: 3
+  requiredWins: 3
+  contrabandPerk: +55% ARMOR SHRED & EXTENDING BLADE
+  contrabandDrawback: -8 DEF | GYRO INSTABILITY RISK
+  mesh: {fileID: -2432090755550338912, guid: 454aa25c65ade6d47896e106e8980095, type: 3}
+  icon: {fileID: 21300000, guid: 1fcb9e7d794846b40ab624f9d3415451, type: 3}
+  baseStats:
+    maxHp: 14
+    attack: 34
+    speed: 18
+    defense: -8
+    stamina: 12
+    critChance: 0.14
+    overdriveGain: 10
+  buyCostScrap: 1650
+  upgradeBaseScrap: 220
+  upgradeBaseShards: 15
+  meshScale: {x: 1, y: 1, z: 1}
+  defaultMaterials:
+  - {fileID: 2100000, guid: f83f220e79e0df64f8369882bc40574b, type: 2}
+  - {fileID: 2100000, guid: 54a189c36b192f54b98fbd6bc21b6776, type: 2}
+  - {fileID: 2100000, guid: ef47370e96bc7b14f9ef912e25e75957, type: 2}
+  - {fileID: 2100000, guid: 1e3b4258964da0346a8c66a7577367dc, type: 2}
+  - {fileID: 2100000, guid: bf427c70459519d4f83031cef11d9d1f, type: 2}
+  - {fileID: 2100000, guid: b3f98f2da2b5dd542a8f9c6962a0471b, type: 2}
+  - {fileID: 2100000, guid: 75b3116c09bd3874e9c8e35524cfb015, type: 2}
+  - {fileID: 2100000, guid: 51fedaa7179cdf2459cfea63cb74fa8c, type: 2}
+  - {fileID: 2100000, guid: 657dd89de19f1b24186945885c6e8dcd, type: 2}
+  submeshBuckets: 000000000100000002000000030000000000000001000000010000000100000003000000i
+  kineticParts:
+  - id: kin_b17_gauntlet_blade
+    mesh: {fileID: -2432090755550338912, guid: 1b1af27a70cc2bf44802717f39a5ed64, type: 3}
+    defaultMaterials:
+    - {fileID: 2100000, guid: bf427c70459519d4f83031cef11d9d1f, type: 2}
+    - {fileID: 2100000, guid: 3cfbae1c39be77f46bc02c449c07c1b2, type: 2}
+    - {fileID: 2100000, guid: ef47370e96bc7b14f9ef912e25e75957, type: 2}
+    - {fileID: 2100000, guid: 40550f1de6a6ee24e86941cb88933435, type: 2}
+    submeshBuckets: 00000000010000000200000003000000i
+    localPosition: {x: 0.029008, y: -0.029843, z: 0.240587}
+    motionType: 2
+    localAxis: {x: -0, y: 0, z: 1}
+    idleSpeed: 3.2
+    idleAmplitude: 0.01
+    combatAmplitude: 0.145
+    phaseOffset: 0
+    reactTrigger: 3
+    clampPositive: 1

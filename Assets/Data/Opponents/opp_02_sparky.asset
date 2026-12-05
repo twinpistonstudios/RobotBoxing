@@ -14,22 +14,26 @@ MonoBehaviour:
   m_EditorClassIdentifier: IronKnuckle.Runtime::IronKnuckle.Data.OpponentData
   id: opp_02_sparky
   fighterName: Sparky
-  title: Garage Welder
+  title: Salt Flats Jackal
   leagueIndex: 0
   matchIndex: 1
   isBoss: 0
+  isUnderground: 0
+  preferredArenaTheme: 4
+  mutator: 0
+  entryFeeScrap: 0
   aiStyle: 1
   aiDifficulty: 0.28
-  skeletonId: skel_a05
-  headPartId: head_a05
-  torsoPartId: torso_a05
-  leftArmPartId: larm_a05
-  rightArmPartId: rarm_a05
-  legsPartId: legs_a05
-  corePartId: core_a05
+  skeletonId: skel_b16
+  headPartId: head_b16
+  torsoPartId: torso_b16
+  leftArmPartId: larm_b16
+  rightArmPartId: rarm_b16
+  legsPartId: legs_b16
+  corePartId: core_b16
   partLevel: 1
-  colorSchemeId: color_emerald
+  colorSchemeId: color_asset_default
   specialAbilityId: ability_emp_hook
-  rewardScrap: 160
-  rewardShards: 9
-  quote: Catch a face full of static!
+  rewardScrap: 175
+  rewardShards: 10
+  quote: Catch a desert roll on the salt crust!

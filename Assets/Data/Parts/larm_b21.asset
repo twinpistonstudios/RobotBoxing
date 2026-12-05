@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3e875e127b9d7b4cad6815e43cc0eed, type: 3}
+  m_Name: larm_b21
+  m_EditorClassIdentifier: IronKnuckle.Runtime::IronKnuckle.Data.RobotPartData
+  id: larm_b21
+  displayName: B-21 Rally-Lite Gauntlet L
+  description: Desert Rally rapid-snap striker forearm.
+  slot: 2
+  rarity: 1
+  brand: 6
+  series: 1
+  isBlackMarket: 0
+  requiredPilotLevel: 3
+  requiredWins: 4
+  contrabandPerk: 
+  contrabandDrawback: 
+  mesh: {fileID: -2432090755550338912, guid: 3020d0b8047ea6147b5ec8c22926826e, type: 3}
+  icon: {fileID: 21300000, guid: 01d3aa7f8e377f644b12bdc0a16b0c91, type: 3}
+  baseStats:
+    maxHp: 11
+    attack: 8
+    speed: 14
+    defense: 3
+    stamina: 8
+    critChance: 0.06
+    overdriveGain: 5
+  buyCostScrap: 244
+  upgradeBaseScrap: 165
+  upgradeBaseShards: 10
+  meshScale: {x: 1, y: 1, z: 1}
+  defaultMaterials:
+  - {fileID: 2100000, guid: 1e5d8666c8d98914589c313e9ab543d4, type: 2}
+  - {fileID: 2100000, guid: f048e5221ee985c4586970c1fb49e4ec, type: 2}
+  - {fileID: 2100000, guid: 360b3e302a2e88e42b5718f87e9a6051, type: 2}
+  - {fileID: 2100000, guid: fa6493035ad54ac419098ffc15eda25a, type: 2}
+  - {fileID: 2100000, guid: 9f2c34d1c99187c4f8691bf5bd2df8ef, type: 2}
+  - {fileID: 2100000, guid: fd7b3ae95f2e1e04a8ad03810e639d23, type: 2}
+  submeshBuckets: 000000000100000002000000030000000000000001000000i
+  kineticParts: []

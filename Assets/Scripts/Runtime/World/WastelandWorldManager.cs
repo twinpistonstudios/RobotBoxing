@@ -77,6 +77,8 @@ namespace IronKnuckle.World
 
             bool modalOpen = (hud != null) && ((hud.tournamentModal != null && hud.tournamentModal.gameObject.activeSelf)
                 || (hud.storyModal != null && hud.storyModal.gameObject.activeSelf)
+                || (hud.blackMarketModal != null && hud.blackMarketModal.gameObject.activeSelf)
+                || (hud.undergroundModal != null && hud.undergroundModal.gameObject.activeSelf)
                 || (hud.fastTravelModal != null && hud.fastTravelModal.activeSelf));
             player.inputEnabled = !modalOpen;
 
@@ -146,7 +148,19 @@ namespace IronKnuckle.World
                     break;
 
                 case WastelandPointType.SparringRing:
-                    gm.StartQuickSparring(Data.ArenaTheme.RustpitCage);
+                    gm.StartQuickSparring();
+                    break;
+
+                case WastelandPointType.BlackMarketVault:
+                    hud?.blackMarketModal?.Open(() =>
+                    {
+                        if (player != null && gm.Database != null) player.InitializeRig(gm.Database, gm.SaveData);
+                        hud?.RefreshHeaderAndQuest();
+                    });
+                    break;
+
+                case WastelandPointType.UndergroundStadium:
+                    hud?.undergroundModal?.Open(() => hud?.RefreshHeaderAndQuest());
                     break;
 
                 case WastelandPointType.TournamentGate:

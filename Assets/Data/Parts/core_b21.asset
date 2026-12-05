@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3e875e127b9d7b4cad6815e43cc0eed, type: 3}
+  m_Name: core_b21
+  m_EditorClassIdentifier: IronKnuckle.Runtime::IronKnuckle.Data.RobotPartData
+  id: core_b21
+  displayName: B-21 Rally-Lite Core
+  description: Desert Rally high-RPM dorsal gyro & overdrive pack.
+  slot: 5
+  rarity: 1
+  brand: 6
+  series: 1
+  isBlackMarket: 0
+  requiredPilotLevel: 3
+  requiredWins: 4
+  contrabandPerk: 
+  contrabandDrawback: 
+  mesh: {fileID: -2432090755550338912, guid: 65c010a54714fca4581d58c9a45565cf, type: 3}
+  icon: {fileID: 21300000, guid: fc643ffceb2395743bb2baa54f4ba3a6, type: 3}
+  baseStats:
+    maxHp: 13
+    attack: 3
+    speed: 15
+    defense: 3
+    stamina: 26
+    critChance: 0.046
+    overdriveGain: 12
+  buyCostScrap: 269
+  upgradeBaseScrap: 173
+  upgradeBaseShards: 11
+  meshScale: {x: 1, y: 1, z: 1}
+  defaultMaterials:
+  - {fileID: 2100000, guid: 91b0b710cefb2cb45b16fb389ea6bb77, type: 2}
+  - {fileID: 2100000, guid: f048e5221ee985c4586970c1fb49e4ec, type: 2}
+  - {fileID: 2100000, guid: 360b3e302a2e88e42b5718f87e9a6051, type: 2}
+  - {fileID: 2100000, guid: fa6493035ad54ac419098ffc15eda25a, type: 2}
+  - {fileID: 2100000, guid: fd7b3ae95f2e1e04a8ad03810e639d23, type: 2}
+  submeshBuckets: 0000000001000000020000000300000001000000i
+  kineticParts: []

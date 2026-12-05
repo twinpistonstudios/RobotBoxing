@@ -16,8 +16,12 @@ MonoBehaviour:
   displayName: A-12 Oil Drum
   tagline: Ribbed 55-gallon oil-drum tanker war rig.
   archetype: Heavy Tank
-  buyCostScrap: 2150
+  buyCostScrap: 4850
   isStarter: 0
+  series: 0
+  isBlackMarket: 0
+  requiredPilotLevel: 6
+  requiredWins: 8
   skeletonId: skel_a12
   headPartId: head_a12
   torsoPartId: torso_a12
@@ -25,4 +29,4 @@ MonoBehaviour:
   rightArmPartId: rarm_a12
   legsPartId: legs_a12
   corePartId: core_a12
-  defaultColorSchemeId: color_sunset
+  defaultColorSchemeId: color_asset_default

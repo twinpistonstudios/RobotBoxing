@@ -43,7 +43,10 @@ namespace IronKnuckle.Combat
                 if (sig.effectKind == SignatureEffectKind.IronHeadbutt ||
                     sig.effectKind == SignatureEffectKind.RisingCut ||
                     sig.effectKind == SignatureEffectKind.LeapHook ||
-                    sig.effectKind == SignatureEffectKind.HookPull)
+                    sig.effectKind == SignatureEffectKind.HookPull ||
+                    sig.effectKind == SignatureEffectKind.OpticalSnipe ||
+                    sig.effectKind == SignatureEffectKind.AeroDiveKick ||
+                    sig.effectKind == SignatureEffectKind.WhipSnare)
                 {
                     return ArmorZone.Head;
                 }
@@ -65,9 +68,9 @@ namespace IronKnuckle.Combat
         {
             if (punch == PunchType.PartSignature && sig != null)
             {
-                if (sig.effectKind == SignatureEffectKind.HookPull) return HitDirection.HookPull;
-                if (sig.effectKind == SignatureEffectKind.RisingCut) return HitDirection.Uppercut;
-                if (sig.effectKind == SignatureEffectKind.ChainHaymaker || sig.effectKind == SignatureEffectKind.LeapHook) return HitDirection.FromRight;
+                if (sig.effectKind == SignatureEffectKind.HookPull || sig.effectKind == SignatureEffectKind.WhipSnare) return HitDirection.HookPull;
+                if (sig.effectKind == SignatureEffectKind.RisingCut || sig.effectKind == SignatureEffectKind.AeroDiveKick) return HitDirection.Uppercut;
+                if (sig.effectKind == SignatureEffectKind.ChainHaymaker || sig.effectKind == SignatureEffectKind.LeapHook || sig.effectKind == SignatureEffectKind.BladeCyclone) return HitDirection.FromRight;
                 if (sig.effectKind == SignatureEffectKind.BucklerParryBash) return HitDirection.FromLeft;
                 return HitDirection.Center;
             }
@@ -165,12 +168,12 @@ namespace IronKnuckle.Combat
                 case PunchType.Special2:
                     return new PunchFrameProfile
                     {
-                        windup = 0.38f * speedFactor,
-                        active = 0.24f,
-                        recovery = 0.32f,
-                        reach = 3.05f,
+                        windup = 0.42f * speedFactor,
+                        active = 0.28f,
+                        recovery = 0.34f,
+                        reach = 3.25f,
                         staminaCost = 0f,
-                        baseKnockback = 1.85f,
+                        baseKnockback = 2.35f,
                         hitDir = punch == PunchType.Special1 ? HitDirection.Uppercut : HitDirection.Center
                     };
                 default:
@@ -191,11 +194,11 @@ namespace IronKnuckle.Combat
         {
             if (punch == PunchType.PartSignature && sig != null)
             {
-                return Mathf.Max(1.25f, sig.damageMultiplier);
+                return Mathf.Max(1.30f, sig.damageMultiplier);
             }
             if ((punch == PunchType.Special1 || punch == PunchType.Special2) && ability != null)
             {
-                return Mathf.Max(1.2f, ability.damageMultiplier);
+                return Mathf.Max(1.45f, ability.damageMultiplier);
             }
 
             switch (punch)
@@ -205,9 +208,9 @@ namespace IronKnuckle.Combat
                 case PunchType.LeftHook: return 1.35f;
                 case PunchType.RightHook: return 1.40f;
                 case PunchType.Uppercut: return 1.70f;
-                case PunchType.Special1: return 2.15f;
-                case PunchType.Special2: return 2.35f;
-                case PunchType.PartSignature: return 1.75f;
+                case PunchType.Special1: return 2.30f;
+                case PunchType.Special2: return 2.50f;
+                case PunchType.PartSignature: return 1.85f;
                 default: return 1.0f;
             }
         }
@@ -264,9 +267,10 @@ namespace IronKnuckle.Combat
 
             if (punch == PunchType.PartSignature && sig != null)
             {
-                if (sig.effectKind == SignatureEffectKind.ThermalBlast)
+                if (sig.effectKind == SignatureEffectKind.ThermalBlast || sig.effectKind == SignatureEffectKind.BladeCyclone)
                     return false;
-                if (sig.effectKind == SignatureEffectKind.HookPull || sig.effectKind == SignatureEffectKind.ChainHaymaker || sig.effectKind == SignatureEffectKind.LeapHook)
+                if (sig.effectKind == SignatureEffectKind.HookPull || sig.effectKind == SignatureEffectKind.ChainHaymaker
+                    || sig.effectKind == SignatureEffectKind.LeapHook || sig.effectKind == SignatureEffectKind.WhipSnare)
                 {
                     if (defenderState == FighterState.SlipLeft) return true;
                     wrongDirectionGraze = true;

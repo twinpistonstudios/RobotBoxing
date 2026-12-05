@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3e875e127b9d7b4cad6815e43cc0eed, type: 3}
+  m_Name: rarm_b26
+  m_EditorClassIdentifier: IronKnuckle.Runtime::IronKnuckle.Data.RobotPartData
+  id: rarm_b26
+  displayName: B-26 Whip-Cable Gauntlet R
+  description: Cable Lasher rapid-snap striker forearm.
+  slot: 3
+  rarity: 2
+  brand: 3
+  series: 1
+  isBlackMarket: 0
+  requiredPilotLevel: 6
+  requiredWins: 9
+  contrabandPerk: 
+  contrabandDrawback: 
+  mesh: {fileID: -2432090755550338912, guid: 72acf76104d953347a5d48229a6c4385, type: 3}
+  icon: {fileID: 21300000, guid: dc5385eb0bc9dfd43a4241353feb5259, type: 3}
+  baseStats:
+    maxHp: 13
+    attack: 10
+    speed: 18
+    defense: 4
+    stamina: 8
+    critChance: 0.095
+    overdriveGain: 7
+  buyCostScrap: 674
+  upgradeBaseScrap: 245
+  upgradeBaseShards: 15
+  meshScale: {x: 1, y: 1, z: 1}
+  defaultMaterials:
+  - {fileID: 2100000, guid: 3baa22c3dffd4494bb465b30a27926ee, type: 2}
+  - {fileID: 2100000, guid: 59fd3bafb9138bb408ebea55c6f7e04b, type: 2}
+  - {fileID: 2100000, guid: 312d460b57b84674d87878a55a03eb78, type: 2}
+  - {fileID: 2100000, guid: 463e833f1bbface408eec147db8e4283, type: 2}
+  - {fileID: 2100000, guid: 69fd1613547b0c24fad1a1452fd2c9df, type: 2}
+  submeshBuckets: 0000000001000000020000000300000001000000i
+  kineticParts:
+  - id: kin_b26_whip_coil_r
+    mesh: {fileID: -2432090755550338912, guid: 8eeb5cd34b719eb40b093a1f4dbc465f, type: 3}
+    defaultMaterials:
+    - {fileID: 2100000, guid: c17a0fb42640f0a48940d5daa079dcc1, type: 2}
+    - {fileID: 2100000, guid: 8b0846dee743c2a40bc1b44609022f27, type: 2}
+    - {fileID: 2100000, guid: 312d460b57b84674d87878a55a03eb78, type: 2}
+    - {fileID: 2100000, guid: 82c46cf8a36554f41b48e0efd290b921, type: 2}
+    submeshBuckets: 00000000010000000200000003000000i
+    localPosition: {x: 0.025049, y: -0.00057, z: 0.169874}
+    motionType: 3
+    localAxis: {x: -0, y: 0, z: 1}
+    idleSpeed: 3.6
+    idleAmplitude: 0.06
+    combatAmplitude: 0.22
+    phaseOffset: 1.4
+    reactTrigger: 3
+    clampPositive: 0

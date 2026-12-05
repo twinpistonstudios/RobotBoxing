@@ -1,0 +1,84 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3e875e127b9d7b4cad6815e43cc0eed, type: 3}
+  m_Name: torso_bm_spikes
+  m_EditorClassIdentifier: IronKnuckle.Runtime::IronKnuckle.Data.RobotPartData
+  id: torso_bm_spikes
+  displayName: BM-02 Illegal Furnace Carapace
+  description: Over-pressured black-market barrel core dumping raw heat into punch hydraulics.
+  slot: 1
+  rarity: 3
+  brand: 7
+  series: 2
+  isBlackMarket: 1
+  requiredPilotLevel: 4
+  requiredWins: 5
+  contrabandPerk: +32 ATK & +18 OVERDRIVE SURGE
+  contrabandDrawback: -12 DEF | EXPOSED CORE PLATES
+  mesh: {fileID: -2432090755550338912, guid: 8e7fa475a0541674ba041981708a3fdb, type: 3}
+  icon: {fileID: 21300000, guid: 8c95e363c8390fc4491a19dc3232398c, type: 3}
+  baseStats:
+    maxHp: 85
+    attack: 32
+    speed: 6
+    defense: -12
+    stamina: 14
+    critChance: 0.06
+    overdriveGain: 18
+  buyCostScrap: 2100
+  upgradeBaseScrap: 240
+  upgradeBaseShards: 16
+  meshScale: {x: 1, y: 1, z: 1}
+  defaultMaterials:
+  - {fileID: 2100000, guid: ee699eade6d3c674a907ed1cfbd1b897, type: 2}
+  - {fileID: 2100000, guid: 57334a64b258eec41802524450c438fd, type: 2}
+  - {fileID: 2100000, guid: 22e88c5b6b390ee4da5b36da4a301d86, type: 2}
+  - {fileID: 2100000, guid: 3194862d2a391ef43a8a9c82b5398099, type: 2}
+  - {fileID: 2100000, guid: 05dea31a2d1d4d24ea1e104dd1d5b55f, type: 2}
+  - {fileID: 2100000, guid: 628c69ba51a4bdd49bba7787816bc4ed, type: 2}
+  - {fileID: 2100000, guid: 71c964c66091aa948b313920d3683df4, type: 2}
+  submeshBuckets: 00000000010000000200000003000000000000000000000001000000i
+  kineticParts:
+  - id: kin_a12_bung_cap_main
+    mesh: {fileID: -2432090755550338912, guid: 075a6603742f6f044a6fbb7165ccd4bc, type: 3}
+    defaultMaterials:
+    - {fileID: 2100000, guid: cf0bc578be077bb49b0dff3fbf962ed2, type: 2}
+    - {fileID: 2100000, guid: 57334a64b258eec41802524450c438fd, type: 2}
+    - {fileID: 2100000, guid: 22e88c5b6b390ee4da5b36da4a301d86, type: 2}
+    - {fileID: 2100000, guid: 75afd5a5d8420624780074d16cfdc834, type: 2}
+    submeshBuckets: 00000000010000000200000003000000i
+    localPosition: {x: 0.128136, y: 0.580783, z: 0.115429}
+    motionType: 0
+    localAxis: {x: -0, y: 1, z: 0}
+    idleSpeed: 28
+    idleAmplitude: 1
+    combatAmplitude: 130
+    phaseOffset: 0
+    reactTrigger: 1
+    clampPositive: 0
+  - id: kin_a12_bung_cap_vent
+    mesh: {fileID: -2432090755550338912, guid: d49694872fc870449a4404cc663a128c, type: 3}
+    defaultMaterials:
+    - {fileID: 2100000, guid: 628c69ba51a4bdd49bba7787816bc4ed, type: 2}
+    - {fileID: 2100000, guid: 5240f77446037af47a0aba9424f4c635, type: 2}
+    - {fileID: 2100000, guid: 22e88c5b6b390ee4da5b36da4a301d86, type: 2}
+    - {fileID: 2100000, guid: 75afd5a5d8420624780074d16cfdc834, type: 2}
+    submeshBuckets: 00000000010000000200000003000000i
+    localPosition: {x: -0.128136, y: 0.577271, z: 0.108152}
+    motionType: 2
+    localAxis: {x: -0, y: 1, z: 0}
+    idleSpeed: 13
+    idleAmplitude: 0.005
+    combatAmplitude: 0.018
+    phaseOffset: 0.7
+    reactTrigger: 1
+    clampPositive: 1

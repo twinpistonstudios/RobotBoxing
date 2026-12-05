@@ -9,7 +9,9 @@ namespace IronKnuckle.World
         TournamentGate = 1,
         StoryNPC = 2,
         SalvageCrate = 3,
-        SparringRing = 4
+        SparringRing = 4,
+        BlackMarketVault = 5,
+        UndergroundStadium = 6
     }
 
     public class WastelandInteractable : MonoBehaviour

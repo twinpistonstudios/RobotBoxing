@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3e875e127b9d7b4cad6815e43cc0eed, type: 3}
+  m_Name: legs_b19
+  m_EditorClassIdentifier: IronKnuckle.Runtime::IronKnuckle.Data.RobotPartData
+  id: legs_b19
+  displayName: B-19 Aero-Curve Striders
+  description: Vent Sprinter acrobatic thrusters engineered for floor-roll slips.
+  slot: 4
+  rarity: 1
+  brand: 6
+  series: 1
+  isBlackMarket: 0
+  requiredPilotLevel: 2
+  requiredWins: 2
+  contrabandPerk: 
+  contrabandDrawback: 
+  mesh: {fileID: -2432090755550338912, guid: 1aa8e66c7a976e5479da24aff73f3662, type: 3}
+  icon: {fileID: 21300000, guid: 94ce2fe789e2a184a90838bf90ce7dea, type: 3}
+  baseStats:
+    maxHp: 16
+    attack: 2
+    speed: 17
+    defense: 3
+    stamina: 22
+    critChance: 0.048
+    overdriveGain: 5
+  buyCostScrap: 179
+  upgradeBaseScrap: 138
+  upgradeBaseShards: 8
+  meshScale: {x: 1, y: 1, z: 1}
+  defaultMaterials:
+  - {fileID: 2100000, guid: 23a0bd1a1a8292b4782ca527259fbb07, type: 2}
+  - {fileID: 2100000, guid: 2d2464594e1ff2942b89aaa72ae02e63, type: 2}
+  - {fileID: 2100000, guid: acd00f302d03d50499e63a10cf1318b3, type: 2}
+  - {fileID: 2100000, guid: 5e727f8276cb96d4880e245426d270cc, type: 2}
+  - {fileID: 2100000, guid: 2821ddf0eac9f654791789f58633ec2a, type: 2}
+  - {fileID: 2100000, guid: 54a39f40dcb9a22458ef2d9f93854909, type: 2}
+  - {fileID: 2100000, guid: a3ca4ae7ef862e947b67ac19521992af, type: 2}
+  submeshBuckets: 00000000010000000200000003000000000000000100000001000000i
+  kineticParts: []

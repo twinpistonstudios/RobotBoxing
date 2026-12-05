@@ -18,6 +18,12 @@ MonoBehaviour:
   slot: 2
   rarity: 1
   brand: 2
+  series: 0
+  isBlackMarket: 0
+  requiredPilotLevel: 1
+  requiredWins: 0
+  contrabandPerk: 
+  contrabandDrawback: 
   mesh: {fileID: -2432090755550338912, guid: 43dec05a9dd42e049a9d067f2ad13818, type: 3}
   icon: {fileID: 21300000, guid: 307fd380664f81942abd49a6c300b2b1, type: 3}
   baseStats:
@@ -32,3 +38,30 @@ MonoBehaviour:
   upgradeBaseScrap: 95
   upgradeBaseShards: 6
   meshScale: {x: 1, y: 1, z: 1}
+  defaultMaterials:
+  - {fileID: 2100000, guid: 8a44aae41c89a1746a85fd51e0f60efb, type: 2}
+  - {fileID: 2100000, guid: b1c607e6de7927348bde2404f7230957, type: 2}
+  - {fileID: 2100000, guid: b98ecd079d31c3c4ca6f4e5702b84ed0, type: 2}
+  - {fileID: 2100000, guid: 27c30dd9f902b544e9dfd23195e6fc22, type: 2}
+  - {fileID: 2100000, guid: 28b2405f8e8a38a489d2f9d3be293186, type: 2}
+  - {fileID: 2100000, guid: 3f5b6f76781c25541bda56542441669c, type: 2}
+  - {fileID: 2100000, guid: 4522314bdab72bb4080426e74d4edc17, type: 2}
+  submeshBuckets: 00000000010000000200000003000000000000000100000001000000i
+  kineticParts:
+  - id: kin_a04_piston_rod_l
+    mesh: {fileID: -2432090755550338912, guid: 1bb6c62b03d444346b2bf4458a2a4517, type: 3}
+    defaultMaterials:
+    - {fileID: 2100000, guid: 635823144b7908f42b10221a8df17353, type: 2}
+    - {fileID: 2100000, guid: f31e8c9e40f840649b30167256b96c2d, type: 2}
+    - {fileID: 2100000, guid: b98ecd079d31c3c4ca6f4e5702b84ed0, type: 2}
+    - {fileID: 2100000, guid: 81ce76c423894be449b836d9d7f8d620, type: 2}
+    submeshBuckets: 00000000010000000200000003000000i
+    localPosition: {x: 0.059805, y: 0.034397, z: 0.278296}
+    motionType: 2
+    localAxis: {x: -0, y: 0, z: 1}
+    idleSpeed: 3.5
+    idleAmplitude: 0.008
+    combatAmplitude: 0.036
+    phaseOffset: 0
+    reactTrigger: 2
+    clampPositive: 0

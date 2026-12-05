@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3e875e127b9d7b4cad6815e43cc0eed, type: 3}
+  m_Name: legs_b28
+  m_EditorClassIdentifier: IronKnuckle.Runtime::IronKnuckle.Data.RobotPartData
+  id: legs_b28
+  displayName: B-28 Twin-Lens Observer Striders
+  description: Sniper Gyro acrobatic thrusters engineered for floor-roll slips.
+  slot: 4
+  rarity: 3
+  brand: 3
+  series: 1
+  isBlackMarket: 0
+  requiredPilotLevel: 7
+  requiredWins: 11
+  contrabandPerk: 
+  contrabandDrawback: 
+  mesh: {fileID: -2432090755550338912, guid: ac6df9ab0924d5e4480c6e0781bea44b, type: 3}
+  icon: {fileID: 21300000, guid: b958405c0d221fa41a101283805564be, type: 3}
+  baseStats:
+    maxHp: 23
+    attack: 3
+    speed: 27
+    defense: 6
+    stamina: 31
+    critChance: 0.084
+    overdriveGain: 8
+  buyCostScrap: 995
+  upgradeBaseScrap: 282
+  upgradeBaseShards: 17
+  meshScale: {x: 1, y: 1, z: 1}
+  defaultMaterials:
+  - {fileID: 2100000, guid: 7f347d041b327104bb644ca39e9c6a04, type: 2}
+  - {fileID: 2100000, guid: 7e7c9ab9dc6f5024186c20c6db45ad66, type: 2}
+  - {fileID: 2100000, guid: 5fcf4d31209e4594598ef2a19934b51f, type: 2}
+  - {fileID: 2100000, guid: ae9abee09c2a2eb48b395200d4392a58, type: 2}
+  - {fileID: 2100000, guid: 207a580e4e12f9d4fbc852bbc42567ef, type: 2}
+  - {fileID: 2100000, guid: 8ebab2a60bd3bd740b36e96cc769a09b, type: 2}
+  - {fileID: 2100000, guid: 729c5632b5fa15741be5725775a73b07, type: 2}
+  - {fileID: 2100000, guid: 104e1f85ce8ce5f49bb55d3672a49cee, type: 2}
+  submeshBuckets: 0000000001000000020000000300000000000000010000000100000003000000i
+  kineticParts: []

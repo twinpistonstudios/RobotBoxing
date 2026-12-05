@@ -16,8 +16,12 @@ MonoBehaviour:
   displayName: A-13 Cage Mask
   tagline: Slatted face-cage agile counter specialist.
   archetype: Counter Striker
-  buyCostScrap: 2380
+  buyCostScrap: 5600
   isStarter: 0
+  series: 0
+  isBlackMarket: 0
+  requiredPilotLevel: 6
+  requiredWins: 9
   skeletonId: skel_a13
   headPartId: head_a13
   torsoPartId: torso_a13
@@ -25,4 +29,4 @@ MonoBehaviour:
   rightArmPartId: rarm_a13
   legsPartId: legs_a13
   corePartId: core_a13
-  defaultColorSchemeId: color_phantom
+  defaultColorSchemeId: color_asset_default

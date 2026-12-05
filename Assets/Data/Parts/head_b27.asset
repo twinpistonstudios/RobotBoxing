@@ -1,0 +1,83 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3e875e127b9d7b4cad6815e43cc0eed, type: 3}
+  m_Name: head_b27
+  m_EditorClassIdentifier: IronKnuckle.Runtime::IronKnuckle.Data.RobotPartData
+  id: head_b27
+  displayName: B-27 V-Wing Sprinter Helm
+  description: Supersonic Aero nimble sensor head tuned for evasion & critical tracking.
+  slot: 0
+  rarity: 3
+  brand: 6
+  series: 1
+  isBlackMarket: 0
+  requiredPilotLevel: 7
+  requiredWins: 10
+  contrabandPerk: 
+  contrabandDrawback: 
+  mesh: {fileID: -2432090755550338912, guid: 55088093c9f6a0c42a9eca00c5aeccea, type: 3}
+  icon: {fileID: 21300000, guid: a4ab8eef0e8eeb24f8ccf3e0dc4cbe44, type: 3}
+  baseStats:
+    maxHp: 22
+    attack: 3
+    speed: 17
+    defense: 3
+    stamina: 9
+    critChance: 0.11
+    overdriveGain: 9
+  buyCostScrap: 804
+  upgradeBaseScrap: 261
+  upgradeBaseShards: 16
+  meshScale: {x: 1, y: 1, z: 1}
+  defaultMaterials:
+  - {fileID: 2100000, guid: 6edf2d4469860234ab652e0e3b7006dc, type: 2}
+  - {fileID: 2100000, guid: a903c405c11f2e74b80c2e077948c906, type: 2}
+  - {fileID: 2100000, guid: dc996f2a22de97d458b1f79842260b30, type: 2}
+  - {fileID: 2100000, guid: d5ba4af72bc147b4687cb050a4d0b447, type: 2}
+  - {fileID: 2100000, guid: 123a13e1048450d41bc03591d91816c0, type: 2}
+  - {fileID: 2100000, guid: 8d7150c99f290e34b897e66a29e44d67, type: 2}
+  submeshBuckets: 000000000100000002000000030000000000000001000000i
+  kineticParts:
+  - id: kin_b27_temple_fin_l
+    mesh: {fileID: -2432090755550338912, guid: cc9afad40a72c1440989c11b69a27084, type: 3}
+    defaultMaterials:
+    - {fileID: 2100000, guid: 123a13e1048450d41bc03591d91816c0, type: 2}
+    - {fileID: 2100000, guid: 800c4bdeaf384c943854b1695254187e, type: 2}
+    - {fileID: 2100000, guid: d3bebb9b175e1e343bc10757d4ff614f, type: 2}
+    - {fileID: 2100000, guid: eb37ed931cf125547be045fb64934880, type: 2}
+    submeshBuckets: 00000000010000000200000003000000i
+    localPosition: {x: 0.119737, y: 0.097415, z: -0.088948}
+    motionType: 1
+    localAxis: {x: -0, y: 0, z: 1}
+    idleSpeed: 3.8
+    idleAmplitude: 5
+    combatAmplitude: 14
+    phaseOffset: 0
+    reactTrigger: 0
+    clampPositive: 0
+  - id: kin_b27_temple_fin_r
+    mesh: {fileID: -2432090755550338912, guid: 60ba8acd01c8f9e43baca8ec954173f7, type: 3}
+    defaultMaterials:
+    - {fileID: 2100000, guid: 123a13e1048450d41bc03591d91816c0, type: 2}
+    - {fileID: 2100000, guid: 800c4bdeaf384c943854b1695254187e, type: 2}
+    - {fileID: 2100000, guid: d3bebb9b175e1e343bc10757d4ff614f, type: 2}
+    - {fileID: 2100000, guid: eb37ed931cf125547be045fb64934880, type: 2}
+    submeshBuckets: 00000000010000000200000003000000i
+    localPosition: {x: -0.122717, y: 0.096295, z: -0.080001}
+    motionType: 1
+    localAxis: {x: -0, y: 0, z: -1}
+    idleSpeed: 3.8
+    idleAmplitude: 5
+    combatAmplitude: 14
+    phaseOffset: 1.5
+    reactTrigger: 0
+    clampPositive: 0

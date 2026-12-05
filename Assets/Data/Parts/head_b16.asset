@@ -1,0 +1,87 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3e875e127b9d7b4cad6815e43cc0eed, type: 3}
+  m_Name: head_b16
+  m_EditorClassIdentifier: IronKnuckle.Runtime::IronKnuckle.Data.RobotPartData
+  id: head_b16
+  displayName: B-16 Jackal Evader Helm
+  description: Agile Scout nimble sensor head tuned for evasion & critical tracking.
+  slot: 0
+  rarity: 0
+  brand: 6
+  series: 1
+  isBlackMarket: 0
+  requiredPilotLevel: 1
+  requiredWins: 0
+  contrabandPerk: 
+  contrabandDrawback: 
+  mesh: {fileID: -2432090755550338912, guid: 24bf4d97dc920dc4789687800577071f, type: 3}
+  icon: {fileID: 21300000, guid: 1d9a39246ae3f5e45ad5f88d84bc9dd2, type: 3}
+  baseStats:
+    maxHp: 14
+    attack: 2
+    speed: 9
+    defense: 3
+    stamina: 9
+    critChance: 0.05
+    overdriveGain: 4
+  buyCostScrap: 110
+  upgradeBaseScrap: 101
+  upgradeBaseShards: 6
+  meshScale: {x: 1, y: 1, z: 1}
+  defaultMaterials:
+  - {fileID: 2100000, guid: 2bec1c525c560b348a7dddc7a521f60f, type: 2}
+  - {fileID: 2100000, guid: 88c845d43131bba4ab2096fe120ca68a, type: 2}
+  - {fileID: 2100000, guid: 0d015e5a31a4e6c43b29f8e3d7009a6a, type: 2}
+  - {fileID: 2100000, guid: 9e51ffd78a6a37e469491de01aa2eb9d, type: 2}
+  - {fileID: 2100000, guid: 991c4067e3bca0b46baf68ff944d4cd8, type: 2}
+  - {fileID: 2100000, guid: dae8b4267e4d06842a7b5d3ced358848, type: 2}
+  submeshBuckets: 000000000100000002000000030000000000000001000000i
+  kineticParts:
+  - id: kin_b16_ear_fin_r
+    mesh: {fileID: -2432090755550338912, guid: 988be00b7e8346a4988e6377d230be05, type: 3}
+    defaultMaterials:
+    - {fileID: 2100000, guid: 991c4067e3bca0b46baf68ff944d4cd8, type: 2}
+    - {fileID: 2100000, guid: dae8b4267e4d06842a7b5d3ced358848, type: 2}
+    - {fileID: 2100000, guid: cb6cadfda0598ee48b5002d23afe220c, type: 2}
+    - {fileID: 2100000, guid: ff28f3f88df574b40a9fdf395f6a21ac, type: 2}
+    - {fileID: 2100000, guid: 2bec1c525c560b348a7dddc7a521f60f, type: 2}
+    - {fileID: 2100000, guid: 88c845d43131bba4ab2096fe120ca68a, type: 2}
+    submeshBuckets: 000000000100000002000000030000000000000001000000i
+    localPosition: {x: 0.105344, y: 0.129766, z: -0.053496}
+    motionType: 1
+    localAxis: {x: -0, y: 0, z: 1}
+    idleSpeed: 4.2
+    idleAmplitude: 7
+    combatAmplitude: 18
+    phaseOffset: 0
+    reactTrigger: 0
+    clampPositive: 0
+  - id: kin_b16_ear_fin_l
+    mesh: {fileID: -2432090755550338912, guid: f904bfb26cf4e6c4ab502a6877104c68, type: 3}
+    defaultMaterials:
+    - {fileID: 2100000, guid: 991c4067e3bca0b46baf68ff944d4cd8, type: 2}
+    - {fileID: 2100000, guid: dae8b4267e4d06842a7b5d3ced358848, type: 2}
+    - {fileID: 2100000, guid: cb6cadfda0598ee48b5002d23afe220c, type: 2}
+    - {fileID: 2100000, guid: ff28f3f88df574b40a9fdf395f6a21ac, type: 2}
+    - {fileID: 2100000, guid: 2bec1c525c560b348a7dddc7a521f60f, type: 2}
+    - {fileID: 2100000, guid: 88c845d43131bba4ab2096fe120ca68a, type: 2}
+    submeshBuckets: 000000000100000002000000030000000000000001000000i
+    localPosition: {x: -0.105344, y: 0.129766, z: -0.053496}
+    motionType: 1
+    localAxis: {x: -0, y: 0, z: -1}
+    idleSpeed: 4.2
+    idleAmplitude: 7
+    combatAmplitude: 18
+    phaseOffset: 1.4
+    reactTrigger: 0
+    clampPositive: 0

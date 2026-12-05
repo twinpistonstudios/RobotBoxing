@@ -18,10 +18,42 @@ MonoBehaviour:
   description: Heavy twin-tank radiator endoskeleton cooling high-output servos.
   rarity: 1
   brand: 4
+  series: 0
+  isBlackMarket: 0
+  requiredPilotLevel: 2
+  requiredWins: 2
+  contrabandPerk: 
+  contrabandDrawback: 
   pelvisMesh: {fileID: -2432090755550338912, guid: 999f3a07cecccd24b8eb4c9413e7f126, type: 3}
   shoulderMesh: {fileID: -2432090755550338912, guid: 5790408db673650408fb1b12ef761a00, type: 3}
   upperArmMesh: {fileID: -2432090755550338912, guid: 1e17e2e1407ce124d857b88bb6f61cc7, type: 3}
   icon: {fileID: 21300000, guid: bc89c6d480142184f8aa355794133547, type: 3}
+  pelvisDefaultMaterials:
+  - {fileID: 2100000, guid: 8035a69e9ec07e149b39aab6fd51e1ba, type: 2}
+  - {fileID: 2100000, guid: 7fe73a769d40b1244bad06f24ee18bb6, type: 2}
+  - {fileID: 2100000, guid: bfb33d1708d5f0e4fb6480029d54a50e, type: 2}
+  - {fileID: 2100000, guid: ecb136639de560341b0737543fc32b16, type: 2}
+  - {fileID: 2100000, guid: 1b2bac9f020094146bea3569cbe7bb31, type: 2}
+  - {fileID: 2100000, guid: abf0338335bab004eaed9fcfbb8ebb52, type: 2}
+  - {fileID: 2100000, guid: aaab856723b2c7f4e9bf6325668f956f, type: 2}
+  pelvisSubmeshBuckets: 00000000010000000200000003000000000000000000000001000000i
+  shoulderDefaultMaterials:
+  - {fileID: 2100000, guid: abf0338335bab004eaed9fcfbb8ebb52, type: 2}
+  - {fileID: 2100000, guid: 7fe73a769d40b1244bad06f24ee18bb6, type: 2}
+  - {fileID: 2100000, guid: bfb33d1708d5f0e4fb6480029d54a50e, type: 2}
+  - {fileID: 2100000, guid: ecb136639de560341b0737543fc32b16, type: 2}
+  - {fileID: 2100000, guid: 8035a69e9ec07e149b39aab6fd51e1ba, type: 2}
+  - {fileID: 2100000, guid: 1b2bac9f020094146bea3569cbe7bb31, type: 2}
+  - {fileID: 2100000, guid: aa4002a1aa1b97647ac279a2c5cfc3da, type: 2}
+  - {fileID: 2100000, guid: aaab856723b2c7f4e9bf6325668f956f, type: 2}
+  shoulderSubmeshBuckets: 0000000001000000020000000300000000000000000000000000000001000000i
+  upperArmDefaultMaterials:
+  - {fileID: 2100000, guid: abf0338335bab004eaed9fcfbb8ebb52, type: 2}
+  - {fileID: 2100000, guid: 7fe73a769d40b1244bad06f24ee18bb6, type: 2}
+  - {fileID: 2100000, guid: bfb33d1708d5f0e4fb6480029d54a50e, type: 2}
+  - {fileID: 2100000, guid: 0a8d7ef15a1aace46b1267f8e489f5b4, type: 2}
+  - {fileID: 2100000, guid: 8035a69e9ec07e149b39aab6fd51e1ba, type: 2}
+  upperArmSubmeshBuckets: 0000000001000000020000000300000000000000i
   pelvisHeight: 0.96
   shoulderWidth: 0.44
   shoulderHeight: 0.52
@@ -37,6 +69,6 @@ MonoBehaviour:
     stamina: 20
     critChance: 0.04
     overdriveGain: 7
-  buyCostScrap: 320
-  upgradeBaseScrap: 125
-  upgradeBaseShards: 8
+  buyCostScrap: 620
+  upgradeBaseScrap: 150
+  upgradeBaseShards: 10

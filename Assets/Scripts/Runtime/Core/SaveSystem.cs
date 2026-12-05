@@ -24,7 +24,7 @@ namespace IronKnuckle.Core
                 equippedRightArmId = "rarm_a01",
                 equippedLegsId = "legs_a01",
                 equippedCoreId = "core_a01",
-                equippedColorId = "color_wasteland_ochre",
+                equippedColorId = "color_asset_default",
                 equippedFinishIndex = 0,
                 equippedSpecial1Id = "ability_rocket_upper",
                 equippedSpecial2Id = "",
@@ -51,6 +51,7 @@ namespace IronKnuckle.Core
             data.unlockedSignatureIds = new System.Collections.Generic.List<string>();
             data.spentSkillPoints = 0;
             data.bonusSkillPoints = 1;
+            data.ownedColorIds.Add("color_asset_default");
             data.ownedColorIds.Add("color_wasteland_ochre");
             data.ownedColorIds.Add("color_cobalt");
             data.ownedColorIds.Add("color_crimson");
@@ -109,7 +110,9 @@ namespace IronKnuckle.Core
                 if (string.IsNullOrEmpty(loaded.equippedRightArmId)) loaded.equippedRightArmId = "rarm_a01";
                 if (string.IsNullOrEmpty(loaded.equippedLegsId)) loaded.equippedLegsId = "legs_a01";
                 if (string.IsNullOrEmpty(loaded.equippedCoreId)) loaded.equippedCoreId = "core_a01";
-                if (string.IsNullOrEmpty(loaded.equippedColorId)) loaded.equippedColorId = "color_wasteland_ochre";
+                if (string.IsNullOrEmpty(loaded.equippedColorId)) loaded.equippedColorId = "color_asset_default";
+                if (loaded.ownedColorIds != null && !loaded.ownedColorIds.Contains("color_asset_default"))
+                    loaded.ownedColorIds.Insert(0, "color_asset_default");
                 if (loaded.ownedFinishIndices == null || loaded.ownedFinishIndices.Count == 0)
                 {
                     loaded.ownedFinishIndices = new System.Collections.Generic.List<int> { 0 };

@@ -18,6 +18,10 @@ MonoBehaviour:
   leagueIndex: 1
   matchIndex: 2
   isBoss: 1
+  isUnderground: 0
+  preferredArenaTheme: 1
+  mutator: 0
+  entryFeeScrap: 0
   aiStyle: 1
   aiDifficulty: 0.6
   skeletonId: skel_a09
@@ -28,8 +32,8 @@ MonoBehaviour:
   legsPartId: legs_a09
   corePartId: core_a09
   partLevel: 3
-  colorSchemeId: color_cobalt
+  colorSchemeId: color_asset_default
   specialAbilityId: ability_emp_hook
-  rewardScrap: 420
-  rewardShards: 22
+  rewardScrap: 470
+  rewardShards: 24
   quote: Feel full compressor pressure in the ring!

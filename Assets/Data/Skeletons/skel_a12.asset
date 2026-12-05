@@ -18,10 +18,37 @@ MonoBehaviour:
   description: Heavy road-tanker drum core engineered for maximum ring durability.
   rarity: 2
   brand: 4
+  series: 0
+  isBlackMarket: 0
+  requiredPilotLevel: 5
+  requiredWins: 7
+  contrabandPerk: 
+  contrabandDrawback: 
   pelvisMesh: {fileID: -2432090755550338912, guid: bac6d4d6c0f4cf8478c2833b7439e3e7, type: 3}
   shoulderMesh: {fileID: -2432090755550338912, guid: 1f40a8ea06f030646a1c29aad9b658dc, type: 3}
   upperArmMesh: {fileID: -2432090755550338912, guid: d838e6caf52660147af7048a9fc9ce66, type: 3}
   icon: {fileID: 21300000, guid: 0061a2aa08fb4c549ba6dbe9c1f31705, type: 3}
+  pelvisDefaultMaterials:
+  - {fileID: 2100000, guid: 05dea31a2d1d4d24ea1e104dd1d5b55f, type: 2}
+  - {fileID: 2100000, guid: 71c964c66091aa948b313920d3683df4, type: 2}
+  - {fileID: 2100000, guid: 22e88c5b6b390ee4da5b36da4a301d86, type: 2}
+  - {fileID: 2100000, guid: 75afd5a5d8420624780074d16cfdc834, type: 2}
+  - {fileID: 2100000, guid: 628c69ba51a4bdd49bba7787816bc4ed, type: 2}
+  - {fileID: 2100000, guid: 57334a64b258eec41802524450c438fd, type: 2}
+  pelvisSubmeshBuckets: 000000000100000002000000030000000000000001000000i
+  shoulderDefaultMaterials:
+  - {fileID: 2100000, guid: 05dea31a2d1d4d24ea1e104dd1d5b55f, type: 2}
+  - {fileID: 2100000, guid: 57334a64b258eec41802524450c438fd, type: 2}
+  - {fileID: 2100000, guid: 22e88c5b6b390ee4da5b36da4a301d86, type: 2}
+  - {fileID: 2100000, guid: 75afd5a5d8420624780074d16cfdc834, type: 2}
+  - {fileID: 2100000, guid: 628c69ba51a4bdd49bba7787816bc4ed, type: 2}
+  shoulderSubmeshBuckets: 0000000001000000020000000300000000000000i
+  upperArmDefaultMaterials:
+  - {fileID: 2100000, guid: 05dea31a2d1d4d24ea1e104dd1d5b55f, type: 2}
+  - {fileID: 2100000, guid: 57334a64b258eec41802524450c438fd, type: 2}
+  - {fileID: 2100000, guid: 22e88c5b6b390ee4da5b36da4a301d86, type: 2}
+  - {fileID: 2100000, guid: 3194862d2a391ef43a8a9c82b5398099, type: 2}
+  upperArmSubmeshBuckets: 00000000010000000200000003000000i
   pelvisHeight: 0.96
   shoulderWidth: 0.44
   shoulderHeight: 0.52
@@ -37,6 +64,6 @@ MonoBehaviour:
     stamina: 22
     critChance: 0.05
     overdriveGain: 8
-  buyCostScrap: 540
-  upgradeBaseScrap: 170
-  upgradeBaseShards: 11
+  buyCostScrap: 1640
+  upgradeBaseScrap: 235
+  upgradeBaseShards: 15

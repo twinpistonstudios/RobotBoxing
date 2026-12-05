@@ -18,6 +18,12 @@ MonoBehaviour:
   slot: 3
   rarity: 2
   brand: 2
+  series: 0
+  isBlackMarket: 0
+  requiredPilotLevel: 1
+  requiredWins: 0
+  contrabandPerk: 
+  contrabandDrawback: 
   mesh: {fileID: -2432090755550338912, guid: 1396b0f2e8780924ebf1a3a547eb583d, type: 3}
   icon: {fileID: 21300000, guid: 25f41e116f4db0b40ad819e66515a451, type: 3}
   baseStats:
@@ -28,7 +34,38 @@ MonoBehaviour:
     stamina: 8
     critChance: 0.07
     overdriveGain: 5
-  buyCostScrap: 360
+  buyCostScrap: 365
   upgradeBaseScrap: 135
   upgradeBaseShards: 9
   meshScale: {x: 1, y: 1, z: 1}
+  defaultMaterials:
+  - {fileID: 2100000, guid: 2e7087239efe5ee47b29096f13f46072, type: 2}
+  - {fileID: 2100000, guid: 6dfddd432d2dbf748822231e3a816a13, type: 2}
+  - {fileID: 2100000, guid: f81eda209249f584c85b2b3a39c6baa4, type: 2}
+  - {fileID: 2100000, guid: bc863ef8daec98145ab0501078c4c54d, type: 2}
+  - {fileID: 2100000, guid: 40319dad53f48ab4fa8418327c2b0e90, type: 2}
+  - {fileID: 2100000, guid: b500b23d65d12dd4e95967d07cbd6dc0, type: 2}
+  - {fileID: 2100000, guid: 6dcd31c5b88050e47a0958dba3afefb1, type: 2}
+  - {fileID: 2100000, guid: 008cd7c5afef93a469f2e2169fdb35d2, type: 2}
+  - {fileID: 2100000, guid: eafd346809f20e948ba225edf074d8d2, type: 2}
+  - {fileID: 2100000, guid: 3f0f74d817812804992032d0e656d6c8, type: 2}
+  - {fileID: 2100000, guid: b3451c83eb05a4a40b058280252f5041, type: 2}
+  submeshBuckets: 0000000001000000020000000300000000000000000000000100000001000000010000000300000003000000i
+  kineticParts:
+  - id: kin_a08_recoil_strut_r
+    mesh: {fileID: -2432090755550338912, guid: ba37c52d29068e147a9ff21140dc2789, type: 3}
+    defaultMaterials:
+    - {fileID: 2100000, guid: a88a5ef3be911d8428b7241d929ae165, type: 2}
+    - {fileID: 2100000, guid: 4a0712e3f36a6124285c0d9d037fcfa5, type: 2}
+    - {fileID: 2100000, guid: f81eda209249f584c85b2b3a39c6baa4, type: 2}
+    - {fileID: 2100000, guid: 2d34a83251966f645b2fe154fc352e6f, type: 2}
+    submeshBuckets: 00000000010000000200000003000000i
+    localPosition: {x: 0.008718, y: 0.109301, z: 0.181219}
+    motionType: 2
+    localAxis: {x: -0, y: 0, z: 1}
+    idleSpeed: 3.2
+    idleAmplitude: 0.008
+    combatAmplitude: 0.042
+    phaseOffset: 1.5
+    reactTrigger: 3
+    clampPositive: 0

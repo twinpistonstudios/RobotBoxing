@@ -13,23 +13,27 @@ MonoBehaviour:
   m_Name: opp_11_aegis_prime
   m_EditorClassIdentifier: IronKnuckle.Runtime::IronKnuckle.Data.OpponentData
   id: opp_11_aegis_prime
-  fighterName: Aegis Prime
-  title: Grand Semifinalist
+  fighterName: V-Wing Valkyrie
+  title: Supersonic Semi-Boss
   leagueIndex: 3
   matchIndex: 1
   isBoss: 0
+  isUnderground: 0
+  preferredArenaTheme: 3
+  mutator: 0
+  entryFeeScrap: 0
   aiStyle: 1
   aiDifficulty: 0.92
-  skeletonId: skel_a11
-  headPartId: head_a11
-  torsoPartId: torso_a11
-  leftArmPartId: larm_a11
-  rightArmPartId: rarm_a14
-  legsPartId: legs_a11
-  corePartId: core_a11
+  skeletonId: skel_b27
+  headPartId: head_b27
+  torsoPartId: torso_b27
+  leftArmPartId: larm_b27
+  rightArmPartId: rarm_b27
+  legsPartId: legs_b27
+  corePartId: core_b27
   partLevel: 5
-  colorSchemeId: color_pharaoh
+  colorSchemeId: color_asset_default
   specialAbilityId: ability_guard_crusher
-  rewardScrap: 940
-  rewardShards: 46
-  quote: Only perfection reaches the belt.
+  rewardScrap: 1060
+  rewardShards: 50
+  quote: Catch my slipstream if you can!

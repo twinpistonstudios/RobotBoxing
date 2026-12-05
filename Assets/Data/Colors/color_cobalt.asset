@@ -14,8 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: IronKnuckle.Runtime::IronKnuckle.Data.ColorSchemeData
   id: color_cobalt
   displayName: Wasteland Cobalt
-  primaryColor: {r: 0.24, g: 0.42, b: 0.62, a: 1}
-  secondaryColor: {r: 0.17, g: 0.18, b: 0.2, a: 1}
-  accentColor: {r: 0.92, g: 0.6, b: 0.18, a: 1}
-  visorColor: {r: 0.32, g: 0.86, b: 1, a: 1}
+  primaryColor: {r: 0.18, g: 0.46, b: 0.86, a: 1}
+  secondaryColor: {r: 0.18, g: 0.2, b: 0.24, a: 1}
+  accentColor: {r: 0.94, g: 0.66, b: 0.18, a: 1}
+  visorColor: {r: 0.32, g: 0.88, b: 1, a: 1}
   unlockCostScrap: 0
+  useAssetDefaultMaterials: 0

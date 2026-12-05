@@ -18,6 +18,12 @@ MonoBehaviour:
   slot: 0
   rarity: 1
   brand: 0
+  series: 0
+  isBlackMarket: 0
+  requiredPilotLevel: 1
+  requiredWins: 0
+  contrabandPerk: 
+  contrabandDrawback: 
   mesh: {fileID: -2432090755550338912, guid: 372ebaa8ef6f8bb4e806fee9053c2e52, type: 3}
   icon: {fileID: 21300000, guid: f98241b4fb62ce048acb35edb9562c62, type: 3}
   baseStats:
@@ -32,3 +38,34 @@ MonoBehaviour:
   upgradeBaseScrap: 100
   upgradeBaseShards: 6
   meshScale: {x: 1, y: 1, z: 1}
+  defaultMaterials:
+  - {fileID: 2100000, guid: 1511462e18064864683947336a11f037, type: 2}
+  - {fileID: 2100000, guid: fcc06b53076a5b24d9553fcc0ad849e4, type: 2}
+  - {fileID: 2100000, guid: 71605f6b9d61ed24cacf271b9e1c3131, type: 2}
+  - {fileID: 2100000, guid: 29c0777213b3ab745a132a3f9bff8d2f, type: 2}
+  - {fileID: 2100000, guid: 71ae91563c7bb6049968369716e9bb37, type: 2}
+  - {fileID: 2100000, guid: 236503211095d394983c9f3a24f145ba, type: 2}
+  - {fileID: 2100000, guid: e0a64b304057ebf47aae309e02017826, type: 2}
+  - {fileID: 2100000, guid: 18e87a8e5f4474a4f9a154b886598aa7, type: 2}
+  - {fileID: 2100000, guid: 35897ba39983387438eb98be28015fa2, type: 2}
+  - {fileID: 2100000, guid: af5274a2e79c1534282c4d2282f0ed1f, type: 2}
+  - {fileID: 2100000, guid: 5e4adc6dbd163d347a6b3b0ad4e007dd, type: 2}
+  submeshBuckets: 0000000001000000020000000300000000000000000000000000000001000000010000000100000002000000i
+  kineticParts:
+  - id: kin_a05_rangefinder
+    mesh: {fileID: -2432090755550338912, guid: ee5826c5ae785194884a2ac7b8009ff2, type: 3}
+    defaultMaterials:
+    - {fileID: 2100000, guid: bbd31daf741d2c144aa3912f39e23122, type: 2}
+    - {fileID: 2100000, guid: 18e87a8e5f4474a4f9a154b886598aa7, type: 2}
+    - {fileID: 2100000, guid: 0f1f9568c79c92544bb976616469283f, type: 2}
+    - {fileID: 2100000, guid: 302efd953882a0e47b6e948aebcb3903, type: 2}
+    submeshBuckets: 00000000010000000200000003000000i
+    localPosition: {x: -0, y: 0.128277, z: 0.133745}
+    motionType: 1
+    localAxis: {x: -0, y: 1, z: 0}
+    idleSpeed: 2.4
+    idleAmplitude: 18
+    combatAmplitude: 12
+    phaseOffset: 0
+    reactTrigger: 0
+    clampPositive: 0

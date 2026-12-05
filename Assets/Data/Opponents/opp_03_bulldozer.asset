@@ -18,6 +18,10 @@ MonoBehaviour:
   leagueIndex: 0
   matchIndex: 2
   isBoss: 1
+  isUnderground: 0
+  preferredArenaTheme: 0
+  mutator: 0
+  entryFeeScrap: 0
   aiStyle: 2
   aiDifficulty: 0.38
   skeletonId: skel_a03
@@ -28,8 +32,8 @@ MonoBehaviour:
   legsPartId: legs_a03
   corePartId: core_a03
   partLevel: 2
-  colorSchemeId: color_crimson
+  colorSchemeId: color_asset_default
   specialAbilityId: ability_guard_crusher
-  rewardScrap: 240
-  rewardShards: 14
+  rewardScrap: 260
+  rewardShards: 15
   quote: Nothing survives the tow-hook!

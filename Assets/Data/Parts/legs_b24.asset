@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3e875e127b9d7b4cad6815e43cc0eed, type: 3}
+  m_Name: legs_b24
+  m_EditorClassIdentifier: IronKnuckle.Runtime::IronKnuckle.Data.RobotPartData
+  id: legs_b24
+  displayName: B-24 Desert Fox Striders
+  description: Fennec Evader acrobatic thrusters engineered for floor-roll slips.
+  slot: 4
+  rarity: 2
+  brand: 6
+  series: 1
+  isBlackMarket: 0
+  requiredPilotLevel: 5
+  requiredWins: 7
+  contrabandPerk: 
+  contrabandDrawback: 
+  mesh: {fileID: -2432090755550338912, guid: 323237aa36698a94ea10e025f0f1db36, type: 3}
+  icon: {fileID: 21300000, guid: e80e5513d1f37cd4895eba1257862e6b, type: 3}
+  baseStats:
+    maxHp: 18
+    attack: 3
+    speed: 23
+    defense: 5
+    stamina: 27
+    critChance: 0.068
+    overdriveGain: 7
+  buyCostScrap: 457
+  upgradeBaseScrap: 218
+  upgradeBaseShards: 13
+  meshScale: {x: 1, y: 1, z: 1}
+  defaultMaterials:
+  - {fileID: 2100000, guid: 6fae9929c70401b4a93abefd0b4e5fdf, type: 2}
+  - {fileID: 2100000, guid: 09f5a7fa98c77624fba48c16ee3016c1, type: 2}
+  - {fileID: 2100000, guid: b71cb9cfbc6f6a640b536e1d04d79fc2, type: 2}
+  - {fileID: 2100000, guid: 1dc7ab5ee2f98564ab5121c5e9e0ba49, type: 2}
+  - {fileID: 2100000, guid: 7bc3544a8f3262f4e9c6d342feb7dbb9, type: 2}
+  - {fileID: 2100000, guid: 837a1358f1e0c374c8505953f5340f14, type: 2}
+  - {fileID: 2100000, guid: a669ce6dc43a5114d8b1cd300914007a, type: 2}
+  - {fileID: 2100000, guid: 2174b5a598b40644c807859eb9c26911, type: 2}
+  - {fileID: 2100000, guid: 9bc14a12c6dab6a49bfce48229c429fe, type: 2}
+  submeshBuckets: 000000000100000002000000030000000000000001000000010000000100000001000000i
+  kineticParts: []

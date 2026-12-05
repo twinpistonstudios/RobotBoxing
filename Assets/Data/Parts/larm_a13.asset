@@ -18,6 +18,12 @@ MonoBehaviour:
   slot: 2
   rarity: 2
   brand: 3
+  series: 0
+  isBlackMarket: 0
+  requiredPilotLevel: 5
+  requiredWins: 7
+  contrabandPerk: 
+  contrabandDrawback: 
   mesh: {fileID: -2432090755550338912, guid: 167b743f8d6cd1546bc5b904605a626a, type: 3}
   icon: {fileID: 21300000, guid: babf0ad8d48c2ac4b8075a58b4736791, type: 3}
   baseStats:
@@ -28,7 +34,32 @@ MonoBehaviour:
     stamina: 10
     critChance: 0.1
     overdriveGain: 7
-  buyCostScrap: 560
-  upgradeBaseScrap: 175
-  upgradeBaseShards: 11
+  buyCostScrap: 1120
+  upgradeBaseScrap: 230
+  upgradeBaseShards: 14
   meshScale: {x: 1, y: 1, z: 1}
+  defaultMaterials:
+  - {fileID: 2100000, guid: ff6bbe3b76279714fa16dca2a02d14b4, type: 2}
+  - {fileID: 2100000, guid: 833bac46d93df22418ad7fa6200ab651, type: 2}
+  - {fileID: 2100000, guid: b02aa0510156eb54e85d433a662e220c, type: 2}
+  - {fileID: 2100000, guid: 7d457d7210ca028419d9b116df395797, type: 2}
+  - {fileID: 2100000, guid: bdf5e730eeb0a814eb7e8b95f87773f9, type: 2}
+  submeshBuckets: 0000000001000000020000000300000001000000i
+  kineticParts:
+  - id: kin_a13_buckler_l
+    mesh: {fileID: -2432090755550338912, guid: c4172fc301d8c7a4b8ceb477e3190340, type: 3}
+    defaultMaterials:
+    - {fileID: 2100000, guid: 3550d90e7910a8a4696325cd6dfbc45d, type: 2}
+    - {fileID: 2100000, guid: bdf5e730eeb0a814eb7e8b95f87773f9, type: 2}
+    - {fileID: 2100000, guid: b02aa0510156eb54e85d433a662e220c, type: 2}
+    - {fileID: 2100000, guid: 7d457d7210ca028419d9b116df395797, type: 2}
+    submeshBuckets: 00000000010000000200000003000000i
+    localPosition: {x: -0.084917, y: 0.073197, z: 0.227099}
+    motionType: 2
+    localAxis: {x: -0, y: 0, z: 1}
+    idleSpeed: 2.4
+    idleAmplitude: 0.006
+    combatAmplitude: 0.055
+    phaseOffset: 0
+    reactTrigger: 4
+    clampPositive: 1

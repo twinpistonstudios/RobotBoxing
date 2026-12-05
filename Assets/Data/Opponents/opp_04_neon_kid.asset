@@ -14,22 +14,26 @@ MonoBehaviour:
   m_EditorClassIdentifier: IronKnuckle.Runtime::IronKnuckle.Data.OpponentData
   id: opp_04_neon_kid
   fighterName: Neon Kid
-  title: Alley Dash
+  title: Subway Rat
   leagueIndex: 1
   matchIndex: 0
   isBoss: 0
+  isUnderground: 0
+  preferredArenaTheme: 5
+  mutator: 0
+  entryFeeScrap: 0
   aiStyle: 0
   aiDifficulty: 0.45
-  skeletonId: skel_a06
-  headPartId: head_a06
-  torsoPartId: torso_a06
-  leftArmPartId: larm_a06
-  rightArmPartId: rarm_a06
-  legsPartId: legs_a06
-  corePartId: core_a06
+  skeletonId: skel_b18
+  headPartId: head_b18
+  torsoPartId: torso_b18
+  leftArmPartId: larm_b18
+  rightArmPartId: rarm_b18
+  legsPartId: legs_b18
+  corePartId: core_b18
   partLevel: 2
-  colorSchemeId: color_neon_cyan
+  colorSchemeId: color_asset_default
   specialAbilityId: ability_emp_hook
-  rewardScrap: 270
-  rewardShards: 14
-  quote: Too fast for your optics!
+  rewardScrap: 300
+  rewardShards: 16
+  quote: Too fast for your optics down in the tunnels!

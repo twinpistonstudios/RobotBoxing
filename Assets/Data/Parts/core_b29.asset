@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3e875e127b9d7b4cad6815e43cc0eed, type: 3}
+  m_Name: core_b29
+  m_EditorClassIdentifier: IronKnuckle.Runtime::IronKnuckle.Data.RobotPartData
+  id: core_b29
+  displayName: B-29 Scale-Acrobat Core
+  description: Apex Acrobat high-RPM dorsal gyro & overdrive pack.
+  slot: 5
+  rarity: 3
+  brand: 6
+  series: 1
+  isBlackMarket: 0
+  requiredPilotLevel: 8
+  requiredWins: 12
+  contrabandPerk: 
+  contrabandDrawback: 
+  mesh: {fileID: -2432090755550338912, guid: 5a8f9e3d51e78354db32c384e2623346, type: 3}
+  icon: {fileID: 21300000, guid: 4fb41c7a67c89364baec58fc13c26119, type: 3}
+  baseStats:
+    maxHp: 17
+    attack: 3
+    speed: 22
+    defense: 3
+    stamina: 34
+    critChance: 0.078
+    overdriveGain: 20
+  buyCostScrap: 1221
+  upgradeBaseScrap: 301
+  upgradeBaseShards: 19
+  meshScale: {x: 1, y: 1, z: 1}
+  defaultMaterials:
+  - {fileID: 2100000, guid: c8e914358ce574146ba42e26827c9199, type: 2}
+  - {fileID: 2100000, guid: 03f809f4b90c07548b872d3d742a82d8, type: 2}
+  - {fileID: 2100000, guid: 9bc5663dfcb56da45964372c3797710a, type: 2}
+  - {fileID: 2100000, guid: d5d4011fbf9abe84e98b35f55f58dd44, type: 2}
+  submeshBuckets: 00000000010000000200000003000000i
+  kineticParts: []
