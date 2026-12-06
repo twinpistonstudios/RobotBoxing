@@ -384,5 +384,24 @@ namespace IronKnuckle.Tests
                 Assert.IsNotNull(db.GetAbility(o.specialAbilityId), o.id);
             }
         }
+
+        [Test]
+        public void Story_EveryOpponentHasInkLinesBeforeAndAfterTheFight()
+        {
+            var db = UnityEngine.Resources.Load<IronKnuckle.Data.GameDatabase>("GameDatabase");
+            Assert.IsTrue(IronKnuckle.UI.RivalStory.Available, "rivals.ink did not compile");
+            foreach (var o in db.opponents)
+            {
+                foreach (var prefix in new[] { "pre_", "win_", "lose_" })
+                {
+                    var lines = IronKnuckle.UI.RivalStory.Lines(prefix, o.id, false, false, false);
+                    Assert.Greater(lines.Count, 0, prefix + o.id);
+                    Assert.IsFalse(string.IsNullOrEmpty(lines[0].text), prefix + o.id);
+                }
+                var rematch = IronKnuckle.UI.RivalStory.Lines("pre_", o.id, true, false, false);
+                var first = IronKnuckle.UI.RivalStory.Lines("pre_", o.id, false, false, false);
+                Assert.AreNotEqual(first[first.Count - 1].text, rematch[rematch.Count - 1].text, "rematch line should differ: " + o.id);
+            }
+        }
     }
 }

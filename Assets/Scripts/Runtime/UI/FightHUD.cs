@@ -390,6 +390,14 @@ namespace IronKnuckle.UI
             }
         }
 
+        /// <summary>Puts the rival's parting line on top of the result subtitle.</summary>
+        public void SetResultQuote(string speaker, string text)
+        {
+            if (resultSubtitleText == null || string.IsNullOrEmpty(text)) return;
+            string who = string.IsNullOrEmpty(speaker) ? "" : "<b>" + speaker + ":</b> ";
+            resultSubtitleText.text = who + "\"" + text + "\"\n" + resultSubtitleText.text;
+        }
+
         public void StartOnboardingTutorial(PlayerInputController input)
         {
             if (tutorialBanner == null || input == null) return;

@@ -49,6 +49,7 @@ namespace IronKnuckle.Editor
         {
             EnsureFolders();
             ConfigureAllTextureImporters();
+            IronKnuckle.EditorTools.CombatFxSetup.Run();
             var db = CreateMaterialsAndDatabase();
             var volProfile = CreateOrUpdateVolumeProfile();
             BuildMainMenuScene(db, volProfile);

@@ -5,7 +5,12 @@
     "Unity.InputSystem",
     "UnityEngine.UI",
     "Unity.RenderPipelines.Universal.Runtime",
-    "Unity.RenderPipelines.Core.Runtime"
+    "Unity.RenderPipelines.Core.Runtime",
+    "Effekseer",
+    "UniTask",
+    "Ink",
+    "Ink-Libraries",
+    "NaughtyAttributes.Core"
   ],
   "includePlatforms": [],
   "excludePlatforms": [],

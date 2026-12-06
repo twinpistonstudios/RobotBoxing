@@ -1,3 +1,4 @@
+using Cysharp.Threading.Tasks;
 using System.Collections;
 using IronKnuckle.Core;
 using IronKnuckle.Data;
@@ -336,6 +337,24 @@ namespace IronKnuckle.Combat
             net?.QueueBanner(text, duration);
         }
 
+        /// <summary>Career fights only: the rival talks before the bell (ink story, awaited with UniTask).</summary>
+        private UniTask PlayRivalTalk(string knotPrefix, bool flawless, bool knockout)
+        {
+            var gm = GameManager.Instance;
+            if (Mode != MatchMode.Offline || gm == null || gm.IsQuickSparring || activeOpponentData == null) return UniTask.CompletedTask;
+            bool rematch = gm.SaveData.completedOpponentIds.Contains(activeOpponentData.id);
+            return RivalTalkUI.Play(RivalStory.Lines(knotPrefix, activeOpponentData.id, rematch, flawless, knockout));
+        }
+
+        private void ShowRivalQuote(bool playerWon, bool byKO, bool flawless)
+        {
+            var gm = GameManager.Instance;
+            if (Mode != MatchMode.Offline || gm == null || gm.IsQuickSparring || activeOpponentData == null) return;
+            bool rematch = gm.SaveData.completedOpponentIds.Contains(activeOpponentData.id);
+            var lines = RivalStory.Lines(playerWon ? "win_" : "lose_", activeOpponentData.id, rematch, flawless, byKO);
+            if (lines.Count > 0) fightHUD?.SetResultQuote(lines[0].speaker, lines[0].text);
+        }
+
         private IEnumerator MatchFlowRoutine()
         {
             MatchActive = false;
@@ -353,6 +372,7 @@ namespace IronKnuckle.Combat
                 AudioManager.Instance?.PlaySFX("sfx_crowd_cheer", 0.7f);
                 yield return cameraController.PlayIntro(playerFighter, opponentFighter, f => fightHUD?.ShowFighterCard(f, f == playerFighter));
                 fightHUD?.ShowFighterCard(null, false);
+                yield return PlayRivalTalk("pre_", false, false).ToCoroutine();
                 fightHUD?.SetCombatControlsVisible(true, false);
             }
 
@@ -419,6 +439,7 @@ namespace IronKnuckle.Combat
                 AudioManager.Instance?.PlaySFX("sfx_parry");
                 CrowdController.Instance?.Excite(0.25f);
                 vfxManager?.SpawnImpactSparks(hitPos, new Color(0.4f, 0.95f, 1f), 20);
+                CombatFx.Instance.Parry(hitPos);
                 vfxManager?.SpawnFloatingText(hitPos, "PARRY!", new Color(0.3f, 1f, 0.9f), 1.25f);
                 vfxManager?.TriggerHitstop(0.08f, 0.05f);
                 cameraController?.AddTrauma(0.35f, 3f);
@@ -429,6 +450,7 @@ namespace IronKnuckle.Combat
             {
                 AudioManager.Instance?.PlaySFX(res.brokeGuard ? "sfx_hit_heavy" : "sfx_block", 1f, 0.06f);
                 vfxManager?.SpawnImpactSparks(hitPos, res.brokeGuard ? new Color(1f, 0.3f, 0.2f) : new Color(0.6f, 0.8f, 1f), 12);
+                CombatFx.Instance.Block(hitPos, res.brokeGuard);
                 vfxManager?.SpawnFloatingText(hitPos, res.brokeGuard ? "GUARD BREAK!" : $"BLOCK -{Mathf.RoundToInt(res.finalDamage)}",
                     res.brokeGuard ? new Color(1f, 0.35f, 0.2f) : new Color(0.75f, 0.85f, 1f), res.brokeGuard ? 1.25f : 0.85f);
                 cameraController?.AddTrauma(res.brokeGuard ? 0.5f : 0.16f);
@@ -443,6 +465,8 @@ namespace IronKnuckle.Combat
 
             Color sparkCol = res.wasCrit ? new Color(1f, 0.85f, 0.15f) : (res.wasCounter ? new Color(0.2f, 0.95f, 1f) : new Color(1f, 0.55f, 0.15f));
             vfxManager?.SpawnImpactSparks(hitPos, sparkCol, isHeavy ? 32 : 16);
+            if (punch == PunchType.Special1 || punch == PunchType.Special2) CombatFx.Instance.Special(hitPos, attacker.transform.position, sparkCol);
+            else CombatFx.Instance.Hit(hitPos, sparkCol, isHeavy);
 
             string label = $"-{Mathf.RoundToInt(res.finalDamage)}";
             if (res.wasCounter) label = $"COUNTER! {label}";
@@ -627,6 +651,7 @@ namespace IronKnuckle.Combat
                 Banner("K.O.!", 2.2f);
                 // Cinematic knockout: slow motion while the camera orbits the fallen robot.
                 vfxManager?.CancelHitstop();
+                CombatFx.Instance.Knockout(loser.transform.position + Vector3.up * 1.4f);
                 Time.timeScale = 0.3f;
                 if (cameraController != null) StartCoroutine(cameraController.PlayKnockout(winner, loser, 2.4f));
             }
@@ -683,6 +708,7 @@ namespace IronKnuckle.Combat
             }
 
             fightHUD?.ShowResultPanel(playerWon, byKO, stars, scrapEarned, shardsEarned, unlockedNext);
+            ShowRivalQuote(playerWon, byKO, stars >= 3);
         }
 
         // ------------------------------------------------------------------ online client hooks

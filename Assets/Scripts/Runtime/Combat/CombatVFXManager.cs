@@ -19,8 +19,12 @@ namespace IronKnuckle.Combat
         /// <summary>Set by CombatManager so hit-stop never un-freezes a paused game.</summary>
         public System.Func<bool> isPausedQuery;
 
+        /// <summary>Optional Effekseer impact effect (URP needs the Effekseer render feature, see Tools/Iron Knuckle). Loaded from Resources/Effects/ImpactFx when not assigned.</summary>
+        public Effekseer.EffekseerEffectAsset impactEffect;
+
         private void Awake()
         {
+            if (impactEffect == null) impactEffect = Resources.Load<Effekseer.EffekseerEffectAsset>("Effects/ImpactFx");
             runtimeFont = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
             for (int i = 0; i < 6; i++)
             {
@@ -63,6 +67,7 @@ namespace IronKnuckle.Combat
 
         public void SpawnImpactSparks(Vector3 worldPos, Color color, int count = 16)
         {
+            if (impactEffect != null) Effekseer.EffekseerSystem.PlayEffect(impactEffect, worldPos);
             if (sparkPool.Count == 0) return;
             var ps = sparkPool[sparkIdx];
             sparkIdx = (sparkIdx + 1) % sparkPool.Count;
