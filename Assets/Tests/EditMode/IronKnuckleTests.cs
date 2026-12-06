@@ -1154,5 +1154,23 @@ namespace IronKnuckle.Tests
             Assert.IsNotNull(gu.skillTreeModal);
             Assert.IsNotNull(gu.skillTreeModal.scrollRect);
         }
+
+        [Test]
+        public void Localization_TurkishTranslatesExactPhrasesAndNumberPatterns()
+        {
+            var before = Loc.Current;
+            try
+            {
+                Loc.Current = Lang.TR;
+                Assert.AreEqual("AYARLAR", Loc.T("SETTINGS"));
+                Assert.AreEqual("Hurda Örsü'nde Başmekanik Vex'le konuş.", Loc.T("Speak with Chief Mechanic Vex at the Scrap Forge."));
+                StringAssert.Contains("3 Karşı Saldırı İsabet Ettir", Loc.T("CONTRACT T1: Land 3 Counters (0/3) -> +160 Scrap"));
+                StringAssert.Contains("KRİSTAL", Loc.T("15 SHARDS"));
+                Assert.AreEqual("1234", Loc.T("1234")); // numbers pass through
+                Loc.Current = Lang.EN;
+                Assert.AreEqual("SETTINGS", Loc.T("SETTINGS"));
+            }
+            finally { Loc.Current = before; }
+        }
     }
 }

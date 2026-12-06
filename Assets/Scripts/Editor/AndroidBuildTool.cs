@@ -94,6 +94,7 @@ namespace IronKnuckle.Editor
             string[] scenes =
             {
                 "Assets/Scenes/MainMenu.unity",
+                "Assets/Scenes/WastelandHub.unity",
                 "Assets/Scenes/Garage.unity",
                 "Assets/Scenes/Arena.unity"
             };

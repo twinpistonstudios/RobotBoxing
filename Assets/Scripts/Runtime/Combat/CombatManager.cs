@@ -244,11 +244,35 @@ namespace IronKnuckle.Combat
             CrowdHype = Mathf.Clamp(CrowdHype + delta, 0f, 100f);
         }
 
+        // Floating combat text above the struck fighter: damage numbers plus short tags for blocks, parries and dodges.
+        private void ShowFloatingText(FighterController attacker, FighterController defender, HitResolution res, Vector3 pos)
+        {
+            bool byPlayer = attacker == playerFighter;
+            pos += Vector3.up * 0.35f;
+            if (res.wasDodged) { DamageNumbers.Spawn(pos, IronKnuckle.Core.Loc.T("DODGE"), new Color(0.6f, 1f, 0.9f), 0.9f); return; }
+            if (res.wasParried) { DamageNumbers.Spawn(pos, IronKnuckle.Core.Loc.T("PARRY"), new Color(0.3f, 1f, 0.95f), 1.2f); return; }
+            int dmg = Mathf.RoundToInt(res.finalDamage);
+            if (res.wasBlocked)
+            {
+                DamageNumbers.Spawn(pos, IronKnuckle.Core.Loc.T("BLOCK") + (dmg > 0 ? " " + dmg : ""), new Color(0.6f, 0.8f, 1f), 0.9f);
+                return;
+            }
+            if (dmg <= 0) return;
+            Color c = byPlayer ? new Color(1f, 0.78f, 0.25f) : new Color(1f, 0.35f, 0.3f);
+            float size = Mathf.Clamp(0.8f + dmg / 60f, 0.8f, 1.7f);
+            string text = dmg.ToString();
+            if (res.wasCrit) { text = IronKnuckle.Core.Loc.T("CRIT!") + " " + dmg; c = new Color(1f, 0.92f, 0.3f); size *= 1.25f; }
+            else if (res.wasCounter) text = IronKnuckle.Core.Loc.T("COUNTER!") + " " + dmg;
+            DamageNumbers.Spawn(pos, text, c, size);
+        }
+
         private void HandleAttackLanded(FighterController attacker, FighterController defender, PunchType punch, HitResolution res)
         {
             Vector3 hitPos = defender.Builder != null && defender.Builder.HeadPivot != null
                 ? defender.Builder.HeadPivot.position + Vector3.up * 0.1f
                 : defender.transform.position + Vector3.up * 1.5f;
+
+            ShowFloatingText(attacker, defender, res, hitPos);
 
             Vector3 punchDir = defender.transform.position - attacker.transform.position;
             punchDir.y = 0f;
